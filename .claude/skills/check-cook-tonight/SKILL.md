@@ -1,0 +1,74 @@
+---
+name: check-cook-tonight
+description: Verify the Cook Tonight app (cook-tonight.html) works end to end — looks, every interaction, and recipe quality. Run after any change to cook-tonight.html, before saying the change is done.
+---
+
+# Check Cook Tonight
+
+Prove the app works; don't just read the code. Do NOT fix anything during this run — report problems and ask the user what to do.
+
+## Setup
+- Start the preview server `cook-tonight` (from `.claude/launch.json`) and open `http://localhost:8765/cook-tonight.html`.
+- The browser pauses animations while the pane is hidden. Take a screenshot before waiting on an animation (the spin takes ~3 s).
+- If the pane is too small for readable screenshots, measure instead: no element wider than the window, and text contrast of at least 4.5 against its background.
+- Ask the user not to click in the browser pane during the run — their clicks mix with the test.
+
+## 1. Looks — desktop and mobile
+Check each of these 4 views: desktop (~800px wide) and phone (375×812), each in light and dark mode.
+For each: pick a meal, screenshot, and confirm:
+- nothing is cut off and there's no sideways scrolling
+- all text is easy to read (especially on the yellow notepad and the "Copied!" message)
+- the flyer, glass button and notepad look like the design (paper flyer, liquid glass, yellow legal pad)
+
+## 2. Every interaction
+Each must work. Use real clicks and drags where possible.
+1. **Pick for me!** — names spin, then a flyer slides in; clicking again gives a *different* meal.
+2. **Flip for the recipe** — the flyer turns over and shows numbered steps.
+3. **Flip back** — returns to the front (it must NOT open the shopping list).
+4. **Coupon, short pull** (~30px) and release — it springs back; the list does not open.
+5. **Coupon, long pull** (>90px) — it tears off and the notepad slides up.
+6. **Coupon, plain click** — it also opens the notepad.
+7. **Tick an ingredient** — it gets a ✓ and strike-through, moves to "Already have", and the counter drops by 1.
+8. **Untick it** — it moves back and the counter goes up.
+9. **Copy what I need** — the "Copied!" message appears and is readable.
+10. **Close** with ✕, a click outside, and the Esc key — the notepad closes each time and a fresh coupon appears.
+
+## 3. Recipes are clear
+Run this in the page with the browser's JavaScript tool and report the result:
+```js
+(() => {
+  // Treat cheese types as "cheese", and ignore filler words, so "Cheddar" matches "grate the cheese"
+  const norm = s => s.toLowerCase().replace(/cheddar|mozzarella|feta|parmesan/g, "cheese");
+  const SKIP = ["and", "the", "fresh", "large", "baby", "canned", "frozen", "minced", "small"];
+  const used = (name, text) => norm(name).split(/[^a-z]+/)
+    .filter(w => w.length > 2 && !SKIP.includes(w))
+    .some(w => text.includes(w.replace(/(es|s)$/, "")));
+  const check = m => {
+    const issues = [];
+    for (const k of ["e","name","d","t","ing","steps"]) if (!m[k] || (Array.isArray(m[k]) && !m[k].length)) issues.push(`missing ${k}`);
+    if (m.steps.length < 4) issues.push(`only ${m.steps.length} steps`);
+    const noAmount = m.ing.filter(i => !i.q).map(i => i.n);
+    if (noAmount.length) issues.push(`no amount for: ${noAmount.join(", ")}`);
+    const text = norm(m.steps.join(" "));
+    const unused = m.ing.filter(i => !used(i.n, text)).map(i => i.n);
+    if (unused.length) issues.push(`not used in recipe: ${unused.join(", ")}`);
+    return issues;
+  };
+  // Self-test: the checker must catch a broken meal, or it can't be trusted
+  const selfTest = check({ e: "x", name: "Fake", d: "x", t: 1, steps: ["Boil water.", "Add pasta.", "Drain.", "Serve."],
+                           ing: [{ n: "Pasta", q: "100 g" }, { n: "Saffron" }] });
+  return { checkerWorks: selfTest.length === 2, problems: MEALS.flatMap(m => { const i = check(m); return i.length ? [`${m.name}: ${i.join("; ")}`] : []; }) };
+})()
+```
+`checkerWorks` must be `true` (otherwise the checker itself is broken — say so). Before reporting a problem, open that recipe and confirm it by reading; report false alarms separately.
+Then read 3 random recipes as a beginner cook: is each step a clear action with an amount, heat or time where it matters?
+
+## 4. Weekly menu (published page only)
+Use the `ArtifactData` tool on https://claude.ai/artifact/EXZQrzfa3KG1Huxcwx9gmR:
+- `menu/current` has exactly 20 meals, unique `id`s, and every meal passes the section 3 checks.
+- After the user picks a meal and flips / tears / ticks / copies, `usage/<weekOf>` lists that meal with those actions.
+- After a swap (Sunday, or the "Swap used meals now" button): still 20 meals, the used ones are gone, new ones have `isNewSince` = the new `weekOf`, and the removed names were added to `history/retired`.
+Swaps spend the user's Claude usage — only the user starts one.
+
+## Report
+Finish with a table: **Check | Result (✅ / ❌) | Notes**, then a short plain-language summary of any problems and a suggested fix for each. Ask the user before fixing.

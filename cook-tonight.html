@@ -1,0 +1,1143 @@
+<title>Cook Tonight</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@500;700&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg1: #fff6ea;
+    --bg2: #ffd9bd;
+    --blob1: #ff9a5a;
+    --blob2: #ffc56b;
+    --blob3: #f47c7c;
+    --text: #4a2c1d;
+    --muted: #6f4c3c;
+    --btn-text: #7a3412;
+    --backdrop: rgba(74, 44, 29, 0.22);
+
+    /* Paper things look the same in light and dark: they're "real objects" */
+    --paper: #fbf3e2;
+    --ink: #2b1b12;
+    --flyer-red: #c8352e;
+    --mustard: #e8a33d;
+    --pad: #fff382;
+    --pad-line: #8fb4d9;
+    --pad-margin: #e9707a;
+    --pen: #1f3a8a;
+
+    --spring: cubic-bezier(.34, 1.4, .64, 1);
+    --smooth: cubic-bezier(.32, .72, 0, 1);
+
+    --font-ui: ui-rounded, "SF Pro Rounded", "Nunito", "Segoe UI", system-ui, sans-serif;
+    --font-display: "Bebas Neue", "Futura", Impact, sans-serif;
+    --font-serif: "Playfair Display", Georgia, serif;
+    --font-hand: "Caveat", "Noteworthy", "Bradley Hand", "Marker Felt", cursive;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg1: #2a1a14;
+      --bg2: #3d2216;
+      --blob1: #b4501f;
+      --blob2: #a6721f;
+      --blob3: #9c3c3c;
+      --text: #fff1e4;
+      --muted: #d9b49c;
+      --btn-text: #fff1e4;
+      --backdrop: rgba(0, 0, 0, 0.45);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg1: #2a1a14;
+    --bg2: #3d2216;
+    --blob1: #b4501f;
+    --blob2: #a6721f;
+    --blob3: #9c3c3c;
+    --text: #fff1e4;
+    --muted: #d9b49c;
+    --btn-text: #fff1e4;
+    --backdrop: rgba(0, 0, 0, 0.45);
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    font-family: var(--font-ui);
+    color: var(--text);
+    background: linear-gradient(160deg, var(--bg1), var(--bg2));
+    background-attachment: fixed;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  button:focus-visible { outline: 3px solid var(--mustard); outline-offset: 3px; }
+
+  .blob {
+    position: fixed; border-radius: 50%; filter: blur(70px); opacity: .6;
+    z-index: 0; pointer-events: none; animation: drift 22s ease-in-out infinite alternate;
+  }
+  .blob.b1 { width: 340px; height: 340px; background: var(--blob1); top: -80px; left: -60px; }
+  .blob.b2 { width: 300px; height: 300px; background: var(--blob2); bottom: -60px; right: -40px; animation-delay: -7s; }
+  .blob.b3 { width: 220px; height: 220px; background: var(--blob3); top: 40%; left: 55%; animation-delay: -14s; }
+  @keyframes drift { to { transform: translate(40px, 30px) scale(1.12); } }
+
+  main {
+    position: relative; z-index: 1;
+    max-width: 520px; margin: 0 auto; padding-block: 48px 64px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    text-align: center;
+  }
+  h1 { font-size: clamp(1.9rem, 6vw, 2.6rem); margin: 0 0 8px; letter-spacing: -0.02em; }
+  .sub { color: var(--muted); margin: 0 0 32px; font-size: 1.05rem; }
+
+  /* ---------- iOS-style liquid glass ---------- */
+  .liquid {
+    --mx: 30%; --my: 0%;
+    position: relative; isolation: isolate; border: none; border-radius: 999px;
+    color: var(--btn-text); font-weight: 700;
+    background: linear-gradient(180deg, rgba(255,255,255,.30), rgba(255,255,255,.08));
+    backdrop-filter: blur(12px) saturate(190%) brightness(1.08);
+    -webkit-backdrop-filter: blur(12px) saturate(190%) brightness(1.08);
+    box-shadow:
+      inset 0 1.5px 0 rgba(255,255,255,.95),
+      inset 0 -1px 0 rgba(255,255,255,.35),
+      inset 0 -14px 22px -14px rgba(255,255,255,.55),
+      inset 0 10px 18px -12px rgba(255,255,255,.45),
+      0 10px 30px rgba(120, 50, 10, .16),
+      0 2px 6px rgba(120, 50, 10, .10);
+    transition: transform .45s var(--spring), box-shadow .3s ease, filter .3s ease;
+    will-change: transform;
+  }
+  /* Bright refractive rim */
+  .liquid::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; z-index: -1;
+    background: linear-gradient(135deg, rgba(255,255,255,.95), rgba(255,255,255,.15) 35%,
+                rgba(255,255,255,.05) 60%, rgba(255,255,255,.75));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+    pointer-events: none;
+  }
+  /* Specular shine that follows the pointer */
+  .liquid::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1;
+    background: radial-gradient(170px 120px at var(--mx) var(--my),
+                rgba(255,255,255,.55), rgba(255,255,255,.22) 40%, transparent 78%);
+    filter: blur(10px); clip-path: inset(0 round 999px); /* soft, diffused glow kept inside the button */
+    mix-blend-mode: soft-light; opacity: .9; pointer-events: none;
+    transition: opacity .3s ease;
+  }
+  .liquid:hover { transform: translateY(-2px) scale(1.02); filter: brightness(1.04); }
+  .liquid:active { transform: scale(.95); transition-duration: .15s; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .liquid {
+      background: linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,.04));
+      box-shadow:
+        inset 0 1.5px 0 rgba(255,255,255,.55),
+        inset 0 -1px 0 rgba(255,255,255,.15),
+        inset 0 -14px 22px -14px rgba(255,255,255,.25),
+        0 10px 30px rgba(0,0,0,.4);
+    }
+  }
+  :root[data-theme="dark"] .liquid {
+    background: linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,.04));
+    box-shadow:
+      inset 0 1.5px 0 rgba(255,255,255,.55),
+      inset 0 -1px 0 rgba(255,255,255,.15),
+      inset 0 -14px 22px -14px rgba(255,255,255,.25),
+      0 10px 30px rgba(0,0,0,.4);
+  }
+
+  #pick { font-size: 1.35rem; padding: 20px 46px; }
+  #pick[aria-busy="true"] { opacity: .7; pointer-events: none; }
+
+  /* ---------- Result area ---------- */
+  #result { margin-top: 36px; min-height: 140px; perspective: 1600px; }
+  .hint { color: var(--muted); font-size: .95rem; padding-top: 40px; }
+
+  /* Slot-machine reel */
+  .reel-window {
+    height: 84px; overflow: hidden; border-radius: 28px; max-width: 380px; margin: 0 auto;
+    -webkit-mask: linear-gradient(transparent, #000 30%, #000 70%, transparent);
+            mask: linear-gradient(transparent, #000 30%, #000 70%, transparent);
+  }
+  .reel { will-change: transform; }
+  .reel div {
+    height: 84px; display: flex; align-items: center; justify-content: center; gap: 12px;
+    font-family: var(--font-display); font-size: 2rem; letter-spacing: .04em;
+  }
+
+  /* ---------- Restaurant flyer (front) + recipe (back) ---------- */
+  .flyer-wrap { max-width: 400px; margin: 0 auto; transform: rotate(-2deg); }
+  .flip { display: grid; transform-style: preserve-3d; transition: transform .9s var(--smooth); }
+  .flip.flipped { transform: rotateY(180deg); }
+  .face {
+    grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    position: relative;
+    background: var(--paper); color: var(--ink); border-radius: 3px;
+    box-shadow: 0 1px 1px rgba(0,0,0,.08), 0 6px 12px rgba(80,40,10,.10), 0 24px 48px rgba(80,40,10,.22);
+    display: flex; flex-direction: column;
+  }
+  .face.back { transform: rotateY(180deg); text-align: left; }
+  /* The side facing away must not catch clicks */
+  .flip.flipped .front, .flip:not(.flipped) .back { pointer-events: none; }
+  /* Paper grain + horizontal fold crease */
+  .face::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2;
+    background:
+      linear-gradient(to bottom, transparent 49.5%, rgba(0,0,0,.07) 50%, rgba(255,255,255,.5) 50.5%, transparent 51.5%),
+      radial-gradient(circle at 20% 30%, rgba(120,80,40,.05) 0 1px, transparent 1.5px) 0 0 / 7px 7px,
+      radial-gradient(circle at 70% 60%, rgba(120,80,40,.05) 0 1px, transparent 1.5px) 0 0 / 11px 11px;
+  }
+  .flyer-banner {
+    background: var(--flyer-red); color: var(--paper);
+    font-family: var(--font-display); font-size: 1.5rem; letter-spacing: .18em;
+    padding: 10px 12px 6px;
+  }
+  .flyer-kicker {
+    font-family: var(--font-serif); font-style: italic; margin: 14px 0 0; font-size: 1rem; opacity: .8;
+  }
+  .hero { position: relative; width: 150px; height: 150px; margin: 10px auto 4px; display: grid; place-items: center; }
+  .sunburst {
+    position: absolute; inset: 0; border-radius: 50%;
+    background: repeating-conic-gradient(var(--mustard) 0 9deg, #f6cf7f 9deg 18deg);
+    -webkit-mask: radial-gradient(circle, #000 55%, transparent 71%);
+            mask: radial-gradient(circle, #000 55%, transparent 71%);
+    animation: turn 40s linear infinite;
+  }
+  @keyframes turn { to { transform: rotate(360deg); } }
+  .hero .emoji { position: relative; font-size: 4.2rem; filter: drop-shadow(0 4px 4px rgba(0,0,0,.2)); }
+  .flyer-title {
+    font-family: var(--font-display); font-weight: 400; font-size: 2.6rem; line-height: .95;
+    letter-spacing: .03em; margin: 6px 20px 6px; color: var(--flyer-red);
+  }
+  .flyer-desc { font-family: var(--font-serif); font-style: italic; margin: 0 24px 12px; font-size: 1.05rem; }
+  .stars { letter-spacing: .5em; color: var(--mustard); margin: 0 0 14px; font-size: .9rem; }
+  .stamp {
+    position: absolute; top: 58px; right: 14px; z-index: 1;
+    width: 78px; height: 78px; border-radius: 50%;
+    border: 2.5px dashed var(--flyer-red); outline: 2px solid var(--flyer-red); outline-offset: 3px;
+    color: var(--flyer-red); transform: rotate(14deg); opacity: .85;
+    display: grid; place-content: center; text-align: center;
+    font-family: var(--font-display); font-size: .8rem; line-height: 1; letter-spacing: .08em;
+  }
+  .stamp b { font-size: 1.7rem; font-weight: 400; }
+  .flip-btn {
+    align-self: center; margin: 0 0 16px; background: none; border: 1.5px solid var(--ink);
+    border-radius: 999px; padding: 6px 16px; font-family: var(--font-display); font-size: 1.1rem;
+    letter-spacing: .08em; color: var(--ink); position: relative; z-index: 3;
+    transition: background .25s ease, color .25s ease, transform .35s var(--spring);
+  }
+  .flip-btn:hover { background: var(--ink); color: var(--paper); transform: scale(1.04); }
+  .coupon {
+    display: block; position: relative; z-index: 3; width: 100%;
+    border: none; border-top: 2px dashed var(--ink); background: rgba(232,163,61,.18);
+    padding: 14px 16px 16px; color: var(--ink); font-family: var(--font-serif); font-style: italic; font-size: 1.05rem;
+    transition: transform .45s var(--spring), background .25s ease;
+    transform-origin: 0 0;
+  }
+  .coupon b { font-family: var(--font-display); font-style: normal; font-weight: 400; font-size: 1.35rem; letter-spacing: .06em; color: var(--flyer-red); }
+  .coupon .scissors { position: absolute; top: -13px; left: 14px; font-style: normal; background: var(--paper); padding: 0 4px; font-size: 1rem; }
+  .coupon { cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+  .coupon:hover { background: rgba(232,163,61,.32); transform: rotate(-1.5deg) translateY(2px); }
+  .coupon .pull { display: block; font-family: var(--font-ui); font-style: normal; font-size: .75rem;
+    letter-spacing: .08em; text-transform: uppercase; opacity: .55; margin-top: 4px; }
+  /* While being pulled: ragged paper edge, darker shadow, no hover tilt */
+  .coupon.tearing {
+    cursor: grabbing; background: #f3e2bf; border-top-color: transparent;
+    clip-path: var(--rip); box-shadow: 0 10px 24px rgba(80,40,10,.25);
+  }
+  /* The perforation stays on the flyer when the coupon leaves */
+  .coupon-slot { position: relative; margin-top: auto; }
+  .tear-line { position: absolute; top: 0; left: 0; right: 0; z-index: 2; border-top: 2px dashed var(--ink); opacity: 0; transition: opacity .2s ease; }
+  .tear-line.show { opacity: .45; }
+
+  /* Recipe on the back */
+  .back-body { padding: 22px 24px 8px; position: relative; z-index: 1; }
+  .back h3 { font-family: var(--font-display); font-weight: 400; font-size: 2rem; letter-spacing: .04em; margin: 0; color: var(--flyer-red); line-height: 1; }
+  .back .meta { font-family: var(--font-serif); font-style: italic; margin: 6px 0 14px; opacity: .8; }
+  .back .need-title { font-family: var(--font-display); font-size: 1.15rem; letter-spacing: .08em; margin: 0 0 6px; color: var(--flyer-red); }
+  .back .amounts { list-style: none; margin: 0 0 16px; padding: 0; columns: 2; column-gap: 16px; font-size: .92rem; line-height: 1.5; }
+  .back .amounts li { break-inside: avoid; }
+  .back .amounts b { font-weight: 700; }
+  .back ol { margin: 0; padding: 0; list-style: none; counter-reset: step; }
+  .back ol li { counter-increment: step; position: relative; padding: 0 0 12px 40px; line-height: 1.45; font-size: .98rem; }
+  .back ol li::before {
+    content: counter(step); position: absolute; left: 0; top: -1px; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--flyer-red); color: var(--paper); display: grid; place-items: center;
+    font-family: var(--font-display); font-size: 1.1rem;
+  }
+  .back .flip-btn { margin-top: auto; margin-bottom: 18px; }
+
+  /* ---------- Yellow legal pad ---------- */
+  .backdrop {
+    position: fixed; inset: 0; z-index: 10; background: var(--backdrop);
+    backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
+    opacity: 0; pointer-events: none; transition: opacity .45s ease;
+  }
+  .backdrop.open { opacity: 1; pointer-events: auto; }
+  .sheet {
+    position: fixed; z-index: 11; left: 50%; bottom: 0;
+    width: min(500px, 100%); max-height: 88vh; display: flex; flex-direction: column;
+    transform: translate(-50%, 110%) rotate(2deg);
+    transition: transform .6s var(--smooth);
+    filter: drop-shadow(0 -8px 30px rgba(60,30,10,.3));
+  }
+  .sheet.open { transform: translate(-50%, 0) rotate(0); }
+  .binding {
+    flex: none; height: 48px; position: relative; border-radius: 6px 6px 0 0;
+    background: linear-gradient(180deg, #8e2a2a, #6d1e1e);
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.2), inset 0 -3px 6px rgba(0,0,0,.3);
+    display: flex; align-items: center; justify-content: flex-end; padding: 0 8px;
+  }
+  .binding::after { /* perforation */
+    content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 6px;
+    background: radial-gradient(circle, rgba(0,0,0,.18) 1.5px, transparent 2px) 0 50% / 9px 6px repeat-x, var(--pad);
+  }
+  .close { width: 36px; height: 36px; padding: 0; font-size: 1rem; color: #fff; }
+  .pad {
+    flex: 1; overflow-y: auto; text-align: left; color: var(--pen);
+    font-family: var(--font-hand); font-size: 1.45rem; line-height: 34px;
+    padding: 34px 20px calc(24px + env(safe-area-inset-bottom, 0px)) 76px;
+    background-color: var(--pad);
+    background-image:
+      linear-gradient(90deg, transparent 56px, var(--pad-margin) 56px, var(--pad-margin) 58px, transparent 58px,
+                             transparent 62px, var(--pad-margin) 62px, var(--pad-margin) 63px, transparent 63px),
+      repeating-linear-gradient(to bottom, transparent 0, transparent 33px, var(--pad-line) 33px, var(--pad-line) 34px);
+    background-attachment: local;
+  }
+  .pad h3 { margin: 0; font-size: 2rem; font-weight: 700; line-height: 34px; }
+  .pad p { margin: 0; }
+  .pad .counter { color: var(--flyer-red); font-weight: 700; }
+  .pad .group-title { margin-top: 34px; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+  .pad ul { list-style: none; margin: 0; padding: 0; }
+  .pad li label {
+    height: 34px; display: flex; align-items: center; gap: 12px; cursor: pointer;
+    transition: opacity .3s ease;
+  }
+  .pad.entering li label { animation: write .5s var(--smooth) both; animation-delay: calc(var(--i) * 45ms); }
+  @keyframes write { from { opacity: 0; transform: translateX(-10px); } }
+  .pad input {
+    appearance: none; -webkit-appearance: none; margin: 0; flex: none; cursor: pointer;
+    width: 20px; height: 20px; border: 2px solid var(--pen); border-radius: 3px 5px 3px 6px;
+    transform: rotate(-3deg) translateY(-3px); position: relative; background: transparent;
+  }
+  .pad input::after {
+    content: "✓"; position: absolute; left: 1px; top: -14px; font-size: 1.7rem; color: var(--pen);
+    transform: scale(0); transition: transform .3s var(--spring);
+  }
+  .pad input:checked::after { transform: scale(1); }
+  .pad .text { position: relative; transform: translateY(-3px); }
+  .pad .qty { font-size: 1.1rem; opacity: .7; margin-left: 4px; }
+  .pad .text::after { /* pen strike-through */
+    content: ""; position: absolute; left: -4px; right: -4px; top: 55%; height: 2.5px; border-radius: 2px;
+    background: var(--flyer-red); transform: scaleX(0) rotate(-2deg); transform-origin: left;
+    transition: transform .4s var(--smooth);
+  }
+  .pad .have .text::after { transform: scaleX(1) rotate(-2deg); }
+  .pad .have label { opacity: .55; }
+  .pad .empty { opacity: .65; }
+  .copy {
+    margin-top: 34px; background: none; border: 2px solid var(--pen);
+    border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px; /* hand-drawn look */
+    padding: 4px 18px; color: var(--pen); font-family: var(--font-hand); font-size: 1.45rem; font-weight: 700;
+    transition: transform .4s var(--spring), background .25s ease;
+  }
+  .copy:hover { transform: rotate(-2deg) scale(1.04); background: rgba(31,58,138,.08); }
+  .copy:disabled { opacity: .4; pointer-events: none; }
+
+  .toast {
+    position: fixed; z-index: 20; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 30px);
+    padding: 12px 20px; opacity: 0; pointer-events: none;
+    transition: opacity .35s ease, transform .5s var(--spring);
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  /* Always dark, readable text — the toast usually sits over the yellow pad */
+  .toast.liquid, :root .toast.liquid { color: var(--ink); background: rgba(255,255,255,.72); font-weight: 700; }
+
+  /* ---------- Weekly menu: banner, footer, new-meal badge ---------- */
+  .week-banner {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: center;
+    margin: 0 auto 24px; padding: 12px 16px; border-radius: 18px; text-align: left;
+    color: var(--text); font-size: .98rem; line-height: 1.4;
+  }
+  .week-banner p { margin: 0; flex: 1 1 220px; min-width: 0; }
+  .week-banner .liquid { padding: 10px 18px; font-size: .95rem; }
+  .week-banner.liquid:hover, .week-banner.liquid:active { transform: none; filter: none; }
+  .week-banner .dismiss { background: none; border: none; color: var(--muted); font-size: 1.1rem; padding: 4px 8px; }
+  .new-badge {
+    position: absolute; top: 58px; left: 14px; z-index: 1; transform: rotate(-8deg);
+    background: var(--mustard); color: var(--ink); padding: 4px 10px 2px; border-radius: 3px;
+    font-family: var(--font-display); font-size: 1rem; letter-spacing: .1em;
+    box-shadow: 0 2px 6px rgba(80,40,10,.25);
+  }
+  .menu-foot {
+    position: relative; z-index: 1; max-width: 520px; margin: 0 auto;
+    padding-block: 0 40px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    display: flex; flex-wrap: wrap; gap: 8px 14px; justify-content: center; align-items: center;
+    color: var(--muted); font-size: .85rem; text-align: center; font-variant-numeric: tabular-nums;
+  }
+  .menu-foot button {
+    background: none; border: 1px solid currentColor; border-radius: 999px; color: var(--muted);
+    padding: 5px 12px; font-size: .82rem;
+  }
+  .menu-foot button:hover { color: var(--text); }
+  .menu-foot button:disabled { opacity: .5; pointer-events: none; }
+
+  .fly { position: fixed; z-index: 5; pointer-events: none; font-size: 1.7rem; left: 0; top: 0; will-change: transform, opacity; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  }
+</style>
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+
+  <main>
+    <h1>What’s for dinner, Olena? 🍽️</h1>
+    <p class="sub">Can't decide? Let fate (and a button) choose.</p>
+    <div id="week-banner" class="week-banner liquid" role="status" hidden>
+      <p id="week-text"></p>
+      <button id="week-action" class="liquid" hidden></button>
+      <button id="week-dismiss" class="dismiss" aria-label="Hide this message">✕</button>
+    </div>
+    <button id="pick" class="liquid">Pick for me!</button>
+    <section id="result" aria-live="polite">
+      <p class="hint">Press the button for tonight's dinner ✨</p>
+    </section>
+  </main>
+  <footer id="menu-foot" class="menu-foot" hidden>
+    <span id="foot-text"></span>
+    <button id="swap-now" hidden>Swap used meals now</button>
+  </footer>
+
+  <div id="backdrop" class="backdrop"></div>
+  <aside id="sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" aria-hidden="true">
+    <div class="binding">
+      <button id="close" class="liquid close" aria-label="Close shopping list">✕</button>
+    </div>
+    <div class="pad" id="pad">
+      <h3 id="sheet-title">Shopping list</h3>
+      <p class="counter" id="counter"></p>
+      <p class="group-title">Need to buy:</p>
+      <ul id="need"></ul>
+      <p class="group-title">Already have:</p>
+      <ul id="have" class="have"></ul>
+      <button id="copy" class="copy">📋 Copy what I need</button>
+    </div>
+  </aside>
+
+  <div id="toast" class="toast liquid" role="status"></div>
+
+<script>
+// The starter menu. Every recipe serves 2. Each ingredient: n = name, q = amount.
+// On Claude, the live menu lives in the page's notebook (db) and replaces this list.
+const STARTER_MEALS = [
+  { e: "🍝", name: "Spaghetti Bolognese", d: "Rich tomato and beef sauce over pasta.", t: 40,
+    ing: [{ n: "Spaghetti", q: "200 g" }, { n: "Minced beef", q: "250 g" }, { n: "Onion", q: "1" }, { n: "Garlic", q: "2 cloves" },
+      { n: "Carrot", q: "1" }, { n: "Canned tomatoes", q: "1 can (400 g)" }, { n: "Tomato paste", q: "1 tbsp" }, { n: "Parmesan", q: "30 g" }],
+    steps: ["Finely chop the onion, carrot and garlic.",
+      "Brown the minced beef in a large pan over medium-high heat, breaking it up. Add the vegetables and cook 5 min until soft.",
+      "Stir in the tomato paste, then the canned tomatoes and a splash of water. Season with salt and pepper.",
+      "Simmer gently for 20–25 min, stirring now and then, until thick.",
+      "Meanwhile, cook the spaghetti in salted boiling water until just tender (check the pack time), then drain.",
+      "Toss the pasta with the sauce and finish with grated Parmesan."] },
+  { e: "🍛", name: "Chicken Curry", d: "Creamy, gently spiced and great with rice.", t: 35,
+    ing: [{ n: "Chicken thighs", q: "4 (about 400 g)" }, { n: "Onion", q: "1" }, { n: "Garlic", q: "2 cloves" }, { n: "Ginger", q: "thumb-size piece" },
+      { n: "Curry paste", q: "2 tbsp" }, { n: "Coconut milk", q: "1 can (400 ml)" }, { n: "Rice", q: "150 g" }, { n: "Fresh coriander", q: "small handful" }],
+    steps: ["Cut the chicken into bite-size pieces. Chop the onion, garlic and ginger.",
+      "Start cooking the rice following the pack.",
+      "Fry the onion in 1 tbsp oil for 5 min until golden, then add garlic and ginger for 1 min.",
+      "Stir in the curry paste for 1 min, then add the chicken and cook until it's no longer pink outside.",
+      "Pour in the coconut milk and simmer 15 min until the chicken is cooked through.",
+      "Serve over rice with the coriander scattered on top."] },
+  { e: "🥦", name: "Veggie Stir-Fry", d: "Crunchy vegetables in a sticky soy glaze.", t: 20,
+    ing: [{ n: "Broccoli", q: "1 small head" }, { n: "Bell pepper", q: "1" }, { n: "Carrot", q: "1" }, { n: "Snap peas", q: "100 g" },
+      { n: "Soy sauce", q: "3 tbsp" }, { n: "Garlic", q: "2 cloves" }, { n: "Ginger", q: "thumb-size piece" }, { n: "Noodles or rice", q: "150 g" }],
+    steps: ["Cook the noodles or rice following the pack.",
+      "Slice all the vegetables thinly. Mince the garlic and ginger.",
+      "Heat 1 tbsp oil in a wok or big pan over high heat. Stir-fry the carrot and broccoli for 3 min.",
+      "Add the pepper, snap peas, garlic and ginger and cook 2 min more.",
+      "Add the noodles or rice and the soy sauce. Toss for 1–2 min until glossy and serve hot."] },
+  { e: "🍅", name: "Tomato Soup & Grilled Cheese", d: "The coziest combo there is.", t: 30,
+    ing: [{ n: "Canned tomatoes", q: "2 cans (800 g)" }, { n: "Onion", q: "1" }, { n: "Garlic", q: "2 cloves" }, { n: "Vegetable stock", q: "300 ml" },
+      { n: "Cream", q: "50 ml" }, { n: "Bread", q: "4 slices" }, { n: "Cheddar", q: "80 g" }, { n: "Butter", q: "30 g" }],
+    steps: ["Soften the chopped onion and garlic in a little butter for 5 min.",
+      "Add the tomatoes and stock and simmer for 15 min.",
+      "Blend until smooth, stir in the cream and season to taste.",
+      "Butter the outsides of the bread and fill with sliced cheddar to make 2 sandwiches.",
+      "Fry the sandwiches over medium heat, 3 min per side, until golden and melty.",
+      "Cut into strips and dunk into the soup."] },
+  { e: "🍳", name: "Cheesy Omelette", d: "Fluffy eggs, melty cheese, done in a flash.", t: 10,
+    ing: [{ n: "Eggs", q: "6" }, { n: "Cheese", q: "60 g" }, { n: "Butter", q: "20 g" }, { n: "Chives", q: "a few stalks" },
+      { n: "Mushrooms", q: "100 g" }, { n: "Salt & pepper", q: "a pinch" }],
+    steps: ["Slice the mushrooms and fry them in a little butter until golden. Set aside.",
+      "For each omelette, beat 3 eggs with a pinch of salt and pepper.",
+      "Melt a knob of butter in a non-stick pan over medium heat and pour in the eggs.",
+      "As the edges set, gently pull them to the center and tilt the pan so runny egg fills the gaps.",
+      "When almost set, scatter half the cheese, mushrooms and chopped chives over one half.",
+      "Fold the omelette over and slide it onto a plate. Repeat for the second one."] },
+  { e: "🌮", name: "Beef Tacos", d: "Build-your-own fun with all the toppings.", t: 25,
+    ing: [{ n: "Taco shells", q: "6" }, { n: "Minced beef", q: "250 g" }, { n: "Taco seasoning", q: "1 packet (about 2 tbsp)" }, { n: "Lettuce", q: "¼ head" },
+      { n: "Tomato", q: "1" }, { n: "Cheddar", q: "60 g" }, { n: "Sour cream", q: "4 tbsp" }, { n: "Lime", q: "1" }],
+    steps: ["Brown the beef in a pan over medium-high heat and pour off any extra fat.",
+      "Add the taco seasoning and 4 tbsp water. Simmer 5 min.",
+      "Warm the taco shells in the oven following the pack.",
+      "Shred the lettuce, dice the tomato, grate the cheddar and cut the lime into wedges.",
+      "Fill the shells with beef, pile on the toppings and finish with sour cream and a squeeze of lime."] },
+  { e: "🍄", name: "Mushroom Risotto", d: "Slow-stirred, creamy and comforting.", t: 40,
+    ing: [{ n: "Arborio rice", q: "150 g" }, { n: "Mushrooms", q: "200 g" }, { n: "Onion", q: "1" }, { n: "Garlic", q: "1 clove" },
+      { n: "Vegetable stock", q: "750 ml" }, { n: "White wine", q: "100 ml" }, { n: "Parmesan", q: "40 g" }, { n: "Butter", q: "30 g" }],
+    steps: ["Keep the stock warm in a small pot.",
+      "Fry the sliced mushrooms in half the butter until golden, then set aside.",
+      "In the same pan, soften the chopped onion and garlic for 4 min. Add the rice and stir for 1 min.",
+      "Pour in the wine and stir until it's absorbed.",
+      "Add the stock one ladle at a time, stirring and waiting until each is absorbed — about 18–20 min, until creamy and tender.",
+      "Stir in the mushrooms, grated Parmesan and the rest of the butter. Rest 2 min, then serve."] },
+  { e: "🥗", name: "Greek Salad & Pita", d: "Fresh, salty and bright.", t: 15,
+    ing: [{ n: "Cucumber", q: "½" }, { n: "Tomatoes", q: "3" }, { n: "Red onion", q: "½" }, { n: "Feta", q: "150 g" },
+      { n: "Olives", q: "a handful (60 g)" }, { n: "Olive oil", q: "3 tbsp" }, { n: "Oregano", q: "1 tsp dried" }, { n: "Pita bread", q: "2" }],
+    steps: ["Cut the cucumber and tomatoes into chunks and thinly slice the red onion.",
+      "Put everything in a bowl with the olives and lay the feta on top.",
+      "Drizzle with the olive oil and sprinkle with oregano, salt and pepper.",
+      "Warm the pita in a dry pan or the oven for 1–2 min.",
+      "Serve together and scoop up the juices with the pita."] },
+  { e: "🍕", name: "Flatbread Pizza", d: "Crispy base, your favorite toppings.", t: 25,
+    ing: [{ n: "Flatbreads", q: "2" }, { n: "Tomato sauce", q: "4 tbsp" }, { n: "Mozzarella", q: "1 ball (125 g)" }, { n: "Basil", q: "a few leaves" },
+      { n: "Pepperoni or veggies", q: "60 g pepperoni, or 1 pepper + 4 mushrooms" }, { n: "Olive oil", q: "1 tbsp" }],
+    steps: ["Heat the oven to 220°C / 425°F.",
+      "Lay the flatbreads on a tray and spread 2 tbsp tomato sauce on each.",
+      "Tear the mozzarella over the top, then add pepperoni slices or thinly sliced veggies (pepper and mushrooms).",
+      "Bake 10–12 min until bubbling and the edges are crisp.",
+      "Finish with fresh basil and a drizzle of olive oil."] },
+  { e: "🐟", name: "Lemon Garlic Salmon", d: "Oven-baked with potatoes and greens.", t: 30,
+    ing: [{ n: "Salmon fillets", q: "2" }, { n: "Lemon", q: "1" }, { n: "Garlic", q: "2 cloves" }, { n: "Baby potatoes", q: "400 g" },
+      { n: "Green beans", q: "150 g" }, { n: "Butter", q: "30 g" }, { n: "Dill", q: "a few sprigs" }],
+    steps: ["Heat the oven to 200°C / 400°F. Halve the potatoes, toss with 1 tbsp oil and salt, and roast for 15 min.",
+      "Mix the melted butter with crushed garlic and the juice of half the lemon.",
+      "Add the salmon and green beans to the tray and spoon the butter over the salmon.",
+      "Roast 12–15 min more, until the salmon flakes easily.",
+      "Sprinkle with dill and serve with the other half of the lemon in wedges."] },
+  { e: "🍜", name: "Chicken Noodle Soup", d: "A warm hug in a bowl.", t: 35,
+    ing: [{ n: "Chicken breast", q: "1 large (about 250 g)" }, { n: "Egg noodles", q: "100 g" }, { n: "Carrot", q: "2" }, { n: "Celery", q: "2 sticks" },
+      { n: "Onion", q: "1" }, { n: "Chicken stock", q: "1 litre" }, { n: "Parsley", q: "small handful" }],
+    steps: ["Chop the onion, carrot and celery and soften them in 1 tbsp oil for 5 min.",
+      "Add the stock and the whole chicken breast and simmer for 15 min.",
+      "Lift out the chicken and shred it with two forks.",
+      "Add the noodles to the pot and cook following the pack.",
+      "Return the chicken, season to taste and sprinkle with chopped parsley."] },
+  { e: "🌯", name: "Bean & Cheese Burritos", d: "Hearty, cheap and very satisfying.", t: 20,
+    ing: [{ n: "Tortillas", q: "4 large" }, { n: "Black beans", q: "1 can (400 g)" }, { n: "Rice", q: "100 g" }, { n: "Cheddar", q: "80 g" },
+      { n: "Salsa", q: "4 tbsp" }, { n: "Avocado", q: "1" }, { n: "Cumin", q: "1 tsp" }, { n: "Lime", q: "½" }],
+    steps: ["Cook the rice following the pack.",
+      "Warm the drained beans in a pan with the cumin and a splash of water, then lightly mash.",
+      "Slice the avocado and squeeze the lime over it.",
+      "Warm the tortillas for a few seconds in a dry pan.",
+      "Layer rice, beans, grated cheddar, salsa and avocado. Fold in the sides and roll up tightly.",
+      "Optional: toast seam-side down in the pan for 2 min to seal."] },
+  { e: "🥘", name: "Chickpea & Spinach Stew", d: "Smoky, filling and meat-free.", t: 30,
+    ing: [{ n: "Chickpeas", q: "1 can (400 g)" }, { n: "Spinach", q: "150 g" }, { n: "Canned tomatoes", q: "1 can (400 g)" }, { n: "Onion", q: "1" },
+      { n: "Garlic", q: "2 cloves" }, { n: "Smoked paprika", q: "1 tsp" }, { n: "Crusty bread", q: "½ loaf" }],
+    steps: ["Soften the chopped onion and garlic in 1 tbsp oil for 5 min.",
+      "Stir in the smoked paprika for 30 seconds.",
+      "Add the tomatoes and drained chickpeas and simmer for 15 min.",
+      "Stir in the spinach until it wilts, then season with salt and pepper.",
+      "Serve in bowls with crusty bread for dipping."] },
+  { e: "🍔", name: "Classic Burgers", d: "Juicy patties with all the fixings.", t: 25,
+    ing: [{ n: "Minced beef", q: "300 g" }, { n: "Burger buns", q: "2" }, { n: "Cheese slices", q: "2" }, { n: "Lettuce", q: "a few leaves" },
+      { n: "Tomato", q: "1" }, { n: "Pickles", q: "a few slices" }, { n: "Ketchup", q: "2 tbsp" }, { n: "Onion", q: "½" }],
+    steps: ["Season the beef with salt and pepper and shape into 2 patties a bit wider than the buns. Press a dimple in the middle.",
+      "Cook in a hot pan or grill for 3–4 min per side.",
+      "In the last minute, add a cheese slice to each and cover so it melts.",
+      "Toast the buns cut-side down.",
+      "Build: bun, ketchup, lettuce, patty, sliced tomato, onion, pickles, bun."] },
+  { e: "🥟", name: "Pan-Fried Dumplings", d: "Crispy bottoms with a dipping sauce.", t: 15,
+    ing: [{ n: "Frozen dumplings", q: "16–20" }, { n: "Soy sauce", q: "3 tbsp" }, { n: "Rice vinegar", q: "1 tbsp" }, { n: "Spring onion", q: "1" },
+      { n: "Sesame oil", q: "1 tsp" }, { n: "Chili oil", q: "1 tsp, to taste" }],
+    steps: ["Mix the soy sauce, rice vinegar, sesame oil and chili oil for the dip.",
+      "Heat 1 tbsp oil in a non-stick pan and fry the dumplings flat-side down for 2 min until golden.",
+      "Add 4 tbsp water and cover immediately. Steam 6–8 min until the water is gone.",
+      "Uncover and crisp the bottoms for 1 more minute.",
+      "Sprinkle with sliced spring onion and serve with the dip."] },
+  { e: "🍗", name: "Honey Garlic Chicken", d: "Sweet, sticky and family-friendly.", t: 30,
+    ing: [{ n: "Chicken thighs", q: "4 (about 400 g)" }, { n: "Honey", q: "3 tbsp" }, { n: "Garlic", q: "2 cloves" }, { n: "Soy sauce", q: "2 tbsp" },
+      { n: "Rice", q: "150 g" }, { n: "Broccoli", q: "1 small head" }, { n: "Sesame seeds", q: "1 tsp" }],
+    steps: ["Cook the rice and steam the broccoli.",
+      "Mix the honey, soy sauce and minced garlic.",
+      "Brown the chicken thighs in 1 tbsp oil, 5–6 min per side, until cooked through.",
+      "Pour in the sauce and let it bubble 2–3 min, turning the chicken until sticky.",
+      "Serve over rice with the broccoli and a sprinkle of sesame seeds."] },
+  { e: "🥔", name: "Loaded Baked Potatoes", d: "Fluffy potatoes piled high.", t: 60,
+    ing: [{ n: "Large potatoes", q: "2" }, { n: "Cheddar", q: "60 g" }, { n: "Sour cream", q: "4 tbsp" }, { n: "Bacon", q: "4 rashers" },
+      { n: "Spring onion", q: "1" }, { n: "Butter", q: "20 g" }],
+    steps: ["Heat the oven to 200°C / 400°F. Prick the potatoes and rub with oil and salt.",
+      "Bake 50–60 min until soft inside.",
+      "Meanwhile, fry the bacon until crisp and chop it.",
+      "Split the potatoes, fluff the insides with a fork and add the butter.",
+      "Top with grated cheddar, bacon, sour cream and sliced spring onion."] },
+  { e: "🍤", name: "Garlic Butter Shrimp Pasta", d: "Fancy-tasting but super quick.", t: 20,
+    ing: [{ n: "Linguine", q: "200 g" }, { n: "Shrimp", q: "250 g raw, peeled" }, { n: "Garlic", q: "3 cloves" }, { n: "Butter", q: "40 g" },
+      { n: "Lemon", q: "1" }, { n: "Chili flakes", q: "½ tsp" }, { n: "Parsley", q: "small handful" }],
+    steps: ["Cook the linguine and save a cup of the pasta water before draining.",
+      "Melt the butter in a pan and cook the sliced garlic and chili flakes for 1 min.",
+      "Add the shrimp and cook 2 min per side until pink.",
+      "Add the pasta, the juice of the lemon and a splash of pasta water. Toss until glossy.",
+      "Finish with chopped parsley and a little lemon zest."] },
+  { e: "🫑", name: "Stuffed Peppers", d: "Colorful peppers filled with rice and cheese.", t: 45,
+    ing: [{ n: "Bell peppers", q: "2 large" }, { n: "Rice", q: "100 g" }, { n: "Minced beef or lentils", q: "200 g beef, or 1 can lentils" },
+      { n: "Canned tomatoes", q: "1 can (400 g)" }, { n: "Onion", q: "1" }, { n: "Cheese", q: "60 g" }, { n: "Paprika", q: "1 tsp" }],
+    steps: ["Heat the oven to 190°C / 375°F and cook the rice.",
+      "Brown the beef (or warm the drained lentils) with the chopped onion and paprika.",
+      "Stir in the tomatoes and rice and simmer for 5 min.",
+      "Halve the peppers, remove the seeds and fill them with the mixture.",
+      "Cover with foil and bake 25 min. Uncover, add the grated cheese and bake 10 min more."] },
+  { e: "🥞", name: "Breakfast-for-Dinner Pancakes", d: "Because rules are made to be broken.", t: 20,
+    ing: [{ n: "Flour", q: "200 g" }, { n: "Eggs", q: "2" }, { n: "Milk", q: "250 ml" }, { n: "Baking powder", q: "2 tsp" },
+      { n: "Butter", q: "20 g" }, { n: "Maple syrup", q: "to serve" }, { n: "Berries", q: "a handful (100 g)" }],
+    steps: ["Whisk the flour, baking powder and a pinch of salt.",
+      "Whisk the eggs with the milk, pour into the flour and stir until just combined — lumps are fine.",
+      "Heat a pan over medium heat and brush with butter.",
+      "Pour in small ladles of batter. Flip when bubbles appear (about 2 min) and cook 1 min more.",
+      "Stack them up and top with berries and maple syrup."] }
+];
+const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+let MEALS = STARTER_MEALS.map(m => ({ ...m, id: slug(m.name) }));
+const FOOD = ["🍕","🍝","🌮","🥗","🍜","🍔","🥟","🍳","🥕","🧄","🍅","🧀","🥑","🍋"];
+
+const $ = id => document.getElementById(id);
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const SMOOTH = "cubic-bezier(.32,.72,0,1)";
+let current = null;
+
+let have = {};
+try { have = JSON.parse(localStorage.getItem("cook-tonight-have") || "{}"); } catch (e) {}
+function saveHave() {
+  try { localStorage.setItem("cook-tonight-have", JSON.stringify(have)); } catch (e) {}
+}
+
+// Liquid glass: the shine follows the pointer
+document.addEventListener("pointermove", e => {
+  const el = e.target.closest(".liquid");
+  if (!el) return;
+  const r = el.getBoundingClientRect();
+  el.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100) + "%");
+  el.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100) + "%");
+});
+
+function randomMeal() {
+  let m;
+  do { m = MEALS[Math.floor(Math.random() * MEALS.length)]; } while (m === current && MEALS.length > 1);
+  return m;
+}
+
+// Soft, floaty confetti that arcs up and falls with gravity
+function burst(x, y, count) {
+  if (reduceMotion) return;
+  for (let i = 0; i < count; i++) {
+    const s = document.createElement("span");
+    s.className = "fly";
+    s.textContent = FOOD[Math.floor(Math.random() * FOOD.length)];
+    document.body.appendChild(s);
+    const angle = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.3;
+    const dist = 120 + Math.random() * 140;
+    const dx = Math.cos(angle) * dist, dy = Math.sin(angle) * dist;
+    const rot = Math.random() * 540 - 270;
+    s.animate([
+      { transform: `translate(${x}px, ${y}px) scale(.3) rotate(0deg)`, opacity: 0 },
+      { transform: `translate(${x + dx * .6}px, ${y + dy * .8}px) scale(1) rotate(${rot * .4}deg)`, opacity: 1, offset: .35 },
+      { transform: `translate(${x + dx}px, ${y + dy * .6 + 160}px) scale(.9) rotate(${rot}deg)`, opacity: 0 }
+    ], { duration: 1600 + Math.random() * 600, easing: "cubic-bezier(.25,.6,.45,1)" })
+     .onfinish = () => s.remove();
+  }
+}
+
+function flyerHTML(m) {
+  return `<div class="flyer-wrap"><div class="flip" id="flip">
+    <article class="face front">
+      <div class="flyer-banner">★ Tonight's Special ★</div>
+      <p class="flyer-kicker">Chez Toi · Home Kitchen</p>
+      <div class="stamp">READY IN<b>${esc(m.t)}</b>MIN</div>
+      ${m.isNewSince && m.isNewSince === menuWeekOf ? '<span class="new-badge">✨ New</span>' : ""}
+      <div class="hero"><span class="sunburst"></span><span class="emoji">${esc(m.e)}</span></div>
+      <h2 class="flyer-title">${esc(m.name)}</h2>
+      <p class="flyer-desc">${esc(m.d)}</p>
+      <p class="stars">★★★★★</p>
+      <button class="flip-btn" data-flip>↻ Flip for the recipe</button>
+      <div class="coupon-slot">
+        <div class="tear-line"></div>
+        <button class="coupon" id="open-list" aria-label="Tear off the shopping list"><span class="scissors">✂</span>Tear here for your <b>shopping list</b><span class="pull">↓ grab &amp; pull down to tear</span></button>
+      </div>
+    </article>
+    <article class="face back" aria-hidden="true">
+      <div class="flyer-banner" style="text-align:center">★ The Recipe ★</div>
+      <div class="back-body">
+        <h3>${esc(m.e)} ${esc(m.name)}</h3>
+        <p class="meta">Serves 2 · about ${esc(m.t)} minutes</p>
+        <p class="need-title">You'll need</p>
+        <ul class="amounts">${m.ing.map(i => `<li><b>${esc(i.q)}</b> ${esc(i.n.toLowerCase())}</li>`).join("")}</ul>
+        <p class="need-title">Method</p>
+        <ol>${m.steps.map(s => `<li>${esc(s)}</li>`).join("")}</ol>
+      </div>
+      <button class="flip-btn" data-flip>↻ Flip back</button>
+    </article>
+  </div></div>`;
+}
+
+function showMeal(m) {
+  current = m;
+  $("result").innerHTML = flyerHTML(m);
+  const wrap = $("result").querySelector(".flyer-wrap");
+  // Handed to you: slides in from the side and settles
+  if (!reduceMotion) {
+    wrap.animate([
+      { transform: "translate(120px, 60px) rotate(12deg)", opacity: 0 },
+      { transform: "translate(0, 0) rotate(-2deg)", opacity: 1 }
+    ], { duration: 900, easing: "cubic-bezier(.2,1.15,.35,1)" });
+  }
+  setupTear($("open-list"));
+  wrap.querySelectorAll("[data-flip]").forEach(b => b.addEventListener("click", flipFlyer));
+  const r = wrap.getBoundingClientRect();
+  setTimeout(() => burst(r.left + r.width / 2, r.top + 120, 18), 350);
+}
+
+function flipFlyer() {
+  const flip = $("flip");
+  const flipped = flip.classList.toggle("flipped");
+  if (flipped) logUse("flip");
+  flip.querySelector(".front").setAttribute("aria-hidden", flipped);
+  flip.querySelector(".back").setAttribute("aria-hidden", !flipped);
+}
+
+$("pick").addEventListener("click", () => {
+  const btn = $("pick");
+  if (btn.getAttribute("aria-busy") === "true") return;
+  if (!reduceMotion) {
+    btn.animate([
+      { transform: "scale(1)" }, { transform: "scale(.9)", offset: .25 },
+      { transform: "scale(1.06)", offset: .6 }, { transform: "scale(1)" }
+    ], { duration: 650, easing: "ease-out" });
+  }
+  const final = randomMeal();
+  if (reduceMotion) { showMeal(final); return; }
+
+  // Smooth slot-machine reel that eases to a stop on the pick
+  btn.setAttribute("aria-busy", "true");
+  const rows = [];
+  for (let i = 0; i < 24; i++) rows.push(MEALS[Math.floor(Math.random() * MEALS.length)]);
+  rows.push(final);
+  $("result").innerHTML = `<div class="reel-window liquid"><div class="reel">${
+    rows.map(m => `<div><span>${esc(m.e)}</span><span>${esc(m.name)}</span></div>`).join("")}</div></div>`;
+  const reel = $("result").querySelector(".reel");
+  const anim = reel.animate(
+    [{ transform: "translateY(0)" }, { transform: `translateY(-${(rows.length - 1) * 84}px)` }],
+    { duration: 2000, easing: "cubic-bezier(.12,.75,.15,1)", fill: "forwards" });
+  anim.onfinish = () => {
+    setTimeout(() => {
+      $("result").querySelector(".reel-window").animate(
+        [{ opacity: 1, transform: "scale(1)" }, { opacity: 0, transform: "scale(.94)" }],
+        { duration: 250, easing: "ease-in", fill: "forwards" }
+      ).onfinish = () => { showMeal(final); btn.setAttribute("aria-busy", "false"); };
+    }, 250);
+  };
+});
+
+// ---------- Shopping list ----------
+function renderList(entering) {
+  const pad = $("pad");
+  // Remember where each item is so it can glide to its new spot (FLIP)
+  const before = {};
+  pad.querySelectorAll("label[data-item]").forEach(l => before[l.dataset.item] = l.getBoundingClientRect().top);
+
+  const owned = new Set(have[current.name] || []);
+  const need = current.ing.filter(i => !owned.has(i.n));
+  const got = current.ing.filter(i => owned.has(i.n));
+  let n = 0;
+  const item = (i, checked) =>
+    `<li><label data-item="${esc(i.n)}" style="--i:${n++}"><input type="checkbox" ${checked ? "checked" : ""}><span class="text">${esc(i.n)} <span class="qty">${esc(i.q)}</span></span></label></li>`;
+
+  $("sheet-title").textContent = `${current.e} ${current.name}`;
+  $("need").innerHTML = need.length ? need.map(i => item(i, false)).join("")
+    : `<li class="empty">Nothing — you have it all! 🎉</li>`;
+  $("have").innerHTML = got.length ? got.map(i => item(i, true)).join("")
+    : `<li class="empty">Tick what's already in your kitchen</li>`;
+  $("counter").textContent = need.length === 0 ? "All set — time to cook! 👩‍🍳"
+    : `${need.length} ${need.length === 1 ? "thing" : "things"} to buy`;
+  $("copy").disabled = need.length === 0;
+
+  pad.classList.toggle("entering", !!entering);
+  if (entering || reduceMotion) return;
+  pad.querySelectorAll("label[data-item]").forEach(l => {
+    const old = before[l.dataset.item];
+    if (old === undefined) return;
+    const dy = old - l.getBoundingClientRect().top;
+    if (dy) l.animate([{ transform: `translateY(${dy}px)` }, { transform: "none" }], { duration: 550, easing: SMOOTH });
+  });
+}
+
+$("pad").addEventListener("change", e => {
+  const label = e.target.closest("label[data-item]");
+  if (!label) return;
+  const owned = new Set(have[current.name] || []);
+  e.target.checked ? owned.add(label.dataset.item) : owned.delete(label.dataset.item);
+  if (e.target.checked) logUse("tick");
+  have[current.name] = [...owned];
+  saveHave();
+  // Let the tick/strike draw first, then glide the item to its new list
+  setTimeout(() => renderList(false), reduceMotion ? 0 : 280);
+});
+
+// ---------- Grab-and-tear coupon ----------
+const TEAR_DISTANCE = 90; // how far (px) you pull down before it rips off
+
+function ragged() {
+  // A random jagged top edge, like real torn paper
+  const pts = [];
+  for (let x = 0; x <= 100; x += 2.5) pts.push(`${x}% ${Math.random() * 5}px`);
+  return `polygon(${pts.join(",")}, 100% 100%, 0 100%)`;
+}
+
+function setupTear(c) {
+  const line = c.parentElement.querySelector(".tear-line");
+  let start = null, moved = false, torn = false;
+
+  const reset = () => {
+    c.classList.remove("tearing");
+    line.classList.remove("show");
+    c.style.transition = "";
+    c.style.transform = "";
+  };
+
+  c.addEventListener("pointerdown", e => {
+    if (torn) return;
+    start = { x: e.clientX, y: e.clientY };
+    moved = false;
+    try { c.setPointerCapture(e.pointerId); } catch (err) {}
+    c.style.transition = "none";
+  });
+
+  c.addEventListener("pointermove", e => {
+    if (!start || torn) return;
+    const dx = e.clientX - start.x;
+    const dy = Math.max(0, e.clientY - start.y);
+    if (!moved && (dy > 4 || Math.abs(dx) > 4)) {
+      moved = true;
+      c.style.setProperty("--rip", ragged());
+      c.classList.add("tearing");
+      line.classList.add("show");
+    }
+    if (!moved) return;
+    // Resistance: paper gives a little at first, then more as it starts to rip
+    const p = Math.min(dy / TEAR_DISTANCE, 1);
+    c.style.transform = `translate(${dx * 0.12}px, ${dy * (0.35 + p * 0.3)}px) rotate(${p * 5 + dx * 0.02}deg)`;
+    if (dy > TEAR_DISTANCE) tearOff(dx);
+  });
+
+  const release = () => {
+    if (!start || torn) return;
+    start = null;
+    if (!moved) { tearOff(0); return; }   // a simple click/tap still works
+    c.style.transition = "transform .5s var(--spring)";
+    c.style.transform = "";               // not pulled far enough: springs back
+    setTimeout(() => { if (!torn) reset(); }, 300);
+  };
+  c.addEventListener("pointerup", release);
+  c.addEventListener("pointercancel", release);
+
+  // Keyboard (Enter / Space) — no pointer involved
+  c.addEventListener("click", e => { if (e.detail === 0 && !torn) tearOff(0); });
+
+  function tearOff(dx) {
+    torn = true;
+    start = null;
+    if (!c.classList.contains("tearing")) {
+      c.style.setProperty("--rip", ragged());
+      c.classList.add("tearing");
+      line.classList.add("show");
+    }
+    if (navigator.vibrate) navigator.vibrate(15);
+    logUse("coupon");
+    const from = c.style.transform || "none";
+    c.style.transition = "none";
+    const fall = reduceMotion ? null : c.animate([
+      { transform: from, opacity: 1 },
+      { transform: `translate(${dx * 0.3 + 30}px, 260px) rotate(${18 + dx * 0.05}deg)`, opacity: 0 }
+    ], { duration: 650, easing: "cubic-bezier(.5,0,.75,.4)", fill: "forwards" });
+    setTimeout(openSheet, reduceMotion ? 0 : 280);
+    const hide = () => { if (torn) c.style.visibility = "hidden"; if (fall) fall.cancel(); };
+    c.fall = fall;
+    fall ? fall.onfinish = hide : hide();
+  }
+
+  // Called when the shopping list closes: a fresh coupon grows back
+  c.restore = () => {
+    if (!torn) return;
+    torn = false;
+    if (c.fall) { c.fall.cancel(); c.fall = null; }
+    reset();
+    c.style.visibility = "";
+    if (!reduceMotion) {
+      c.animate([{ opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "none" }],
+        { duration: 500, easing: SMOOTH });
+    }
+  };
+}
+function openSheet() {
+  renderList(true);
+  $("pad").scrollTop = 0;
+  $("sheet").classList.add("open");
+  $("backdrop").classList.add("open");
+  $("sheet").setAttribute("aria-hidden", "false");
+  $("close").focus({ preventScroll: true });
+}
+function closeSheet() {
+  $("sheet").classList.remove("open");
+  $("backdrop").classList.remove("open");
+  $("sheet").setAttribute("aria-hidden", "true");
+  const b = $("open-list");
+  if (b) { setTimeout(() => b.restore && b.restore(), 350); b.focus({ preventScroll: true }); }
+}
+$("close").addEventListener("click", closeSheet);
+$("backdrop").addEventListener("click", closeSheet);
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
+
+function toast(msg) {
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => t.classList.remove("show"), 2000);
+}
+
+$("copy").addEventListener("click", async () => {
+  const owned = new Set(have[current.name] || []);
+  const text = `Shopping list for ${current.name}:\n` +
+    current.ing.filter(i => !owned.has(i.n)).map(i => `- ${i.n} — ${i.q}`).join("\n");
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch (e) {
+    const ta = document.createElement("textarea");
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    document.execCommand("copy"); ta.remove();
+  }
+  toast("Copied! 📋 Paste it into Notes or a message");
+  logUse("copy");
+});
+
+// ---------- Weekly menu: notebook (db) + cooking diary + Sunday refresh ----------
+// menu/current     {weekOf, meals[20], updatedAt}
+// usage/<weekOf>   {weekOf, used: {<mealId>: ["flip","coupon","tick","copy"]}}
+// history/retired  {names: [...]}  meals removed before, so they don't come back
+const KYIV = "Europe/Kyiv";
+const TAB_ID = Math.random().toString(36).slice(2);
+let db = null, sample = null, perms = null, canWrite = false;
+let menuWeekOf = null;
+let usedThisWeek = {};
+let usageExists = false;
+let writeChain = Promise.resolve();
+
+// The most recent Sunday 21:00 in Kyiv, as the date of that Sunday ("YYYY-MM-DD")
+function weekStart(now = new Date()) {
+  const parts = {};
+  for (const p of new Intl.DateTimeFormat("en-CA", { timeZone: KYIV, year: "numeric", month: "2-digit",
+    day: "2-digit", weekday: "short", hour: "2-digit", hourCycle: "h23" }).formatToParts(now)) parts[p.type] = p.value;
+  const dow = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(parts.weekday);
+  const back = dow === 0 && Number(parts.hour) < 21 ? 7 : dow;
+  return new Date(Date.UTC(+parts.year, +parts.month - 1, +parts.day - back)).toISOString().slice(0, 10);
+}
+const prettyDate = ymd => new Date(ymd.slice(0, 10) + "T12:00:00Z")
+  .toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
+
+// One write at a time, in order
+const queue = job => (writeChain = writeChain.then(job).catch(e => {
+  if (e && e.code === "invalid_argument") canWrite = false;   // this viewer may only read
+  console.warn("notebook write failed", e);
+}));
+
+function logUse(action) {
+  if (!db || !canWrite || !current || !menuWeekOf) return;
+  const id = current.id;
+  const done = usedThisWeek[id] || [];
+  if (done.includes(action)) return;
+  usedThisWeek = { ...usedThisWeek, [id]: [...done, action] };
+  const entry = usedThisWeek[id];
+  queue(async () => {
+    const ref = db.doc("usage/" + menuWeekOf);
+    if (usageExists) await ref.update({ used: { [id]: entry } });
+    else { await ref.set({ weekOf: menuWeekOf, used: usedThisWeek }); usageExists = true; }
+  });
+  renderFoot();
+}
+
+// Same rules as the check-cook-tonight skill: complete, real amounts, clear steps
+function normalize(raw) {
+  if (!raw || typeof raw !== "object") return null;
+  const m = {
+    e: String(raw.e || "").trim(), name: String(raw.name || "").trim(), d: String(raw.d || "").trim(),
+    t: Math.round(Number(raw.t)),
+    ing: Array.isArray(raw.ing) ? raw.ing.map(i => ({ n: String(i?.n || "").trim(), q: String(i?.q || "").trim() })) : [],
+    steps: Array.isArray(raw.steps) ? raw.steps.map(x => String(x).trim()) : []
+  };
+  m.id = slug(m.name);
+  return m;
+}
+function validMeal(m) {
+  const realAmount = q => q && !/to serve|to taste|as needed|optional/i.test(q) &&
+    /\d|½|¼|¾|handful|pinch|few|piece|clove|slice|bunch|sprig|head|stalk/i.test(q);
+  return !!(m && m.e && m.name && m.id && m.d && m.t >= 5 && m.t <= 120 &&
+    m.ing.length >= 5 && m.ing.length <= 10 && m.ing.every(i => i.n && realAmount(i.q)) &&
+    m.steps.length >= 4 && m.steps.length <= 7 && m.steps.every(x => x.length >= 10 && x.length <= 300));
+}
+
+function applyMenu(data) {
+  const meals = (data.meals || []).filter(m => m && m.name && Array.isArray(m.ing) && Array.isArray(m.steps));
+  if (meals.length) MEALS = meals.map(m => ({ ...m, id: m.id || slug(m.name) }));
+  menuWeekOf = data.weekOf || weekStart();
+}
+
+function showBanner(text, actionLabel, onAction) {
+  $("week-text").textContent = text;
+  const btn = $("week-action");
+  btn.hidden = !actionLabel;
+  btn.disabled = false;
+  if (actionLabel) { btn.textContent = actionLabel; btn.onclick = onAction; }
+  $("week-banner").hidden = false;
+}
+$("week-dismiss").addEventListener("click", () => { $("week-banner").hidden = true; });
+
+function renderFoot() {
+  if (!db || !menuWeekOf) return;
+  const used = Object.keys(usedThisWeek).filter(id => MEALS.some(m => m.id === id)).length;
+  $("foot-text").textContent =
+    `Menu for the week of ${prettyDate(menuWeekOf)} · new meals every Sunday 21:00 · used so far: ${used}`;
+  $("swap-now").hidden = !canWrite;
+  $("swap-now").disabled = used === 0;
+  $("menu-foot").hidden = false;
+}
+
+const sampleProblem = code => ({
+  not_granted: "Claude wasn't allowed to write recipes, so your menu stays the same. You can allow it from this page's Permissions menu.",
+  sampling_disabled: "Claude isn't available on this account, so your menu stays the same.",
+  rate_limited: "Claude is busy or you've hit a usage limit. Your menu stays the same; try again later.",
+  invalid_json: "Claude's answer came back jumbled. Nothing was changed; try again.",
+  refused: "Claude couldn't write these recipes. Nothing was changed.",
+  session_expired: "Please sign in to Claude again, then try again."
+})[code] || "New recipes couldn't be fetched right now. Nothing was changed; try again later.";
+
+function recipePrompt(count, avoid) {
+  return `Write ${count} new everyday dinner recipes for a home cooking app. Each recipe serves 2.
+Rules:
+- Do NOT repeat any of these dishes or close variants: ${avoid.join("; ")}.
+- Make them varied: different cuisines and main ingredients${count >= 3 ? ", at least one vegetarian" : ""}.
+- Realistic for a home cook, total time 10 to 60 minutes.
+- 6 to 9 ingredients. Every ingredient has a concrete amount for 2 people, like "200 g", "2 cloves", "1 can (400 g)", "2 tbsp", "1 small head". Never "to taste" or "to serve".
+- 4 to 6 steps. Each step is one clear action, with heat and time where it matters.
+- "e" is one fitting food emoji. "d" is one short, appetizing sentence. "t" is total minutes as a number.
+Reply with only a JSON array, shaped exactly like this example:
+[{"e":"🍲","name":"Red Lentil Soup","d":"Silky, warming and ready in half an hour.","t":30,"ing":[{"n":"Red lentils","q":"150 g"},{"n":"Onion","q":"1"}],"steps":["Chop the onion and soften it in 1 tbsp oil for 5 min.","Add the lentils and 800 ml stock and simmer 20 min.","Blend until smooth and season with salt and pepper.","Serve with a squeeze of lemon."]}]`;
+}
+
+// Swap the meals used this week for new ones written by Claude
+async function swapUsed(weekOf) {
+  const usedIds = Object.keys(usedThisWeek).filter(id => MEALS.some(m => m.id === id));
+  const ref = db.doc("menu/current");
+  try {
+    const lease = await ref.acquire({ holder: TAB_ID, ttlMs: 180000 });
+    if (!lease.acquired) { showBanner("Your menu is being refreshed in another window. Reload in a minute.", null); return; }
+  } catch (e) { /* no lease available: carry on, one tab is the normal case */ }
+
+  showBanner(`🧑‍🍳 Writing ${usedIds.length} new ${usedIds.length === 1 ? "recipe" : "recipes"} for you… this can take a minute.`, null);
+  $("swap-now").disabled = true;
+  let retired = [];
+  try { const h = await db.doc("history/retired").get(); if (h.exists) retired = h.data().names || []; } catch (e) {}
+  const avoid = [...new Set([...MEALS.map(m => m.name), ...retired])];
+
+  let answer;
+  try {
+    sample = sample || await claude.use("sample");
+    if (!sample) throw { code: "sampling_disabled" };
+    answer = await sample.json(recipePrompt(usedIds.length + 1, avoid), { cache: false });
+  } catch (e) {
+    showBanner(sampleProblem(e && e.code), "Try again", () => swapUsed(weekOf));
+    renderFoot();
+    return;
+  }
+
+  // Check every new meal before it goes on the menu; failures are thrown away
+  const taken = new Set(avoid.map(n => slug(n)));
+  const fresh = [];
+  for (const raw of Array.isArray(answer) ? answer : (answer && answer.meals) || []) {
+    const m = normalize(raw);
+    if (validMeal(m) && !taken.has(m.id)) { taken.add(m.id); fresh.push(m); }
+  }
+  const replaced = [];
+  const next = MEALS.map(m => {
+    if (!usedIds.includes(m.id) || !fresh.length) return m;
+    const n = { ...fresh.shift(), isNewSince: weekOf };
+    replaced.push([m, n]);
+    return n;
+  });
+
+  let saved = false;
+  await new Promise(done => queue(async () => {
+    try {
+      await ref.set({ weekOf, meals: next, updatedAt: new Date().toISOString() });
+      saved = true;
+      if (replaced.length) await db.doc("history/retired").set({ names: [...retired, ...replaced.map(([old]) => old.name)] });
+    } finally { done(); }
+  }));
+  if (!saved) { showBanner("The new menu couldn't be saved. Nothing was changed; try again.", "Try again", () => swapUsed(weekOf)); renderFoot(); return; }
+  applyMenu({ weekOf, meals: next });
+  usedThisWeek = {}; usageExists = false;
+  if (current && !MEALS.some(m => m.id === current.id)) { current = null; $("result").innerHTML = `<p class="hint">Press the button for tonight's dinner ✨</p>`; }
+  const kept = usedIds.length - replaced.length;
+  showBanner(replaced.length
+    ? `🗓️ New week! ${replaced.length} new ${replaced.length === 1 ? "meal" : "meals"}: ${replaced.map(([, n]) => n.e + " " + n.name).join(", ")}.` +
+      (kept ? ` ${kept} used ${kept === 1 ? "meal stays" : "meals stay"} one more week.` : "")
+    : "Claude's new recipes didn't pass the checks, so your menu stays the same this week.", null);
+  renderFoot();
+}
+
+// Sunday 21:00 has passed since this menu started: begin the new week
+async function startNewWeek() {
+  const target = weekStart();
+  const used = Object.keys(usedThisWeek).filter(id => MEALS.some(m => m.id === id)).length;
+  if (!used) {   // nothing to replace, just turn the page
+    queue(() => db.doc("menu/current").update({ weekOf: target }));
+    menuWeekOf = target; usedThisWeek = {}; usageExists = false;
+    return;
+  }
+  const state = perms ? await perms.state("sample") : "prompt";
+  if (state === "granted") return swapUsed(target);
+  showBanner(`🗓️ New week! You cooked ${used} ${used === 1 ? "meal" : "meals"} from last week's menu. Get fresh recipes to replace ${used === 1 ? "it" : "them"}.`,
+    "Get my new menu", () => { $("week-action").disabled = true; swapUsed(target); });
+}
+
+$("swap-now").addEventListener("click", () => {
+  // Test button: same swap as Sunday's, starting a fresh week right now
+  swapUsed(weekStart() + "-t" + Date.now());
+});
+
+async function initNotebook() {
+  if (!window.claude || !window.claude.use) return;   // opened as a plain file: starter menu
+  let user;
+  [db, user, perms] = await Promise.all([claude.use("db"), claude.use("user"), claude.use("permissions")]);
+  if (!db) return;
+  canWrite = (user ? await user.can("data.write") : null) ?? true;
+  let snap;
+  try { snap = await db.doc("menu/current").get(); } catch (e) { db = null; return; }
+  if (!snap.exists) { db = null; return; }   // notebook not set up yet: starter menu
+  applyMenu(snap.data());
+  try {
+    const u = await db.doc("usage/" + menuWeekOf).get();
+    if (u.exists) { usedThisWeek = u.data().used || {}; usageExists = true; }
+  } catch (e) {}
+  if (canWrite && menuWeekOf < weekStart()) await startNewWeek();
+  renderFoot();
+}
+initNotebook();
+</script>
