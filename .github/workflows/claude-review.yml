@@ -1,0 +1,48 @@
+# Robot 1: whenever a pull request is opened or updated, Claude reviews it
+# and leaves comments on the pull request.
+name: Claude Review
+
+on:
+  pull_request:
+    types: [opened, synchronize, ready_for_review, reopened]
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+      id-token: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+
+      - name: Claude reviews the change
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          track_progress: true
+          prompt: |
+            REPO: ${{ github.repository }}
+            PR NUMBER: ${{ github.event.pull_request.number }}
+
+            Review this pull request for the Cook Tonight app. The owner is not a developer:
+            write every comment in plain, friendly English, explain why something matters,
+            and say exactly what to change. No jargon without a one-line explanation.
+
+            Check, in this order:
+            1. Does it break anything a cook would notice? (picking a meal, flipping to the recipe,
+               tearing the coupon, the shopping list, copying, the weekly menu refresh)
+            2. The rules in CLAUDE.md: one file, the cozy paper look, liquid-glass buttons,
+               smooth animations, readable text on every background.
+            3. Recipes: every ingredient has a real amount for 2 people, 4–7 clear steps,
+               every listed ingredient is used in the steps.
+            4. Anything unsafe, such as text from recipes put into the page without escaping.
+
+            Put specific problems as inline comments on the exact lines.
+            Finish with one short summary comment: what the change does, then
+            "✅ Looks good to merge" or "⚠️ Fix these first" with a numbered list.
+          claude_args: |
+            --allowedTools "mcp__github_inline_comment__create_inline_comment,Bash(gh pr comment:*),Bash(gh pr diff:*),Bash(gh pr view:*)"
