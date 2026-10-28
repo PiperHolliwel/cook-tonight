@@ -17,6 +17,12 @@
             "type": "command",
             "command": "afplay /System/Library/Sounds/Glass.aiff 2>/dev/null || true",
             "async": true
+          },
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/finish-line.sh",
+            "timeout": 60,
+            "statusMessage": "Checking the finish line…"
           }
         ]
       }
