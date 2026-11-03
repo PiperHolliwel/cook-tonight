@@ -1,6 +1,14 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "cook-tonight", "runtimeExecutable": "python3", "runtimeArgs": ["-m", "http.server", "8765"], "port": 8765 }
+    {
+      "name": "cook-tonight",
+      "runtimeExecutable": "/bin/sh",
+      "runtimeArgs": [
+        "-c",
+        "cd /Users/olenababii/cook-tonight && exec python3 -c \"import http.server as h; H=h.SimpleHTTPRequestHandler; H.extensions_map['.html']='text/html; charset=utf-8'; h.test(HandlerClass=H, port=8765)\""
+      ],
+      "port": 8765
+    }
   ]
 }
