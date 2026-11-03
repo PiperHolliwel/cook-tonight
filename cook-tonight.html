@@ -2,437 +2,496 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@500;700&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg1: #fff6ea;
-    --bg2: #ffd9bd;
-    --blob1: #ff9a5a;
-    --blob2: #ffc56b;
-    --blob3: #f47c7c;
-    --text: #4a2c1d;
-    --muted: #6f4c3c;
-    --btn-text: #7a3412;
-    --backdrop: rgba(74, 44, 29, 0.22);
+    --bg: #f7f4ef;
+    --surface: #ffffff;
+    --ink: #2b2433;
+    --muted: #645b70;
+    --line: rgba(43, 36, 51, 0.08);
+    --row: #f5f2f8;
+    --btn: #2b2433;
+    --btn-text: #ffffff;
+    --check: #5a49b8;
+    --backdrop: rgba(30, 25, 40, 0.32);
 
-    /* Paper things look the same in light and dark: they're "real objects" */
-    --paper: #fbf3e2;
-    --ink: #2b1b12;
-    --flyer-red: #c8352e;
-    --mustard: #e8a33d;
-    --pad: #fff382;
-    --pad-line: #8fb4d9;
-    --pad-margin: #e9707a;
-    --pen: #1f3a8a;
+    /* One soft pastel per tile, each with its own readable "ink" for labels */
+    --peach: #ffdccc;  --peach-ink: #8a3b1c;
+    --mint: #cfeedd;   --mint-ink: #1d5f40;
+    --lav: #e4dcfb;    --lav-ink: #46368a;
+    --butter: #fff0b3; --butter-ink: #6b4f00;
+    --sky: #d7e9fb;    --sky-ink: #1b4a78;
 
-    --spring: cubic-bezier(.34, 1.4, .64, 1);
+    --radius: 28px;
+    --spring: cubic-bezier(.34, 1.45, .64, 1);
     --smooth: cubic-bezier(.32, .72, 0, 1);
-
-    --font-ui: ui-rounded, "SF Pro Rounded", "Nunito", "Segoe UI", system-ui, sans-serif;
-    --font-display: "Bebas Neue", "Futura", Impact, sans-serif;
-    --font-serif: "Playfair Display", Georgia, serif;
-    --font-hand: "Caveat", "Noteworthy", "Bradley Hand", "Marker Felt", cursive;
+    --font: "Plus Jakarta Sans", ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --bg1: #2a1a14;
-      --bg2: #3d2216;
-      --blob1: #b4501f;
-      --blob2: #a6721f;
-      --blob3: #9c3c3c;
-      --text: #fff1e4;
-      --muted: #d9b49c;
-      --btn-text: #fff1e4;
-      --backdrop: rgba(0, 0, 0, 0.45);
+      --bg: #17151c;
+      --surface: #22202a;
+      --ink: #f3eff8;
+      --muted: #b6aec3;
+      --line: rgba(255, 255, 255, 0.08);
+      --row: #2c2935;
+      --btn: #f3eff8;
+      --btn-text: #17151c;
+      --check: #cdbfff;
+      --backdrop: rgba(0, 0, 0, 0.55);
+      --peach: #3a2924;  --peach-ink: #ffc3a8;
+      --mint: #1f3329;   --mint-ink: #9fe3c0;
+      --lav: #2b2640;    --lav-ink: #cdbfff;
+      --butter: #352f1a; --butter-ink: #ffe38a;
+      --sky: #1e2c3b;    --sky-ink: #a9d3ff;
       color-scheme: dark;
     }
   }
   :root[data-theme="dark"] {
-    --bg1: #2a1a14;
-    --bg2: #3d2216;
-    --blob1: #b4501f;
-    --blob2: #a6721f;
-    --blob3: #9c3c3c;
-    --text: #fff1e4;
-    --muted: #d9b49c;
-    --btn-text: #fff1e4;
-    --backdrop: rgba(0, 0, 0, 0.45);
+    --bg: #17151c;
+    --surface: #22202a;
+    --ink: #f3eff8;
+    --muted: #b6aec3;
+    --line: rgba(255, 255, 255, 0.08);
+    --row: #2c2935;
+    --btn: #f3eff8;
+    --btn-text: #17151c;
+    --check: #cdbfff;
+    --backdrop: rgba(0, 0, 0, 0.55);
+    --peach: #3a2924;  --peach-ink: #ffc3a8;
+    --mint: #1f3329;   --mint-ink: #9fe3c0;
+    --lav: #2b2640;    --lav-ink: #cdbfff;
+    --butter: #352f1a; --butter-ink: #ffe38a;
+    --sky: #1e2c3b;    --sky-ink: #a9d3ff;
     color-scheme: dark;
   }
 
+  [hidden] { display: none !important; }
   * { box-sizing: border-box; }
-  html, body { margin: 0; min-height: 100%; }
   body {
-    font-family: var(--font-ui);
-    color: var(--text);
-    background: linear-gradient(160deg, var(--bg1), var(--bg2));
-    background-attachment: fixed;
+    margin: 0;
     min-height: 100vh;
-    overflow-x: hidden;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
   }
-  button { font: inherit; color: inherit; cursor: pointer; }
-  button:focus-visible { outline: 3px solid var(--mustard); outline-offset: 3px; }
-
-  .blob {
-    position: fixed; border-radius: 50%; filter: blur(70px); opacity: .6;
-    z-index: 0; pointer-events: none; animation: drift 22s ease-in-out infinite alternate;
-  }
-  .blob.b1 { width: 340px; height: 340px; background: var(--blob1); top: -80px; left: -60px; }
-  .blob.b2 { width: 300px; height: 300px; background: var(--blob2); bottom: -60px; right: -40px; animation-delay: -7s; }
-  .blob.b3 { width: 220px; height: 220px; background: var(--blob3); top: 40%; left: 55%; animation-delay: -14s; }
-  @keyframes drift { to { transform: translate(40px, 30px) scale(1.12); } }
+  button { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid var(--lav-ink); outline-offset: 3px; }
 
   main {
-    position: relative; z-index: 1;
-    max-width: 520px; margin: 0 auto; padding-block: 48px 64px;
+    max-width: 980px;
+    margin: 0 auto;
+    padding-block: 24px 48px;
     padding-left: max(16px, env(safe-area-inset-left, 0px));
     padding-right: max(16px, env(safe-area-inset-right, 0px));
-    text-align: center;
-  }
-  h1 { font-size: clamp(1.9rem, 6vw, 2.6rem); margin: 0 0 8px; letter-spacing: -0.02em; }
-  .sub { color: var(--muted); margin: 0 0 32px; font-size: 1.05rem; }
-
-  /* ---------- iOS-style liquid glass ---------- */
-  .liquid {
-    --mx: 30%; --my: 0%;
-    position: relative; isolation: isolate; border: none; border-radius: 999px;
-    color: var(--btn-text); font-weight: 700;
-    background: linear-gradient(180deg, rgba(255,255,255,.30), rgba(255,255,255,.08));
-    backdrop-filter: blur(12px) saturate(190%) brightness(1.08);
-    -webkit-backdrop-filter: blur(12px) saturate(190%) brightness(1.08);
-    box-shadow:
-      inset 0 1.5px 0 rgba(255,255,255,.95),
-      inset 0 -1px 0 rgba(255,255,255,.35),
-      inset 0 -14px 22px -14px rgba(255,255,255,.55),
-      inset 0 10px 18px -12px rgba(255,255,255,.45),
-      0 10px 30px rgba(120, 50, 10, .16),
-      0 2px 6px rgba(120, 50, 10, .10);
-    transition: transform .45s var(--spring), box-shadow .3s ease, filter .3s ease;
-    will-change: transform;
-  }
-  /* Bright refractive rim */
-  .liquid::before {
-    content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; z-index: -1;
-    background: linear-gradient(135deg, rgba(255,255,255,.95), rgba(255,255,255,.15) 35%,
-                rgba(255,255,255,.05) 60%, rgba(255,255,255,.75));
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor; mask-composite: exclude;
-    pointer-events: none;
-  }
-  /* Specular shine that follows the pointer */
-  .liquid::after {
-    content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1;
-    background: radial-gradient(170px 120px at var(--mx) var(--my),
-                rgba(255,255,255,.55), rgba(255,255,255,.22) 40%, transparent 78%);
-    filter: blur(10px); clip-path: inset(0 round 999px); /* soft, diffused glow kept inside the button */
-    mix-blend-mode: soft-light; opacity: .9; pointer-events: none;
-    transition: opacity .3s ease;
-  }
-  .liquid:hover { transform: translateY(-2px) scale(1.02); filter: brightness(1.04); }
-  .liquid:active { transform: scale(.95); transition-duration: .15s; }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) .liquid {
-      background: linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,.04));
-      box-shadow:
-        inset 0 1.5px 0 rgba(255,255,255,.55),
-        inset 0 -1px 0 rgba(255,255,255,.15),
-        inset 0 -14px 22px -14px rgba(255,255,255,.25),
-        0 10px 30px rgba(0,0,0,.4);
-    }
-  }
-  :root[data-theme="dark"] .liquid {
-    background: linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,.04));
-    box-shadow:
-      inset 0 1.5px 0 rgba(255,255,255,.55),
-      inset 0 -1px 0 rgba(255,255,255,.15),
-      inset 0 -14px 22px -14px rgba(255,255,255,.25),
-      0 10px 30px rgba(0,0,0,.4);
+    display: grid;
+    gap: 14px;
   }
 
-  #pick { font-size: 1.35rem; padding: 20px 46px; }
-  #pick[aria-busy="true"] { opacity: .7; pointer-events: none; }
-
-  /* ---------- Result area ---------- */
-  #result { margin-top: 36px; min-height: 140px; perspective: 1600px; }
-  .hint { color: var(--muted); font-size: .95rem; padding-top: 40px; }
-
-  /* Slot-machine reel */
-  .reel-window {
-    height: 84px; overflow: hidden; border-radius: 28px; max-width: 380px; margin: 0 auto;
-    -webkit-mask: linear-gradient(transparent, #000 30%, #000 70%, transparent);
-            mask: linear-gradient(transparent, #000 30%, #000 70%, transparent);
-  }
-  .reel { will-change: transform; }
-  .reel div {
-    height: 84px; display: flex; align-items: center; justify-content: center; gap: 12px;
-    font-family: var(--font-display); font-size: 2rem; letter-spacing: .04em;
-  }
-
-  /* ---------- Restaurant flyer (front) + recipe (back) ---------- */
-  .flyer-wrap { max-width: 400px; margin: 0 auto; transform: rotate(-2deg); }
-  .flip { display: grid; transform-style: preserve-3d; transition: transform .9s var(--smooth); }
-  .flip.flipped { transform: rotateY(180deg); }
-  .face {
-    grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  /* ---------- Tiles ---------- */
+  .tile {
     position: relative;
-    background: var(--paper); color: var(--ink); border-radius: 3px;
-    box-shadow: 0 1px 1px rgba(0,0,0,.08), 0 6px 12px rgba(80,40,10,.10), 0 24px 48px rgba(80,40,10,.22);
-    display: flex; flex-direction: column;
+    min-width: 0;
+    border: 0;
+    border-radius: var(--radius);
+    padding: 22px;
+    background: var(--surface);
+    text-align: left;
+    overflow: hidden;
   }
-  .face.back { transform: rotateY(180deg); text-align: left; }
-  /* The side facing away must not catch clicks */
-  .flip.flipped .front, .flip:not(.flipped) .back { pointer-events: none; }
-  /* Paper grain + horizontal fold crease */
-  .face::before {
-    content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2;
-    background:
-      linear-gradient(to bottom, transparent 49.5%, rgba(0,0,0,.07) 50%, rgba(255,255,255,.5) 50.5%, transparent 51.5%),
-      radial-gradient(circle at 20% 30%, rgba(120,80,40,.05) 0 1px, transparent 1.5px) 0 0 / 7px 7px,
-      radial-gradient(circle at 70% 60%, rgba(120,80,40,.05) 0 1px, transparent 1.5px) 0 0 / 11px 11px;
+  .label {
+    margin: 0 0 6px;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
   }
-  .flyer-banner {
-    background: var(--flyer-red); color: var(--paper);
-    font-family: var(--font-display); font-size: 1.5rem; letter-spacing: .18em;
-    padding: 10px 12px 6px;
+  .big {
+    display: block;
+    margin: 0;
+    font-size: clamp(2.6rem, 6vw, 3.4rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.03em;
   }
-  .flyer-kicker {
-    font-family: var(--font-serif); font-style: italic; margin: 14px 0 0; font-size: 1rem; opacity: .8;
-  }
-  .hero { position: relative; width: 150px; height: 150px; margin: 10px auto 4px; display: grid; place-items: center; }
-  .sunburst {
-    position: absolute; inset: 0; border-radius: 50%;
-    background: repeating-conic-gradient(var(--mustard) 0 9deg, #f6cf7f 9deg 18deg);
-    -webkit-mask: radial-gradient(circle, #000 55%, transparent 71%);
-            mask: radial-gradient(circle, #000 55%, transparent 71%);
-    animation: turn 40s linear infinite;
-  }
-  @keyframes turn { to { transform: rotate(360deg); } }
-  .hero .emoji { position: relative; font-size: 4.2rem; filter: drop-shadow(0 4px 4px rgba(0,0,0,.2)); }
-  .flyer-title {
-    font-family: var(--font-display); font-weight: 400; font-size: 2.6rem; line-height: .95;
-    letter-spacing: .03em; margin: 6px 20px 6px; color: var(--flyer-red);
-  }
-  .flyer-desc { font-family: var(--font-serif); font-style: italic; margin: 0 24px 12px; font-size: 1.05rem; }
-  .stars { letter-spacing: .5em; color: var(--mustard); margin: 0 0 14px; font-size: .9rem; }
-  .stamp {
-    position: absolute; top: 58px; right: 14px; z-index: 1;
-    width: 78px; height: 78px; border-radius: 50%;
-    border: 2.5px dashed var(--flyer-red); outline: 2px solid var(--flyer-red); outline-offset: 3px;
-    color: var(--flyer-red); transform: rotate(14deg); opacity: .85;
-    display: grid; place-content: center; text-align: center;
-    font-family: var(--font-display); font-size: .8rem; line-height: 1; letter-spacing: .08em;
-  }
-  .stamp b { font-size: 1.7rem; font-weight: 400; }
-  .flip-btn {
-    align-self: center; margin: 0 0 16px; background: none; border: 1.5px solid var(--ink);
-    border-radius: 999px; padding: 6px 16px; font-family: var(--font-display); font-size: 1.1rem;
-    letter-spacing: .08em; color: var(--ink); position: relative; z-index: 3;
-    transition: background .25s ease, color .25s ease, transform .35s var(--spring);
-  }
-  .flip-btn:hover { background: var(--ink); color: var(--paper); transform: scale(1.04); }
-  .coupon {
-    display: block; position: relative; z-index: 3; width: 100%;
-    border: none; border-top: 2px dashed var(--ink); background: rgba(232,163,61,.18);
-    padding: 14px 16px 16px; color: var(--ink); font-family: var(--font-serif); font-style: italic; font-size: 1.05rem;
-    transition: transform .45s var(--spring), background .25s ease;
-    transform-origin: 0 0;
-  }
-  .coupon b { font-family: var(--font-display); font-style: normal; font-weight: 400; font-size: 1.35rem; letter-spacing: .06em; color: var(--flyer-red); }
-  .coupon .scissors { position: absolute; top: -13px; left: 14px; font-style: normal; background: var(--paper); padding: 0 4px; font-size: 1rem; }
-  .coupon { cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
-  .coupon:hover { background: rgba(232,163,61,.32); transform: rotate(-1.5deg) translateY(2px); }
-  .coupon .pull { display: block; font-family: var(--font-ui); font-style: normal; font-size: .75rem;
-    letter-spacing: .08em; text-transform: uppercase; opacity: .55; margin-top: 4px; }
-  /* While being pulled: ragged paper edge, darker shadow, no hover tilt */
-  .coupon.tearing {
-    cursor: grabbing; background: #f3e2bf; border-top-color: transparent;
-    clip-path: var(--rip); box-shadow: 0 10px 24px rgba(80,40,10,.25);
-  }
-  /* The perforation stays on the flyer when the coupon leaves */
-  .coupon-slot { position: relative; margin-top: auto; }
-  .tear-line { position: absolute; top: 0; left: 0; right: 0; z-index: 2; border-top: 2px dashed var(--ink); opacity: 0; transition: opacity .2s ease; }
-  .tear-line.show { opacity: .45; }
+  .big small { font-size: 1rem; font-weight: 700; letter-spacing: 0; margin-left: 6px; }
 
-  /* Recipe on the back */
-  .back-body { padding: 22px 24px 8px; position: relative; z-index: 1; }
-  .back h3 { font-family: var(--font-display); font-weight: 400; font-size: 2rem; letter-spacing: .04em; margin: 0; color: var(--flyer-red); line-height: 1; }
-  .back .meta { font-family: var(--font-serif); font-style: italic; margin: 6px 0 14px; opacity: .8; }
-  .back .need-title { font-family: var(--font-display); font-size: 1.15rem; letter-spacing: .08em; margin: 0 0 6px; color: var(--flyer-red); }
-  .back .amounts { list-style: none; margin: 0 0 16px; padding: 0; columns: 2; column-gap: 16px; font-size: .92rem; line-height: 1.5; }
-  .back .amounts li { break-inside: avoid; }
-  .back .amounts b { font-weight: 700; }
-  .back ol { margin: 0; padding: 0; list-style: none; counter-reset: step; }
-  .back ol li { counter-increment: step; position: relative; padding: 0 0 12px 40px; line-height: 1.45; font-size: .98rem; }
-  .back ol li::before {
-    content: counter(step); position: absolute; left: 0; top: -1px; width: 28px; height: 28px; border-radius: 50%;
-    background: var(--flyer-red); color: var(--paper); display: grid; place-items: center;
-    font-family: var(--font-display); font-size: 1.1rem;
+  .t-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 24px;
+    padding: 26px 28px;
+    box-shadow: 0 1px 0 var(--line), 0 10px 30px -18px rgba(43, 36, 51, .35);
   }
-  .back .flip-btn { margin-top: auto; margin-bottom: 18px; }
+  h1 {
+    margin: 0;
+    font-size: clamp(1.6rem, 4.2vw, 2.4rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  .sub { margin: 6px 0 0; color: var(--muted); font-weight: 500; }
 
-  /* ---------- Yellow legal pad ---------- */
+  .pick {
+    flex: none;
+    border: 0;
+    border-radius: 999px;
+    padding: 16px 28px;
+    background: var(--btn);
+    color: var(--btn-text);
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform .35s var(--spring), box-shadow .3s;
+    box-shadow: 0 8px 20px -10px rgba(43, 36, 51, .6);
+  }
+  .pick:hover { transform: translateY(-2px); }
+  .pick:active { transform: scale(.95); }
+  .pick:disabled { opacity: .45; cursor: default; transform: none; }
+
+  .soft-btn {
+    border: 0;
+    border-radius: 999px;
+    padding: 10px 18px;
+    background: var(--surface);
+    color: var(--ink);
+    font-weight: 700;
+    font-size: .92rem;
+    cursor: pointer;
+    box-shadow: inset 0 0 0 1px var(--line);
+    transition: transform .3s var(--spring);
+  }
+  .soft-btn:hover { transform: translateY(-1px); }
+  .soft-btn:active { transform: scale(.96); }
+  .soft-btn:disabled { opacity: .5; cursor: default; transform: none; }
+
+  /* ---------- Bento grid ---------- */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: minmax(150px, auto);
+    gap: 14px;
+  }
+  .hint {
+    grid-column: 1 / -1;
+    margin: 0;
+    min-height: 150px;
+    display: grid;
+    place-items: center;
+    border-radius: var(--radius);
+    border: 2px dashed var(--line);
+    color: var(--muted);
+    font-weight: 600;
+    text-align: center;
+    padding: 22px;
+  }
+
+  .t-meal {
+    grid-column: span 2;
+    grid-row: span 2;
+    background: var(--peach);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+    min-height: 314px;
+  }
+  .t-meal .label { color: var(--peach-ink); }
+  .meal-emoji { font-size: clamp(4.5rem, 12vw, 6.5rem); line-height: 1; }
+  .meal-name {
+    margin: 0;
+    font-size: clamp(1.7rem, 3.6vw, 2.4rem);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  .meal-desc { margin: 8px 0 0; font-weight: 500; }
+  .new-badge {
+    position: absolute;
+    top: 18px; right: 18px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--peach-ink);
+    font-size: .8rem;
+    font-weight: 800;
+  }
+
+  .t-time { background: var(--mint); }
+  .t-time .label, .t-time .big { color: var(--mint-ink); }
+  .t-steps { background: var(--lav); }
+  .t-steps .label, .t-steps .big { color: var(--lav-ink); }
+  .t-time, .t-steps { display: flex; flex-direction: column; justify-content: space-between; }
+
+  .t-shop {
+    grid-column: span 2;
+    background: var(--butter);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: transform .4s var(--spring), box-shadow .3s;
+  }
+  .t-shop .label, .t-shop .big { color: var(--butter-ink); }
+  .t-shop .tap { display: block; margin-top: 6px; color: var(--ink); font-weight: 600; font-size: .92rem; }
+  .t-shop .arrow {
+    position: absolute;
+    top: 18px; right: 18px;
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--surface);
+    color: var(--butter-ink);
+    font-weight: 800;
+    transition: transform .4s var(--spring);
+  }
+  .t-shop:hover { transform: translateY(-3px); box-shadow: 0 14px 30px -18px rgba(43, 36, 51, .5); }
+  .t-shop:hover .arrow { transform: rotate(45deg); }
+  .t-shop:active { transform: scale(.97); }
+
+  .t-need { grid-column: span 2; background: var(--sky); }
+  .t-need .label { color: var(--sky-ink); }
+  .amounts { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 2px; }
+  .amounts li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .amounts li:last-child { border-bottom: 0; }
+  .amounts b { color: var(--sky-ink); font-weight: 700; text-align: right; }
+
+  .t-method { grid-column: span 2; background: var(--lav); display: flex; flex-direction: column; }
+  .t-method .label { color: var(--lav-ink); }
+  .steps { margin: 8px 0 14px; padding: 0; list-style: none; counter-reset: step; overflow: hidden; display: grid; gap: 10px; }
+  .steps li { counter-increment: step; display: grid; grid-template-columns: 30px 1fr; gap: 10px; align-items: start; }
+  .steps li::before {
+    content: counter(step);
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--surface);
+    color: var(--lav-ink);
+    font-weight: 800;
+    font-size: .9rem;
+  }
+  .steps:not(.open) li.more { display: none; }
+  .t-method .soft-btn { align-self: flex-start; margin-top: auto; }
+
+  /* The spin while choosing */
+  .reel-window {
+    grid-column: 1 / -1;
+    height: 84px;
+    padding: 0;
+    background: var(--lav);
+    -webkit-mask-image: linear-gradient(transparent, #000 30%, #000 70%, transparent);
+            mask-image: linear-gradient(transparent, #000 30%, #000 70%, transparent);
+  }
+  .reel > div {
+    height: 84px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--lav-ink);
+  }
+  .reel > div span:first-child { font-size: 2.2rem; }
+
+  /* Weekly menu tiles */
+  .week-banner {
+    background: var(--mint);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 16px;
+    padding: 18px 22px;
+  }
+  .week-banner p { margin: 0; flex: 1 1 260px; font-weight: 600; color: var(--ink); }
+  .banner-actions { display: flex; align-items: center; gap: 8px; }
+  .dismiss {
+    width: 36px; height: 36px;
+    border: 0; border-radius: 50%;
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .menu-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 16px;
+    padding: 18px 22px;
+    background: transparent;
+    box-shadow: inset 0 0 0 1px var(--line);
+    color: var(--muted);
+    font-size: .9rem;
+    font-weight: 500;
+  }
+
+  /* ---------- Shopping list sheet ---------- */
   .backdrop {
-    position: fixed; inset: 0; z-index: 10; background: var(--backdrop);
-    backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
-    opacity: 0; pointer-events: none; transition: opacity .45s ease;
+    position: fixed;
+    inset: 0;
+    background: var(--backdrop);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .4s var(--smooth);
+    z-index: 20;
   }
   .backdrop.open { opacity: 1; pointer-events: auto; }
   .sheet {
-    position: fixed; z-index: 11; left: 50%; bottom: 0;
-    width: min(500px, 100%); max-height: 88vh; display: flex; flex-direction: column;
-    transform: translate(-50%, 110%) rotate(2deg);
-    transition: transform .6s var(--smooth);
-    filter: drop-shadow(0 -8px 30px rgba(60,30,10,.3));
+    position: fixed;
+    left: 50%;
+    bottom: 0;
+    z-index: 21;
+    width: min(560px, 100%);
+    max-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border-radius: var(--radius) var(--radius) 0 0;
+    box-shadow: 0 -20px 50px -20px rgba(0, 0, 0, .35);
+    transform: translate(-50%, 105%);
+    transition: transform .55s var(--smooth);
+    visibility: hidden;
   }
-  .sheet.open { transform: translate(-50%, 0) rotate(0); }
-  .binding {
-    flex: none; height: 48px; position: relative; border-radius: 6px 6px 0 0;
-    background: linear-gradient(180deg, #8e2a2a, #6d1e1e);
-    box-shadow: inset 0 2px 0 rgba(255,255,255,.2), inset 0 -3px 6px rgba(0,0,0,.3);
-    display: flex; align-items: center; justify-content: flex-end; padding: 0 8px;
+  .sheet.open { transform: translate(-50%, 0); visibility: visible; }
+  .grabber { width: 44px; height: 5px; border-radius: 3px; background: var(--line); margin: 10px auto 0; flex: none; }
+  .close {
+    position: absolute;
+    top: 14px; right: 14px;
+    width: 38px; height: 38px;
+    border: 0; border-radius: 50%;
+    background: var(--row);
+    color: var(--ink);
+    font-size: 1rem;
+    cursor: pointer;
   }
-  .binding::after { /* perforation */
-    content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 6px;
-    background: radial-gradient(circle, rgba(0,0,0,.18) 1.5px, transparent 2px) 0 50% / 9px 6px repeat-x, var(--pad);
-  }
-  .close { width: 36px; height: 36px; padding: 0; font-size: 1rem; color: #fff; }
   .pad {
-    flex: 1; overflow-y: auto; text-align: left; color: var(--pen);
-    font-family: var(--font-hand); font-size: 1.45rem; line-height: 34px;
-    padding: 34px 20px calc(24px + env(safe-area-inset-bottom, 0px)) 76px;
-    background-color: var(--pad);
-    background-image:
-      linear-gradient(90deg, transparent 56px, var(--pad-margin) 56px, var(--pad-margin) 58px, transparent 58px,
-                             transparent 62px, var(--pad-margin) 62px, var(--pad-margin) 63px, transparent 63px),
-      repeating-linear-gradient(to bottom, transparent 0, transparent 33px, var(--pad-line) 33px, var(--pad-line) 34px);
-    background-attachment: local;
+    overflow: auto;
+    padding: 14px 22px calc(24px + env(safe-area-inset-bottom, 0px));
   }
-  .pad h3 { margin: 0; font-size: 2rem; font-weight: 700; line-height: 34px; }
-  .pad p { margin: 0; }
-  .pad .counter { color: var(--flyer-red); font-weight: 700; }
-  .pad .group-title { margin-top: 34px; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
-  .pad ul { list-style: none; margin: 0; padding: 0; }
-  .pad li label {
-    height: 34px; display: flex; align-items: center; gap: 12px; cursor: pointer;
-    transition: opacity .3s ease;
+  .pad h3 { margin: 4px 48px 2px 0; font-size: 1.4rem; font-weight: 800; letter-spacing: -0.02em; }
+  .counter { margin: 0 0 14px; color: var(--muted); font-weight: 600; }
+  .group-title { margin: 18px 0 8px; font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .pad ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .pad label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 16px;
+    background: var(--row);
+    cursor: pointer;
   }
-  .pad.entering li label { animation: write .5s var(--smooth) both; animation-delay: calc(var(--i) * 45ms); }
-  @keyframes write { from { opacity: 0; transform: translateX(-10px); } }
   .pad input {
-    appearance: none; -webkit-appearance: none; margin: 0; flex: none; cursor: pointer;
-    width: 20px; height: 20px; border: 2px solid var(--pen); border-radius: 3px 5px 3px 6px;
-    transform: rotate(-3deg) translateY(-3px); position: relative; background: transparent;
+    appearance: none;
+    -webkit-appearance: none;
+    flex: none;
+    width: 24px; height: 24px;
+    margin: 0;
+    border-radius: 50%;
+    border: 2px solid var(--muted);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: background .25s, border-color .25s, transform .35s var(--spring);
   }
-  .pad input::after {
-    content: "✓"; position: absolute; left: 1px; top: -14px; font-size: 1.7rem; color: var(--pen);
-    transform: scale(0); transition: transform .3s var(--spring);
-  }
-  .pad input:checked::after { transform: scale(1); }
-  .pad .text { position: relative; transform: translateY(-3px); }
-  .pad .qty { font-size: 1.1rem; opacity: .7; margin-left: 4px; }
-  .pad .text::after { /* pen strike-through */
-    content: ""; position: absolute; left: -4px; right: -4px; top: 55%; height: 2.5px; border-radius: 2px;
-    background: var(--flyer-red); transform: scaleX(0) rotate(-2deg); transform-origin: left;
-    transition: transform .4s var(--smooth);
-  }
-  .pad .have .text::after { transform: scaleX(1) rotate(-2deg); }
-  .pad .have label { opacity: .55; }
-  .pad .empty { opacity: .65; }
-  .copy {
-    margin-top: 34px; background: none; border: 2px solid var(--pen);
-    border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px; /* hand-drawn look */
-    padding: 4px 18px; color: var(--pen); font-family: var(--font-hand); font-size: 1.45rem; font-weight: 700;
-    transition: transform .4s var(--spring), background .25s ease;
-  }
-  .copy:hover { transform: rotate(-2deg) scale(1.04); background: rgba(31,58,138,.08); }
-  .copy:disabled { opacity: .4; pointer-events: none; }
+  .pad input:checked { background: var(--check); border-color: var(--check); transform: scale(1.08); }
+  .pad input:checked::after { content: "✓"; color: var(--surface); font-size: 14px; font-weight: 800; line-height: 1; }
+  .pad .text { font-weight: 600; }
+  .qty { color: var(--muted); font-weight: 600; margin-left: 6px; }
+  .have .text { text-decoration: line-through; color: var(--muted); }
+  .empty { color: var(--muted); padding: 6px 4px; font-weight: 500; }
+  .copy { width: 100%; margin-top: 20px; }
+  .pad.entering label { animation: rise .5s var(--spring) both; animation-delay: calc(var(--i) * 45ms + 120ms); }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 
   .toast {
-    position: fixed; z-index: 20; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 30px);
-    padding: 12px 20px; opacity: 0; pointer-events: none;
-    transition: opacity .35s ease, transform .5s var(--spring);
+    position: fixed;
+    left: 50%;
+    bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+    z-index: 30;
+    max-width: calc(100% - 32px);
+    padding: 12px 20px;
+    border-radius: 999px;
+    background: var(--btn);
+    color: var(--btn-text);
+    font-weight: 600;
+    opacity: 0;
+    transform: translate(-50%, 16px);
+    transition: opacity .3s, transform .45s var(--spring);
+    pointer-events: none;
   }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
-  /* Always dark, readable text — the toast usually sits over the yellow pad */
-  .toast.liquid, :root .toast.liquid { color: var(--ink); background: rgba(255,255,255,.72); font-weight: 700; }
 
-  /* ---------- Weekly menu: banner, footer, new-meal badge ---------- */
-  .week-banner {
-    display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: center;
-    margin: 0 auto 24px; padding: 12px 16px; border-radius: 18px; text-align: left;
-    color: var(--text); font-size: .98rem; line-height: 1.4;
+  /* ---------- Phone: two columns ---------- */
+  @media (max-width: 640px) {
+    main { padding-block: 16px 36px; gap: 12px; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(130px, auto); gap: 12px; }
+    .t-meal { grid-row: auto; min-height: 260px; }
+    .t-head { padding: 22px; }
+    .t-head .pick { width: 100%; }
+    .tile { padding: 18px; }
   }
-  .week-banner p { margin: 0; flex: 1 1 220px; min-width: 0; }
-  .week-banner .liquid { padding: 10px 18px; font-size: .95rem; }
-  .week-banner.liquid:hover, .week-banner.liquid:active { transform: none; filter: none; }
-  .week-banner .dismiss { background: none; border: none; color: var(--muted); font-size: 1.1rem; padding: 4px 8px; }
-  .new-badge {
-    position: absolute; top: 58px; left: 14px; z-index: 1; transform: rotate(-8deg);
-    background: var(--mustard); color: var(--ink); padding: 4px 10px 2px; border-radius: 3px;
-    font-family: var(--font-display); font-size: 1rem; letter-spacing: .1em;
-    box-shadow: 0 2px 6px rgba(80,40,10,.25);
-  }
-  .menu-foot {
-    position: relative; z-index: 1; max-width: 520px; margin: 0 auto;
-    padding-block: 0 40px;
-    padding-left: max(16px, env(safe-area-inset-left, 0px));
-    padding-right: max(16px, env(safe-area-inset-right, 0px));
-    display: flex; flex-wrap: wrap; gap: 8px 14px; justify-content: center; align-items: center;
-    color: var(--muted); font-size: .85rem; text-align: center; font-variant-numeric: tabular-nums;
-  }
-  .menu-foot button {
-    background: none; border: 1px solid currentColor; border-radius: 999px; color: var(--muted);
-    padding: 5px 12px; font-size: .82rem;
-  }
-  .menu-foot button:hover { color: var(--text); }
-  .menu-foot button:disabled { opacity: .5; pointer-events: none; }
-
-  .fly { position: fixed; z-index: 5; pointer-events: none; font-size: 1.7rem; left: 0; top: 0; will-change: transform, opacity; }
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   }
 </style>
-  <div class="blob b1"></div>
-  <div class="blob b2"></div>
-  <div class="blob b3"></div>
 
   <main>
-    <h1>What’s for dinner, Olena? 🍽️</h1>
-    <p class="sub">Can't decide? Let fate (and a button) choose.</p>
-    <div id="week-banner" class="week-banner liquid" role="status" hidden>
+    <header class="tile t-head">
+      <div>
+        <h1>What’s for dinner, Olena? 🍽️</h1>
+        <p class="sub">Can't decide? Let fate (and a button) choose.</p>
+      </div>
+      <button id="pick" class="pick">Pick for me!</button>
+    </header>
+    <div id="week-banner" class="tile week-banner" role="status" hidden>
       <p id="week-text"></p>
-      <button id="week-action" class="liquid" hidden></button>
-      <button id="week-dismiss" class="dismiss" aria-label="Hide this message">✕</button>
+      <div class="banner-actions">
+        <button id="week-action" class="soft-btn" hidden></button>
+        <button id="week-dismiss" class="dismiss" aria-label="Hide this message">✕</button>
+      </div>
     </div>
-    <button id="pick" class="liquid">Pick for me!</button>
-    <section id="result" aria-live="polite">
+    <section id="result" class="grid" aria-live="polite">
       <p class="hint">Press the button for tonight's dinner ✨</p>
     </section>
+    <footer id="menu-foot" class="tile menu-foot" hidden>
+      <span id="foot-text"></span>
+      <button id="swap-now" class="soft-btn" hidden>Swap used meals now</button>
+    </footer>
   </main>
-  <footer id="menu-foot" class="menu-foot" hidden>
-    <span id="foot-text"></span>
-    <button id="swap-now" hidden>Swap used meals now</button>
-  </footer>
 
   <div id="backdrop" class="backdrop"></div>
   <aside id="sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" aria-hidden="true">
-    <div class="binding">
-      <button id="close" class="liquid close" aria-label="Close shopping list">✕</button>
-    </div>
+    <div class="grabber" aria-hidden="true"></div>
+    <button id="close" class="close" aria-label="Close shopping list">✕</button>
     <div class="pad" id="pad">
       <h3 id="sheet-title">Shopping list</h3>
       <p class="counter" id="counter"></p>
-      <p class="group-title">Need to buy:</p>
+      <p class="group-title">Need to buy</p>
       <ul id="need"></ul>
-      <p class="group-title">Already have:</p>
+      <p class="group-title">Already have</p>
       <ul id="have" class="have"></ul>
-      <button id="copy" class="copy">📋 Copy what I need</button>
+      <button id="copy" class="pick copy">📋 Copy what I need</button>
     </div>
   </aside>
 
-  <div id="toast" class="toast liquid" role="status"></div>
-
+  <div id="toast" class="toast" role="status"></div>
 <script>
 // The starter menu. Every recipe serves 2. Each ingredient: n = name, q = amount.
 // On Claude, the live menu lives in the page's notebook (db) and replaces this list.
@@ -607,11 +666,11 @@ const STARTER_MEALS = [
 const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 let MEALS = STARTER_MEALS.map(m => ({ ...m, id: slug(m.name) }));
-const FOOD = ["🍕","🍝","🌮","🥗","🍜","🍔","🥟","🍳","🥕","🧄","🍅","🧀","🥑","🍋"];
-
 const $ = id => document.getElementById(id);
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const SMOOTH = "cubic-bezier(.32,.72,0,1)";
+const SPRING = "cubic-bezier(.34,1.45,.64,1)";
+const REEL_ROW = 84; // height of one reel row — must match .reel > div in the CSS
 let current = null;
 
 let have = {};
@@ -620,129 +679,100 @@ function saveHave() {
   try { localStorage.setItem("cook-tonight-have", JSON.stringify(have)); } catch (e) {}
 }
 
-// Liquid glass: the shine follows the pointer
-document.addEventListener("pointermove", e => {
-  const el = e.target.closest(".liquid");
-  if (!el) return;
-  const r = el.getBoundingClientRect();
-  el.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100) + "%");
-  el.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100) + "%");
-});
-
 function randomMeal() {
   let m;
   do { m = MEALS[Math.floor(Math.random() * MEALS.length)]; } while (m === current && MEALS.length > 1);
   return m;
 }
 
-// Soft, floaty confetti that arcs up and falls with gravity
-function burst(x, y, count) {
-  if (reduceMotion) return;
-  for (let i = 0; i < count; i++) {
-    const s = document.createElement("span");
-    s.className = "fly";
-    s.textContent = FOOD[Math.floor(Math.random() * FOOD.length)];
-    document.body.appendChild(s);
-    const angle = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.3;
-    const dist = 120 + Math.random() * 140;
-    const dx = Math.cos(angle) * dist, dy = Math.sin(angle) * dist;
-    const rot = Math.random() * 540 - 270;
-    s.animate([
-      { transform: `translate(${x}px, ${y}px) scale(.3) rotate(0deg)`, opacity: 0 },
-      { transform: `translate(${x + dx * .6}px, ${y + dy * .8}px) scale(1) rotate(${rot * .4}deg)`, opacity: 1, offset: .35 },
-      { transform: `translate(${x + dx}px, ${y + dy * .6 + 160}px) scale(.9) rotate(${rot}deg)`, opacity: 0 }
-    ], { duration: 1600 + Math.random() * 600, easing: "cubic-bezier(.25,.6,.45,1)" })
-     .onfinish = () => s.remove();
-  }
+function toBuyCount(m) {
+  const owned = new Set(have[m.name] || []);
+  return m.ing.filter(i => !owned.has(i.n)).length;
 }
 
-function flyerHTML(m) {
-  return `<div class="flyer-wrap"><div class="flip" id="flip">
-    <article class="face front">
-      <div class="flyer-banner">★ Tonight's Special ★</div>
-      <p class="flyer-kicker">Chez Toi · Home Kitchen</p>
-      <div class="stamp">READY IN<b>${esc(m.t)}</b>MIN</div>
-      ${m.isNewSince && m.isNewSince === menuWeekOf ? '<span class="new-badge">✨ New</span>' : ""}
-      <div class="hero"><span class="sunburst"></span><span class="emoji">${esc(m.e)}</span></div>
-      <h2 class="flyer-title">${esc(m.name)}</h2>
-      <p class="flyer-desc">${esc(m.d)}</p>
-      <p class="stars">★★★★★</p>
-      <button class="flip-btn" data-flip>↻ Flip for the recipe</button>
-      <div class="coupon-slot">
-        <div class="tear-line"></div>
-        <button class="coupon" id="open-list" aria-label="Tear off the shopping list"><span class="scissors">✂</span>Tear here for your <b>shopping list</b><span class="pull">↓ grab &amp; pull down to tear</span></button>
+function tilesHTML(m) {
+  const isNew = m.isNewSince && m.isNewSince === menuWeekOf;
+  return `
+    <article class="tile t-meal">
+      ${isNew ? '<span class="new-badge">✨ New this week</span>' : ""}
+      <span class="meal-emoji" aria-hidden="true">${esc(m.e)}</span>
+      <div>
+        <p class="label">Tonight's pick</p>
+        <h2 class="meal-name">${esc(m.name)}</h2>
+        <p class="meal-desc">${esc(m.d)}</p>
       </div>
     </article>
-    <article class="face back" aria-hidden="true">
-      <div class="flyer-banner" style="text-align:center">★ The Recipe ★</div>
-      <div class="back-body">
-        <h3>${esc(m.e)} ${esc(m.name)}</h3>
-        <p class="meta">Serves 2 · about ${esc(m.t)} minutes</p>
-        <p class="need-title">You'll need</p>
-        <ul class="amounts">${m.ing.map(i => `<li><b>${esc(i.q)}</b> ${esc(i.n.toLowerCase())}</li>`).join("")}</ul>
-        <p class="need-title">Method</p>
-        <ol>${m.steps.map(s => `<li>${esc(s)}</li>`).join("")}</ol>
-      </div>
-      <button class="flip-btn" data-flip>↻ Flip back</button>
-    </article>
-  </div></div>`;
+    <div class="tile t-time"><p class="label">⏱ Ready in</p><p class="big">${esc(m.t)}<small>min</small></p></div>
+    <div class="tile t-steps"><p class="label">👩‍🍳 Method</p><p class="big">${m.steps.length}<small>steps</small></p></div>
+    <button class="tile t-shop" id="open-list" aria-haspopup="dialog">
+      <span class="label">🛒 Shopping list</span>
+      <span><span class="big" id="to-buy">${toBuyCount(m)}<small>to buy</small></span>
+      <span class="tap">Tap to tick off what you already have</span></span>
+      <span class="arrow" aria-hidden="true">↗</span>
+    </button>
+    <section class="tile t-need">
+      <p class="label">🧺 You'll need · serves 2</p>
+      <ul class="amounts">${m.ing.map(i => `<li><span>${esc(i.n)}</span><b>${esc(i.q)}</b></li>`).join("")}</ul>
+    </section>
+    <section class="tile t-method">
+      <p class="label">📋 Step by step</p>
+      <ol class="steps" id="steps">${m.steps.map((s, k) => `<li${k > 1 ? ' class="more"' : ""}>${esc(s)}</li>`).join("")}</ol>
+      <button class="soft-btn" id="toggle-steps" aria-expanded="false" aria-controls="steps">Show all ${m.steps.length} steps</button>
+    </section>`;
 }
 
 function showMeal(m) {
   current = m;
-  $("result").innerHTML = flyerHTML(m);
-  const wrap = $("result").querySelector(".flyer-wrap");
-  // Handed to you: slides in from the side and settles
-  if (!reduceMotion) {
-    wrap.animate([
-      { transform: "translate(120px, 60px) rotate(12deg)", opacity: 0 },
-      { transform: "translate(0, 0) rotate(-2deg)", opacity: 1 }
-    ], { duration: 900, easing: "cubic-bezier(.2,1.15,.35,1)" });
-  }
-  setupTear($("open-list"));
-  wrap.querySelectorAll("[data-flip]").forEach(b => b.addEventListener("click", flipFlyer));
-  const r = wrap.getBoundingClientRect();
-  setTimeout(() => burst(r.left + r.width / 2, r.top + 120, 18), 350);
+  $("result").innerHTML = tilesHTML(m);
+  $("open-list").addEventListener("click", () => { logUse("coupon"); openSheet(); });
+  $("toggle-steps").addEventListener("click", toggleSteps);
+  if (reduceMotion) return;
+  // Tiles pop in one after another
+  [...$("result").children].forEach((t, k) => t.animate([
+    { opacity: 0, transform: "translateY(24px) scale(.94)" },
+    { opacity: 1, transform: "none" }
+  ], { duration: 700, delay: k * 70, easing: SPRING, fill: "backwards" }));
 }
 
-function flipFlyer() {
-  const flip = $("flip");
-  const flipped = flip.classList.toggle("flipped");
-  if (flipped) logUse("flip");
-  flip.querySelector(".front").setAttribute("aria-hidden", flipped);
-  flip.querySelector(".back").setAttribute("aria-hidden", !flipped);
+function toggleSteps() {
+  const ol = $("steps"), btn = $("toggle-steps");
+  const from = ol.offsetHeight;
+  const open = ol.classList.toggle("open");
+  btn.setAttribute("aria-expanded", open);
+  btn.textContent = open ? "Show less" : `Show all ${current.steps.length} steps`;
+  if (open) logUse("flip");
+  if (reduceMotion) return;
+  const to = ol.offsetHeight;
+  ol.animate([{ height: from + "px" }, { height: to + "px" }], { duration: 520, easing: SMOOTH });
+  if (open) ol.querySelectorAll("li.more").forEach((li, k) => li.animate([
+    { opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }
+  ], { duration: 420, delay: 80 + k * 60, easing: SMOOTH, fill: "backwards" }));
 }
 
 $("pick").addEventListener("click", () => {
   const btn = $("pick");
   if (btn.getAttribute("aria-busy") === "true") return;
-  if (!reduceMotion) {
-    btn.animate([
-      { transform: "scale(1)" }, { transform: "scale(.9)", offset: .25 },
-      { transform: "scale(1.06)", offset: .6 }, { transform: "scale(1)" }
-    ], { duration: 650, easing: "ease-out" });
-  }
   const final = randomMeal();
   if (reduceMotion) { showMeal(final); return; }
 
-  // Smooth slot-machine reel that eases to a stop on the pick
+  // A quick spin that eases to a stop on the pick
   btn.setAttribute("aria-busy", "true");
   const rows = [];
   for (let i = 0; i < 24; i++) rows.push(MEALS[Math.floor(Math.random() * MEALS.length)]);
   rows.push(final);
-  $("result").innerHTML = `<div class="reel-window liquid"><div class="reel">${
+  $("result").innerHTML = `<div class="tile reel-window"><div class="reel">${
     rows.map(m => `<div><span>${esc(m.e)}</span><span>${esc(m.name)}</span></div>`).join("")}</div></div>`;
   const reel = $("result").querySelector(".reel");
   const anim = reel.animate(
-    [{ transform: "translateY(0)" }, { transform: `translateY(-${(rows.length - 1) * 84}px)` }],
-    { duration: 2000, easing: "cubic-bezier(.12,.75,.15,1)", fill: "forwards" });
+    [{ transform: "translateY(0)" }, { transform: `translateY(-${(rows.length - 1) * REEL_ROW}px)` }],
+    { duration: 1800, easing: "cubic-bezier(.12,.75,.15,1)", fill: "forwards" });
   anim.onfinish = () => {
     setTimeout(() => {
       $("result").querySelector(".reel-window").animate(
-        [{ opacity: 1, transform: "scale(1)" }, { opacity: 0, transform: "scale(.94)" }],
-        { duration: 250, easing: "ease-in", fill: "forwards" }
+        [{ opacity: 1, transform: "scale(1)" }, { opacity: 0, transform: "scale(.96)" }],
+        { duration: 220, easing: "ease-in", fill: "forwards" }
       ).onfinish = () => { showMeal(final); btn.setAttribute("aria-busy", "false"); };
-    }, 250);
+    }, 200);
   };
 });
 
@@ -768,6 +798,8 @@ function renderList(entering) {
   $("counter").textContent = need.length === 0 ? "All set — time to cook! 👩‍🍳"
     : `${need.length} ${need.length === 1 ? "thing" : "things"} to buy`;
   $("copy").disabled = need.length === 0;
+  const tile = $("to-buy");
+  if (tile) tile.innerHTML = `${need.length}<small>to buy</small>`;
 
   pad.classList.toggle("entering", !!entering);
   if (entering || reduceMotion) return;
@@ -787,105 +819,10 @@ $("pad").addEventListener("change", e => {
   if (e.target.checked) logUse("tick");
   have[current.name] = [...owned];
   saveHave();
-  // Let the tick/strike draw first, then glide the item to its new list
+  // Let the tick draw first, then glide the item to its new list
   setTimeout(() => renderList(false), reduceMotion ? 0 : 280);
 });
 
-// ---------- Grab-and-tear coupon ----------
-const TEAR_DISTANCE = 90; // how far (px) you pull down before it rips off
-
-function ragged() {
-  // A random jagged top edge, like real torn paper
-  const pts = [];
-  for (let x = 0; x <= 100; x += 2.5) pts.push(`${x}% ${Math.random() * 5}px`);
-  return `polygon(${pts.join(",")}, 100% 100%, 0 100%)`;
-}
-
-function setupTear(c) {
-  const line = c.parentElement.querySelector(".tear-line");
-  let start = null, moved = false, torn = false;
-
-  const reset = () => {
-    c.classList.remove("tearing");
-    line.classList.remove("show");
-    c.style.transition = "";
-    c.style.transform = "";
-  };
-
-  c.addEventListener("pointerdown", e => {
-    if (torn) return;
-    start = { x: e.clientX, y: e.clientY };
-    moved = false;
-    try { c.setPointerCapture(e.pointerId); } catch (err) {}
-    c.style.transition = "none";
-  });
-
-  c.addEventListener("pointermove", e => {
-    if (!start || torn) return;
-    const dx = e.clientX - start.x;
-    const dy = Math.max(0, e.clientY - start.y);
-    if (!moved && (dy > 4 || Math.abs(dx) > 4)) {
-      moved = true;
-      c.style.setProperty("--rip", ragged());
-      c.classList.add("tearing");
-      line.classList.add("show");
-    }
-    if (!moved) return;
-    // Resistance: paper gives a little at first, then more as it starts to rip
-    const p = Math.min(dy / TEAR_DISTANCE, 1);
-    c.style.transform = `translate(${dx * 0.12}px, ${dy * (0.35 + p * 0.3)}px) rotate(${p * 5 + dx * 0.02}deg)`;
-    if (dy > TEAR_DISTANCE) tearOff(dx);
-  });
-
-  const release = () => {
-    if (!start || torn) return;
-    start = null;
-    if (!moved) { tearOff(0); return; }   // a simple click/tap still works
-    c.style.transition = "transform .5s var(--spring)";
-    c.style.transform = "";               // not pulled far enough: springs back
-    setTimeout(() => { if (!torn) reset(); }, 300);
-  };
-  c.addEventListener("pointerup", release);
-  c.addEventListener("pointercancel", release);
-
-  // Keyboard (Enter / Space) — no pointer involved
-  c.addEventListener("click", e => { if (e.detail === 0 && !torn) tearOff(0); });
-
-  function tearOff(dx) {
-    torn = true;
-    start = null;
-    if (!c.classList.contains("tearing")) {
-      c.style.setProperty("--rip", ragged());
-      c.classList.add("tearing");
-      line.classList.add("show");
-    }
-    if (navigator.vibrate) navigator.vibrate(15);
-    logUse("coupon");
-    const from = c.style.transform || "none";
-    c.style.transition = "none";
-    const fall = reduceMotion ? null : c.animate([
-      { transform: from, opacity: 1 },
-      { transform: `translate(${dx * 0.3 + 30}px, 260px) rotate(${18 + dx * 0.05}deg)`, opacity: 0 }
-    ], { duration: 650, easing: "cubic-bezier(.5,0,.75,.4)", fill: "forwards" });
-    setTimeout(openSheet, reduceMotion ? 0 : 280);
-    const hide = () => { if (torn) c.style.visibility = "hidden"; if (fall) fall.cancel(); };
-    c.fall = fall;
-    fall ? fall.onfinish = hide : hide();
-  }
-
-  // Called when the shopping list closes: a fresh coupon grows back
-  c.restore = () => {
-    if (!torn) return;
-    torn = false;
-    if (c.fall) { c.fall.cancel(); c.fall = null; }
-    reset();
-    c.style.visibility = "";
-    if (!reduceMotion) {
-      c.animate([{ opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "none" }],
-        { duration: 500, easing: SMOOTH });
-    }
-  };
-}
 function openSheet() {
   renderList(true);
   $("pad").scrollTop = 0;
@@ -895,11 +832,12 @@ function openSheet() {
   $("close").focus({ preventScroll: true });
 }
 function closeSheet() {
+  if (!$("sheet").classList.contains("open")) return;
   $("sheet").classList.remove("open");
   $("backdrop").classList.remove("open");
   $("sheet").setAttribute("aria-hidden", "true");
   const b = $("open-list");
-  if (b) { setTimeout(() => b.restore && b.restore(), 350); b.focus({ preventScroll: true }); }
+  if (b) b.focus({ preventScroll: true });
 }
 $("close").addEventListener("click", closeSheet);
 $("backdrop").addEventListener("click", closeSheet);

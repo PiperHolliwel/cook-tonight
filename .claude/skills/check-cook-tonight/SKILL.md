@@ -9,7 +9,8 @@ Prove the app works; don't just read the code. Do NOT fix anything during this r
 
 ## Setup
 - Start the preview server `cook-tonight` (from `.claude/launch.json`) and open `http://localhost:8765/cook-tonight.html`.
-- The browser pauses animations while the pane is hidden. Take a screenshot before waiting on an animation (the spin takes ~3 s).
+- The browser pauses animations while the pane is hidden. Each screenshot draws one frame, so step through an animation with a few small screenshots (the spin takes ~2 s).
+- Locally the page has no viewport tag (the published page gets one automatically). For phone checks, add `<meta name="viewport" content="width=device-width,initial-scale=1">` to the page with the JavaScript tool first, or the page lays out 980px wide.
 - If the pane is too small for readable screenshots, measure instead: no element wider than the window, and text contrast of at least 4.5 against its background.
 - Ask the user not to click in the browser pane during the run — their clicks mix with the test.
 
@@ -17,21 +18,21 @@ Prove the app works; don't just read the code. Do NOT fix anything during this r
 Check each of these 4 views: desktop (~800px wide) and phone (375×812), each in light and dark mode.
 For each: pick a meal, screenshot, and confirm:
 - nothing is cut off and there's no sideways scrolling
-- all text is easy to read (especially on the yellow notepad and the "Copied!" message)
-- the flyer, glass button and notepad look like the design (paper flyer, liquid glass, yellow legal pad)
+- all text is easy to read on every tile color and on the "Copied!" message (contrast at least 4.5)
+- the layout is the bento design: 6 pastel tiles (meal, time, steps, shopping list, you'll need, method); 4 columns on desktop, 2 on phones
 
 ## 2. Every interaction
-Each must work. Use real clicks and drags where possible.
-1. **Pick for me!** — names spin, then a flyer slides in; clicking again gives a *different* meal.
-2. **Flip for the recipe** — the flyer turns over and shows numbered steps.
-3. **Flip back** — returns to the front (it must NOT open the shopping list).
-4. **Coupon, short pull** (~30px) and release — it springs back; the list does not open.
-5. **Coupon, long pull** (>90px) — it tears off and the notepad slides up.
-6. **Coupon, plain click** — it also opens the notepad.
-7. **Tick an ingredient** — it gets a ✓ and strike-through, moves to "Already have", and the counter drops by 1.
-8. **Untick it** — it moves back and the counter goes up.
-9. **Copy what I need** — the "Copied!" message appears and is readable.
-10. **Close** with ✕, a click outside, and the Esc key — the notepad closes each time and a fresh coupon appears.
+Each must work. Use real clicks where possible.
+1. **Pick for me!** — names spin, then the tiles pop in; clicking again gives a *different* meal.
+2. **Show all steps** — the method tile expands to every numbered step; the button says "Show less".
+3. **Show less** — it shrinks back to the first 2 steps.
+4. **Shopping list tile** — the list sheet slides up with the meal's name and "N things to buy".
+5. **Tick an ingredient** — it gets a ✓ and strike-through, moves to "Already have", the counter drops by 1, and the tile's "to buy" number drops too.
+6. **Untick it** — it moves back and both numbers go up.
+7. **Copy what I need** — the "Copied!" message appears and is readable.
+8. **Close** with ✕ — the sheet closes and focus returns to the shopping list tile.
+9. **Close** with a click outside (the dark backdrop).
+10. **Close** with the Esc key.
 
 ## 3. Recipes are clear
 Run this in the page with the browser's JavaScript tool and report the result:
@@ -66,7 +67,7 @@ Then read 3 random recipes as a beginner cook: is each step a clear action with 
 ## 4. Weekly menu (published page only)
 Use the `ArtifactData` tool on https://claude.ai/artifact/EXZQrzfa3KG1Huxcwx9gmR:
 - `menu/current` has exactly 20 meals, unique `id`s, and every meal passes the section 3 checks.
-- After the user picks a meal and flips / tears / ticks / copies, `usage/<weekOf>` lists that meal with those actions.
+- After the user picks a meal and opens all steps / opens the shopping list / ticks / copies, `usage/<weekOf>` lists that meal with those actions (stored as `flip` / `coupon` / `tick` / `copy`).
 - After a swap (Sunday, or the "Swap used meals now" button): still 20 meals, the used ones are gone, new ones have `isNewSince` = the new `weekOf`, and the removed names were added to `history/retired`.
 Swaps spend the user's Claude usage — only the user starts one.
 
