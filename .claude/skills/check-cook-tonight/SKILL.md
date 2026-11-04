@@ -33,6 +33,11 @@ Each must work. Use real clicks where possible.
 8. **Close** with ✕ — the sheet closes and focus returns to the shopping list tile.
 9. **Close** with a click outside (the dark backdrop).
 10. **Close** with the Esc key.
+11. **Meal-time chips** — the title says "What's for <meal time>" and only that meal time is picked.
+12. **Time chips** (15 / 30 / 45 / Any) — no pick is longer than the limit.
+13. **My preferences** — tick a diet and an allergy and type a word (e.g. "mushrooms"); the summary line and the "N meals match" counter update, and no pick breaks them. Run 200 random picks per combination with the JavaScript tool and check each one with your *own* rules, not `matches()`.
+14. **Nothing matches** — an impossible combination shows the "Nothing fits" message and the button waits.
+15. **Remembered** — after a reload, diet and allergies are still set; meal time and time limit start fresh.
 
 ## 3. Recipes are clear
 Run this in the page with the browser's JavaScript tool and report the result:
@@ -61,12 +66,13 @@ Run this in the page with the browser's JavaScript tool and report the result:
   return { checkerWorks: selfTest.length === 2, problems: MEALS.flatMap(m => { const i = check(m); return i.length ? [`${m.name}: ${i.join("; ")}`] : []; }) };
 })()
 ```
-`checkerWorks` must be `true` (otherwise the checker itself is broken — say so). Before reporting a problem, open that recipe and confirm it by reading; report false alarms separately.
+`checkerWorks` must be `true` (otherwise the checker itself is broken — say so).
+Also run `MEALS.flatMap(m => labelProblems(m).map(p => m.name + ": " + p))` — it must be empty, and `labelProblems` must catch a fake "vegan" meal that has butter. Before reporting a problem, open that recipe and confirm it by reading; report false alarms separately.
 Then read 3 random recipes as a beginner cook: is each step a clear action with an amount, heat or time where it matters?
 
 ## 4. Weekly menu (published page only)
 Use the `ArtifactData` tool on https://claude.ai/artifact/EXZQrzfa3KG1Huxcwx9gmR:
-- `menu/current` has exactly 20 meals, unique `id`s, and every meal passes the section 3 checks.
+- `menu/current` has exactly 28 meals (7 per meal time), unique `id`s, and every meal passes the section 3 checks, labels included.
 - After the user picks a meal and opens all steps / opens the shopping list / ticks / copies, `usage/<weekOf>` lists that meal with those actions (stored as `flip` / `coupon` / `tick` / `copy`).
 - After a swap (Sunday, or the "Swap used meals now" button): still 20 meals, the used ones are gone, new ones have `isNewSince` = the new `weekOf`, and the removed names were added to `history/retired`.
 Swaps spend the user's Claude usage — only the user starts one.

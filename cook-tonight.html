@@ -121,11 +121,8 @@
   .big small { font-size: 1rem; font-weight: 700; letter-spacing: 0; margin-left: 6px; }
 
   .t-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px 24px;
+    display: grid;
+    gap: 14px;
     padding: 26px 28px;
     box-shadow: 0 1px 0 var(--line), 0 10px 30px -18px rgba(43, 36, 51, .35);
   }
@@ -437,6 +434,63 @@
   }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+  /* Filters on the top tile */
+  .chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .chip {
+    border: 0;
+    border-radius: 999px;
+    padding: 9px 16px;
+    background: var(--row);
+    color: var(--ink);
+    font-weight: 600;
+    font-size: .92rem;
+    cursor: pointer;
+    transition: transform .3s var(--spring), background .2s, color .2s;
+  }
+  .chip:hover { transform: translateY(-1px); }
+  .chip:active { transform: scale(.95); }
+  .chip[aria-pressed="true"] { background: var(--btn); color: var(--btn-text); }
+  .chip-label { color: var(--muted); font-weight: 700; font-size: .85rem; margin-right: 2px; }
+  .prefs-line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; color: var(--muted); font-weight: 600; font-size: .92rem; }
+  .link-btn {
+    border: 0;
+    padding: 4px 2px;
+    background: none;
+    color: var(--lav-ink);
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .pick-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 4px; }
+  .match-count { color: var(--muted); font-weight: 600; font-size: .92rem; }
+
+  /* Labels on the meal tile */
+  .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .pill { padding: 5px 11px; border-radius: 999px; background: var(--surface); color: var(--peach-ink); font-size: .8rem; font-weight: 700; }
+  .contains-line { margin: 12px 0 0; font-size: .88rem; font-weight: 600; color: var(--sky-ink); }
+
+  /* My preferences sheet */
+  .prefs-pad .other { display: grid; gap: 8px; margin-top: 18px; padding: 0; background: none; cursor: default; font-weight: 700; }
+  .prefs-pad .other input {
+    display: block;
+    place-items: normal;
+    text-align: left;
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+    border: 2px solid var(--line);
+    padding: 12px 14px;
+    background: var(--row);
+    color: var(--ink);
+    font: inherit;
+    font-weight: 500;
+    cursor: text;
+    transform: none;
+  }
+  .prefs-pad .other input:focus-visible { outline: 3px solid var(--lav-ink); outline-offset: 2px; }
+  .note { margin: 14px 0 0; color: var(--muted); font-size: .88rem; font-weight: 500; }
+
   /* ---------- Phone: two columns ---------- */
   @media (max-width: 640px) {
     main { padding-block: 16px 36px; gap: 12px; }
@@ -455,10 +509,16 @@
   <main>
     <header class="tile t-head">
       <div>
-        <h1>What’s for dinner, Olena? 🍽️</h1>
+        <h1>What’s for <span id="title-type">dinner</span>, Olena? 🍽️</h1>
         <p class="sub">Can't decide? Let fate (and a button) choose.</p>
       </div>
-      <button id="pick" class="pick">Pick for me!</button>
+      <div class="chips" id="type-chips" role="group" aria-label="Meal time"></div>
+      <div class="chips" id="time-chips" role="group" aria-label="Time limit"></div>
+      <div class="prefs-line"><span id="prefs-summary"></span><button id="edit-prefs" class="link-btn" aria-haspopup="dialog">✎ Edit</button></div>
+      <div class="pick-row">
+        <button id="pick" class="pick">Pick for me!</button>
+        <span id="match-count" class="match-count" aria-live="polite"></span>
+      </div>
     </header>
     <div id="week-banner" class="tile week-banner" role="status" hidden>
       <p id="week-text"></p>
@@ -468,7 +528,7 @@
       </div>
     </div>
     <section id="result" class="grid" aria-live="polite">
-      <p class="hint">Press the button for tonight's dinner ✨</p>
+      <p class="hint">Press the button for your dinner ✨</p>
     </section>
     <footer id="menu-foot" class="tile menu-foot" hidden>
       <span id="foot-text"></span>
@@ -491,12 +551,280 @@
     </div>
   </aside>
 
+  <aside id="prefs" class="sheet" role="dialog" aria-modal="true" aria-labelledby="prefs-title" aria-hidden="true">
+    <div class="grabber" aria-hidden="true"></div>
+    <button id="close-prefs" class="close" aria-label="Close my preferences">✕</button>
+    <div class="pad prefs-pad">
+      <h3 id="prefs-title">My preferences</h3>
+      <p class="counter">Saved on this device. Every pick respects them.</p>
+      <p class="group-title">My diet</p>
+      <ul id="diet-opts"></ul>
+      <p class="group-title">I avoid</p>
+      <ul id="avoid-opts"></ul>
+      <label class="other" for="avoid-other">Anything else?
+        <input id="avoid-other" type="text" placeholder="e.g. sesame, mushrooms, shellfish" autocomplete="off" maxlength="200">
+      </label>
+      <p class="note">⚠️ A helper, not medical advice — always check the labels on what you buy.</p>
+      <button id="prefs-done" class="pick copy">Done</button>
+    </div>
+  </aside>
+
   <div id="toast" class="toast" role="status"></div>
 <script>
-// The starter menu. Every recipe serves 2. Each ingredient: n = name, q = amount.
+// LABEL-RULES-START (the finish-line gate in .claude/hooks/finish-line.sh runs this block too)
+const TYPES = ["breakfast", "brunch", "lunch", "dinner"];
+const DIETS = ["vegetarian", "vegan", "pescatarian"];
+const ALLERGENS = ["gluten", "dairy", "nuts", "eggs", "fish", "shellfish", "soy", "sesame"];
+// Words in an ingredient name that show what's in it; "not" phrases are removed first (coconut milk isn't dairy)
+const KEYWORDS = {
+  meat: { has: ["chicken", "beef", "pork", "bacon", "ham", "chorizo", "sausage", "lamb", "turkey", "pepperoni", "salami", "prosciutto", "steak", "duck"], not: [] },
+  pork: { has: ["pork", "bacon", "ham", "chorizo", "sausage", "pepperoni", "salami", "prosciutto"], not: [] },
+  fish: { has: ["fish", "salmon", "tuna", "cod", "anchov", "sardine", "mackerel", "trout", "haddock"], not: [] },
+  shellfish: { has: ["shrimp", "prawn", "crab", "lobster", "mussel", "clam", "scallop", "oyster", "squid"], not: [] },
+  dairy: { has: ["milk", "cheese", "cheddar", "mozzarella", "feta", "parmesan", "halloumi", "ricotta", "butter", "cream", "yogurt", "yoghurt", "ghee", "paneer"],
+    not: ["coconut milk", "oat milk", "soy milk", "almond milk", "rice milk", "plant milk", "peanut butter", "almond butter", "nut butter",
+      "coconut cream", "coconut yogurt", "soy yogurt", "vegan"] },
+  eggs: { has: ["egg", "mayonnaise", "mayo"], not: ["eggplant"] },
+  honey: { has: ["honey"], not: [] },
+  gluten: { has: ["flour", "bread", "pita", "bagel", "pasta", "spaghetti", "linguine", "penne", "noodle", "tortilla", "bun", "wrap", "couscous",
+      "bulgur", "barley", "oat", "granola", "soy sauce", "dumpling", "flatbread", "cracker", "croissant", "seitan"],
+    not: ["rice noodle", "corn tortilla", "rice flour", "almond flour", "gluten-free", "bunch"] },
+  nuts: { has: ["peanut", "almond", "cashew", "walnut", "hazelnut", "pecan", "pistachio", "macadamia", "nut butter", "pine nut"], not: [] },
+  soy: { has: ["soy", "tofu", "miso", "edamame", "tempeh"], not: [] },
+  sesame: { has: ["sesame", "tahini", "hummus"], not: [] }
+};
+function mentions(text, group) {
+  let t = " " + String(text).toLowerCase() + " ";
+  for (const n of group.not) t = t.split(n).join(" ");
+  return group.has.some(w => new RegExp("\\b" + w).test(t));
+}
+// Compare a meal's labels with its ingredients; returns a list of problems (empty = labels look right)
+function labelProblems(m) {
+  const p = [];
+  if (!TYPES.includes(m.type)) p.push(`meal time "${m.type}" isn't one of ${TYPES.join("/")}`);
+  if (!(m.kcal >= 100 && m.kcal <= 1500)) p.push("calories missing or unrealistic");
+  const diet = Array.isArray(m.diet) ? m.diet : null, contains = Array.isArray(m.contains) ? m.contains : null;
+  if (!diet || diet.some(d => !DIETS.includes(d))) p.push("diet labels missing or unknown");
+  if (!contains || contains.some(a => !ALLERGENS.includes(a))) p.push("allergen labels missing or unknown");
+  if (!diet || !contains) return p;
+  const found = new Set();
+  for (const i of m.ing || []) for (const [group, words] of Object.entries(KEYWORDS)) if (mentions(i.n, words)) found.add(group);
+  const veg = diet.includes("vegetarian"), vegan = diet.includes("vegan"), pesc = diet.includes("pescatarian");
+  if (vegan && !veg) p.push("vegan meals are also vegetarian");
+  if (veg && !pesc) p.push("vegetarian meals also suit pescatarians");
+  if (found.has("meat") && diet.length) p.push(`has meat but is labelled ${diet.join("/")}`);
+  if ((found.has("fish") || found.has("shellfish")) && veg) p.push("has fish or seafood but is labelled vegetarian");
+  if (vegan && (found.has("dairy") || found.has("eggs") || found.has("honey"))) p.push("has dairy, eggs or honey but is labelled vegan");
+  for (const a of ALLERGENS) if (found.has(a) && !contains.includes(a)) p.push(`has ${a} but doesn't list it`);
+  return p;
+}
+// LABEL-RULES-END
+
+// MEALS-START (the finish-line gate checks this block)
+// The starter menu: 7 meals for each meal time. Every recipe serves 2. Each ingredient: n = name, q = amount.
+// Labels: type = meal time, kcal = per portion (estimate), diet = diets it suits, contains = allergens.
 // On Claude, the live menu lives in the page's notebook (db) and replaces this list.
+const VEGAN = ["vegetarian", "vegan", "pescatarian"], VEGGIE = ["vegetarian", "pescatarian"], FISHY = ["pescatarian"];
 const STARTER_MEALS = [
+  // ---------- Breakfast ----------
+  { e: "🥞", name: "Fluffy Pancakes", d: "Golden stacks with berries and maple syrup.", t: 20,
+    type: "breakfast", kcal: 610, diet: VEGGIE, contains: ["gluten", "dairy", "eggs"],
+    ing: [{ n: "Flour", q: "200 g" }, { n: "Eggs", q: "2" }, { n: "Milk", q: "250 ml" }, { n: "Baking powder", q: "2 tsp" },
+      { n: "Butter", q: "20 g" }, { n: "Maple syrup", q: "4 tbsp" }, { n: "Berries", q: "a handful (100 g)" }],
+    steps: ["Whisk the flour, baking powder and a pinch of salt.",
+      "Whisk the eggs with the milk, pour into the flour and stir until just combined — lumps are fine.",
+      "Heat a pan over medium heat and brush with butter.",
+      "Pour in small ladles of batter. Flip when bubbles appear (about 2 min) and cook 1 min more.",
+      "Stack them up and top with berries and maple syrup."] },
+  { e: "🫐", name: "Overnight Oats with Berries", d: "Make it tonight, grab it tomorrow — creamy and no cooking.", t: 5,
+    type: "breakfast", kcal: 360, diet: VEGAN, contains: ["gluten"],
+    ing: [{ n: "Rolled oats", q: "100 g" }, { n: "Oat milk", q: "250 ml" }, { n: "Chia seeds", q: "1 tbsp" }, { n: "Maple syrup", q: "1 tbsp" },
+      { n: "Berries", q: "150 g" }, { n: "Cinnamon", q: "a pinch" }],
+    steps: ["Mix the oats, oat milk, chia seeds, maple syrup and cinnamon in a bowl or 2 jars.",
+      "Cover and put in the fridge overnight, or for at least 4 hours.",
+      "In the morning, stir well and add a splash more oat milk if it's too thick.",
+      "Top with the berries and eat cold."] },
+  { e: "🥑", name: "Avocado Toast with Chili & Lime", d: "Creamy, zesty and ready before the kettle boils.", t: 10,
+    type: "breakfast", kcal: 380, diet: VEGAN, contains: ["gluten"],
+    ing: [{ n: "Sourdough bread", q: "2 large slices" }, { n: "Avocado", q: "1 ripe" }, { n: "Lime", q: "½" }, { n: "Cherry tomatoes", q: "6" },
+      { n: "Chili flakes", q: "a pinch" }, { n: "Olive oil", q: "1 tsp" }],
+    steps: ["Toast the bread until golden and crisp.",
+      "Mash the avocado with the lime juice and a pinch of salt.",
+      "Halve the cherry tomatoes.",
+      "Spread the avocado on the toast, top with the tomatoes and chili flakes and finish with a drizzle of olive oil."] },
+  { e: "🥣", name: "Honey Yogurt Parfait", d: "Layers of creamy yogurt, crunchy granola and fruit.", t: 5,
+    type: "breakfast", kcal: 420, diet: VEGGIE, contains: ["dairy", "gluten", "nuts"],
+    ing: [{ n: "Greek yogurt", q: "300 g" }, { n: "Granola", q: "60 g" }, { n: "Honey", q: "2 tbsp" }, { n: "Strawberries", q: "150 g" },
+      { n: "Banana", q: "1" }, { n: "Flaked almonds", q: "1 tbsp" }],
+    steps: ["Hull and slice the strawberries and slice the banana.",
+      "Spoon a layer of yogurt into 2 glasses or bowls.",
+      "Add a layer of granola and fruit, then repeat the layers.",
+      "Finish with a drizzle of honey and the flaked almonds."] },
+  { e: "🍅", name: "Herby Scrambled Eggs with Tomatoes", d: "Soft, buttery eggs with juicy pan-fried tomatoes.", t: 10,
+    type: "breakfast", kcal: 380, diet: VEGGIE, contains: ["eggs", "dairy"],
+    ing: [{ n: "Eggs", q: "5" }, { n: "Butter", q: "15 g" }, { n: "Milk", q: "2 tbsp" }, { n: "Cherry tomatoes", q: "150 g" },
+      { n: "Baby spinach", q: "a handful (40 g)" }, { n: "Chives", q: "a few stalks" }],
+    steps: ["Halve the tomatoes and fry them cut-side down in half the butter for 3 min, then move to plates.",
+      "Wilt the spinach in the same pan for 1 min and add it to the plates.",
+      "Beat the eggs with the milk and a pinch of salt and pepper.",
+      "Melt the rest of the butter over low heat, add the eggs and stir slowly for 2–3 min until just set and creamy.",
+      "Spoon the eggs next to the tomatoes and scatter with chopped chives."] },
+  { e: "🥯", name: "Smoked Salmon Bagels", d: "Cream cheese, salmon and a squeeze of lemon — a classic.", t: 10,
+    type: "breakfast", kcal: 470, diet: FISHY, contains: ["gluten", "dairy", "fish"],
+    ing: [{ n: "Bagels", q: "2" }, { n: "Cream cheese", q: "60 g" }, { n: "Smoked salmon", q: "100 g" }, { n: "Red onion", q: "¼" },
+      { n: "Capers", q: "1 tsp" }, { n: "Lemon", q: "½" }, { n: "Dill", q: "a few sprigs" }],
+    steps: ["Slice the bagels in half and toast them.",
+      "Thinly slice the red onion.",
+      "Spread the cream cheese over the bagel halves.",
+      "Top with the smoked salmon, red onion, capers and dill, then add a squeeze of lemon."] },
+  { e: "🍌", name: "Peanut Butter Smoothie Bowl", d: "Thick, frosty and topped with crunchy seeds.", t: 10,
+    type: "breakfast", kcal: 420, diet: VEGAN, contains: ["nuts", "soy"],
+    ing: [{ n: "Frozen banana", q: "2" }, { n: "Frozen berries", q: "150 g" }, { n: "Peanut butter", q: "2 tbsp" }, { n: "Soy milk", q: "150 ml" },
+      { n: "Kiwi", q: "1" }, { n: "Chia seeds", q: "1 tbsp" }, { n: "Pumpkin seeds", q: "1 tbsp" }],
+    steps: ["Blend the frozen banana, berries, peanut butter and soy milk until thick and smooth, adding a splash more milk if needed.",
+      "Spoon into 2 bowls.",
+      "Peel and slice the kiwi.",
+      "Top with the kiwi, chia seeds and pumpkin seeds and eat straight away."] },
+
+  // ---------- Brunch ----------
+  { e: "🫕", name: "Shakshuka with Feta", d: "Eggs poached in a spiced tomato and pepper sauce, perfect for mopping up with bread.", t: 35,
+    type: "brunch", kcal: 420, diet: VEGGIE, contains: ["eggs", "dairy"],
+    ing: [{ n: "Olive oil", q: "2 tbsp" }, { n: "Onion", q: "1 medium" }, { n: "Red bell pepper", q: "1" }, { n: "Garlic", q: "2 cloves" },
+      { n: "Ground cumin", q: "1 tsp" }, { n: "Smoked paprika", q: "1 tsp" }, { n: "Canned chopped tomatoes", q: "1 can (400 g)" },
+      { n: "Eggs", q: "4" }, { n: "Feta cheese", q: "80 g" }],
+    steps: ["Dice the onion and pepper and mince the garlic.",
+      "Heat the oil in a large deep skillet over medium heat, then cook the onion and pepper for 8 min until soft.",
+      "Stir in the garlic, cumin and paprika and cook for 1 min.",
+      "Pour in the tomatoes, add 1/2 tsp salt and simmer on medium-low for 10 min until thickened.",
+      "Make 4 wells in the sauce, crack in the eggs, cover and cook on low for 6 to 8 min until the whites are set.",
+      "Crumble the feta over the top and serve straight from the pan."] },
+  { e: "🍳", name: "Cheesy Omelette", d: "Fluffy eggs, melty cheese, done in a flash.", t: 10,
+    type: "brunch", kcal: 480, diet: VEGGIE, contains: ["eggs", "dairy"],
+    ing: [{ n: "Eggs", q: "6" }, { n: "Cheese", q: "60 g" }, { n: "Butter", q: "20 g" }, { n: "Chives", q: "a few stalks" },
+      { n: "Mushrooms", q: "100 g" }, { n: "Salt & pepper", q: "a pinch" }],
+    steps: ["Slice the mushrooms and fry them in a little butter until golden. Set aside.",
+      "For each omelette, beat 3 eggs with a pinch of salt and pepper.",
+      "Melt a knob of butter in a non-stick pan over medium heat and pour in the eggs.",
+      "As the edges set, gently pull them to the center and tilt the pan so runny egg fills the gaps.",
+      "When almost set, scatter half the cheese, mushrooms and chopped chives over one half.",
+      "Fold the omelette over and slide it onto a plate. Repeat for the second one."] },
+  { e: "🥚", name: "Salmon & Spinach Frittata", d: "Fluffy oven-finished eggs with flaky salmon and greens.", t: 25,
+    type: "brunch", kcal: 430, diet: FISHY, contains: ["eggs", "fish", "dairy"],
+    ing: [{ n: "Eggs", q: "6" }, { n: "Hot-smoked salmon", q: "120 g" }, { n: "Baby spinach", q: "80 g" }, { n: "Spring onions", q: "2" },
+      { n: "Milk", q: "3 tbsp" }, { n: "Butter", q: "15 g" }, { n: "Lemon", q: "½" }],
+    steps: ["Heat the grill (broiler) to high.",
+      "Beat the eggs with the milk and a pinch of salt and pepper.",
+      "Melt the butter in an ovenproof frying pan and soften the sliced spring onions and the spinach for 2 min.",
+      "Flake in the salmon, pour over the eggs and cook on medium-low for 6–8 min until the edges set.",
+      "Put the pan under the grill for 3–4 min until puffed and golden on top.",
+      "Cut into wedges and serve with lemon wedges."] },
+  { e: "🍞", name: "French Toast with Berries", d: "Crisp, cinnamon-sweet slices with juicy berries.", t: 20,
+    type: "brunch", kcal: 560, diet: VEGGIE, contains: ["gluten", "eggs", "dairy"],
+    ing: [{ n: "Thick bread slices", q: "4" }, { n: "Eggs", q: "2" }, { n: "Milk", q: "120 ml" }, { n: "Cinnamon", q: "½ tsp" },
+      { n: "Butter", q: "20 g" }, { n: "Berries", q: "150 g" }, { n: "Maple syrup", q: "2 tbsp" }],
+    steps: ["Whisk the eggs, milk and cinnamon in a shallow dish.",
+      "Dip each bread slice for a few seconds per side so it soaks up the mixture.",
+      "Melt a little butter in a pan over medium heat and fry the slices 2–3 min per side until golden.",
+      "Serve topped with the berries and a drizzle of maple syrup."] },
+  { e: "🌯", name: "Tofu Scramble Breakfast Burritos", d: "Turmeric-golden tofu, beans and salsa in a warm wrap.", t: 20,
+    type: "brunch", kcal: 590, diet: VEGAN, contains: ["gluten", "soy"],
+    ing: [{ n: "Firm tofu", q: "200 g" }, { n: "Black beans", q: "½ can (200 g)" }, { n: "Large tortillas", q: "2" }, { n: "Turmeric", q: "½ tsp" },
+      { n: "Baby spinach", q: "a handful (40 g)" }, { n: "Salsa", q: "4 tbsp" }, { n: "Avocado", q: "1" }, { n: "Olive oil", q: "1 tbsp" }],
+    steps: ["Drain the tofu, pat it dry and crumble it into small pieces.",
+      "Heat the oil in a pan over medium heat, add the tofu and turmeric with a pinch of salt and fry for 5 min.",
+      "Stir in the drained beans and the spinach for 2 min until the spinach wilts.",
+      "Warm the tortillas in a dry pan for a few seconds each side.",
+      "Fill with the tofu mixture, sliced avocado and salsa, then fold in the sides and roll up."] },
+  { e: "🍠", name: "Sweet Potato & Black Bean Hash", d: "Crispy cubes of sweet potato with smoky beans and lime.", t: 30,
+    type: "brunch", kcal: 460, diet: VEGAN, contains: [],
+    ing: [{ n: "Sweet potatoes", q: "2 medium (500 g)" }, { n: "Black beans", q: "½ can (200 g)" }, { n: "Red onion", q: "1" }, { n: "Bell pepper", q: "1" },
+      { n: "Smoked paprika", q: "1 tsp" }, { n: "Olive oil", q: "2 tbsp" }, { n: "Lime", q: "1" }, { n: "Fresh coriander", q: "small handful" }],
+    steps: ["Peel the sweet potatoes and cut them into 1.5 cm cubes. Dice the onion and pepper.",
+      "Heat the oil in a large frying pan over medium heat and cook the sweet potato, covered, for 10 min, stirring now and then.",
+      "Uncover, add the onion, pepper and paprika and fry for 8–10 min until crispy at the edges.",
+      "Stir in the drained beans for 2 min to warm through and season with salt.",
+      "Squeeze over the lime juice and scatter with chopped coriander."] },
+  { e: "🧀", name: "Halloumi & Avocado Brunch Plate", d: "Golden, squeaky halloumi with avocado and juicy tomatoes.", t: 15,
+    type: "brunch", kcal: 560, diet: VEGGIE, contains: ["dairy"],
+    ing: [{ n: "Halloumi", q: "1 block (225 g)" }, { n: "Avocado", q: "1" }, { n: "Cherry tomatoes", q: "150 g" }, { n: "Rocket", q: "40 g" },
+      { n: "Lemon", q: "½" }, { n: "Olive oil", q: "1 tbsp" }, { n: "Chili flakes", q: "a pinch" }],
+    steps: ["Cut the halloumi into 8 slices and halve the tomatoes.",
+      "Heat a dry non-stick pan over medium-high heat and fry the halloumi 1–2 min per side until golden.",
+      "Slice the avocado and squeeze over a little lemon juice.",
+      "Toss the rocket and tomatoes with the olive oil and the rest of the lemon juice.",
+      "Arrange everything on plates and sprinkle the halloumi with chili flakes."] },
+
+  // ---------- Lunch ----------
+  { e: "🥗", name: "Greek Salad & Pita", d: "Fresh, salty and bright.", t: 15,
+    type: "lunch", kcal: 480, diet: VEGGIE, contains: ["gluten", "dairy"],
+    ing: [{ n: "Cucumber", q: "½" }, { n: "Tomatoes", q: "3" }, { n: "Red onion", q: "½" }, { n: "Feta", q: "150 g" },
+      { n: "Olives", q: "a handful (60 g)" }, { n: "Olive oil", q: "3 tbsp" }, { n: "Oregano", q: "1 tsp dried" }, { n: "Pita bread", q: "2" }],
+    steps: ["Cut the cucumber and tomatoes into chunks and thinly slice the red onion.",
+      "Put everything in a bowl with the olives and lay the feta on top.",
+      "Drizzle with the olive oil and sprinkle with oregano, salt and pepper.",
+      "Warm the pita in a dry pan or the oven for 1–2 min.",
+      "Serve together and scoop up the juices with the pita."] },
+  { e: "🍜", name: "Chicken Noodle Soup", d: "A warm hug in a bowl.", t: 35,
+    type: "lunch", kcal: 420, diet: [], contains: ["gluten", "eggs"],
+    ing: [{ n: "Chicken breast", q: "1 large (about 250 g)" }, { n: "Egg noodles", q: "100 g" }, { n: "Carrot", q: "2" }, { n: "Celery", q: "2 sticks" },
+      { n: "Onion", q: "1" }, { n: "Chicken stock", q: "1 litre" }, { n: "Parsley", q: "small handful" }],
+    steps: ["Chop the onion, carrot and celery and soften them in 1 tbsp oil for 5 min.",
+      "Add the stock and the whole chicken breast and simmer for 15 min.",
+      "Lift out the chicken and shred it with two forks.",
+      "Add the noodles to the pot and cook following the pack.",
+      "Return the chicken, season to taste and sprinkle with chopped parsley."] },
+  { e: "🥘", name: "Chickpea & Spinach Stew", d: "Smoky, filling and meat-free.", t: 30,
+    type: "lunch", kcal: 460, diet: VEGAN, contains: ["gluten"],
+    ing: [{ n: "Chickpeas", q: "1 can (400 g)" }, { n: "Spinach", q: "150 g" }, { n: "Canned tomatoes", q: "1 can (400 g)" }, { n: "Onion", q: "1" },
+      { n: "Garlic", q: "2 cloves" }, { n: "Smoked paprika", q: "1 tsp" }, { n: "Crusty bread", q: "½ loaf" }],
+    steps: ["Soften the chopped onion and garlic in 1 tbsp oil for 5 min.",
+      "Stir in the smoked paprika for 30 seconds.",
+      "Add the tomatoes and drained chickpeas and simmer for 15 min.",
+      "Stir in the spinach until it wilts, then season with salt and pepper.",
+      "Serve in bowls with crusty bread for dipping."] },
+  { e: "🥙", name: "Chicken Shawarma Rice Bowls", d: "Spiced, golden chicken over fluffy rice with cool yogurt sauce.", t: 35,
+    type: "lunch", kcal: 640, diet: [], contains: ["dairy"],
+    ing: [{ n: "Boneless chicken thighs", q: "350 g" }, { n: "Shawarma or mixed Middle Eastern spice blend", q: "2 tsp" }, { n: "Olive oil", q: "2 tbsp" },
+      { n: "Basmati rice", q: "150 g" }, { n: "Plain yogurt", q: "120 g" }, { n: "Lemon", q: "1" }, { n: "Tomatoes", q: "2 medium" }, { n: "Cucumber", q: "1 small" }],
+    steps: ["Cut the chicken into bite-sized pieces and toss with the spice blend, 1 tbsp oil and the juice of half the lemon.",
+      "Rinse the rice, then cook it in 300 ml boiling salted water, covered, on low heat for 12 min and rest 5 min off the heat.",
+      "Heat the remaining oil in a large pan over medium-high heat and cook the chicken for 8 to 10 min until browned and cooked through.",
+      "Stir the yogurt with a squeeze of the remaining lemon juice.",
+      "Dice the tomatoes and cucumber.",
+      "Fluff the rice into two bowls and top with the chicken, vegetables and yogurt sauce."] },
+  { e: "🫘", name: "Smoky Chorizo & White Bean Skillet", d: "A hearty one-pan lunch with paprika-spiced sausage and tender beans.", t: 25,
+    type: "lunch", kcal: 610, diet: [], contains: ["gluten"],
+    ing: [{ n: "Cooking chorizo", q: "150 g" }, { n: "Onion", q: "1" }, { n: "Garlic", q: "2 cloves" }, { n: "Canned cannellini beans", q: "1 can (400 g)" },
+      { n: "Canned chopped tomatoes", q: "1 can (400 g)" }, { n: "Smoked paprika", q: "1 tsp" }, { n: "Baby spinach", q: "100 g" }, { n: "Crusty bread", q: "4 slices" }],
+    steps: ["Slice the chorizo and dice the onion; mince the garlic.",
+      "Fry the chorizo in a large dry skillet over medium heat for 4 min until it releases its oil.",
+      "Add the onion and cook for 5 min until soft, then stir in the garlic and paprika for 1 min.",
+      "Add the drained beans and tomatoes and simmer for 10 min until thickened.",
+      "Stir in the spinach for 1 to 2 min until wilted.",
+      "Serve in bowls with the crusty bread."] },
+  { e: "🥪", name: "Chickpea Avocado Sandwiches", d: "Creamy smashed chickpeas and avocado with lemon and crunch.", t: 10,
+    type: "lunch", kcal: 450, diet: VEGAN, contains: ["gluten"],
+    ing: [{ n: "Chickpeas", q: "1 can (400 g)" }, { n: "Avocado", q: "1 ripe" }, { n: "Lemon", q: "½" }, { n: "Wholemeal bread", q: "4 slices" },
+      { n: "Cucumber", q: "¼" }, { n: "Spring onion", q: "1" }],
+    steps: ["Drain and rinse the chickpeas, then mash them roughly in a bowl with a fork.",
+      "Add the avocado and the lemon juice and mash together until chunky.",
+      "Stir in the sliced spring onion and season with salt and pepper.",
+      "Toast the bread if you like and thinly slice the cucumber.",
+      "Spread the filling on 2 slices, top with cucumber and the other slices, then cut in half."] },
+  { e: "🐟", name: "Tuna Niçoise Salad", d: "Tuna, eggs, potatoes and beans with a mustardy dressing.", t: 20,
+    type: "lunch", kcal: 480, diet: FISHY, contains: ["eggs", "fish"],
+    ing: [{ n: "Baby potatoes", q: "250 g" }, { n: "Green beans", q: "120 g" }, { n: "Eggs", q: "2" }, { n: "Canned tuna", q: "1 can (145 g)" },
+      { n: "Cherry tomatoes", q: "150 g" }, { n: "Black olives", q: "a handful (40 g)" }, { n: "Olive oil", q: "3 tbsp" },
+      { n: "Dijon mustard", q: "1 tsp" }, { n: "Red wine vinegar", q: "1 tbsp" }],
+    steps: ["Halve the potatoes and boil them in salted water for 12 min, adding the green beans for the last 4 min, then drain.",
+      "At the same time, boil the eggs for 8 min, cool them in cold water, then peel and quarter.",
+      "Whisk the olive oil, mustard and vinegar with a pinch of salt.",
+      "Halve the tomatoes and drain the tuna.",
+      "Arrange the potatoes, beans, tomatoes, olives, tuna and eggs on plates and drizzle with the dressing."] },
+
+  // ---------- Dinner ----------
   { e: "🍝", name: "Spaghetti Bolognese", d: "Rich tomato and beef sauce over pasta.", t: 40,
+    type: "dinner", kcal: 720, diet: [], contains: ["gluten", "dairy"],
     ing: [{ n: "Spaghetti", q: "200 g" }, { n: "Minced beef", q: "250 g" }, { n: "Onion", q: "1" }, { n: "Garlic", q: "2 cloves" },
       { n: "Carrot", q: "1" }, { n: "Canned tomatoes", q: "1 can (400 g)" }, { n: "Tomato paste", q: "1 tbsp" }, { n: "Parmesan", q: "30 g" }],
     steps: ["Finely chop the onion, carrot and garlic.",
@@ -506,139 +834,38 @@ const STARTER_MEALS = [
       "Meanwhile, cook the spaghetti in salted boiling water until just tender (check the pack time), then drain.",
       "Toss the pasta with the sauce and finish with grated Parmesan."] },
   { e: "🍛", name: "Chicken Curry", d: "Creamy, gently spiced and great with rice.", t: 35,
+    type: "dinner", kcal: 780, diet: [], contains: [],
     ing: [{ n: "Chicken thighs", q: "4 (about 400 g)" }, { n: "Onion", q: "1" }, { n: "Garlic", q: "2 cloves" }, { n: "Ginger", q: "thumb-size piece" },
-      { n: "Curry paste", q: "2 tbsp" }, { n: "Coconut milk", q: "1 can (400 ml)" }, { n: "Rice", q: "150 g" }, { n: "Fresh coriander", q: "small handful" }],
+      { n: "Tikka masala curry paste", q: "2 tbsp" }, { n: "Coconut milk", q: "1 can (400 ml)" }, { n: "Rice", q: "150 g" }, { n: "Fresh coriander", q: "small handful" }],
     steps: ["Cut the chicken into bite-size pieces. Chop the onion, garlic and ginger.",
       "Start cooking the rice following the pack.",
       "Fry the onion in 1 tbsp oil for 5 min until golden, then add garlic and ginger for 1 min.",
       "Stir in the curry paste for 1 min, then add the chicken and cook until it's no longer pink outside.",
       "Pour in the coconut milk and simmer 15 min until the chicken is cooked through.",
       "Serve over rice with the coriander scattered on top."] },
-  { e: "🥦", name: "Veggie Stir-Fry", d: "Crunchy vegetables in a sticky soy glaze.", t: 20,
-    ing: [{ n: "Broccoli", q: "1 small head" }, { n: "Bell pepper", q: "1" }, { n: "Carrot", q: "1" }, { n: "Snap peas", q: "100 g" },
-      { n: "Soy sauce", q: "3 tbsp" }, { n: "Garlic", q: "2 cloves" }, { n: "Ginger", q: "thumb-size piece" }, { n: "Noodles or rice", q: "150 g" }],
-    steps: ["Cook the noodles or rice following the pack.",
-      "Slice all the vegetables thinly. Mince the garlic and ginger.",
-      "Heat 1 tbsp oil in a wok or big pan over high heat. Stir-fry the carrot and broccoli for 3 min.",
-      "Add the pepper, snap peas, garlic and ginger and cook 2 min more.",
-      "Add the noodles or rice and the soy sauce. Toss for 1–2 min until glossy and serve hot."] },
-  { e: "🍅", name: "Tomato Soup & Grilled Cheese", d: "The coziest combo there is.", t: 30,
-    ing: [{ n: "Canned tomatoes", q: "2 cans (800 g)" }, { n: "Onion", q: "1" }, { n: "Garlic", q: "2 cloves" }, { n: "Vegetable stock", q: "300 ml" },
-      { n: "Cream", q: "50 ml" }, { n: "Bread", q: "4 slices" }, { n: "Cheddar", q: "80 g" }, { n: "Butter", q: "30 g" }],
-    steps: ["Soften the chopped onion and garlic in a little butter for 5 min.",
-      "Add the tomatoes and stock and simmer for 15 min.",
-      "Blend until smooth, stir in the cream and season to taste.",
-      "Butter the outsides of the bread and fill with sliced cheddar to make 2 sandwiches.",
-      "Fry the sandwiches over medium heat, 3 min per side, until golden and melty.",
-      "Cut into strips and dunk into the soup."] },
-  { e: "🍳", name: "Cheesy Omelette", d: "Fluffy eggs, melty cheese, done in a flash.", t: 10,
-    ing: [{ n: "Eggs", q: "6" }, { n: "Cheese", q: "60 g" }, { n: "Butter", q: "20 g" }, { n: "Chives", q: "a few stalks" },
-      { n: "Mushrooms", q: "100 g" }, { n: "Salt & pepper", q: "a pinch" }],
-    steps: ["Slice the mushrooms and fry them in a little butter until golden. Set aside.",
-      "For each omelette, beat 3 eggs with a pinch of salt and pepper.",
-      "Melt a knob of butter in a non-stick pan over medium heat and pour in the eggs.",
-      "As the edges set, gently pull them to the center and tilt the pan so runny egg fills the gaps.",
-      "When almost set, scatter half the cheese, mushrooms and chopped chives over one half.",
-      "Fold the omelette over and slide it onto a plate. Repeat for the second one."] },
-  { e: "🌮", name: "Beef Tacos", d: "Build-your-own fun with all the toppings.", t: 25,
-    ing: [{ n: "Taco shells", q: "6" }, { n: "Minced beef", q: "250 g" }, { n: "Taco seasoning", q: "1 packet (about 2 tbsp)" }, { n: "Lettuce", q: "¼ head" },
-      { n: "Tomato", q: "1" }, { n: "Cheddar", q: "60 g" }, { n: "Sour cream", q: "4 tbsp" }, { n: "Lime", q: "1" }],
-    steps: ["Brown the beef in a pan over medium-high heat and pour off any extra fat.",
-      "Add the taco seasoning and 4 tbsp water. Simmer 5 min.",
-      "Warm the taco shells in the oven following the pack.",
-      "Shred the lettuce, dice the tomato, grate the cheddar and cut the lime into wedges.",
-      "Fill the shells with beef, pile on the toppings and finish with sour cream and a squeeze of lime."] },
+  { e: "🍲", name: "Coconut Sweet Potato Dal", d: "Creamy coconut and tender sweet potato in a gently spiced lentil bowl.", t: 35,
+    type: "dinner", kcal: 560, diet: VEGAN, contains: [],
+    ing: [{ n: "Red lentils", q: "120 g" }, { n: "Sweet potato", q: "1 medium (250 g)" }, { n: "Onion", q: "1 small" }, { n: "Garlic", q: "2 cloves" },
+      { n: "Curry powder", q: "1 tbsp" }, { n: "Coconut milk", q: "1 can (400 ml)" }, { n: "Vegetable stock", q: "300 ml" },
+      { n: "Fresh spinach", q: "60 g" }, { n: "Vegetable oil", q: "1 tbsp" }],
+    steps: ["Peel the sweet potato and cut it into 2 cm cubes; dice the onion and mince the garlic.",
+      "Heat the oil in a large pot over medium heat and cook the onion for 5 min until soft.",
+      "Stir in the garlic and curry powder and cook for 1 min until fragrant.",
+      "Add the lentils, sweet potato, coconut milk and stock, then bring to a boil.",
+      "Reduce to a gentle simmer and cook for 20 min, stirring now and then, until the lentils and sweet potato are tender.",
+      "Stir in the spinach for 2 min until wilted, then serve in bowls."] },
   { e: "🍄", name: "Mushroom Risotto", d: "Slow-stirred, creamy and comforting.", t: 40,
+    type: "dinner", kcal: 620, diet: VEGGIE, contains: ["dairy"],
     ing: [{ n: "Arborio rice", q: "150 g" }, { n: "Mushrooms", q: "200 g" }, { n: "Onion", q: "1" }, { n: "Garlic", q: "1 clove" },
-      { n: "Vegetable stock", q: "750 ml" }, { n: "White wine", q: "100 ml" }, { n: "Parmesan", q: "40 g" }, { n: "Butter", q: "30 g" }],
+      { n: "Vegetable stock", q: "750 ml" }, { n: "White wine", q: "100 ml" }, { n: "Parmesan or vegetarian hard cheese", q: "40 g" }, { n: "Butter", q: "30 g" }],
     steps: ["Keep the stock warm in a small pot.",
       "Fry the sliced mushrooms in half the butter until golden, then set aside.",
       "In the same pan, soften the chopped onion and garlic for 4 min. Add the rice and stir for 1 min.",
       "Pour in the wine and stir until it's absorbed.",
       "Add the stock one ladle at a time, stirring and waiting until each is absorbed — about 18–20 min, until creamy and tender.",
-      "Stir in the mushrooms, grated Parmesan and the rest of the butter. Rest 2 min, then serve."] },
-  { e: "🥗", name: "Greek Salad & Pita", d: "Fresh, salty and bright.", t: 15,
-    ing: [{ n: "Cucumber", q: "½" }, { n: "Tomatoes", q: "3" }, { n: "Red onion", q: "½" }, { n: "Feta", q: "150 g" },
-      { n: "Olives", q: "a handful (60 g)" }, { n: "Olive oil", q: "3 tbsp" }, { n: "Oregano", q: "1 tsp dried" }, { n: "Pita bread", q: "2" }],
-    steps: ["Cut the cucumber and tomatoes into chunks and thinly slice the red onion.",
-      "Put everything in a bowl with the olives and lay the feta on top.",
-      "Drizzle with the olive oil and sprinkle with oregano, salt and pepper.",
-      "Warm the pita in a dry pan or the oven for 1–2 min.",
-      "Serve together and scoop up the juices with the pita."] },
-  { e: "🍕", name: "Flatbread Pizza", d: "Crispy base, your favorite toppings.", t: 25,
-    ing: [{ n: "Flatbreads", q: "2" }, { n: "Tomato sauce", q: "4 tbsp" }, { n: "Mozzarella", q: "1 ball (125 g)" }, { n: "Basil", q: "a few leaves" },
-      { n: "Pepperoni or veggies", q: "60 g pepperoni, or 1 pepper + 4 mushrooms" }, { n: "Olive oil", q: "1 tbsp" }],
-    steps: ["Heat the oven to 220°C / 425°F.",
-      "Lay the flatbreads on a tray and spread 2 tbsp tomato sauce on each.",
-      "Tear the mozzarella over the top, then add pepperoni slices or thinly sliced veggies (pepper and mushrooms).",
-      "Bake 10–12 min until bubbling and the edges are crisp.",
-      "Finish with fresh basil and a drizzle of olive oil."] },
-  { e: "🐟", name: "Lemon Garlic Salmon", d: "Oven-baked with potatoes and greens.", t: 30,
-    ing: [{ n: "Salmon fillets", q: "2" }, { n: "Lemon", q: "1" }, { n: "Garlic", q: "2 cloves" }, { n: "Baby potatoes", q: "400 g" },
-      { n: "Green beans", q: "150 g" }, { n: "Butter", q: "30 g" }, { n: "Dill", q: "a few sprigs" }],
-    steps: ["Heat the oven to 200°C / 400°F. Halve the potatoes, toss with 1 tbsp oil and salt, and roast for 15 min.",
-      "Mix the melted butter with crushed garlic and the juice of half the lemon.",
-      "Add the salmon and green beans to the tray and spoon the butter over the salmon.",
-      "Roast 12–15 min more, until the salmon flakes easily.",
-      "Sprinkle with dill and serve with the other half of the lemon in wedges."] },
-  { e: "🍜", name: "Chicken Noodle Soup", d: "A warm hug in a bowl.", t: 35,
-    ing: [{ n: "Chicken breast", q: "1 large (about 250 g)" }, { n: "Egg noodles", q: "100 g" }, { n: "Carrot", q: "2" }, { n: "Celery", q: "2 sticks" },
-      { n: "Onion", q: "1" }, { n: "Chicken stock", q: "1 litre" }, { n: "Parsley", q: "small handful" }],
-    steps: ["Chop the onion, carrot and celery and soften them in 1 tbsp oil for 5 min.",
-      "Add the stock and the whole chicken breast and simmer for 15 min.",
-      "Lift out the chicken and shred it with two forks.",
-      "Add the noodles to the pot and cook following the pack.",
-      "Return the chicken, season to taste and sprinkle with chopped parsley."] },
-  { e: "🌯", name: "Bean & Cheese Burritos", d: "Hearty, cheap and very satisfying.", t: 20,
-    ing: [{ n: "Tortillas", q: "4 large" }, { n: "Black beans", q: "1 can (400 g)" }, { n: "Rice", q: "100 g" }, { n: "Cheddar", q: "80 g" },
-      { n: "Salsa", q: "4 tbsp" }, { n: "Avocado", q: "1" }, { n: "Cumin", q: "1 tsp" }, { n: "Lime", q: "½" }],
-    steps: ["Cook the rice following the pack.",
-      "Warm the drained beans in a pan with the cumin and a splash of water, then lightly mash.",
-      "Slice the avocado and squeeze the lime over it.",
-      "Warm the tortillas for a few seconds in a dry pan.",
-      "Layer rice, beans, grated cheddar, salsa and avocado. Fold in the sides and roll up tightly.",
-      "Optional: toast seam-side down in the pan for 2 min to seal."] },
-  { e: "🥘", name: "Chickpea & Spinach Stew", d: "Smoky, filling and meat-free.", t: 30,
-    ing: [{ n: "Chickpeas", q: "1 can (400 g)" }, { n: "Spinach", q: "150 g" }, { n: "Canned tomatoes", q: "1 can (400 g)" }, { n: "Onion", q: "1" },
-      { n: "Garlic", q: "2 cloves" }, { n: "Smoked paprika", q: "1 tsp" }, { n: "Crusty bread", q: "½ loaf" }],
-    steps: ["Soften the chopped onion and garlic in 1 tbsp oil for 5 min.",
-      "Stir in the smoked paprika for 30 seconds.",
-      "Add the tomatoes and drained chickpeas and simmer for 15 min.",
-      "Stir in the spinach until it wilts, then season with salt and pepper.",
-      "Serve in bowls with crusty bread for dipping."] },
-  { e: "🍔", name: "Classic Burgers", d: "Juicy patties with all the fixings.", t: 25,
-    ing: [{ n: "Minced beef", q: "300 g" }, { n: "Burger buns", q: "2" }, { n: "Cheese slices", q: "2" }, { n: "Lettuce", q: "a few leaves" },
-      { n: "Tomato", q: "1" }, { n: "Pickles", q: "a few slices" }, { n: "Ketchup", q: "2 tbsp" }, { n: "Onion", q: "½" }],
-    steps: ["Season the beef with salt and pepper and shape into 2 patties a bit wider than the buns. Press a dimple in the middle.",
-      "Cook in a hot pan or grill for 3–4 min per side.",
-      "In the last minute, add a cheese slice to each and cover so it melts.",
-      "Toast the buns cut-side down.",
-      "Build: bun, ketchup, lettuce, patty, sliced tomato, onion, pickles, bun."] },
-  { e: "🥟", name: "Pan-Fried Dumplings", d: "Crispy bottoms with a dipping sauce.", t: 15,
-    ing: [{ n: "Frozen dumplings", q: "16–20" }, { n: "Soy sauce", q: "3 tbsp" }, { n: "Rice vinegar", q: "1 tbsp" }, { n: "Spring onion", q: "1" },
-      { n: "Sesame oil", q: "1 tsp" }, { n: "Chili oil", q: "1 tsp, to taste" }],
-    steps: ["Mix the soy sauce, rice vinegar, sesame oil and chili oil for the dip.",
-      "Heat 1 tbsp oil in a non-stick pan and fry the dumplings flat-side down for 2 min until golden.",
-      "Add 4 tbsp water and cover immediately. Steam 6–8 min until the water is gone.",
-      "Uncover and crisp the bottoms for 1 more minute.",
-      "Sprinkle with sliced spring onion and serve with the dip."] },
-  { e: "🍗", name: "Honey Garlic Chicken", d: "Sweet, sticky and family-friendly.", t: 30,
-    ing: [{ n: "Chicken thighs", q: "4 (about 400 g)" }, { n: "Honey", q: "3 tbsp" }, { n: "Garlic", q: "2 cloves" }, { n: "Soy sauce", q: "2 tbsp" },
-      { n: "Rice", q: "150 g" }, { n: "Broccoli", q: "1 small head" }, { n: "Sesame seeds", q: "1 tsp" }],
-    steps: ["Cook the rice and steam the broccoli.",
-      "Mix the honey, soy sauce and minced garlic.",
-      "Brown the chicken thighs in 1 tbsp oil, 5–6 min per side, until cooked through.",
-      "Pour in the sauce and let it bubble 2–3 min, turning the chicken until sticky.",
-      "Serve over rice with the broccoli and a sprinkle of sesame seeds."] },
-  { e: "🥔", name: "Loaded Baked Potatoes", d: "Fluffy potatoes piled high.", t: 60,
-    ing: [{ n: "Large potatoes", q: "2" }, { n: "Cheddar", q: "60 g" }, { n: "Sour cream", q: "4 tbsp" }, { n: "Bacon", q: "4 rashers" },
-      { n: "Spring onion", q: "1" }, { n: "Butter", q: "20 g" }],
-    steps: ["Heat the oven to 200°C / 400°F. Prick the potatoes and rub with oil and salt.",
-      "Bake 50–60 min until soft inside.",
-      "Meanwhile, fry the bacon until crisp and chop it.",
-      "Split the potatoes, fluff the insides with a fork and add the butter.",
-      "Top with grated cheddar, bacon, sour cream and sliced spring onion."] },
+      "Stir in the mushrooms, the grated cheese and the rest of the butter. Rest 2 min, then serve."] },
   { e: "🍤", name: "Garlic Butter Shrimp Pasta", d: "Fancy-tasting but super quick.", t: 20,
+    type: "dinner", kcal: 650, diet: FISHY, contains: ["gluten", "dairy", "shellfish"],
     ing: [{ n: "Linguine", q: "200 g" }, { n: "Shrimp", q: "250 g raw, peeled" }, { n: "Garlic", q: "3 cloves" }, { n: "Butter", q: "40 g" },
       { n: "Lemon", q: "1" }, { n: "Chili flakes", q: "½ tsp" }, { n: "Parsley", q: "small handful" }],
     steps: ["Cook the linguine and save a cup of the pasta water before draining.",
@@ -646,23 +873,26 @@ const STARTER_MEALS = [
       "Add the shrimp and cook 2 min per side until pink.",
       "Add the pasta, the juice of the lemon and a splash of pasta water. Toss until glossy.",
       "Finish with chopped parsley and a little lemon zest."] },
-  { e: "🫑", name: "Stuffed Peppers", d: "Colorful peppers filled with rice and cheese.", t: 45,
-    ing: [{ n: "Bell peppers", q: "2 large" }, { n: "Rice", q: "100 g" }, { n: "Minced beef or lentils", q: "200 g beef, or 1 can lentils" },
-      { n: "Canned tomatoes", q: "1 can (400 g)" }, { n: "Onion", q: "1" }, { n: "Cheese", q: "60 g" }, { n: "Paprika", q: "1 tsp" }],
-    steps: ["Heat the oven to 190°C / 375°F and cook the rice.",
-      "Brown the beef (or warm the drained lentils) with the chopped onion and paprika.",
-      "Stir in the tomatoes and rice and simmer for 5 min.",
-      "Halve the peppers, remove the seeds and fill them with the mixture.",
-      "Cover with foil and bake 25 min. Uncover, add the grated cheese and bake 10 min more."] },
-  { e: "🥞", name: "Breakfast-for-Dinner Pancakes", d: "Because rules are made to be broken.", t: 20,
-    ing: [{ n: "Flour", q: "200 g" }, { n: "Eggs", q: "2" }, { n: "Milk", q: "250 ml" }, { n: "Baking powder", q: "2 tsp" },
-      { n: "Butter", q: "20 g" }, { n: "Maple syrup", q: "4 tbsp" }, { n: "Berries", q: "a handful (100 g)" }],
-    steps: ["Whisk the flour, baking powder and a pinch of salt.",
-      "Whisk the eggs with the milk, pour into the flour and stir until just combined — lumps are fine.",
-      "Heat a pan over medium heat and brush with butter.",
-      "Pour in small ladles of batter. Flip when bubbles appear (about 2 min) and cook 1 min more.",
-      "Stack them up and top with berries and maple syrup."] }
+  { e: "🥦", name: "Veggie Stir-Fry", d: "Crunchy vegetables and rice noodles in a sticky soy glaze.", t: 15,
+    type: "dinner", kcal: 450, diet: VEGAN, contains: ["gluten", "soy"],
+    ing: [{ n: "Broccoli", q: "1 small head" }, { n: "Bell pepper", q: "1" }, { n: "Carrot", q: "1" }, { n: "Snap peas", q: "100 g" },
+      { n: "Soy sauce", q: "3 tbsp" }, { n: "Garlic", q: "2 cloves" }, { n: "Ginger", q: "thumb-size piece" }, { n: "Rice noodles", q: "150 g" }],
+    steps: ["Soak or cook the rice noodles following the pack, then drain.",
+      "Slice all the vegetables thinly. Mince the garlic and ginger.",
+      "Heat 1 tbsp oil in a wok or big pan over high heat. Stir-fry the carrot and broccoli for 3 min.",
+      "Add the pepper, snap peas, garlic and ginger and cook 2 min more.",
+      "Add the noodles and the soy sauce. Toss for 1–2 min until glossy and serve hot."] },
+  { e: "🥟", name: "Pan-Fried Dumplings", d: "Crispy bottoms with a dipping sauce.", t: 15,
+    type: "dinner", kcal: 470, diet: VEGGIE, contains: ["gluten", "soy", "sesame"],
+    ing: [{ n: "Frozen vegetable dumplings", q: "16–20" }, { n: "Soy sauce", q: "3 tbsp" }, { n: "Rice vinegar", q: "1 tbsp" }, { n: "Spring onion", q: "1" },
+      { n: "Sesame oil", q: "1 tsp" }, { n: "Chili oil", q: "1 tsp, to taste" }],
+    steps: ["Mix the soy sauce, rice vinegar, sesame oil and chili oil for the dip.",
+      "Heat 1 tbsp oil in a non-stick pan and fry the dumplings flat-side down for 2 min until golden.",
+      "Add 4 tbsp water and cover immediately. Steam 6–8 min until the water is gone.",
+      "Uncover and crisp the bottoms for 1 more minute.",
+      "Sprinkle with sliced spring onion and serve with the dip."] }
 ];
+// MEALS-END
 const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 let MEALS = STARTER_MEALS.map(m => ({ ...m, id: slug(m.name) }));
@@ -679,15 +909,26 @@ function saveHave() {
   try { localStorage.setItem("cook-tonight-have", JSON.stringify(have)); } catch (e) {}
 }
 
-function randomMeal() {
+function randomMeal(list) {
   let m;
-  do { m = MEALS[Math.floor(Math.random() * MEALS.length)]; } while (m === current && MEALS.length > 1);
+  do { m = list[Math.floor(Math.random() * list.length)]; } while (m === current && list.length > 1);
   return m;
 }
 
 function toBuyCount(m) {
   const owned = new Set(have[m.name] || []);
   return m.ing.filter(i => !owned.has(i.n)).length;
+}
+
+function pillsHTML(m) {
+  const d = Array.isArray(m.diet) ? m.diet : [];
+  const pills = [];
+  if (d.includes("vegan")) pills.push("🌱 Vegan");
+  else if (d.includes("vegetarian")) pills.push("🥕 Vegetarian");
+  else if (d.includes("pescatarian")) pills.push("🐟 Pescatarian");
+  if (Array.isArray(m.contains) && !m.contains.includes("gluten")) pills.push("Gluten-free");
+  if (m.kcal) pills.push(`~${Math.round(m.kcal / 10) * 10} kcal`);
+  return pills.length ? `<div class="pills">${pills.map(x => `<span class="pill">${esc(x)}</span>`).join("")}</div>` : "";
 }
 
 function tilesHTML(m) {
@@ -697,9 +938,10 @@ function tilesHTML(m) {
       ${isNew ? '<span class="new-badge">✨ New this week</span>' : ""}
       <span class="meal-emoji" aria-hidden="true">${esc(m.e)}</span>
       <div>
-        <p class="label">Tonight's pick</p>
+        <p class="label">${esc(m.type || "dinner")} pick</p>
         <h2 class="meal-name">${esc(m.name)}</h2>
         <p class="meal-desc">${esc(m.d)}</p>
+        ${pillsHTML(m)}
       </div>
     </article>
     <div class="tile t-time"><p class="label">⏱ Ready in</p><p class="big">${esc(m.t)}<small>min</small></p></div>
@@ -713,6 +955,8 @@ function tilesHTML(m) {
     <section class="tile t-need">
       <p class="label">🧺 You'll need · serves 2</p>
       <ul class="amounts">${m.ing.map(i => `<li><span>${esc(i.n)}</span><b>${esc(i.q)}</b></li>`).join("")}</ul>
+      ${Array.isArray(m.contains) ? `<p class="contains-line">${m.contains.length ? "Contains: " + esc(m.contains.join(", "))
+        : "Free from gluten, dairy, nuts, eggs, fish, shellfish, soy and sesame"}</p>` : ""}
     </section>
     <section class="tile t-method">
       <p class="label">📋 Step by step</p>
@@ -752,13 +996,15 @@ function toggleSteps() {
 $("pick").addEventListener("click", () => {
   const btn = $("pick");
   if (btn.getAttribute("aria-busy") === "true") return;
-  const final = randomMeal();
+  const list = pool();
+  if (!list.length) { renderHead(); return; }
+  const final = randomMeal(list);
   if (reduceMotion) { showMeal(final); return; }
 
   // A quick spin that eases to a stop on the pick
   btn.setAttribute("aria-busy", "true");
   const rows = [];
-  for (let i = 0; i < 24; i++) rows.push(MEALS[Math.floor(Math.random() * MEALS.length)]);
+  for (let i = 0; i < 24; i++) rows.push(list[Math.floor(Math.random() * list.length)]);
   rows.push(final);
   $("result").innerHTML = `<div class="tile reel-window"><div class="reel">${
     rows.map(m => `<div><span>${esc(m.e)}</span><span>${esc(m.name)}</span></div>`).join("")}</div></div>`;
@@ -771,7 +1017,7 @@ $("pick").addEventListener("click", () => {
       $("result").querySelector(".reel-window").animate(
         [{ opacity: 1, transform: "scale(1)" }, { opacity: 0, transform: "scale(.96)" }],
         { duration: 220, easing: "ease-in", fill: "forwards" }
-      ).onfinish = () => { showMeal(final); btn.setAttribute("aria-busy", "false"); };
+      ).onfinish = () => { showMeal(final); btn.setAttribute("aria-busy", "false"); renderHead(); };
     }, 200);
   };
 });
@@ -823,25 +1069,32 @@ $("pad").addEventListener("change", e => {
   setTimeout(() => renderList(false), reduceMotion ? 0 : 280);
 });
 
+function openPanel(id, focusId) {
+  $(id).classList.add("open");
+  $(id).setAttribute("aria-hidden", "false");
+  $("backdrop").classList.add("open");
+  $(focusId).focus({ preventScroll: true });
+}
+function closePanels() {
+  let was = null;
+  for (const id of ["sheet", "prefs"]) {
+    if (!$(id).classList.contains("open")) continue;
+    was = id;
+    $(id).classList.remove("open");
+    $(id).setAttribute("aria-hidden", "true");
+  }
+  $("backdrop").classList.remove("open");
+  const back = was === "sheet" ? $("open-list") : was === "prefs" ? $("edit-prefs") : null;
+  if (back) back.focus({ preventScroll: true });
+}
 function openSheet() {
   renderList(true);
   $("pad").scrollTop = 0;
-  $("sheet").classList.add("open");
-  $("backdrop").classList.add("open");
-  $("sheet").setAttribute("aria-hidden", "false");
-  $("close").focus({ preventScroll: true });
+  openPanel("sheet", "close");
 }
-function closeSheet() {
-  if (!$("sheet").classList.contains("open")) return;
-  $("sheet").classList.remove("open");
-  $("backdrop").classList.remove("open");
-  $("sheet").setAttribute("aria-hidden", "true");
-  const b = $("open-list");
-  if (b) b.focus({ preventScroll: true });
-}
-$("close").addEventListener("click", closeSheet);
-$("backdrop").addEventListener("click", closeSheet);
-document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
+$("close").addEventListener("click", closePanels);
+$("backdrop").addEventListener("click", closePanels);
+document.addEventListener("keydown", e => { if (e.key === "Escape") closePanels(); });
 
 function toast(msg) {
   const t = $("toast");
@@ -865,6 +1118,111 @@ $("copy").addEventListener("click", async () => {
   toast("Copied! 📋 Paste it into Notes or a message");
   logUse("copy");
 });
+
+// ---------- Filters: meal time, time limit, diet & allergies ----------
+const TYPE_CHIPS = [["breakfast", "🥞 Breakfast"], ["brunch", "🍳 Brunch"], ["lunch", "🥗 Lunch"], ["dinner", "🍝 Dinner"]];
+const TIME_CHIPS = [[15, "15 min"], [30, "30 min"], [45, "45 min"], [0, "Any"]];
+const DIET_OPTS = [["vegetarian", "🥕 Vegetarian"], ["vegan", "🌱 Vegan"], ["pescatarian", "🐟 Pescatarian"], ["light", "🪶 Light (under ~500 kcal)"]];
+const AVOID_OPTS = [["gluten", "🌾 Gluten"], ["dairy", "🥛 Dairy (lactose)"], ["nuts", "🥜 Nuts & peanuts"], ["eggs", "🥚 Eggs"]];
+// Typed words that mean a whole group of ingredients ("seafood" hides shrimp, salmon, …)
+const AVOID_GROUPS = { shellfish: ["shellfish"], seafood: ["fish", "shellfish"], fish: ["fish"], soy: ["soy"], soya: ["soy"], sesame: ["sesame"],
+  pork: ["pork"], meat: ["meat"], dairy: ["dairy"], lactose: ["dairy"], milk: ["dairy"], egg: ["eggs"], gluten: ["gluten"], wheat: ["gluten"],
+  nut: ["nuts"], "tree nut": ["nuts"], peanut: ["nuts"], honey: ["honey"] };
+
+function defaultType(now = new Date()) {
+  const h = now.getHours() + now.getMinutes() / 60;
+  return h < 10.5 ? "breakfast" : h < 12 ? "brunch" : h < 16 ? "lunch" : "dinner";
+}
+// Meal time and time limit start fresh each visit; diet and allergies are remembered
+const FILTERS = { type: defaultType(), time: 0, diet: [], avoid: [], other: "" };
+try {
+  const s = JSON.parse(localStorage.getItem("cook-tonight-filters") || "{}");
+  if (Array.isArray(s.diet)) FILTERS.diet = s.diet.filter(d => DIET_OPTS.some(([v]) => v === d));
+  if (Array.isArray(s.avoid)) FILTERS.avoid = s.avoid.filter(a => AVOID_OPTS.some(([v]) => v === a));
+  if (typeof s.other === "string") FILTERS.other = s.other.slice(0, 200);
+} catch (e) {}
+function saveFilters() {
+  try { localStorage.setItem("cook-tonight-filters", JSON.stringify({ diet: FILTERS.diet, avoid: FILTERS.avoid, other: FILTERS.other })); } catch (e) {}
+}
+
+function otherWords() {
+  return FILTERS.other.toLowerCase().split(/[,;\n]+|\band\b/).map(w => w.trim()).filter(w => w.length >= 2);
+}
+function stem(w) {
+  return w.length > 4 && w.endsWith("ies") ? w.slice(0, -3) : w.length > 3 && w.endsWith("es") ? w.slice(0, -2)
+    : w.length > 3 && w.endsWith("s") ? w.slice(0, -1) : w;
+}
+function avoidHit(m, word) {
+  const groups = AVOID_GROUPS[word] || AVOID_GROUPS[stem(word)];
+  if (groups) return groups.some(g => (m.contains || []).includes(g) || m.ing.some(i => mentions(i.n, KEYWORDS[g])));
+  const w = stem(word).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const text = (m.ing.map(i => i.n).join(" ") + " " + m.steps.join(" ")).toLowerCase();
+  return new RegExp("\\b" + w).test(text);
+}
+function matches(m) {
+  if ((m.type || "dinner") !== FILTERS.type) return false;
+  if (FILTERS.time && m.t > FILTERS.time) return false;
+  const words = otherWords();
+  const labelled = Array.isArray(m.diet) && Array.isArray(m.contains);
+  if (!labelled) return !(FILTERS.diet.length || FILTERS.avoid.length || words.length);   // unknown labels: only shown without preferences
+  for (const d of FILTERS.diet) if (d === "light" ? !(m.kcal <= 500) : !m.diet.includes(d)) return false;
+  for (const a of FILTERS.avoid) if (m.contains.includes(a)) return false;
+  return !words.some(w => avoidHit(m, w));
+}
+function pool() { return MEALS.filter(matches); }
+
+function prefsSummary() {
+  const diet = FILTERS.diet.map(d => DIET_OPTS.find(([v]) => v === d)[1].replace(/ \(.*\)/, ""));
+  const avoid = [...FILTERS.avoid, ...otherWords()];
+  return (diet.length ? diet.join(" · ") : "🍽️ Any diet") + " · " + (avoid.length ? "no " + avoid.join(", ") : "nothing to avoid");
+}
+
+function renderHead() {
+  $("title-type").textContent = FILTERS.type;
+  $("type-chips").innerHTML = TYPE_CHIPS.map(([v, l]) =>
+    `<button class="chip" data-type="${v}" aria-pressed="${FILTERS.type === v}">${l}</button>`).join("");
+  $("time-chips").innerHTML = `<span class="chip-label">⏱ Time</span>` + TIME_CHIPS.map(([v, l]) =>
+    `<button class="chip" data-time="${v}" aria-pressed="${FILTERS.time === v}">${l}</button>`).join("");
+  $("prefs-summary").textContent = prefsSummary();
+  const n = pool().length;
+  $("match-count").textContent = n ? `${n} ${n === 1 ? "meal matches" : "meals match"}` : "No meals match";
+  if ($("pick").getAttribute("aria-busy") !== "true") $("pick").disabled = n === 0;
+  const hint = $("result").querySelector(".hint");
+  if (hint) hint.textContent = n ? `Press the button for your ${FILTERS.type} ✨`
+    : "🤔 Nothing fits all your filters — try more time, a different meal time, or fewer preferences.";
+}
+$("type-chips").addEventListener("click", e => {
+  const b = e.target.closest("[data-type]");
+  if (b) { FILTERS.type = b.dataset.type; renderHead(); }
+});
+$("time-chips").addEventListener("click", e => {
+  const b = e.target.closest("[data-time]");
+  if (b) { FILTERS.time = Number(b.dataset.time); renderHead(); }
+});
+
+function renderPrefs() {
+  const opt = (kind, [v, l], on) =>
+    `<li><label><input type="checkbox" data-${kind}="${v}" ${on ? "checked" : ""}><span class="text">${l}</span></label></li>`;
+  $("diet-opts").innerHTML = DIET_OPTS.map(o => opt("diet", o, FILTERS.diet.includes(o[0]))).join("");
+  $("avoid-opts").innerHTML = AVOID_OPTS.map(o => opt("avoid", o, FILTERS.avoid.includes(o[0]))).join("");
+  $("avoid-other").value = FILTERS.other;
+}
+$("prefs").addEventListener("change", e => {
+  const t = e.target;
+  const toggle = (list, v) => t.checked ? (list.includes(v) ? list : [...list, v]) : list.filter(x => x !== v);
+  if (t.dataset.diet) FILTERS.diet = toggle(FILTERS.diet, t.dataset.diet);
+  else if (t.dataset.avoid) FILTERS.avoid = toggle(FILTERS.avoid, t.dataset.avoid);
+  else return;
+  saveFilters(); renderHead();
+});
+$("avoid-other").addEventListener("input", e => {
+  FILTERS.other = e.target.value.slice(0, 200);
+  saveFilters(); renderHead();
+});
+$("edit-prefs").addEventListener("click", () => { renderPrefs(); openPanel("prefs", "close-prefs"); });
+$("prefs-done").addEventListener("click", closePanels);
+$("close-prefs").addEventListener("click", closePanels);
+renderHead();
 
 // ---------- Weekly menu: notebook (db) + cooking diary + Sunday refresh ----------
 // menu/current     {weekOf, meals[20], updatedAt}
@@ -918,7 +1276,11 @@ function normalize(raw) {
     e: String(raw.e || "").trim(), name: String(raw.name || "").trim(), d: String(raw.d || "").trim(),
     t: Math.round(Number(raw.t)),
     ing: Array.isArray(raw.ing) ? raw.ing.map(i => ({ n: String(i?.n || "").trim(), q: String(i?.q || "").trim() })) : [],
-    steps: Array.isArray(raw.steps) ? raw.steps.map(x => String(x).trim()) : []
+    steps: Array.isArray(raw.steps) ? raw.steps.map(x => String(x).trim()) : [],
+    type: String(raw.type || "").trim().toLowerCase(),
+    kcal: Math.round(Number(raw.kcal)),
+    diet: Array.isArray(raw.diet) ? raw.diet.map(x => String(x).trim().toLowerCase()) : null,
+    contains: Array.isArray(raw.contains) ? raw.contains.map(x => String(x).trim().toLowerCase()) : null
   };
   m.id = slug(m.name);
   return m;
@@ -928,13 +1290,15 @@ function validMeal(m) {
     /\d|½|¼|¾|handful|pinch|few|piece|clove|slice|bunch|sprig|head|stalk/i.test(q);
   return !!(m && m.e && m.name && m.id && m.d && m.t >= 5 && m.t <= 120 &&
     m.ing.length >= 5 && m.ing.length <= 10 && m.ing.every(i => i.n && realAmount(i.q)) &&
-    m.steps.length >= 4 && m.steps.length <= 7 && m.steps.every(x => x.length >= 10 && x.length <= 300));
+    m.steps.length >= 4 && m.steps.length <= 7 && m.steps.every(x => x.length >= 10 && x.length <= 300) &&
+    labelProblems(m).length === 0);
 }
 
 function applyMenu(data) {
   const meals = (data.meals || []).filter(m => m && m.name && Array.isArray(m.ing) && Array.isArray(m.steps));
   if (meals.length) MEALS = meals.map(m => ({ ...m, id: m.id || slug(m.name) }));
   menuWeekOf = data.weekOf || weekStart();
+  renderHead();
 }
 
 function showBanner(text, actionLabel, onAction) {
@@ -966,17 +1330,34 @@ const sampleProblem = code => ({
   session_expired: "Please sign in to Claude again, then try again."
 })[code] || "New recipes couldn't be fetched right now. Nothing was changed; try again later.";
 
-function recipePrompt(count, avoid) {
-  return `Write ${count} new everyday dinner recipes for a home cooking app. Each recipe serves 2.
+// What a replacement must match so the filters keep finding meals: same meal time, same diets, light stays light
+function specOf(m) {
+  return { type: TYPES.includes(m.type) ? m.type : "dinner", diet: Array.isArray(m.diet) ? m.diet : [], light: m.kcal <= 500 };
+}
+function fitsSpec(n, spec) {
+  return n.type === spec.type && spec.diet.every(d => n.diet.includes(d)) && (!spec.light || n.kcal <= 500);
+}
+function recipePrompt(specs, avoid) {
+  const want = specs.map((sp, k) => `${k + 1}. a ${sp.type} recipe` +
+    (sp.diet.includes("vegan") ? " that is vegan" : sp.diet.includes("vegetarian") ? " that is vegetarian"
+      : sp.diet.includes("pescatarian") ? " that is pescatarian (fish or seafood allowed, no meat)" : "") +
+    (sp.light ? ", under 500 kcal per portion" : "")).join("\n");
+  return `Write ${specs.length} new recipes for a home cooking app, in this order:
+${want}
+Each recipe serves 2.
 Rules:
 - Do NOT repeat any of these dishes or close variants: ${avoid.join("; ")}.
-- Make them varied: different cuisines and main ingredients${count >= 3 ? ", at least one vegetarian" : ""}.
-- Realistic for a home cook, total time 10 to 60 minutes.
+- Make them varied: different cuisines and main ingredients. Breakfast and brunch dishes must be real morning food.
+- Realistic for a home cook, total time 5 to 60 minutes.
 - 6 to 9 ingredients. Every ingredient has a concrete amount for 2 people, like "200 g", "2 cloves", "1 can (400 g)", "2 tbsp", "1 small head". Never "to taste" or "to serve".
 - 4 to 6 steps. Each step is one clear action, with heat and time where it matters.
 - "e" is one fitting food emoji. "d" is one short, appetizing sentence. "t" is total minutes as a number.
+- "type" is exactly the meal time asked for: breakfast, brunch, lunch or dinner.
+- "kcal" is your honest estimate of calories per portion, as a number.
+- "diet" lists every diet the recipe suits, from: vegetarian, vegan, pescatarian. A vegan recipe lists all three; a vegetarian one lists vegetarian and pescatarian; a fish or seafood recipe lists only pescatarian; a meat recipe has an empty list.
+- "contains" lists every allergen in it, from: gluten, dairy, nuts, eggs, fish, shellfish, soy, sesame. Bread, pasta, noodles, flour, oats, couscous and soy sauce count as gluten; peanuts count as nuts.
 Reply with only a JSON array, shaped exactly like this example:
-[{"e":"🍲","name":"Red Lentil Soup","d":"Silky, warming and ready in half an hour.","t":30,"ing":[{"n":"Red lentils","q":"150 g"},{"n":"Onion","q":"1"}],"steps":["Chop the onion and soften it in 1 tbsp oil for 5 min.","Add the lentils and 800 ml stock and simmer 20 min.","Blend until smooth and season with salt and pepper.","Serve with a squeeze of lemon."]}]`;
+[{"e":"🍲","name":"Red Lentil Soup","d":"Silky, warming and ready in half an hour.","t":30,"type":"lunch","kcal":420,"diet":["vegetarian","vegan","pescatarian"],"contains":[],"ing":[{"n":"Red lentils","q":"150 g"},{"n":"Onion","q":"1"}],"steps":["Chop the onion and soften it in 1 tbsp oil for 5 min.","Add the lentils and 800 ml stock and simmer 20 min.","Blend until smooth and season with salt and pepper.","Serve with a squeeze of lemon."]}]`;
 }
 
 // Swap the meals used this week for new ones written by Claude
@@ -998,7 +1379,7 @@ async function swapUsed(weekOf) {
   try {
     sample = sample || await claude.use("sample");
     if (!sample) throw { code: "sampling_disabled" };
-    answer = await sample.json(recipePrompt(usedIds.length + 1, avoid), { cache: false });
+    answer = await sample.json(recipePrompt(MEALS.filter(m => usedIds.includes(m.id)).map(specOf), avoid), { cache: false });
   } catch (e) {
     showBanner(sampleProblem(e && e.code), "Try again", () => swapUsed(weekOf));
     renderFoot();
@@ -1014,8 +1395,10 @@ async function swapUsed(weekOf) {
   }
   const replaced = [];
   const next = MEALS.map(m => {
-    if (!usedIds.includes(m.id) || !fresh.length) return m;
-    const n = { ...fresh.shift(), isNewSince: weekOf };
+    if (!usedIds.includes(m.id)) return m;
+    const k = fresh.findIndex(n => fitsSpec(n, specOf(m)));
+    if (k < 0) return m;   // no good match: the old meal stays one more week
+    const n = { ...fresh.splice(k, 1)[0], isNewSince: weekOf };
     replaced.push([m, n]);
     return n;
   });
@@ -1031,7 +1414,7 @@ async function swapUsed(weekOf) {
   if (!saved) { showBanner("The new menu couldn't be saved. Nothing was changed; try again.", "Try again", () => swapUsed(weekOf)); renderFoot(); return; }
   applyMenu({ weekOf, meals: next });
   usedThisWeek = {}; usageExists = false;
-  if (current && !MEALS.some(m => m.id === current.id)) { current = null; $("result").innerHTML = `<p class="hint">Press the button for tonight's dinner ✨</p>`; }
+  if (current && !MEALS.some(m => m.id === current.id)) { current = null; $("result").innerHTML = `<p class="hint"></p>`; renderHead(); }
   const kept = usedIds.length - replaced.length;
   showBanner(replaced.length
     ? `🗓️ New week! ${replaced.length} new ${replaced.length === 1 ? "meal" : "meals"}: ${replaced.map(([, n]) => n.e + " " + n.name).join(", ")}.` +
