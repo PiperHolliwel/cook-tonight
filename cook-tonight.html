@@ -1,4 +1,6 @@
-<title>Cook Tonight</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Forkcast</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -434,6 +436,10 @@
   }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+  .brand-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .brand { color: var(--lav-ink); font-weight: 800; letter-spacing: -0.01em; }
+  .warn { color: var(--ink); font-weight: 700; }
+
   /* Filters on the top tile */
   .chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
   .chip {
@@ -508,15 +514,22 @@
 
   <main>
     <header class="tile t-head">
-      <div>
-        <h1>What’s for <span id="title-type">dinner</span>, Olena? 🍽️</h1>
-        <p class="sub">Can't decide? Let fate (and a button) choose.</p>
+      <div class="brand-row">
+        <span class="brand">🍴 Forkcast</span>
+        <div class="chips" id="lang-chips" role="group" data-i18n-aria="ariaLang">
+          <button class="chip" data-lang="en">EN</button>
+          <button class="chip" data-lang="uk">УКР</button>
+        </div>
       </div>
-      <div class="chips" id="type-chips" role="group" aria-label="Meal time"></div>
-      <div class="chips" id="time-chips" role="group" aria-label="Time limit"></div>
-      <div class="prefs-line"><span id="prefs-summary"></span><button id="edit-prefs" class="link-btn" aria-haspopup="dialog">✎ Edit</button></div>
+      <div>
+        <h1 id="title"></h1>
+        <p class="sub" data-i18n="tagline"></p>
+      </div>
+      <div class="chips" id="type-chips" role="group" data-i18n-aria="ariaType"></div>
+      <div class="chips" id="time-chips" role="group" data-i18n-aria="ariaTime"></div>
+      <div class="prefs-line"><span id="prefs-summary"></span><button id="edit-prefs" class="link-btn" aria-haspopup="dialog" data-i18n="edit"></button></div>
       <div class="pick-row">
-        <button id="pick" class="pick">Pick for me!</button>
+        <button id="pick" class="pick" data-i18n="pick"></button>
         <span id="match-count" class="match-count" aria-live="polite"></span>
       </div>
     </header>
@@ -524,11 +537,11 @@
       <p id="week-text"></p>
       <div class="banner-actions">
         <button id="week-action" class="soft-btn" hidden></button>
-        <button id="week-dismiss" class="dismiss" aria-label="Hide this message">✕</button>
+        <button id="week-dismiss" class="dismiss" data-i18n-aria="ariaHide">✕</button>
       </div>
     </div>
     <section id="result" class="grid" aria-live="polite">
-      <p class="hint">Press the button for your dinner ✨</p>
+      <p class="hint"></p>
     </section>
     <footer id="menu-foot" class="tile menu-foot" hidden>
       <span id="foot-text"></span>
@@ -539,33 +552,34 @@
   <div id="backdrop" class="backdrop"></div>
   <aside id="sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" aria-hidden="true">
     <div class="grabber" aria-hidden="true"></div>
-    <button id="close" class="close" aria-label="Close shopping list">✕</button>
+    <button id="close" class="close" data-i18n-aria="ariaCloseList">✕</button>
     <div class="pad" id="pad">
-      <h3 id="sheet-title">Shopping list</h3>
+      <h3 id="sheet-title"></h3>
       <p class="counter" id="counter"></p>
-      <p class="group-title">Need to buy</p>
+      <p class="group-title" data-i18n="needBuy"></p>
       <ul id="need"></ul>
-      <p class="group-title">Already have</p>
+      <p class="group-title" data-i18n="alreadyHave"></p>
       <ul id="have" class="have"></ul>
-      <button id="copy" class="pick copy">📋 Copy what I need</button>
+      <button id="copy" class="pick copy" data-i18n="copy"></button>
     </div>
   </aside>
 
   <aside id="prefs" class="sheet" role="dialog" aria-modal="true" aria-labelledby="prefs-title" aria-hidden="true">
     <div class="grabber" aria-hidden="true"></div>
-    <button id="close-prefs" class="close" aria-label="Close my preferences">✕</button>
+    <button id="close-prefs" class="close" data-i18n-aria="ariaClosePrefs">✕</button>
     <div class="pad prefs-pad">
-      <h3 id="prefs-title">My preferences</h3>
-      <p class="counter">Saved on this device. Every pick respects them.</p>
-      <p class="group-title">My diet</p>
+      <h3 id="prefs-title" data-i18n="prefsTitle"></h3>
+      <p class="counter" data-i18n="prefsSub"></p>
+      <p class="group-title" data-i18n="myDiet"></p>
       <ul id="diet-opts"></ul>
-      <p class="group-title">I avoid</p>
+      <p class="group-title" data-i18n="iAvoid"></p>
       <ul id="avoid-opts"></ul>
-      <label class="other" for="avoid-other">Anything else?
-        <input id="avoid-other" type="text" placeholder="e.g. sesame, mushrooms, shellfish" autocomplete="off" maxlength="200">
+      <label class="other" for="avoid-other"><span data-i18n="other"></span>
+        <input id="avoid-other" type="text" data-i18n-ph="otherPh" autocomplete="off" maxlength="200">
       </label>
-      <p class="note">⚠️ A helper, not medical advice — always check the labels on what you buy.</p>
-      <button id="prefs-done" class="pick copy">Done</button>
+      <p id="other-warn" class="note warn" data-i18n="otherWarn" hidden></p>
+      <p class="note" data-i18n="medical"></p>
+      <button id="prefs-done" class="pick copy" data-i18n="done"></button>
     </div>
   </aside>
 
@@ -897,6 +911,86 @@ const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 let MEALS = STARTER_MEALS.map(m => ({ ...m, id: slug(m.name) }));
 const $ = id => document.getElementById(id);
+
+// ---------- Languages: English and Ukrainian (the recipes themselves are still English) ----------
+const UK_MEAL = { breakfast: "сніданок", brunch: "бранч", lunch: "обід", dinner: "вечерю" };   // as in "що на ..."
+const ukCount = (n, one, few, many) => {   // 1 страва, 2–4 страви, 5+ страв
+  const a = n % 10, b = n % 100;
+  return a === 1 && b !== 11 ? one : a >= 2 && a <= 4 && (b < 12 || b > 14) ? few : many;
+};
+const I18N = {
+  en: {
+    title: type => `What’s for ${type}, Olena? 🍽️`, tagline: "Can't decide? Let fate (and a button) choose.", pick: "Pick for me!", edit: "✎ Edit",
+    type_breakfast: "🥞 Breakfast", type_brunch: "🍳 Brunch", type_lunch: "🥗 Lunch", type_dinner: "🍝 Dinner",
+    time: "⏱ Time", min: "min", any: "Any",
+    match: n => n ? `${n} ${n === 1 ? "meal matches" : "meals match"}` : "No meals match",
+    hint: type => `Press the button for your ${type} ✨`,
+    empty: "🤔 Nothing fits all your filters — try more time, a different meal time, or fewer preferences.",
+    anyDiet: "🍽️ Any diet", avoidPrefix: "no ", nothingAvoid: "nothing to avoid",
+    diet_vegetarian: "🥕 Vegetarian", diet_vegan: "🌱 Vegan", diet_pescatarian: "🐟 Pescatarian", diet_light: "🪶 Light (under ~500 kcal)",
+    avoid_gluten: "🌾 Gluten", avoid_dairy: "🥛 Dairy (lactose)", avoid_nuts: "🥜 Nuts & peanuts", avoid_eggs: "🥚 Eggs",
+    a_gluten: "gluten", a_dairy: "dairy", a_nuts: "nuts", a_eggs: "eggs", a_fish: "fish", a_shellfish: "shellfish", a_soy: "soy", a_sesame: "sesame",
+    glutenFree: "Gluten-free", kcal: "kcal", newBadge: "✨ New this week", pickLabel: type => `${type} pick`,
+    readyIn: "⏱ Ready in", method: "👩‍🍳 Method", steps: n => "steps", shopping: "🛒 Shopping list", toBuy: "to buy", tap: "Tap to tick off what you already have",
+    need: "🧺 You'll need · serves 2", contains: "Contains: ", freeFrom: "Free from gluten, dairy, nuts, eggs, fish, shellfish, soy and sesame",
+    stepByStep: "📋 Step by step", showAll: n => `Show all ${n} steps`, showLess: "Show less",
+    needBuy: "Need to buy", alreadyHave: "Already have", copy: "📋 Copy what I need", haveAll: "Nothing — you have it all! 🎉", tickHint: "Tick what's already in your kitchen",
+    allSet: "All set — time to cook! 👩‍🍳", thingsToBuy: n => `${n} ${n === 1 ? "thing" : "things"} to buy`,
+    listFor: name => `Shopping list for ${name}:`, copied: "Copied! 📋 Paste it into Notes or a message",
+    prefsTitle: "My preferences", prefsSub: "Saved on this device. Every pick respects them.", myDiet: "My diet", iAvoid: "I avoid", other: "Anything else?",
+    otherPh: "e.g. sesame, mushrooms, shellfish", otherWarn: "Recipes are in English for now, so type foods in English or this filter won't find them.",
+    medical: "⚠️ A helper, not medical advice — always check the labels on what you buy.", done: "Done",
+    ariaLang: "Language", ariaType: "Meal time", ariaTime: "Time limit", ariaHide: "Hide this message", ariaCloseList: "Close shopping list", ariaClosePrefs: "Close my preferences"
+  },
+  uk: {
+    title: type => `Що на ${UK_MEAL[type]}, Олено? 🍽️`, tagline: "Не можеш вирішити? Нехай обере доля (і кнопка).", pick: "Обери за мене!", edit: "✎ Змінити",
+    type_breakfast: "🥞 Сніданок", type_brunch: "🍳 Бранч", type_lunch: "🥗 Обід", type_dinner: "🍝 Вечеря",
+    time: "⏱ Час", min: "хв", any: "Будь-який",
+    match: n => n ? `${n} ${ukCount(n, "страва підходить", "страви підходять", "страв підходять")}` : "Немає страв",
+    hint: type => `Натисни кнопку, щоб обрати ${UK_MEAL[type]} ✨`,
+    empty: "🤔 Жодна страва не підходить — додай часу, обери інший прийом їжі або зменш кількість уподобань.",
+    anyDiet: "🍽️ Будь-який раціон", avoidPrefix: "уникаю: ", nothingAvoid: "нічого не уникаю",
+    diet_vegetarian: "🥕 Вегетаріанське", diet_vegan: "🌱 Веганське", diet_pescatarian: "🐟 Пескатаріанське", diet_light: "🪶 Легке (до ~500 ккал)",
+    avoid_gluten: "🌾 Глютен", avoid_dairy: "🥛 Молочне (лактоза)", avoid_nuts: "🥜 Горіхи й арахіс", avoid_eggs: "🥚 Яйця",
+    a_gluten: "глютен", a_dairy: "молочне", a_nuts: "горіхи", a_eggs: "яйця", a_fish: "риба", a_shellfish: "морепродукти", a_soy: "соя", a_sesame: "кунжут",
+    glutenFree: "Без глютену", kcal: "ккал", newBadge: "✨ Нове цього тижня", pickLabel: type => `Вибір на ${UK_MEAL[type]}`,
+    readyIn: "⏱ Готово за", method: "👩‍🍳 Приготування", steps: n => ukCount(n, "крок", "кроки", "кроків"), shopping: "🛒 Список покупок", toBuy: "купити", tap: "Натисни, щоб позначити, що вже є",
+    need: "🧺 Знадобиться · на 2 порції", contains: "Містить: ", freeFrom: "Без глютену, молочного, горіхів, яєць, риби, морепродуктів, сої та кунжуту",
+    stepByStep: "📋 Крок за кроком", showAll: n => `Показати всі кроки (${n})`, showLess: "Згорнути",
+    needBuy: "Треба купити", alreadyHave: "Уже є", copy: "📋 Копіювати, що треба", haveAll: "Нічого — у тебе все є! 🎉", tickHint: "Познач те, що вже є на кухні",
+    allSet: "Усе готово — час готувати! 👩‍🍳", thingsToBuy: n => `Купити: ${n}`,
+    listFor: name => `Список покупок для ${name}:`, copied: "Скопійовано! 📋 Встав у Нотатки чи повідомлення",
+    prefsTitle: "Мої вподобання", prefsSub: "Зберігається на цьому пристрої. Кожен вибір їх враховує.", myDiet: "Мій раціон", iAvoid: "Я уникаю", other: "Ще щось?",
+    otherPh: "англійською: sesame, mushrooms", otherWarn: "Рецепти поки англійською, тож пиши продукти англійською — інакше фільтр їх не знайде.",
+    medical: "⚠️ Це підказка, а не медична порада — завжди перевіряй етикетки на продуктах.", done: "Готово",
+    ariaLang: "Мова", ariaType: "Прийом їжі", ariaTime: "Обмеження часу", ariaHide: "Сховати повідомлення", ariaCloseList: "Закрити список покупок", ariaClosePrefs: "Закрити вподобання"
+  }
+};
+let lang = "";
+try { lang = localStorage.getItem("forkcast-lang") || ""; } catch (e) {}
+if (!I18N[lang]) lang = (navigator.language || "").toLowerCase().startsWith("uk") ? "uk" : "en";
+function t(key, arg) {
+  const v = I18N[lang][key];
+  return typeof v === "function" ? v(arg) : v;
+}
+function applyStatic() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll("[data-i18n-aria]").forEach(el => el.setAttribute("aria-label", t(el.dataset.i18nAria)));
+  document.querySelectorAll("[data-i18n-ph]").forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+}
+function setLang(next) {
+  if (next === lang || !I18N[next]) return;
+  lang = next;
+  try { localStorage.setItem("forkcast-lang", lang); } catch (e) {}
+  applyStatic();
+  renderHead();
+  if (current && $("pick").getAttribute("aria-busy") !== "true") renderTiles(current);
+}
+$("lang-chips").addEventListener("click", e => {
+  const b = e.target.closest("[data-lang]");
+  if (b) setLang(b.dataset.lang);
+});
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const SMOOTH = "cubic-bezier(.32,.72,0,1)";
 const SPRING = "cubic-bezier(.34,1.45,.64,1)";
@@ -923,11 +1017,11 @@ function toBuyCount(m) {
 function pillsHTML(m) {
   const d = Array.isArray(m.diet) ? m.diet : [];
   const pills = [];
-  if (d.includes("vegan")) pills.push("🌱 Vegan");
-  else if (d.includes("vegetarian")) pills.push("🥕 Vegetarian");
-  else if (d.includes("pescatarian")) pills.push("🐟 Pescatarian");
-  if (Array.isArray(m.contains) && !m.contains.includes("gluten")) pills.push("Gluten-free");
-  if (m.kcal) pills.push(`~${Math.round(m.kcal / 10) * 10} kcal`);
+  if (d.includes("vegan")) pills.push(t("diet_vegan"));
+  else if (d.includes("vegetarian")) pills.push(t("diet_vegetarian"));
+  else if (d.includes("pescatarian")) pills.push(t("diet_pescatarian"));
+  if (Array.isArray(m.contains) && !m.contains.includes("gluten")) pills.push(t("glutenFree"));
+  if (m.kcal) pills.push(`~${Math.round(m.kcal / 10) * 10} ${t("kcal")}`);
   return pills.length ? `<div class="pills">${pills.map(x => `<span class="pill">${esc(x)}</span>`).join("")}</div>` : "";
 }
 
@@ -935,41 +1029,45 @@ function tilesHTML(m) {
   const isNew = m.isNewSince && m.isNewSince === menuWeekOf;
   return `
     <article class="tile t-meal">
-      ${isNew ? '<span class="new-badge">✨ New this week</span>' : ""}
+      ${isNew ? `<span class="new-badge">${t("newBadge")}</span>` : ""}
       <span class="meal-emoji" aria-hidden="true">${esc(m.e)}</span>
       <div>
-        <p class="label">${esc(m.type || "dinner")} pick</p>
+        <p class="label">${esc(t("pickLabel", m.type || "dinner"))}</p>
         <h2 class="meal-name">${esc(m.name)}</h2>
         <p class="meal-desc">${esc(m.d)}</p>
         ${pillsHTML(m)}
       </div>
     </article>
-    <div class="tile t-time"><p class="label">⏱ Ready in</p><p class="big">${esc(m.t)}<small>min</small></p></div>
-    <div class="tile t-steps"><p class="label">👩‍🍳 Method</p><p class="big">${m.steps.length}<small>steps</small></p></div>
+    <div class="tile t-time"><p class="label">${t("readyIn")}</p><p class="big">${esc(m.t)}<small>${t("min")}</small></p></div>
+    <div class="tile t-steps"><p class="label">${t("method")}</p><p class="big">${m.steps.length}<small>${t("steps", m.steps.length)}</small></p></div>
     <button class="tile t-shop" id="open-list" aria-haspopup="dialog">
-      <span class="label">🛒 Shopping list</span>
-      <span><span class="big" id="to-buy">${toBuyCount(m)}<small>to buy</small></span>
-      <span class="tap">Tap to tick off what you already have</span></span>
+      <span class="label">${t("shopping")}</span>
+      <span><span class="big" id="to-buy">${toBuyCount(m)}<small>${t("toBuy")}</small></span>
+      <span class="tap">${t("tap")}</span></span>
       <span class="arrow" aria-hidden="true">↗</span>
     </button>
     <section class="tile t-need">
-      <p class="label">🧺 You'll need · serves 2</p>
+      <p class="label">${t("need")}</p>
       <ul class="amounts">${m.ing.map(i => `<li><span>${esc(i.n)}</span><b>${esc(i.q)}</b></li>`).join("")}</ul>
-      ${Array.isArray(m.contains) ? `<p class="contains-line">${m.contains.length ? "Contains: " + esc(m.contains.join(", "))
-        : "Free from gluten, dairy, nuts, eggs, fish, shellfish, soy and sesame"}</p>` : ""}
+      ${Array.isArray(m.contains) ? `<p class="contains-line">${m.contains.length ? t("contains") + esc(m.contains.map(a => t("a_" + a) || a).join(", "))
+        : t("freeFrom")}</p>` : ""}
     </section>
     <section class="tile t-method">
-      <p class="label">📋 Step by step</p>
+      <p class="label">${t("stepByStep")}</p>
       <ol class="steps" id="steps">${m.steps.map((s, k) => `<li${k > 1 ? ' class="more"' : ""}>${esc(s)}</li>`).join("")}</ol>
-      <button class="soft-btn" id="toggle-steps" aria-expanded="false" aria-controls="steps">Show all ${m.steps.length} steps</button>
+      <button class="soft-btn" id="toggle-steps" aria-expanded="false" aria-controls="steps">${t("showAll", m.steps.length)}</button>
     </section>`;
+}
+
+function renderTiles(m) {
+  $("result").innerHTML = tilesHTML(m);
+  $("open-list").addEventListener("click", () => { logUse("coupon"); openSheet(); });
+  $("toggle-steps").addEventListener("click", toggleSteps);
 }
 
 function showMeal(m) {
   current = m;
-  $("result").innerHTML = tilesHTML(m);
-  $("open-list").addEventListener("click", () => { logUse("coupon"); openSheet(); });
-  $("toggle-steps").addEventListener("click", toggleSteps);
+  renderTiles(m);
   if (reduceMotion) return;
   // Tiles pop in one after another
   [...$("result").children].forEach((t, k) => t.animate([
@@ -983,7 +1081,7 @@ function toggleSteps() {
   const from = ol.offsetHeight;
   const open = ol.classList.toggle("open");
   btn.setAttribute("aria-expanded", open);
-  btn.textContent = open ? "Show less" : `Show all ${current.steps.length} steps`;
+  btn.textContent = open ? t("showLess") : t("showAll", current.steps.length);
   if (open) logUse("flip");
   if (reduceMotion) return;
   const to = ol.offsetHeight;
@@ -1038,14 +1136,14 @@ function renderList(entering) {
 
   $("sheet-title").textContent = `${current.e} ${current.name}`;
   $("need").innerHTML = need.length ? need.map(i => item(i, false)).join("")
-    : `<li class="empty">Nothing — you have it all! 🎉</li>`;
+    : `<li class="empty">${t("haveAll")}</li>`;
   $("have").innerHTML = got.length ? got.map(i => item(i, true)).join("")
-    : `<li class="empty">Tick what's already in your kitchen</li>`;
-  $("counter").textContent = need.length === 0 ? "All set — time to cook! 👩‍🍳"
-    : `${need.length} ${need.length === 1 ? "thing" : "things"} to buy`;
+    : `<li class="empty">${t("tickHint")}</li>`;
+  $("counter").textContent = need.length === 0 ? t("allSet")
+    : t("thingsToBuy", need.length);
   $("copy").disabled = need.length === 0;
   const tile = $("to-buy");
-  if (tile) tile.innerHTML = `${need.length}<small>to buy</small>`;
+  if (tile) tile.innerHTML = `${need.length}<small>${t("toBuy")}</small>`;
 
   pad.classList.toggle("entering", !!entering);
   if (entering || reduceMotion) return;
@@ -1106,7 +1204,7 @@ function toast(msg) {
 
 $("copy").addEventListener("click", async () => {
   const owned = new Set(have[current.name] || []);
-  const text = `Shopping list for ${current.name}:\n` +
+  const text = t("listFor", current.name) + "\n" +
     current.ing.filter(i => !owned.has(i.n)).map(i => `- ${i.n} — ${i.q}`).join("\n");
   try {
     await navigator.clipboard.writeText(text);
@@ -1115,15 +1213,14 @@ $("copy").addEventListener("click", async () => {
     ta.value = text; document.body.appendChild(ta); ta.select();
     document.execCommand("copy"); ta.remove();
   }
-  toast("Copied! 📋 Paste it into Notes or a message");
+  toast(t("copied"));
   logUse("copy");
 });
 
 // ---------- Filters: meal time, time limit, diet & allergies ----------
-const TYPE_CHIPS = [["breakfast", "🥞 Breakfast"], ["brunch", "🍳 Brunch"], ["lunch", "🥗 Lunch"], ["dinner", "🍝 Dinner"]];
-const TIME_CHIPS = [[15, "15 min"], [30, "30 min"], [45, "45 min"], [0, "Any"]];
-const DIET_OPTS = [["vegetarian", "🥕 Vegetarian"], ["vegan", "🌱 Vegan"], ["pescatarian", "🐟 Pescatarian"], ["light", "🪶 Light (under ~500 kcal)"]];
-const AVOID_OPTS = [["gluten", "🌾 Gluten"], ["dairy", "🥛 Dairy (lactose)"], ["nuts", "🥜 Nuts & peanuts"], ["eggs", "🥚 Eggs"]];
+const TIME_CHIPS = [15, 30, 45, 0];
+const DIET_OPTS = ["vegetarian", "vegan", "pescatarian", "light"];
+const AVOID_OPTS = ["gluten", "dairy", "nuts", "eggs"];
 // Typed words that mean a whole group of ingredients ("seafood" hides shrimp, salmon, …)
 const AVOID_GROUPS = { shellfish: ["shellfish"], seafood: ["fish", "shellfish"], fish: ["fish"], soy: ["soy"], soya: ["soy"], sesame: ["sesame"],
   pork: ["pork"], meat: ["meat"], dairy: ["dairy"], lactose: ["dairy"], milk: ["dairy"], egg: ["eggs"], gluten: ["gluten"], wheat: ["gluten"],
@@ -1137,8 +1234,8 @@ function defaultType(now = new Date()) {
 const FILTERS = { type: defaultType(), time: 0, diet: [], avoid: [], other: "" };
 try {
   const s = JSON.parse(localStorage.getItem("cook-tonight-filters") || "{}");
-  if (Array.isArray(s.diet)) FILTERS.diet = s.diet.filter(d => DIET_OPTS.some(([v]) => v === d));
-  if (Array.isArray(s.avoid)) FILTERS.avoid = s.avoid.filter(a => AVOID_OPTS.some(([v]) => v === a));
+  if (Array.isArray(s.diet)) FILTERS.diet = s.diet.filter(d => DIET_OPTS.includes(d));
+  if (Array.isArray(s.avoid)) FILTERS.avoid = s.avoid.filter(a => AVOID_OPTS.includes(a));
   if (typeof s.other === "string") FILTERS.other = s.other.slice(0, 200);
 } catch (e) {}
 function saveFilters() {
@@ -1172,24 +1269,25 @@ function matches(m) {
 function pool() { return MEALS.filter(matches); }
 
 function prefsSummary() {
-  const diet = FILTERS.diet.map(d => DIET_OPTS.find(([v]) => v === d)[1].replace(/ \(.*\)/, ""));
-  const avoid = [...FILTERS.avoid, ...otherWords()];
-  return (diet.length ? diet.join(" · ") : "🍽️ Any diet") + " · " + (avoid.length ? "no " + avoid.join(", ") : "nothing to avoid");
+  const diet = FILTERS.diet.map(d => t("diet_" + d).replace(/ \(.*\)/, ""));
+  const avoid = [...FILTERS.avoid.map(a => t("a_" + a)), ...otherWords()];
+  return (diet.length ? diet.join(" · ") : t("anyDiet")) + " · " + (avoid.length ? t("avoidPrefix") + avoid.join(", ") : t("nothingAvoid"));
 }
 
 function renderHead() {
-  $("title-type").textContent = FILTERS.type;
-  $("type-chips").innerHTML = TYPE_CHIPS.map(([v, l]) =>
-    `<button class="chip" data-type="${v}" aria-pressed="${FILTERS.type === v}">${l}</button>`).join("");
-  $("time-chips").innerHTML = `<span class="chip-label">⏱ Time</span>` + TIME_CHIPS.map(([v, l]) =>
-    `<button class="chip" data-time="${v}" aria-pressed="${FILTERS.time === v}">${l}</button>`).join("");
+  $("title").textContent = t("title", FILTERS.type);
+  $("lang-chips").querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+  $("type-chips").innerHTML = TYPES.map(v =>
+    `<button class="chip" data-type="${v}" aria-pressed="${FILTERS.type === v}">${t("type_" + v)}</button>`).join("");
+  $("time-chips").innerHTML = `<span class="chip-label">${t("time")}</span>` + TIME_CHIPS.map(v =>
+    `<button class="chip" data-time="${v}" aria-pressed="${FILTERS.time === v}">${v ? `${v} ${t("min")}` : t("any")}</button>`).join("");
   $("prefs-summary").textContent = prefsSummary();
   const n = pool().length;
-  $("match-count").textContent = n ? `${n} ${n === 1 ? "meal matches" : "meals match"}` : "No meals match";
+  $("match-count").textContent = t("match", n);
+  $("other-warn").hidden = !/[\u0400-\u04FF]/.test(FILTERS.other);
   if ($("pick").getAttribute("aria-busy") !== "true") $("pick").disabled = n === 0;
   const hint = $("result").querySelector(".hint");
-  if (hint) hint.textContent = n ? `Press the button for your ${FILTERS.type} ✨`
-    : "🤔 Nothing fits all your filters — try more time, a different meal time, or fewer preferences.";
+  if (hint) hint.textContent = n ? t("hint", FILTERS.type) : t("empty");
 }
 $("type-chips").addEventListener("click", e => {
   const b = e.target.closest("[data-type]");
@@ -1201,10 +1299,10 @@ $("time-chips").addEventListener("click", e => {
 });
 
 function renderPrefs() {
-  const opt = (kind, [v, l], on) =>
-    `<li><label><input type="checkbox" data-${kind}="${v}" ${on ? "checked" : ""}><span class="text">${l}</span></label></li>`;
-  $("diet-opts").innerHTML = DIET_OPTS.map(o => opt("diet", o, FILTERS.diet.includes(o[0]))).join("");
-  $("avoid-opts").innerHTML = AVOID_OPTS.map(o => opt("avoid", o, FILTERS.avoid.includes(o[0]))).join("");
+  const opt = (kind, v, on) =>
+    `<li><label><input type="checkbox" data-${kind}="${v}" ${on ? "checked" : ""}><span class="text">${t(kind + "_" + v)}</span></label></li>`;
+  $("diet-opts").innerHTML = DIET_OPTS.map(v => opt("diet", v, FILTERS.diet.includes(v))).join("");
+  $("avoid-opts").innerHTML = AVOID_OPTS.map(v => opt("avoid", v, FILTERS.avoid.includes(v))).join("");
   $("avoid-other").value = FILTERS.other;
 }
 $("prefs").addEventListener("change", e => {
@@ -1222,6 +1320,7 @@ $("avoid-other").addEventListener("input", e => {
 $("edit-prefs").addEventListener("click", () => { renderPrefs(); openPanel("prefs", "close-prefs"); });
 $("prefs-done").addEventListener("click", closePanels);
 $("close-prefs").addEventListener("click", closePanels);
+applyStatic();
 renderHead();
 
 // ---------- Weekly menu: notebook (db) + cooking diary + Sunday refresh ----------

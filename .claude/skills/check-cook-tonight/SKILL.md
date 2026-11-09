@@ -10,7 +10,6 @@ Prove the app works; don't just read the code. Do NOT fix anything during this r
 ## Setup
 - Start the preview server `cook-tonight` (from `.claude/launch.json`) and open `http://localhost:8765/cook-tonight.html`.
 - The browser pauses animations while the pane is hidden. Each screenshot draws one frame, so step through an animation with a few small screenshots (the spin takes ~2 s).
-- Locally the page has no viewport tag (the published page gets one automatically). For phone checks, add `<meta name="viewport" content="width=device-width,initial-scale=1">` to the page with the JavaScript tool first, or the page lays out 980px wide.
 - If the pane is too small for readable screenshots, measure instead: no element wider than the window, and text contrast of at least 4.5 against its background.
 - Ask the user not to click in the browser pane during the run — their clicks mix with the test.
 
@@ -38,6 +37,8 @@ Each must work. Use real clicks where possible.
 13. **My preferences** — tick a diet and an allergy and type a word (e.g. "mushrooms"); the summary line and the "N meals match" counter update, and no pick breaks them. Run 200 random picks per combination with the JavaScript tool and check each one with your *own* rules, not `matches()`.
 14. **Nothing matches** — an impossible combination shows the "Nothing fits" message and the button waits.
 15. **Remembered** — after a reload, diet and allergies are still set; meal time and time limit start fresh.
+
+16. **Language switch** — EN / УКР changes all the interface text straight away, keeps the open meal, and is remembered after a reload. Check Ukrainian word endings (1 страва, 2 страви, 5 страв).
 
 ## 3. Recipes are clear
 Run this in the page with the browser's JavaScript tool and report the result:
