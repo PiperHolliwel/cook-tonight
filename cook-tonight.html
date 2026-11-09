@@ -1,4 +1,6 @@
-<title>Cook Tonight</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Forkcast</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -434,6 +436,46 @@
   }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+  .brand-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .brand { color: var(--lav-ink); font-weight: 800; letter-spacing: -0.01em; }
+  .warn { color: var(--ink); font-weight: 700; }
+
+  .app { display: grid; gap: 14px; }
+  .brand { white-space: nowrap; }
+  .brand-right { display: flex; align-items: center; gap: 10px; }
+  .brand-row .chips { flex-wrap: nowrap; }
+  .brand-row .chip { padding: 7px 13px; font-size: .85rem; }
+  #open-profile { white-space: nowrap; }
+
+  /* Welcome tile and profile forms */
+  .welcome { display: grid; gap: 16px; padding: 26px 28px; max-width: 520px; width: 100%; margin: 0 auto; box-shadow: 0 1px 0 var(--line), 0 10px 30px -18px rgba(43, 36, 51, .35); }
+  .form { display: grid; gap: 14px; }
+  .field, .pad .field { display: grid; gap: 6px; padding: 0; background: none; cursor: default; font-weight: 700; font-size: .92rem; }
+  .field input, .field select, .pad .field input {
+    display: block;
+    place-items: normal;
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+    border: 2px solid var(--line);
+    padding: 12px 14px;
+    background: var(--row);
+    color: var(--ink);
+    font: inherit;
+    font-weight: 500;
+    font-size: 1rem;
+    text-align: left;
+    cursor: text;
+    transform: none;
+  }
+  .field select { cursor: pointer; }
+  .form-error { margin: 0; color: var(--peach-ink); font-weight: 700; font-size: .92rem; }
+  .form .pick { width: 100%; }
+  .profile-actions { display: grid; gap: 8px; margin-top: 14px; }
+  .profile-actions .soft-btn { width: 100%; padding: 12px 18px; }
+  .danger { color: var(--peach-ink); }
+  .danger[data-armed="true"] { background: var(--peach); box-shadow: none; }
+
   /* Filters on the top tile */
   .chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
   .chip {
@@ -494,6 +536,10 @@
   /* ---------- Phone: two columns ---------- */
   @media (max-width: 640px) {
     main { padding-block: 16px 36px; gap: 12px; }
+    .app { gap: 12px; }
+    #open-profile { font-size: 1.15rem; text-decoration: none; }
+    #open-profile .profile-word { display: none; }
+    .welcome { padding: 22px; }
     .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(130px, auto); gap: 12px; }
     .t-meal { grid-row: auto; min-height: 260px; }
     .t-head { padding: 22px; }
@@ -507,16 +553,59 @@
 </style>
 
   <main>
-    <header class="tile t-head">
-      <div>
-        <h1>What’s for <span id="title-type">dinner</span>, Olena? 🍽️</h1>
-        <p class="sub">Can't decide? Let fate (and a button) choose.</p>
+    <section id="welcome" class="tile welcome" hidden>
+      <div class="brand-row">
+        <span class="brand">🍴 Forkcast</span>
+        <div class="chips" role="group" data-i18n-aria="ariaLang">
+          <button class="chip" data-lang="en">EN</button>
+          <button class="chip" data-lang="uk">УКР</button>
+        </div>
       </div>
-      <div class="chips" id="type-chips" role="group" aria-label="Meal time"></div>
-      <div class="chips" id="time-chips" role="group" aria-label="Time limit"></div>
-      <div class="prefs-line"><span id="prefs-summary"></span><button id="edit-prefs" class="link-btn" aria-haspopup="dialog">✎ Edit</button></div>
+      <div>
+        <h1 data-i18n="welcomeTitle"></h1>
+        <p class="sub" data-i18n="welcomeSub"></p>
+      </div>
+      <div class="chips" role="group" data-i18n-aria="ariaAuth">
+        <button class="chip" id="tab-signup" type="button" data-i18n="signUp"></button>
+        <button class="chip" id="tab-signin" type="button" data-i18n="signIn"></button>
+      </div>
+      <form id="auth-form" class="form" novalidate>
+        <label class="field"><span data-i18n="email"></span>
+          <input id="f-email" type="email" autocomplete="email" maxlength="254">
+        </label>
+        <label class="field" id="name-field"><span data-i18n="name"></span>
+          <input id="f-name" type="text" autocomplete="given-name" maxlength="60">
+        </label>
+        <label class="field" id="country-field"><span data-i18n="country"></span>
+          <select id="f-country"></select>
+        </label>
+        <p id="auth-error" class="form-error" role="alert" hidden></p>
+        <button id="auth-submit" class="pick" type="submit"></button>
+      </form>
+      <p class="note" data-i18n="practiceNote"></p>
+    </section>
+
+    <div id="app" class="app">
+    <header class="tile t-head">
+      <div class="brand-row">
+        <span class="brand">🍴 Forkcast</span>
+        <div class="brand-right">
+          <button id="open-profile" class="link-btn" aria-haspopup="dialog" data-i18n-aria="profileWord" hidden><span aria-hidden="true">👤</span> <span class="profile-word" data-i18n="profileWord"></span></button>
+          <div class="chips" role="group" data-i18n-aria="ariaLang">
+            <button class="chip" data-lang="en">EN</button>
+            <button class="chip" data-lang="uk">УКР</button>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h1 id="title"></h1>
+        <p class="sub" data-i18n="tagline"></p>
+      </div>
+      <div class="chips" id="type-chips" role="group" data-i18n-aria="ariaType"></div>
+      <div class="chips" id="time-chips" role="group" data-i18n-aria="ariaTime"></div>
+      <div class="prefs-line"><span id="prefs-summary"></span><button id="edit-prefs" class="link-btn" aria-haspopup="dialog" data-i18n="edit"></button></div>
       <div class="pick-row">
-        <button id="pick" class="pick">Pick for me!</button>
+        <button id="pick" class="pick" data-i18n="pick"></button>
         <span id="match-count" class="match-count" aria-live="polite"></span>
       </div>
     </header>
@@ -524,48 +613,73 @@
       <p id="week-text"></p>
       <div class="banner-actions">
         <button id="week-action" class="soft-btn" hidden></button>
-        <button id="week-dismiss" class="dismiss" aria-label="Hide this message">✕</button>
+        <button id="week-dismiss" class="dismiss" data-i18n-aria="ariaHide">✕</button>
       </div>
     </div>
     <section id="result" class="grid" aria-live="polite">
-      <p class="hint">Press the button for your dinner ✨</p>
+      <p class="hint"></p>
     </section>
     <footer id="menu-foot" class="tile menu-foot" hidden>
       <span id="foot-text"></span>
       <button id="swap-now" class="soft-btn" hidden>Swap used meals now</button>
     </footer>
+    </div>
   </main>
 
   <div id="backdrop" class="backdrop"></div>
   <aside id="sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" aria-hidden="true">
     <div class="grabber" aria-hidden="true"></div>
-    <button id="close" class="close" aria-label="Close shopping list">✕</button>
+    <button id="close" class="close" data-i18n-aria="ariaCloseList">✕</button>
     <div class="pad" id="pad">
-      <h3 id="sheet-title">Shopping list</h3>
+      <h3 id="sheet-title"></h3>
       <p class="counter" id="counter"></p>
-      <p class="group-title">Need to buy</p>
+      <p class="group-title" data-i18n="needBuy"></p>
       <ul id="need"></ul>
-      <p class="group-title">Already have</p>
+      <p class="group-title" data-i18n="alreadyHave"></p>
       <ul id="have" class="have"></ul>
-      <button id="copy" class="pick copy">📋 Copy what I need</button>
+      <button id="copy" class="pick copy" data-i18n="copy"></button>
     </div>
   </aside>
 
   <aside id="prefs" class="sheet" role="dialog" aria-modal="true" aria-labelledby="prefs-title" aria-hidden="true">
     <div class="grabber" aria-hidden="true"></div>
-    <button id="close-prefs" class="close" aria-label="Close my preferences">✕</button>
+    <button id="close-prefs" class="close" data-i18n-aria="ariaClosePrefs">✕</button>
     <div class="pad prefs-pad">
-      <h3 id="prefs-title">My preferences</h3>
-      <p class="counter">Saved on this device. Every pick respects them.</p>
-      <p class="group-title">My diet</p>
+      <h3 id="prefs-title" data-i18n="prefsTitle"></h3>
+      <p class="counter" data-i18n="prefsSub"></p>
+      <p class="group-title" data-i18n="myDiet"></p>
       <ul id="diet-opts"></ul>
-      <p class="group-title">I avoid</p>
+      <p class="group-title" data-i18n="iAvoid"></p>
       <ul id="avoid-opts"></ul>
-      <label class="other" for="avoid-other">Anything else?
-        <input id="avoid-other" type="text" placeholder="e.g. sesame, mushrooms, shellfish" autocomplete="off" maxlength="200">
+      <label class="other" for="avoid-other"><span data-i18n="other"></span>
+        <input id="avoid-other" type="text" data-i18n-ph="otherPh" autocomplete="off" maxlength="200">
       </label>
-      <p class="note">⚠️ A helper, not medical advice — always check the labels on what you buy.</p>
-      <button id="prefs-done" class="pick copy">Done</button>
+      <p id="other-warn" class="note warn" data-i18n="otherWarn" hidden></p>
+      <p class="note" data-i18n="medical"></p>
+      <button id="prefs-done" class="pick copy" data-i18n="done"></button>
+    </div>
+  </aside>
+
+  <aside id="profile" class="sheet" role="dialog" aria-modal="true" aria-labelledby="profile-title" aria-hidden="true">
+    <div class="grabber" aria-hidden="true"></div>
+    <button id="close-profile" class="close" data-i18n-aria="ariaCloseProfile">✕</button>
+    <div class="pad">
+      <h3 id="profile-title" data-i18n="profileTitle"></h3>
+      <p class="counter" id="profile-email"></p>
+      <form id="profile-form" class="form" novalidate>
+        <label class="field"><span data-i18n="name"></span>
+          <input id="p-name" type="text" autocomplete="given-name" maxlength="60">
+        </label>
+        <label class="field"><span data-i18n="country"></span>
+          <select id="p-country"></select>
+        </label>
+        <p id="profile-error" class="form-error" role="alert" hidden></p>
+        <button class="pick" type="submit" data-i18n="save"></button>
+      </form>
+      <div class="profile-actions">
+        <button id="sign-out" class="soft-btn" data-i18n="signOut"></button>
+        <button id="delete-profile" class="soft-btn danger"></button>
+      </div>
     </div>
   </aside>
 
@@ -897,6 +1011,110 @@ const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 let MEALS = STARTER_MEALS.map(m => ({ ...m, id: slug(m.name) }));
 const $ = id => document.getElementById(id);
+
+// ---------- Languages: English and Ukrainian (the recipes themselves are still English) ----------
+const UK_MEAL = { breakfast: "сніданок", brunch: "бранч", lunch: "обід", dinner: "вечерю" };   // as in "що на ..."
+const ukCount = (n, one, few, many) => {   // 1 страва, 2–4 страви, 5+ страв
+  const a = n % 10, b = n % 100;
+  return a === 1 && b !== 11 ? one : a >= 2 && a <= 4 && (b < 12 || b > 14) ? few : many;
+};
+const I18N = {
+  en: {
+    welcomeTitle: "Welcome to Forkcast", welcomeSub: "Your food forecast: tell us who you are, then let a button pick your meal.", signUp: "Sign up", signIn: "Sign in",
+    email: "Email", name: "Your name", country: "Country", chooseCountry: "Choose your country…", practiceNote: "Practice version: no password, and everything stays on this computer.",
+    profileWord: "Profile", profileTitle: "My profile", save: "Save", saved: "Saved ✓", saveFailed: "That couldn't be saved. Try again.", signOut: "Sign out", deleteProfile: "Delete my profile", deleteConfirm: "Tap again to delete it for good",
+    err_bad_email: "That email doesn't look right.", err_bad_name: "Please enter your name.", err_bad_country: "Please choose your country.", err_email_taken: "That email already has a profile. Try Sign in.", err_no_profile: "No profile with that email yet. Try Sign up.", err_server: "Something went wrong. Please try again.",
+    ariaAuth: "Sign up or sign in", ariaCloseProfile: "Close my profile",
+    title: type => `What’s for ${type}, ${callName()}? 🍽️`, tagline: "Can't decide? Let fate (and a button) choose.", pick: "Pick for me!", edit: "✎ Edit",
+    type_breakfast: "🥞 Breakfast", type_brunch: "🍳 Brunch", type_lunch: "🥗 Lunch", type_dinner: "🍝 Dinner",
+    time: "⏱ Time", min: "min", any: "Any",
+    match: n => n ? `${n} ${n === 1 ? "meal matches" : "meals match"}` : "No meals match",
+    hint: type => `Press the button for your ${type} ✨`,
+    empty: "🤔 Nothing fits all your filters — try more time, a different meal time, or fewer preferences.",
+    anyDiet: "🍽️ Any diet", avoidPrefix: "no ", nothingAvoid: "nothing to avoid",
+    diet_vegetarian: "🥕 Vegetarian", diet_vegan: "🌱 Vegan", diet_pescatarian: "🐟 Pescatarian", diet_light: "🪶 Light (under ~500 kcal)",
+    avoid_gluten: "🌾 Gluten", avoid_dairy: "🥛 Dairy (lactose)", avoid_nuts: "🥜 Nuts & peanuts", avoid_eggs: "🥚 Eggs",
+    a_gluten: "gluten", a_dairy: "dairy", a_nuts: "nuts", a_eggs: "eggs", a_fish: "fish", a_shellfish: "shellfish", a_soy: "soy", a_sesame: "sesame",
+    glutenFree: "Gluten-free", kcal: "kcal", newBadge: "✨ New this week", pickLabel: type => `${type} pick`,
+    readyIn: "⏱ Ready in", method: "👩‍🍳 Method", steps: n => "steps", shopping: "🛒 Shopping list", toBuy: "to buy", tap: "Tap to tick off what you already have",
+    need: "🧺 You'll need · serves 2", contains: "Contains: ", freeFrom: "Free from gluten, dairy, nuts, eggs, fish, shellfish, soy and sesame",
+    stepByStep: "📋 Step by step", showAll: n => `Show all ${n} steps`, showLess: "Show less",
+    needBuy: "Need to buy", alreadyHave: "Already have", copy: "📋 Copy what I need", haveAll: "Nothing — you have it all! 🎉", tickHint: "Tick what's already in your kitchen",
+    allSet: "All set — time to cook! 👩‍🍳", thingsToBuy: n => `${n} ${n === 1 ? "thing" : "things"} to buy`,
+    listFor: name => `Shopping list for ${name}:`, copied: "Copied! 📋 Paste it into Notes or a message",
+    prefsTitle: "My preferences", prefsSub: "Saved on this device. Every pick respects them.", myDiet: "My diet", iAvoid: "I avoid", other: "Anything else?",
+    otherPh: "e.g. sesame, mushrooms, shellfish", otherWarn: "Recipes are in English for now, so type foods in English or this filter won't find them.",
+    medical: "⚠️ A helper, not medical advice — always check the labels on what you buy.", done: "Done",
+    ariaLang: "Language", ariaType: "Meal time", ariaTime: "Time limit", ariaHide: "Hide this message", ariaCloseList: "Close shopping list", ariaClosePrefs: "Close my preferences"
+  },
+  uk: {
+    welcomeTitle: "Вітаємо у Forkcast", welcomeSub: "Твій прогноз їжі: розкажи, хто ти, а страву обере кнопка.", signUp: "Зареєструватися", signIn: "Увійти",
+    email: "Електронна пошта", name: "Твоє ім’я", country: "Країна", chooseCountry: "Обери свою країну…", practiceNote: "Тренувальна версія: без пароля, і все залишається на цьому комп’ютері.",
+    profileWord: "Профіль", profileTitle: "Мій профіль", save: "Зберегти", saved: "Збережено ✓", saveFailed: "Не вдалося зберегти. Спробуй ще раз.", signOut: "Вийти", deleteProfile: "Видалити мій профіль", deleteConfirm: "Натисни ще раз, щоб видалити назавжди",
+    err_bad_email: "Схоже, адреса пошти неправильна.", err_bad_name: "Будь ласка, введи своє ім’я.", err_bad_country: "Будь ласка, обери країну.", err_email_taken: "Ця пошта вже має профіль. Спробуй увійти.", err_no_profile: "Профілю з такою поштою ще немає. Спробуй зареєструватися.", err_server: "Щось пішло не так. Спробуй ще раз.",
+    ariaAuth: "Реєстрація або вхід", ariaCloseProfile: "Закрити профіль",
+    title: type => `Що на ${UK_MEAL[type]}, ${callName()}? 🍽️`, tagline: "Не можеш вирішити? Нехай обере доля (і кнопка).", pick: "Обери за мене!", edit: "✎ Змінити",
+    type_breakfast: "🥞 Сніданок", type_brunch: "🍳 Бранч", type_lunch: "🥗 Обід", type_dinner: "🍝 Вечеря",
+    time: "⏱ Час", min: "хв", any: "Будь-який",
+    match: n => n ? `${n} ${ukCount(n, "страва підходить", "страви підходять", "страв підходять")}` : "Немає страв",
+    hint: type => `Натисни кнопку, щоб обрати ${UK_MEAL[type]} ✨`,
+    empty: "🤔 Жодна страва не підходить — додай часу, обери інший прийом їжі або зменш кількість уподобань.",
+    anyDiet: "🍽️ Будь-який раціон", avoidPrefix: "уникаю: ", nothingAvoid: "нічого не уникаю",
+    diet_vegetarian: "🥕 Вегетаріанське", diet_vegan: "🌱 Веганське", diet_pescatarian: "🐟 Пескатаріанське", diet_light: "🪶 Легке (до ~500 ккал)",
+    avoid_gluten: "🌾 Глютен", avoid_dairy: "🥛 Молочне (лактоза)", avoid_nuts: "🥜 Горіхи й арахіс", avoid_eggs: "🥚 Яйця",
+    a_gluten: "глютен", a_dairy: "молочне", a_nuts: "горіхи", a_eggs: "яйця", a_fish: "риба", a_shellfish: "морепродукти", a_soy: "соя", a_sesame: "кунжут",
+    glutenFree: "Без глютену", kcal: "ккал", newBadge: "✨ Нове цього тижня", pickLabel: type => `Вибір на ${UK_MEAL[type]}`,
+    readyIn: "⏱ Готово за", method: "👩‍🍳 Приготування", steps: n => ukCount(n, "крок", "кроки", "кроків"), shopping: "🛒 Список покупок", toBuy: "купити", tap: "Натисни, щоб позначити, що вже є",
+    need: "🧺 Знадобиться · на 2 порції", contains: "Містить: ", freeFrom: "Без глютену, молочного, горіхів, яєць, риби, морепродуктів, сої та кунжуту",
+    stepByStep: "📋 Крок за кроком", showAll: n => `Показати всі кроки (${n})`, showLess: "Згорнути",
+    needBuy: "Треба купити", alreadyHave: "Уже є", copy: "📋 Копіювати, що треба", haveAll: "Нічого — у тебе все є! 🎉", tickHint: "Познач те, що вже є на кухні",
+    allSet: "Усе готово — час готувати! 👩‍🍳", thingsToBuy: n => `Купити: ${n}`,
+    listFor: name => `Список покупок для ${name}:`, copied: "Скопійовано! 📋 Встав у Нотатки чи повідомлення",
+    prefsTitle: "Мої вподобання", prefsSub: "Зберігається на цьому пристрої. Кожен вибір їх враховує.", myDiet: "Мій раціон", iAvoid: "Я уникаю", other: "Ще щось?",
+    otherPh: "англійською: sesame, mushrooms", otherWarn: "Рецепти поки англійською, тож пиши продукти англійською — інакше фільтр їх не знайде.",
+    medical: "⚠️ Це підказка, а не медична порада — завжди перевіряй етикетки на продуктах.", done: "Готово",
+    ariaLang: "Мова", ariaType: "Прийом їжі", ariaTime: "Обмеження часу", ariaHide: "Сховати повідомлення", ariaCloseList: "Закрити список покупок", ariaClosePrefs: "Закрити вподобання"
+  }
+};
+let me = null, authMode = "signup", COUNTRIES = [];
+// How the greeting addresses someone. Ukrainian calls people with a changed ending (Олена → Олено);
+// only the two endings that are safe to change are changed, other names stay as typed.
+function callName() {
+  if (!me) return lang === "uk" ? "Олено" : "Olena";
+  const first = me.name.split(/\s+/)[0];
+  if (lang !== "uk" || !/[\u0400-\u04FF]/.test(first)) return first;
+  return first.endsWith("ія") ? first.slice(0, -1) + "є" : first.endsWith("а") ? first.slice(0, -1) + "о" : first;
+}
+let lang = "";
+try { lang = localStorage.getItem("forkcast-lang") || ""; } catch (e) {}
+if (!I18N[lang]) lang = (navigator.language || "").toLowerCase().startsWith("uk") ? "uk" : "en";
+function t(key, arg) {
+  const v = I18N[lang][key];
+  return typeof v === "function" ? v(arg) : v;
+}
+function applyStatic() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll("[data-i18n-aria]").forEach(el => el.setAttribute("aria-label", t(el.dataset.i18nAria)));
+  document.querySelectorAll("[data-i18n-ph]").forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+  fillCountries("f-country"); fillCountries("p-country");
+  renderAuthMode();
+  $("delete-profile").dataset.armed = "false";
+  $("delete-profile").textContent = t("deleteProfile");
+}
+function setLang(next) {
+  if (next === lang || !I18N[next]) return;
+  lang = next;
+  try { localStorage.setItem("forkcast-lang", lang); } catch (e) {}
+  applyStatic();
+  renderHead();
+  if (me) quietly(saveProfile({ lang }));
+  if (current && $("pick").getAttribute("aria-busy") !== "true") renderTiles(current);
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-lang]");
+  if (b) setLang(b.dataset.lang);
+});
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const SMOOTH = "cubic-bezier(.32,.72,0,1)";
 const SPRING = "cubic-bezier(.34,1.45,.64,1)";
@@ -923,11 +1141,11 @@ function toBuyCount(m) {
 function pillsHTML(m) {
   const d = Array.isArray(m.diet) ? m.diet : [];
   const pills = [];
-  if (d.includes("vegan")) pills.push("🌱 Vegan");
-  else if (d.includes("vegetarian")) pills.push("🥕 Vegetarian");
-  else if (d.includes("pescatarian")) pills.push("🐟 Pescatarian");
-  if (Array.isArray(m.contains) && !m.contains.includes("gluten")) pills.push("Gluten-free");
-  if (m.kcal) pills.push(`~${Math.round(m.kcal / 10) * 10} kcal`);
+  if (d.includes("vegan")) pills.push(t("diet_vegan"));
+  else if (d.includes("vegetarian")) pills.push(t("diet_vegetarian"));
+  else if (d.includes("pescatarian")) pills.push(t("diet_pescatarian"));
+  if (Array.isArray(m.contains) && !m.contains.includes("gluten")) pills.push(t("glutenFree"));
+  if (m.kcal) pills.push(`~${Math.round(m.kcal / 10) * 10} ${t("kcal")}`);
   return pills.length ? `<div class="pills">${pills.map(x => `<span class="pill">${esc(x)}</span>`).join("")}</div>` : "";
 }
 
@@ -935,41 +1153,45 @@ function tilesHTML(m) {
   const isNew = m.isNewSince && m.isNewSince === menuWeekOf;
   return `
     <article class="tile t-meal">
-      ${isNew ? '<span class="new-badge">✨ New this week</span>' : ""}
+      ${isNew ? `<span class="new-badge">${t("newBadge")}</span>` : ""}
       <span class="meal-emoji" aria-hidden="true">${esc(m.e)}</span>
       <div>
-        <p class="label">${esc(m.type || "dinner")} pick</p>
+        <p class="label">${esc(t("pickLabel", m.type || "dinner"))}</p>
         <h2 class="meal-name">${esc(m.name)}</h2>
         <p class="meal-desc">${esc(m.d)}</p>
         ${pillsHTML(m)}
       </div>
     </article>
-    <div class="tile t-time"><p class="label">⏱ Ready in</p><p class="big">${esc(m.t)}<small>min</small></p></div>
-    <div class="tile t-steps"><p class="label">👩‍🍳 Method</p><p class="big">${m.steps.length}<small>steps</small></p></div>
+    <div class="tile t-time"><p class="label">${t("readyIn")}</p><p class="big">${esc(m.t)}<small>${t("min")}</small></p></div>
+    <div class="tile t-steps"><p class="label">${t("method")}</p><p class="big">${m.steps.length}<small>${t("steps", m.steps.length)}</small></p></div>
     <button class="tile t-shop" id="open-list" aria-haspopup="dialog">
-      <span class="label">🛒 Shopping list</span>
-      <span><span class="big" id="to-buy">${toBuyCount(m)}<small>to buy</small></span>
-      <span class="tap">Tap to tick off what you already have</span></span>
+      <span class="label">${t("shopping")}</span>
+      <span><span class="big" id="to-buy">${toBuyCount(m)}<small>${t("toBuy")}</small></span>
+      <span class="tap">${t("tap")}</span></span>
       <span class="arrow" aria-hidden="true">↗</span>
     </button>
     <section class="tile t-need">
-      <p class="label">🧺 You'll need · serves 2</p>
+      <p class="label">${t("need")}</p>
       <ul class="amounts">${m.ing.map(i => `<li><span>${esc(i.n)}</span><b>${esc(i.q)}</b></li>`).join("")}</ul>
-      ${Array.isArray(m.contains) ? `<p class="contains-line">${m.contains.length ? "Contains: " + esc(m.contains.join(", "))
-        : "Free from gluten, dairy, nuts, eggs, fish, shellfish, soy and sesame"}</p>` : ""}
+      ${Array.isArray(m.contains) ? `<p class="contains-line">${m.contains.length ? t("contains") + esc(m.contains.map(a => t("a_" + a) || a).join(", "))
+        : t("freeFrom")}</p>` : ""}
     </section>
     <section class="tile t-method">
-      <p class="label">📋 Step by step</p>
+      <p class="label">${t("stepByStep")}</p>
       <ol class="steps" id="steps">${m.steps.map((s, k) => `<li${k > 1 ? ' class="more"' : ""}>${esc(s)}</li>`).join("")}</ol>
-      <button class="soft-btn" id="toggle-steps" aria-expanded="false" aria-controls="steps">Show all ${m.steps.length} steps</button>
+      <button class="soft-btn" id="toggle-steps" aria-expanded="false" aria-controls="steps">${t("showAll", m.steps.length)}</button>
     </section>`;
+}
+
+function renderTiles(m) {
+  $("result").innerHTML = tilesHTML(m);
+  $("open-list").addEventListener("click", () => { logUse("coupon"); openSheet(); });
+  $("toggle-steps").addEventListener("click", toggleSteps);
 }
 
 function showMeal(m) {
   current = m;
-  $("result").innerHTML = tilesHTML(m);
-  $("open-list").addEventListener("click", () => { logUse("coupon"); openSheet(); });
-  $("toggle-steps").addEventListener("click", toggleSteps);
+  renderTiles(m);
   if (reduceMotion) return;
   // Tiles pop in one after another
   [...$("result").children].forEach((t, k) => t.animate([
@@ -983,7 +1205,7 @@ function toggleSteps() {
   const from = ol.offsetHeight;
   const open = ol.classList.toggle("open");
   btn.setAttribute("aria-expanded", open);
-  btn.textContent = open ? "Show less" : `Show all ${current.steps.length} steps`;
+  btn.textContent = open ? t("showLess") : t("showAll", current.steps.length);
   if (open) logUse("flip");
   if (reduceMotion) return;
   const to = ol.offsetHeight;
@@ -1038,14 +1260,14 @@ function renderList(entering) {
 
   $("sheet-title").textContent = `${current.e} ${current.name}`;
   $("need").innerHTML = need.length ? need.map(i => item(i, false)).join("")
-    : `<li class="empty">Nothing — you have it all! 🎉</li>`;
+    : `<li class="empty">${t("haveAll")}</li>`;
   $("have").innerHTML = got.length ? got.map(i => item(i, true)).join("")
-    : `<li class="empty">Tick what's already in your kitchen</li>`;
-  $("counter").textContent = need.length === 0 ? "All set — time to cook! 👩‍🍳"
-    : `${need.length} ${need.length === 1 ? "thing" : "things"} to buy`;
+    : `<li class="empty">${t("tickHint")}</li>`;
+  $("counter").textContent = need.length === 0 ? t("allSet")
+    : t("thingsToBuy", need.length);
   $("copy").disabled = need.length === 0;
   const tile = $("to-buy");
-  if (tile) tile.innerHTML = `${need.length}<small>to buy</small>`;
+  if (tile) tile.innerHTML = `${need.length}<small>${t("toBuy")}</small>`;
 
   pad.classList.toggle("entering", !!entering);
   if (entering || reduceMotion) return;
@@ -1077,14 +1299,15 @@ function openPanel(id, focusId) {
 }
 function closePanels() {
   let was = null;
-  for (const id of ["sheet", "prefs"]) {
+  for (const id of ["sheet", "prefs", "profile"]) {
     if (!$(id).classList.contains("open")) continue;
     was = id;
     $(id).classList.remove("open");
     $(id).setAttribute("aria-hidden", "true");
   }
   $("backdrop").classList.remove("open");
-  const back = was === "sheet" ? $("open-list") : was === "prefs" ? $("edit-prefs") : null;
+  const back = was === "sheet" ? $("open-list") : was === "prefs" ? $("edit-prefs") : was === "profile" ? $("open-profile") : null;
+  disarmDelete();
   if (back) back.focus({ preventScroll: true });
 }
 function openSheet() {
@@ -1106,7 +1329,7 @@ function toast(msg) {
 
 $("copy").addEventListener("click", async () => {
   const owned = new Set(have[current.name] || []);
-  const text = `Shopping list for ${current.name}:\n` +
+  const text = t("listFor", current.name) + "\n" +
     current.ing.filter(i => !owned.has(i.n)).map(i => `- ${i.n} — ${i.q}`).join("\n");
   try {
     await navigator.clipboard.writeText(text);
@@ -1115,15 +1338,14 @@ $("copy").addEventListener("click", async () => {
     ta.value = text; document.body.appendChild(ta); ta.select();
     document.execCommand("copy"); ta.remove();
   }
-  toast("Copied! 📋 Paste it into Notes or a message");
+  toast(t("copied"));
   logUse("copy");
 });
 
 // ---------- Filters: meal time, time limit, diet & allergies ----------
-const TYPE_CHIPS = [["breakfast", "🥞 Breakfast"], ["brunch", "🍳 Brunch"], ["lunch", "🥗 Lunch"], ["dinner", "🍝 Dinner"]];
-const TIME_CHIPS = [[15, "15 min"], [30, "30 min"], [45, "45 min"], [0, "Any"]];
-const DIET_OPTS = [["vegetarian", "🥕 Vegetarian"], ["vegan", "🌱 Vegan"], ["pescatarian", "🐟 Pescatarian"], ["light", "🪶 Light (under ~500 kcal)"]];
-const AVOID_OPTS = [["gluten", "🌾 Gluten"], ["dairy", "🥛 Dairy (lactose)"], ["nuts", "🥜 Nuts & peanuts"], ["eggs", "🥚 Eggs"]];
+const TIME_CHIPS = [15, 30, 45, 0];
+const DIET_OPTS = ["vegetarian", "vegan", "pescatarian", "light"];
+const AVOID_OPTS = ["gluten", "dairy", "nuts", "eggs"];
 // Typed words that mean a whole group of ingredients ("seafood" hides shrimp, salmon, …)
 const AVOID_GROUPS = { shellfish: ["shellfish"], seafood: ["fish", "shellfish"], fish: ["fish"], soy: ["soy"], soya: ["soy"], sesame: ["sesame"],
   pork: ["pork"], meat: ["meat"], dairy: ["dairy"], lactose: ["dairy"], milk: ["dairy"], egg: ["eggs"], gluten: ["gluten"], wheat: ["gluten"],
@@ -1137,11 +1359,12 @@ function defaultType(now = new Date()) {
 const FILTERS = { type: defaultType(), time: 0, diet: [], avoid: [], other: "" };
 try {
   const s = JSON.parse(localStorage.getItem("cook-tonight-filters") || "{}");
-  if (Array.isArray(s.diet)) FILTERS.diet = s.diet.filter(d => DIET_OPTS.some(([v]) => v === d));
-  if (Array.isArray(s.avoid)) FILTERS.avoid = s.avoid.filter(a => AVOID_OPTS.some(([v]) => v === a));
+  if (Array.isArray(s.diet)) FILTERS.diet = s.diet.filter(d => DIET_OPTS.includes(d));
+  if (Array.isArray(s.avoid)) FILTERS.avoid = s.avoid.filter(a => AVOID_OPTS.includes(a));
   if (typeof s.other === "string") FILTERS.other = s.other.slice(0, 200);
 } catch (e) {}
 function saveFilters() {
+  if (me) { clearTimeout(saveFilters.timer); saveFilters.timer = setTimeout(() => quietly(saveProfile({ diet: FILTERS.diet, avoid: FILTERS.avoid, other: FILTERS.other })), 400); return; }
   try { localStorage.setItem("cook-tonight-filters", JSON.stringify({ diet: FILTERS.diet, avoid: FILTERS.avoid, other: FILTERS.other })); } catch (e) {}
 }
 
@@ -1172,24 +1395,25 @@ function matches(m) {
 function pool() { return MEALS.filter(matches); }
 
 function prefsSummary() {
-  const diet = FILTERS.diet.map(d => DIET_OPTS.find(([v]) => v === d)[1].replace(/ \(.*\)/, ""));
-  const avoid = [...FILTERS.avoid, ...otherWords()];
-  return (diet.length ? diet.join(" · ") : "🍽️ Any diet") + " · " + (avoid.length ? "no " + avoid.join(", ") : "nothing to avoid");
+  const diet = FILTERS.diet.map(d => t("diet_" + d).replace(/ \(.*\)/, ""));
+  const avoid = [...FILTERS.avoid.map(a => t("a_" + a)), ...otherWords()];
+  return (diet.length ? diet.join(" · ") : t("anyDiet")) + " · " + (avoid.length ? t("avoidPrefix") + avoid.join(", ") : t("nothingAvoid"));
 }
 
 function renderHead() {
-  $("title-type").textContent = FILTERS.type;
-  $("type-chips").innerHTML = TYPE_CHIPS.map(([v, l]) =>
-    `<button class="chip" data-type="${v}" aria-pressed="${FILTERS.type === v}">${l}</button>`).join("");
-  $("time-chips").innerHTML = `<span class="chip-label">⏱ Time</span>` + TIME_CHIPS.map(([v, l]) =>
-    `<button class="chip" data-time="${v}" aria-pressed="${FILTERS.time === v}">${l}</button>`).join("");
+  $("title").textContent = t("title", FILTERS.type);
+  document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+  $("type-chips").innerHTML = TYPES.map(v =>
+    `<button class="chip" data-type="${v}" aria-pressed="${FILTERS.type === v}">${t("type_" + v)}</button>`).join("");
+  $("time-chips").innerHTML = `<span class="chip-label">${t("time")}</span>` + TIME_CHIPS.map(v =>
+    `<button class="chip" data-time="${v}" aria-pressed="${FILTERS.time === v}">${v ? `${v} ${t("min")}` : t("any")}</button>`).join("");
   $("prefs-summary").textContent = prefsSummary();
   const n = pool().length;
-  $("match-count").textContent = n ? `${n} ${n === 1 ? "meal matches" : "meals match"}` : "No meals match";
+  $("match-count").textContent = t("match", n);
+  $("other-warn").hidden = !/[\u0400-\u04FF]/.test(FILTERS.other);
   if ($("pick").getAttribute("aria-busy") !== "true") $("pick").disabled = n === 0;
   const hint = $("result").querySelector(".hint");
-  if (hint) hint.textContent = n ? `Press the button for your ${FILTERS.type} ✨`
-    : "🤔 Nothing fits all your filters — try more time, a different meal time, or fewer preferences.";
+  if (hint) hint.textContent = n ? t("hint", FILTERS.type) : t("empty");
 }
 $("type-chips").addEventListener("click", e => {
   const b = e.target.closest("[data-type]");
@@ -1201,10 +1425,10 @@ $("time-chips").addEventListener("click", e => {
 });
 
 function renderPrefs() {
-  const opt = (kind, [v, l], on) =>
-    `<li><label><input type="checkbox" data-${kind}="${v}" ${on ? "checked" : ""}><span class="text">${l}</span></label></li>`;
-  $("diet-opts").innerHTML = DIET_OPTS.map(o => opt("diet", o, FILTERS.diet.includes(o[0]))).join("");
-  $("avoid-opts").innerHTML = AVOID_OPTS.map(o => opt("avoid", o, FILTERS.avoid.includes(o[0]))).join("");
+  const opt = (kind, v, on) =>
+    `<li><label><input type="checkbox" data-${kind}="${v}" ${on ? "checked" : ""}><span class="text">${t(kind + "_" + v)}</span></label></li>`;
+  $("diet-opts").innerHTML = DIET_OPTS.map(v => opt("diet", v, FILTERS.diet.includes(v))).join("");
+  $("avoid-opts").innerHTML = AVOID_OPTS.map(v => opt("avoid", v, FILTERS.avoid.includes(v))).join("");
   $("avoid-other").value = FILTERS.other;
 }
 $("prefs").addEventListener("change", e => {
@@ -1222,7 +1446,148 @@ $("avoid-other").addEventListener("input", e => {
 $("edit-prefs").addEventListener("click", () => { renderPrefs(); openPanel("prefs", "close-prefs"); });
 $("prefs-done").addEventListener("click", closePanels);
 $("close-prefs").addEventListener("click", closePanels);
+applyStatic();
 renderHead();
+
+// ---------- Profile: the local "brain" (server.py). No brain (claude.ai, plain file) means no sign-up ----------
+const HAS_BRAIN_ADDRESS = ["localhost", "127.0.0.1"].includes(location.hostname);
+if (HAS_BRAIN_ADDRESS) $("app").hidden = true;
+
+async function api(method, path, body) {
+  const res = await fetch(path, { method, headers: body ? { "Content-Type": "application/json" } : {}, body: body ? JSON.stringify(body) : undefined, credentials: "same-origin" });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw { status: res.status, code: data.error || "server" };
+  return data;
+}
+function fillCountries(id) {
+  const sel = $(id), keep = sel.value;
+  const names = new Intl.DisplayNames([lang], { type: "region" });
+  const rows = COUNTRIES.map(code => [code, names.of(code)]).sort((a, b) => a[1].localeCompare(b[1], lang));
+  sel.innerHTML = `<option value="">${esc(t("chooseCountry"))}</option>` + rows.map(([c, n]) => `<option value="${esc(c)}">${esc(n)}</option>`).join("");
+  sel.value = keep;
+}
+function renderAuthMode() {
+  const up = authMode === "signup";
+  $("tab-signup").setAttribute("aria-pressed", up);
+  $("tab-signin").setAttribute("aria-pressed", !up);
+  $("name-field").hidden = !up;
+  $("country-field").hidden = !up;
+  $("auth-submit").textContent = t(up ? "signUp" : "signIn");
+}
+function setAuthMode(mode) {
+  authMode = mode;
+  $("auth-error").hidden = true;
+  renderAuthMode();
+}
+$("tab-signup").addEventListener("click", () => setAuthMode("signup"));
+$("tab-signin").addEventListener("click", () => setAuthMode("signin"));
+
+function showError(id, e) {
+  $(id).textContent = t("err_" + (e && e.code)) || t("err_server");
+  $(id).hidden = false;
+}
+function showWelcome() {
+  me = null;
+  current = null;
+  FILTERS.type = defaultType(); FILTERS.time = 0; FILTERS.diet = []; FILTERS.avoid = []; FILTERS.other = "";
+  $("result").innerHTML = `<p class="hint"></p>`;
+  $("open-profile").hidden = true;
+  $("app").hidden = true;
+  $("welcome").hidden = false;
+  renderHead();
+}
+function applyProfile(user) {
+  me = user;
+  FILTERS.diet = user.diet; FILTERS.avoid = user.avoid; FILTERS.other = user.other;
+  lang = user.lang;
+  try { localStorage.setItem("forkcast-lang", lang); } catch (e) {}
+  $("open-profile").hidden = false;
+  $("welcome").hidden = true;
+  $("app").hidden = false;
+  applyStatic();
+  renderHead();
+}
+async function saveProfile(changes) {
+  try {
+    me = await api("PUT", "/api/me", changes);
+  } catch (e) {
+    if (e.code === "signed_out") showWelcome(); else toast(t("saveFailed"));
+    throw e;
+  }
+}
+// Called without waiting: a failed save has already told the person
+const quietly = promise => promise.catch(() => {});
+
+$("auth-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  $("auth-error").hidden = true;
+  $("auth-submit").disabled = true;
+  try {
+    const email = $("f-email").value;
+    applyProfile(authMode === "signup"
+      ? await api("POST", "/api/signup", { email, name: $("f-name").value, country: $("f-country").value, lang })
+      : await api("POST", "/api/signin", { email }));
+    $("auth-form").reset();
+  } catch (err) {
+    showError("auth-error", err);
+  } finally {
+    $("auth-submit").disabled = false;
+  }
+});
+
+$("open-profile").addEventListener("click", () => {
+  $("profile-email").textContent = me.email;
+  $("p-name").value = me.name;
+  $("p-country").value = me.country;
+  $("profile-error").hidden = true;
+  openPanel("profile", "close-profile");
+});
+$("close-profile").addEventListener("click", closePanels);
+$("profile-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  $("profile-error").hidden = true;
+  try {
+    me = await api("PUT", "/api/me", { name: $("p-name").value, country: $("p-country").value });
+    renderHead();
+    closePanels();
+    toast(t("saved"));
+  } catch (err) {
+    showError("profile-error", err);
+  }
+});
+$("sign-out").addEventListener("click", async () => {
+  try { await api("POST", "/api/signout"); } catch (e) { toast(t("saveFailed")); return; }
+  closePanels();
+  showWelcome();
+});
+function disarmDelete() {
+  $("delete-profile").dataset.armed = "false";
+  $("delete-profile").textContent = t("deleteProfile");
+}
+$("delete-profile").addEventListener("click", async () => {
+  const b = $("delete-profile");
+  if (b.dataset.armed !== "true") { b.dataset.armed = "true"; b.textContent = t("deleteConfirm"); return; }
+  try { await api("DELETE", "/api/me"); } catch (e) { toast(t("saveFailed")); return; }
+  closePanels();
+  showWelcome();
+});
+
+async function initBrain() {
+  if (!HAS_BRAIN_ADDRESS) return;
+  try {
+    COUNTRIES = (await api("GET", "/api/countries")).countries;
+  } catch (e) {   // an older plain web server: carry on without profiles
+    $("app").hidden = false;
+    return;
+  }
+  fillCountries("f-country"); fillCountries("p-country");
+  try {
+    applyProfile(await api("GET", "/api/me"));
+  } catch (e) {
+    showWelcome();
+  }
+}
+initBrain();
 
 // ---------- Weekly menu: notebook (db) + cooking diary + Sunday refresh ----------
 // menu/current     {weekOf, meals[20], updatedAt}
