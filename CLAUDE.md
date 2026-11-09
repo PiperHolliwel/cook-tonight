@@ -7,7 +7,10 @@ A "what should I cook tonight?" picker: choose a meal time, time limit and diet/
 This is a personal learning project, built alongside Anthropic Academy courses. It runs locally on Olena's Mac at http://localhost:8765: no new accounts, no paid plans. The iPhone app is parked. Phase 1 steps: (1) Forkcast name + English/Ukrainian, (2) local brain with Python + SQLite and practice sign-up, (3) Cooked, My cookbook, stars and private notes, (4) 15 meals per meal time with UA/UK/EU local dishes, (5) the weekly mix via a New week button using `claude -p`.
 
 ## Rules
-- Keep everything in ONE file: `cook-tonight.html`. No frameworks, no build step.
+- The page is ONE file, `cook-tonight.html`, and the local "brain" is ONE file, `server.py` (Python standard library only). No frameworks, no build step, nothing to install.
+- Run it with the preview server `cook-tonight`, or `python3 server.py`. Profiles live in `forkcast.db`, which git ignores and the server never serves.
+- Sign-up is a practice version with no password. It's safe only because `server.py` answers this computer alone (127.0.0.1); it must get real sign-in before ever going online.
+- Every profile field is checked in `server.py`, and always passed to SQL as values, never pasted in. Anything a person typed goes into the page as text, never as HTML.
 - An older version is published as a private Artifact: https://claude.ai/artifact/EXZQrzfa3KG1Huxcwx9gmR (capabilities: db + sample). Only republish when Olena asks; work is local first.
 - On the Artifact, the live 28 meals are in the page's notebook (`menu/current`), not the file. The cooking diary is `usage/<week>`, removed meals are `history/retired`. Every Sunday 21:00 (Kyiv) used meals are swapped for new ones written by Claude.
 - Look: clean bento grid — rounded tiles (28px corners), no paper textures. 4 columns on desktop, 2 on phones.

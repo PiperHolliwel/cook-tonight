@@ -40,6 +40,12 @@ Each must work. Use real clicks where possible.
 
 16. **Language switch** — EN / УКР changes all the interface text straight away, keeps the open meal, and is remembered after a reload. Check Ukrainian word endings (1 страва, 2 страви, 5 страв).
 
+17. **Sign up / sign in** — each error shows a clear message (bad email, empty name, no country, email already used, no such profile). After signing up, the greeting uses the person's name.
+18. **Two profiles** — each keeps its own diet, allergies and language after signing out and back in.
+19. **Profile sheet** — change name and country; Sign out; Delete asks for a second tap and the profile is really gone.
+
+Use only `@example.com` test profiles and delete them when finished.
+
 ## 3. Recipes are clear
 Run this in the page with the browser's JavaScript tool and report the result:
 ```js

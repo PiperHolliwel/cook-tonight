@@ -6,7 +6,7 @@
       "runtimeExecutable": "/bin/sh",
       "runtimeArgs": [
         "-c",
-        "cd /Users/olenababii/cook-tonight && exec python3 -c \"import http.server as h; H=h.SimpleHTTPRequestHandler; H.extensions_map['.html']='text/html; charset=utf-8'; h.test(HandlerClass=H, port=8765)\""
+        "cd /Users/olenababii/cook-tonight && exec python3 -u server.py"
       ],
       "port": 8765
     }
