@@ -69,6 +69,7 @@ def connect():
     db = sqlite3.connect(DB_PATH)
     db.row_factory = sqlite3.Row
     db.execute("PRAGMA foreign_keys = ON")
+    db.executescript(SCHEMA)   # on every connection, so an emptied or replaced file can't break sign-up
     return db
 
 
@@ -284,9 +285,7 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main():
-    db = connect()
-    db.executescript(SCHEMA)
-    db.close()
+    connect().close()
     server = ThreadingHTTPServer((HOST, PORT), Handler)
     print(f"Forkcast is running at http://localhost:{PORT}", flush=True)
     server.serve_forever()
