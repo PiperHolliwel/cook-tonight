@@ -45,7 +45,9 @@ Each must work. Use real clicks where possible.
 19. **Profile sheet** — change name and country; Sign out; Delete asks for a second tap and the profile is really gone.
 
 20. **Cooked** — the rate sheet opens; stars and a private note save; that meal never appears in 200 picks and the counter drops; "Cooked again" counts up; Remove asks twice and puts it back in the picker.
-21. **📖 My cookbook** — lists cooked meals (both languages, date, ×times, stars, note); tapping one shows its recipe. A second profile can't see the first one's cookbook. With every meal of a meal time cooked, the kind "you've cooked every…" message shows.
+21. **📖 My cookbook shelf** — the 📖 pill shows the count; the shelf shows stats, cards in both languages (colour by meal time, ★, ×times, ribbon only on 5★); type chips filter and the three sorts reorder. A new profile sees the friendly empty page, and its button goes back to picking. A second profile can't see the first one's cookbook. With every meal of a meal time cooked, the kind "you've cooked every…" message shows in the picker.
+22. **📖 Recipe pages** — tapping a card opens its page; ‹ ›, ← → and a swipe turn pages and the "3 / 6" counter follows; stars and the handwritten note save on the page (a note with `<b>` shows as text); Cooked again adds one; 🛒 opens that recipe's list; Remove takes two taps and the meal returns to the picker. Back buttons and the browser's back/forward move between picker, shelf and page. No sideways scrolling on a phone.
+23. **Cooked moment** — ✓ Cooked makes the emoji fly into 📖, the count goes up, then the rating sheet opens.
 
 Use only `@example.com` test profiles and delete them when finished. Never touch Olena's own profile.
 
