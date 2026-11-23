@@ -7,89 +7,91 @@
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Onest:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,700;1,800&display=swap" rel="stylesheet">
 <style>
   :root {
-    /* Market Day: cream paper, ink-black outlines, juicy colours (calm version) */
-    --bg: #fff6e6;
-    --surface: #fffdf8;
-    --ink: #1d1712;
-    --muted: #6a5c4f;
-    --line: rgba(29, 23, 18, 0.14);
-    --row: #fbefd9;
-    --btn: #1d1712;
-    --btn-text: #fff6e6;
-    --check: #e0461f;
-    --backdrop: rgba(29, 23, 18, 0.4);
-    --edge: #1d1712;            /* outlines and the little pop-out shadow */
-    --accent: #ff5a36;          /* tomato */
-    --accent-ink: #b3301a;      /* tomato text on cream */
+    /* Ukrainian Folk: linen, cherry red, sunflower, cornflower, leaf and wheat (embroidery & Petrykivka) */
+    --bg: #f8f2e6;
+    --surface: #fffcf5;
+    --ink: #211a16;
+    --muted: #6b5d52;
+    --line: rgba(33, 26, 22, 0.14);
+    --row: #f1e8d6;
+    --btn: #211a16;
+    --btn-text: #f8f2e6;
+    --check: #b8323f;
+    --backdrop: rgba(33, 26, 22, 0.4);
+    --edge: #211a16;            /* outlines and the little pop-out shadow */
+    --accent: #b8323f;          /* cherry red */
+    --accent-ink: #a32a37;      /* cherry text on linen */
+    --on-accent: #fff8ee;       /* text on cherry buttons */
 
     /* One colour per tile. Text on every colour is always dark ink (--on-color). */
-    --peach: #ffc4ae;  --peach-ink: #1d1712;
-    --mint: #cdee86;   --mint-ink: #1d1712;
-    --lav: #d7cbff;    --lav-ink: #1d1712;
-    --butter: #ffd966; --butter-ink: #1d1712;
-    --sky: #b5e2ff;    --sky-ink: #1d1712;
-    --on-color: #1d1712;
+    --peach: #f6c9c5;  --peach-ink: #211a16;   /* rose */
+    --mint: #cfe0b2;   --mint-ink: #211a16;    /* leaf */
+    --lav: #c3d0f5;    --lav-ink: #211a16;     /* cornflower */
+    --butter: #f5d66e; --butter-ink: #211a16;  /* sunflower */
+    --sky: #ecd9b0;    --sky-ink: #211a16;     /* wheat */
+    --on-color: #211a16;
     --paper: #fffaf0;           /* little stickers on coloured tiles, same in both themes */
-    --line-on-color: rgba(29, 23, 18, 0.16);
-    --star-on: #b3301a;
+    --line-on-color: rgba(33, 26, 22, 0.16);
+    --star-on: #a32a37;
 
     --radius: 24px;
     --pop: 3px 3px 0 var(--edge);
     --spring: cubic-bezier(.34, 1.45, .64, 1);
     --smooth: cubic-bezier(.32, .72, 0, 1);
     --font: "Onest", ui-rounded, system-ui, -apple-system, "Segoe UI", sans-serif;
-    /* Accent words in a juicy italic serif; handwriting for private notes */
     --serif: "Playfair Display", Georgia, "Times New Roman", serif;
     --hand: "Caveat", "Segoe Print", "Bradley Hand", cursive;
-    --ribbon: #ff5a36;
+    --ribbon: #b8323f;
     --lift: 4px 4px 0 var(--edge);
+    --topbar: 64px;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --bg: #15120e;
-      --surface: #221c16;
-      --ink: #fbf1e2;
-      --muted: #c9baa7;
-      --line: rgba(251, 241, 226, 0.14);
-      --row: #2c251d;
-      --btn: #fbf1e2;
-      --btn-text: #15120e;
-      --check: #ff8a6b;
+      --bg: #17120f;
+      --surface: #231c17;
+      --ink: #f8efe2;
+      --muted: #c8b9a8;
+      --line: rgba(248, 239, 226, 0.14);
+      --row: #2d241d;
+      --btn: #f8efe2;
+      --btn-text: #17120f;
+      --check: #e26a74;
       --backdrop: rgba(0, 0, 0, 0.6);
-      --edge: #e9dccb;
-      --accent: #ff8a6b;
-      --accent-ink: #ffa48a;
+      --edge: #e6d8c5;
+      --accent: #e26a74;
+      --accent-ink: #f08c95;
+      --on-accent: #211a16;
       /* softer colours at night so the tiles don't glare */
-      --peach: #eaa892;
-      --mint: #b5d47a;
-      --lav: #b9aaee;
-      --butter: #e8c35a;
-      --sky: #95c8e8;
-      --ribbon: #ff7a5c;
+      --peach: #d9a5a1;
+      --mint: #aec290;
+      --lav: #a3b3e0;
+      --butter: #dcbd58;
+      --sky: #cdb98f;
+      --ribbon: #e26a74;
       color-scheme: dark;
     }
   }
   :root[data-theme="dark"] {
-    --bg: #15120e;
-    --surface: #221c16;
-    --ink: #fbf1e2;
-    --muted: #c9baa7;
-    --line: rgba(251, 241, 226, 0.14);
-    --row: #2c251d;
-    --btn: #fbf1e2;
-    --btn-text: #15120e;
-    --check: #ff8a6b;
+    --bg: #17120f;
+    --surface: #231c17;
+    --ink: #f8efe2;
+    --muted: #c8b9a8;
+    --line: rgba(248, 239, 226, 0.14);
+    --row: #2d241d;
+    --btn: #f8efe2;
+    --btn-text: #17120f;
+    --check: #e26a74;
     --backdrop: rgba(0, 0, 0, 0.6);
-    --edge: #e9dccb;
-    --accent: #ff8a6b;
-    --accent-ink: #ffa48a;
-    /* softer colours at night so the tiles don't glare */
-    --peach: #eaa892;
-    --mint: #b5d47a;
-    --lav: #b9aaee;
-    --butter: #e8c35a;
-    --sky: #95c8e8;
-    --ribbon: #ff7a5c;
+    --edge: #e6d8c5;
+    --accent: #e26a74;
+    --accent-ink: #f08c95;
+    --on-accent: #211a16;
+    --peach: #d9a5a1;
+    --mint: #aec290;
+    --lav: #a3b3e0;
+    --butter: #dcbd58;
+    --sky: #cdb98f;
+    --ribbon: #e26a74;
     color-scheme: dark;
   }
 
@@ -808,7 +810,7 @@
   /* Buttons press into their little shadow */
   .pick {
     border: 2px solid var(--edge); border-radius: 16px;
-    background: var(--accent); color: var(--on-color); font-weight: 800;
+    background: var(--accent); color: var(--on-accent); font-weight: 800;
     box-shadow: var(--pop); transition: transform .15s ease, box-shadow .15s ease;
   }
   .pick:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--edge); }
@@ -825,7 +827,7 @@
   .chip[aria-pressed="true"] { background: var(--butter); color: var(--on-color); box-shadow: 2px 2px 0 var(--edge); transform: translate(-1px, -1px); }
   .nav-pill, .close, .round-btn, .dismiss { border: 2px solid var(--edge); box-shadow: none; }
   .nav-pill, .round-btn { background: var(--surface); border-radius: 14px; }
-  .badge { background: var(--accent); color: var(--on-color); }
+  .badge { background: var(--accent); color: var(--on-accent); }
   .star { border: 2px solid var(--edge); background: var(--surface); }
   .star.on { background: var(--butter); color: var(--on-color); }
   .pg-stars .star.on { background: var(--paper); color: var(--star-on); }
@@ -905,9 +907,123 @@
   .meal-bar { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
   .meal-bar .deck-count { text-align: right; }
 
+
+  /* ---------- Top bar: stays at the top on every screen ---------- */
+  .topbar {
+    position: sticky; top: 0; z-index: 12;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    min-height: var(--topbar);
+    padding-block: 10px;
+    background: var(--bg);
+    box-shadow: 0 0 0 100vmax var(--bg), 0 2px 0 100vmax var(--line);
+    clip-path: inset(0 -100vmax -2px);
+  }
+  .topbar .brand { font-size: 1.45rem; }
+  .stage { display: grid; gap: 14px; min-width: 0; align-content: start; }
+  #result, #meal-bar, .recipe-page, .shelf { scroll-margin-top: calc(var(--topbar) + 12px); }
+  .phone-only, .deck-dice, .recipe-tabs, .dock { display: none; }
+  main { padding-top: 0; }
+  .welcome { margin-top: 24px; }
+  .up-next { display: none; }
+
+  /* ---------- Computer: filters in a left column that stays put, the deck gets the space ---------- */
+  @media (min-width: 1024px) {
+    main { max-width: 1260px; }
+    #app { grid-template-columns: 340px minmax(0, 1fr); align-items: start; gap: 22px; }
+    #app > .t-head {
+      position: sticky; top: calc(var(--topbar) + 18px);
+      max-height: calc(100vh - var(--topbar) - 36px);
+      overflow-y: auto; scrollbar-width: thin;
+    }
+    #app > .t-head h1 { font-size: 2.3rem; }
+    #app > .t-head .pick { width: 100%; }
+    .deck { grid-template-columns: minmax(0, 1fr); }
+    .deck-stack { height: 470px; }
+    /* Pop-up panels slide in from the right instead of from the bottom */
+    .sheet {
+      left: auto; right: 0; top: 0; bottom: 0;
+      width: min(440px, 100%); max-height: none; height: 100%;
+      border-radius: var(--radius) 0 0 var(--radius);
+      border: 2px solid var(--edge); border-right: 0;
+      transform: translateX(105%);
+    }
+    .sheet.open { transform: translateX(0); }
+    .grabber { display: none; }
+    .shelf { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+    .page-view { max-width: 1040px; width: 100%; justify-self: center; }
+  }
+  /* Medium computer screens: two tile columns next to the filters */
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    #result.grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #result .t-meal { grid-row: auto; }
+  }
+  /* Wide screens: "Up next" beside the deck */
+  @media (min-width: 1200px) {
+    .deck { grid-template-columns: minmax(0, 1fr) 230px; align-items: start; justify-items: stretch; }
+    .deck-main { display: grid; justify-items: center; gap: 16px; }
+    .up-next { display: grid; gap: 8px; align-content: start; padding-top: 4px; }
+    .up-next h3 { margin: 0 0 2px; font-size: .78rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .up-next button {
+      display: flex; align-items: center; gap: 10px; width: 100%;
+      padding: 10px 12px; border: 2px solid var(--edge); border-radius: 16px;
+      background: var(--surface); color: var(--ink); text-align: left; font-weight: 700; cursor: pointer;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .up-next button:hover { transform: translate(-1px, -1px); box-shadow: 2px 2px 0 var(--edge); }
+    .up-next .un-emo { font-size: 1.6rem; line-height: 1; }
+    .up-next .un-main { display: grid; min-width: 0; }
+    .up-next .un-main b { font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .up-next .un-main span { color: var(--muted); font-size: .82rem; }
+    .up-next .note { margin: 4px 2px 0; }
+  }
+  .deck-main { display: grid; justify-items: center; gap: 16px; width: 100%; }
+
   /* ---------- Phone: two columns ---------- */
   @media (max-width: 640px) {
     main { padding-block: 16px 36px; gap: 12px; }
+    /* ---------- Phone: feels like an app ---------- */
+    :root { --topbar: 58px; }
+    main { padding-block: 0 120px; }
+    .topbar .brand { font-size: 1.2rem; }
+    .t-head .sub, .t-head .ticker, #time-chips, .t-head .pick-row .pick { display: none; }
+    .t-head .pick-row { margin: -4px 0 0; }
+    .phone-only { display: block; }
+    .phone-only .chips { margin-bottom: 4px; }
+    .deck-stack { height: min(56svh, 440px); }
+    .deck-actions, .dock {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 15;
+      display: flex; gap: 10px; align-items: center;
+      padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+      background: var(--bg);
+      border-top: 2px solid var(--edge);
+    }
+    .dock[hidden] { display: none; }
+    .dock .soft-btn, .dock .pick { flex: 1 1 0; padding: 13px 12px; }
+    .deck-actions .soft-btn, .deck-actions .pick, .dock .soft-btn, .dock .pick { white-space: nowrap; padding: 13px 8px; font-size: .95rem; }
+    .deck-count { order: -1; }
+    .deck-dice {
+      display: grid; place-items: center; flex: none;
+      width: 52px; height: 52px; padding: 0;
+      border: 2px solid var(--edge); border-radius: 50%;
+      background: var(--butter); color: var(--on-color); font-size: 1.4rem; cursor: pointer;
+    }
+    .deck-dice:active { transform: translate(1px, 1px); }
+    .toast { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
+    /* Recipe: tabs for ingredients and steps */
+    .recipe-tabs {
+      grid-column: 1 / -1; display: flex; gap: 6px; padding: 4px;
+      border: 2px solid var(--edge); border-radius: 16px; background: var(--surface);
+    }
+    .recipe-tabs button {
+      flex: 1; padding: 10px; border: 0; border-radius: 11px; background: none;
+      color: var(--ink); font-weight: 800; cursor: pointer;
+    }
+    .recipe-tabs button[aria-selected="true"] { background: var(--butter); color: var(--on-color); }
+    #result[data-tab="ingredients"] .t-method, #result[data-tab="steps"] .t-need { display: none; }
+    #result .t-shop, #result .t-cooked { display: none; }
+    #result.grid { grid-auto-rows: auto; }
+    #result .t-time, #result .t-steps { min-height: 130px; }
+
     .app { gap: 12px; }
     .brand-row { flex-wrap: wrap; row-gap: 10px; }
     .brand { font-size: 1.12rem; }
@@ -989,19 +1105,20 @@
       <p class="note" data-i18n="practiceNote"></p>
     </section>
 
-    <div id="app" class="app">
-    <header class="tile t-head">
-      <div class="brand-row">
-        <span class="brand">Forkcast<span class="dot" aria-hidden="true">.</span></span>
-        <div class="brand-right">
-          <button id="open-cookbook" class="nav-pill" hidden><span aria-hidden="true">📖</span><span class="profile-word" data-i18n="cookbookWord"></span><span id="cb-badge" class="badge" aria-hidden="true" hidden></span></button>
-          <button id="open-profile" class="nav-pill" aria-haspopup="dialog" data-i18n-aria="profileWord" hidden><span aria-hidden="true">👤</span><span class="profile-word" data-i18n="profileWord"></span></button>
-          <div class="chips" role="group" data-i18n-aria="ariaLang">
-            <button class="chip" data-lang="en">EN</button>
-            <button class="chip" data-lang="uk">УКР</button>
-          </div>
+    <header id="topbar" class="topbar">
+      <span class="brand">Forkcast<span class="dot" aria-hidden="true">.</span></span>
+      <div class="brand-right">
+        <button id="open-cookbook" class="nav-pill" hidden><span aria-hidden="true">📖</span><span class="profile-word" data-i18n="cookbookWord"></span><span id="cb-badge" class="badge" aria-hidden="true" hidden></span></button>
+        <button id="open-profile" class="nav-pill" aria-haspopup="dialog" data-i18n-aria="profileWord" hidden><span aria-hidden="true">👤</span><span class="profile-word" data-i18n="profileWord"></span></button>
+        <div class="chips" role="group" data-i18n-aria="ariaLang">
+          <button class="chip" data-lang="en">EN</button>
+          <button class="chip" data-lang="uk">УКР</button>
         </div>
       </div>
+    </header>
+
+    <div id="app" class="app">
+    <header class="tile t-head">
       <div>
         <h1 id="title"></h1>
         <p class="sub" data-i18n="tagline"></p>
@@ -1015,6 +1132,7 @@
       </div>
       <div class="ticker" aria-hidden="true"><span id="ticker-text"></span></div>
     </header>
+    <div class="stage">
     <div id="week-banner" class="tile week-banner" role="status" hidden>
       <p id="week-text"></p>
       <div class="banner-actions">
@@ -1031,16 +1149,18 @@
       <button id="swap-now" class="soft-btn" hidden>Swap used meals now</button>
     </footer>
     </div>
+    <!-- Phone only: a bottom bar for the open recipe -->
+    <div id="meal-dock" class="dock" hidden>
+      <button class="soft-btn" id="dock-list"></button>
+      <button class="pick" id="dock-cooked"></button>
+    </div>
+    </div>
 
     <!-- 📖 My cookbook: a shelf of everything this person has cooked -->
     <section id="shelf-view" class="app" hidden>
       <header class="tile cb-cover">
         <div class="brand-row">
           <button id="shelf-back" class="soft-btn back-btn">‹ <span data-i18n="backPicking"></span></button>
-          <div class="chips" role="group" data-i18n-aria="ariaLang">
-            <button class="chip" data-lang="en">EN</button>
-            <button class="chip" data-lang="uk">УКР</button>
-          </div>
         </div>
         <div>
           <p class="cb-kicker" id="cb-kicker"></p>
@@ -1089,6 +1209,10 @@
     <div class="pad prefs-pad">
       <h3 id="prefs-title" data-i18n="prefsTitle"></h3>
       <p class="counter" data-i18n="prefsSub"></p>
+      <div class="phone-only">
+        <p class="group-title" data-i18n="time"></p>
+        <div class="chips" id="time-chips-2" role="group" data-i18n-aria="ariaTime"></div>
+      </div>
       <p class="group-title" data-i18n="myDiet"></p>
       <ul id="diet-opts"></ul>
       <p class="group-title" data-i18n="iAvoid"></p>
@@ -1704,6 +1828,7 @@ const I18N = {
     deckNope: "✕ Not tonight", deckYes: "♥ Let’s cook", stampYes: "Cook it!", stampNo: "Not tonight", deckCount: o => `${o.i} of ${o.n}`,
     swipeDeck: "swipe right to cook, left to skip", ariaDeck: "Meal cards", deckEnd: "That’s every match!",
     deckEndSub: "Shuffle the deck to see them again, or change the filters above.", shuffle: "🔀 Shuffle again", backDeck: "← Back to the deck",
+    upNext: "Up next", upNextHint: "Tap one to see it now", tabIng: "🧺 Ingredients", tabSteps: "📋 Steps", dockList: n => `🛒 List · ${n}`, ariaTabs: "Recipe parts",
     type_breakfast: "🥞 Breakfast", type_brunch: "🍳 Brunch", type_lunch: "🥗 Lunch", type_dinner: "🍝 Dinner",
     time: "⏱ Time", min: "min", any: "Any",
     match: n => n ? `${n} ${n === 1 ? "meal matches" : "meals match"}` : "No meals match",
@@ -1752,6 +1877,7 @@ const I18N = {
     deckNope: "✕ Не сьогодні", deckYes: "♥ Готуємо", stampYes: "Готуємо!", stampNo: "Не сьогодні", deckCount: o => `${o.i} з ${o.n}`,
     swipeDeck: "праворуч — готуємо, ліворуч — далі", ariaDeck: "Картки страв", deckEnd: "Це всі страви, що підходять!",
     deckEndSub: "Перетасуй колоду, щоб побачити їх знову, або зміни фільтри вгорі.", shuffle: "🔀 Перетасувати", backDeck: "← Назад до колоди",
+    upNext: "Далі в колоді", upNextHint: "Натисни, щоб побачити зараз", tabIng: "🧺 Інгредієнти", tabSteps: "📋 Кроки", dockList: n => `🛒 Список · ${n}`, ariaTabs: "Частини рецепта",
     type_breakfast: "🥞 Сніданок", type_brunch: "🍳 Бранч", type_lunch: "🥗 Обід", type_dinner: "🍝 Вечеря",
     time: "⏱ Час", min: "хв", any: "Будь-який",
     match: n => n ? `${n} ${ukCount(n, "страва підходить", "страви підходять", "страв підходять")}` : "Немає страв",
@@ -1882,6 +2008,10 @@ function tilesHTML(m) {
       <span class="tap">${t("tap")}</span></span>
       <span class="arrow" aria-hidden="true">↗</span>
     </button>
+    <div class="recipe-tabs" role="tablist" aria-label="${esc(t("ariaTabs"))}">
+      <button role="tab" data-tab="ingredients" aria-selected="true">${t("tabIng")}</button>
+      <button role="tab" data-tab="steps" aria-selected="false">${t("tabSteps")}</button>
+    </div>
     <section class="tile t-need">
       <p class="label">${t("need")}</p>
       <ul class="amounts">${L.ing.map(i => `<li><span>${esc(i.n)}</span><b>${esc(i.q)}</b></li>`).join("")}</ul>
@@ -1898,10 +2028,31 @@ function tilesHTML(m) {
 
 function renderTiles(m) {
   $("result").innerHTML = tilesHTML(m);
+  $("result").dataset.tab = "ingredients";
+  renderDock();
   $("open-list").addEventListener("click", () => { logUse("coupon"); openSheet(current); });
   $("toggle-steps").addEventListener("click", toggleSteps);
   bindCooked();
 }
+
+// Phone bottom bar for the open recipe: shopping list, and Cooked (or rate it if already cooked)
+function renderDock() {
+  const m = current;
+  $("meal-dock").hidden = !m || pickerMode !== "meal";
+  if (!m) return;
+  $("dock-list").textContent = t("dockList", toBuyCount(m));
+  $("dock-cooked").hidden = !me;
+  $("dock-cooked").disabled = false;
+  if (me) $("dock-cooked").textContent = isCooked(m.id) ? t("rateBtn") : t("cookedBtn");
+}
+$("dock-list").addEventListener("click", () => { logUse("coupon"); openSheet(current); });
+$("dock-cooked").addEventListener("click", ev => { if (isCooked(current.id)) openRate(); else markCooked(ev); });
+$("result").addEventListener("click", e => {
+  const b = e.target.closest("[data-tab]");
+  if (!b) return;
+  $("result").dataset.tab = b.dataset.tab;
+  $("result").querySelectorAll("[data-tab]").forEach(x => x.setAttribute("aria-selected", x === b));
+});
 
 function showMeal(m) {
   current = m;
@@ -1958,15 +2109,31 @@ function drawDeck(entering) {
     return;
   }
   const cards = deck.slice(deckPos, deckPos + 3).map((m, d) => deckCardHTML(m, d, deckPos + d)).reverse().join("");
+  const next = deck.slice(deckPos + 1, deckPos + 5).map((m, k) =>
+    `<button data-jump="${deckPos + 1 + k}"><span class="un-emo" aria-hidden="true">${esc(m.e)}</span>
+      <span class="un-main"><b>${esc(loc(m).name)}</b><span>⏱ ${esc(m.t)} ${esc(t("min"))}</span></span></button>`).join("");
   res.innerHTML = `<section class="deck" aria-label="${esc(t("ariaDeck"))}">
-    <div class="deck-stack">${cards}</div>
-    <p class="deck-count">${esc(t("deckCount", { i: deckPos + 1, n: deck.length }))} · ${esc(t("swipeDeck"))}</p>
-    <div class="deck-actions">
-      <button class="soft-btn" id="deck-no">${esc(t("deckNope"))}</button>
-      <button class="pick" id="deck-yes">${esc(t("deckYes"))}</button>
-    </div></section>`;
+    <div class="deck-main">
+      <div class="deck-stack">${cards}</div>
+      <p class="deck-count">${esc(t("deckCount", { i: deckPos + 1, n: deck.length }))} · ${esc(t("swipeDeck"))}</p>
+      <div class="deck-actions">
+        <button class="soft-btn" id="deck-no">${esc(t("deckNope"))}</button>
+        <button class="deck-dice" id="deck-dice" aria-label="${esc(t("pick"))}">🎲</button>
+        <button class="pick" id="deck-yes">${esc(t("deckYes"))}</button>
+      </div>
+    </div>
+    ${next ? `<aside class="up-next"><h3>${esc(t("upNext"))}</h3>${next}<p class="note">${esc(t("upNextHint"))}</p></aside>` : ""}
+  </section>`;
   $("deck-no").addEventListener("click", () => deckSwipe(-1));
   $("deck-yes").addEventListener("click", () => deckSwipe(1));
+  $("deck-dice").addEventListener("click", () => $("pick").click());
+  res.querySelectorAll("[data-jump]").forEach(b => b.addEventListener("click", () => {
+    const [m] = deck.splice(Number(b.dataset.jump), 1);   // bring that card to the top
+    deck.splice(deckPos, 0, m);
+    drawDeck(false);
+    const top = res.querySelector('.deck-card[data-depth="0"]');
+    if (top && !reduceMotion) top.animate([{ transform: "translateX(40px) rotate(4deg)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 450, easing: SPRING });
+  }));
   bindDeckDrag(res.querySelector('.deck-card[data-depth="0"]'));
   if (entering) popDeck();
 }
@@ -2017,7 +2184,7 @@ async function deckSwipe(dir) {
   }
   deckPos++;
   deckBusy = false;
-  if (dir > 0) { showMeal(m); $("result").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" }); return; }
+  if (dir > 0) { showMeal(m); $("meal-bar").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" }); return; }
   drawDeck(false);
   const top = $("result").querySelector('.deck-card[data-depth="0"]');
   if (top && !reduceMotion) top.animate([{ transform: "translateY(12px) scale(.95) rotate(2.5deg)" }, { transform: "none" }], { duration: 450, easing: SPRING });
@@ -2026,6 +2193,7 @@ function backToDeck() {
   current = null;
   pickerMode = "deck";
   $("meal-bar").hidden = true;
+  $("meal-dock").hidden = true;
   renderDeck();
   popDeck();
   renderHead();
@@ -2060,6 +2228,7 @@ $("pick").addEventListener("click", () => {
   // A quick spin that eases to a stop on the pick
   btn.setAttribute("aria-busy", "true");
   $("meal-bar").hidden = true;
+  $("meal-dock").hidden = true;
   const rows = [];
   for (let i = 0; i < 24; i++) rows.push(list[Math.floor(Math.random() * list.length)]);
   rows.push(final);
@@ -2105,6 +2274,7 @@ function renderList(entering) {
   $("copy").disabled = need.length === 0;
   const tile = $("to-buy");
   if (tile && current && current.id === m.id) tile.innerHTML = `${need.length}<small>${t("toBuy")}</small>`;
+  if (current && current.id === m.id) renderDock();
 
   pad.classList.toggle("entering", !!entering);
   if (entering || reduceMotion) return;
@@ -2253,7 +2423,7 @@ function pool() { return MEALS.filter(matches); }
 function prefsSummary() {
   const diet = FILTERS.diet.map(d => t("diet_" + d).replace(/ \(.*\)/, ""));
   const avoid = [...FILTERS.avoid.map(a => t("a_" + a)), ...otherWords()];
-  return (diet.length ? diet.join(" · ") : t("anyDiet")) + " · " + (avoid.length ? t("avoidPrefix") + avoid.join(", ") : t("nothingAvoid"));
+  return (FILTERS.time ? `⏱ ${FILTERS.time} ${t("min")} · ` : "") + (diet.length ? diet.join(" · ") : t("anyDiet")) + " · " + (avoid.length ? t("avoidPrefix") + avoid.join(", ") : t("nothingAvoid"));
 }
 
 function renderHead() {
@@ -2261,8 +2431,10 @@ function renderHead() {
   document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
   $("type-chips").innerHTML = TYPES.map(v =>
     `<button class="chip" data-type="${v}" aria-pressed="${FILTERS.type === v}">${t("type_" + v)}</button>`).join("");
-  $("time-chips").innerHTML = `<span class="chip-label">${t("time")}</span>` + TIME_CHIPS.map(v =>
+  const timeChips = TIME_CHIPS.map(v =>
     `<button class="chip" data-time="${v}" aria-pressed="${FILTERS.time === v}">${v ? `${v} ${t("min")}` : t("any")}</button>`).join("");
+  $("time-chips").innerHTML = `<span class="chip-label">${t("time")}</span>` + timeChips;
+  $("time-chips-2").innerHTML = timeChips;
   // On phones the chip rows slide sideways: keep the chosen chip in view
   for (const id of ["type-chips", "time-chips"]) {
     const row = $(id), on = row.querySelector('[aria-pressed="true"]');
@@ -2282,6 +2454,10 @@ function renderHead() {
 $("type-chips").addEventListener("click", e => {
   const b = e.target.closest("[data-type]");
   if (b) { FILTERS.type = b.dataset.type; renderHead(); }
+});
+$("time-chips-2").addEventListener("click", e => {
+  const b = e.target.closest("[data-time]");
+  if (b) { FILTERS.time = Number(b.dataset.time); renderHead(); }
 });
 $("time-chips").addEventListener("click", e => {
   const b = e.target.closest("[data-time]");
@@ -2316,7 +2492,7 @@ renderHead();
 
 // ---------- Profile: the local "brain" (server.py). No brain (claude.ai, plain file) means no sign-up ----------
 const HAS_BRAIN_ADDRESS = ["localhost", "127.0.0.1"].includes(location.hostname);
-if (HAS_BRAIN_ADDRESS) $("app").hidden = true;
+if (HAS_BRAIN_ADDRESS) { $("app").hidden = true; $("topbar").hidden = true; }
 
 async function api(method, path, body) {
   const res = await fetch(path, { method, headers: body ? { "Content-Type": "application/json" } : {}, body: body ? JSON.stringify(body) : undefined, credentials: "same-origin" });
@@ -2358,12 +2534,14 @@ function showWelcome() {
   $("result").innerHTML = "";
   pickerMode = "deck"; deckKey = "";
   $("meal-bar").hidden = true;
+  $("meal-dock").hidden = true;
   cookbook = [];
   $("open-profile").hidden = true;
   $("open-cookbook").hidden = true;
   $("app").hidden = true;
   $("shelf-view").hidden = true;
   $("page-view").hidden = true;
+  $("topbar").hidden = true;
   view = "picker";
   navDepth = 0;
   history.replaceState({ view: "picker", d: 0 }, "");
@@ -2379,6 +2557,7 @@ function applyProfile(user) {
   $("open-cookbook").hidden = false;
   $("welcome").hidden = true;
   $("app").hidden = false;
+  $("topbar").hidden = false;
   applyStatic();
   renderHead();
   loadCookbook();
@@ -2454,6 +2633,7 @@ async function initBrain() {
     COUNTRIES = (await api("GET", "/api/countries")).countries;
   } catch (e) {   // an older plain web server: carry on without profiles
     $("app").hidden = false;
+    $("topbar").hidden = false;
     return;
   }
   fillCountries("f-country"); fillCountries("p-country");
