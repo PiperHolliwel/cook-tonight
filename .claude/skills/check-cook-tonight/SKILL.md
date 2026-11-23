@@ -48,6 +48,7 @@ Each must work. Use real clicks where possible.
 21. **📖 My cookbook shelf** — the 📖 pill shows the count; the shelf shows stats, cards in both languages (colour by meal time, ★, ×times, ribbon only on 5★); type chips filter and the three sorts reorder. A new profile sees the friendly empty page, and its button goes back to picking. A second profile can't see the first one's cookbook. With every meal of a meal time cooked, the kind "you've cooked every…" message shows in the picker.
 22. **📖 Recipe pages** — tapping a card opens its page; ‹ ›, ← → and a swipe turn pages and the "3 / 6" counter follows; stars and the handwritten note save on the page (a note with `<b>` shows as text); Cooked again adds one; 🛒 opens that recipe's list; Remove takes two taps and the meal returns to the picker. Back buttons and the browser's back/forward move between picker, shelf and page. No sideways scrolling on a phone.
 23. **Cooked moment** — ✓ Cooked makes the emoji fly into 📖, the count goes up, then the rating sheet opens.
+24. **Card deck** — the picker shows a stack of matching meals; a short drag springs back, a long drag (or ✕ / ←) shows the next card with the right "2 of 7" count, and right (or ♥ / →) opens the recipe with "← Back to the deck" above it, which continues at the next card. At the end, "Shuffle again" starts over. Changing a filter reshuffles; cooked meals never appear. On a phone the chip rows slide sideways and the chosen chip is in view.
 
 Use only `@example.com` test profiles and delete them when finished. Never touch Olena's own profile.
 

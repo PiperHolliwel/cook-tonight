@@ -4,77 +4,92 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Onest:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,700;1,800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #f7f4ef;
-    --surface: #ffffff;
-    --ink: #2b2433;
-    --muted: #645b70;
-    --line: rgba(43, 36, 51, 0.08);
-    --row: #f5f2f8;
-    --btn: #2b2433;
-    --btn-text: #ffffff;
-    --check: #5a49b8;
-    --backdrop: rgba(30, 25, 40, 0.32);
+    /* Market Day: cream paper, ink-black outlines, juicy colours (calm version) */
+    --bg: #fff6e6;
+    --surface: #fffdf8;
+    --ink: #1d1712;
+    --muted: #6a5c4f;
+    --line: rgba(29, 23, 18, 0.14);
+    --row: #fbefd9;
+    --btn: #1d1712;
+    --btn-text: #fff6e6;
+    --check: #e0461f;
+    --backdrop: rgba(29, 23, 18, 0.4);
+    --edge: #1d1712;            /* outlines and the little pop-out shadow */
+    --accent: #ff5a36;          /* tomato */
+    --accent-ink: #b3301a;      /* tomato text on cream */
 
-    /* One soft pastel per tile, each with its own readable "ink" for labels */
-    --peach: #ffdccc;  --peach-ink: #8a3b1c;
-    --mint: #cfeedd;   --mint-ink: #1d5f40;
-    --lav: #e4dcfb;    --lav-ink: #46368a;
-    --butter: #fff0b3; --butter-ink: #6b4f00;
-    --sky: #d7e9fb;    --sky-ink: #1b4a78;
+    /* One colour per tile. Text on every colour is always dark ink (--on-color). */
+    --peach: #ffc4ae;  --peach-ink: #1d1712;
+    --mint: #cdee86;   --mint-ink: #1d1712;
+    --lav: #d7cbff;    --lav-ink: #1d1712;
+    --butter: #ffd966; --butter-ink: #1d1712;
+    --sky: #b5e2ff;    --sky-ink: #1d1712;
+    --on-color: #1d1712;
+    --paper: #fffaf0;           /* little stickers on coloured tiles, same in both themes */
+    --line-on-color: rgba(29, 23, 18, 0.16);
+    --star-on: #b3301a;
 
-    --radius: 28px;
+    --radius: 24px;
+    --pop: 3px 3px 0 var(--edge);
     --spring: cubic-bezier(.34, 1.45, .64, 1);
     --smooth: cubic-bezier(.32, .72, 0, 1);
-    --font: "Plus Jakarta Sans", ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif;
-    /* Warm cookbook touches: a bookish serif for titles, handwriting for private notes */
+    --font: "Onest", ui-rounded, system-ui, -apple-system, "Segoe UI", sans-serif;
+    /* Accent words in a juicy italic serif; handwriting for private notes */
     --serif: "Playfair Display", Georgia, "Times New Roman", serif;
     --hand: "Caveat", "Segoe Print", "Bradley Hand", cursive;
-    --ribbon: #d9485f;
-    --lift: 0 16px 34px -20px rgba(43, 36, 51, .55);
+    --ribbon: #ff5a36;
+    --lift: 4px 4px 0 var(--edge);
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --bg: #17151c;
-      --surface: #22202a;
-      --ink: #f3eff8;
-      --muted: #b6aec3;
-      --line: rgba(255, 255, 255, 0.08);
-      --row: #2c2935;
-      --btn: #f3eff8;
-      --btn-text: #17151c;
-      --check: #cdbfff;
-      --backdrop: rgba(0, 0, 0, 0.55);
-      --peach: #3a2924;  --peach-ink: #ffc3a8;
-      --mint: #1f3329;   --mint-ink: #9fe3c0;
-      --lav: #2b2640;    --lav-ink: #cdbfff;
-      --butter: #352f1a; --butter-ink: #ffe38a;
-      --sky: #1e2c3b;    --sky-ink: #a9d3ff;
-      --ribbon: #ff7a8e;
-      --lift: 0 16px 34px -18px rgba(0, 0, 0, .8);
+      --bg: #15120e;
+      --surface: #221c16;
+      --ink: #fbf1e2;
+      --muted: #c9baa7;
+      --line: rgba(251, 241, 226, 0.14);
+      --row: #2c251d;
+      --btn: #fbf1e2;
+      --btn-text: #15120e;
+      --check: #ff8a6b;
+      --backdrop: rgba(0, 0, 0, 0.6);
+      --edge: #e9dccb;
+      --accent: #ff8a6b;
+      --accent-ink: #ffa48a;
+      /* softer colours at night so the tiles don't glare */
+      --peach: #eaa892;
+      --mint: #b5d47a;
+      --lav: #b9aaee;
+      --butter: #e8c35a;
+      --sky: #95c8e8;
+      --ribbon: #ff7a5c;
       color-scheme: dark;
     }
   }
   :root[data-theme="dark"] {
-    --bg: #17151c;
-    --surface: #22202a;
-    --ink: #f3eff8;
-    --muted: #b6aec3;
-    --line: rgba(255, 255, 255, 0.08);
-    --row: #2c2935;
-    --btn: #f3eff8;
-    --btn-text: #17151c;
-    --check: #cdbfff;
-    --backdrop: rgba(0, 0, 0, 0.55);
-    --peach: #3a2924;  --peach-ink: #ffc3a8;
-    --mint: #1f3329;   --mint-ink: #9fe3c0;
-    --lav: #2b2640;    --lav-ink: #cdbfff;
-    --butter: #352f1a; --butter-ink: #ffe38a;
-    --sky: #1e2c3b;    --sky-ink: #a9d3ff;
-    --ribbon: #ff7a8e;
-    --lift: 0 16px 34px -18px rgba(0, 0, 0, .8);
+    --bg: #15120e;
+    --surface: #221c16;
+    --ink: #fbf1e2;
+    --muted: #c9baa7;
+    --line: rgba(251, 241, 226, 0.14);
+    --row: #2c251d;
+    --btn: #fbf1e2;
+    --btn-text: #15120e;
+    --check: #ff8a6b;
+    --backdrop: rgba(0, 0, 0, 0.6);
+    --edge: #e9dccb;
+    --accent: #ff8a6b;
+    --accent-ink: #ffa48a;
+    /* softer colours at night so the tiles don't glare */
+    --peach: #eaa892;
+    --mint: #b5d47a;
+    --lav: #b9aaee;
+    --butter: #e8c35a;
+    --sky: #95c8e8;
+    --ribbon: #ff7a5c;
     color-scheme: dark;
   }
 
@@ -747,6 +762,149 @@
   .prefs-pad .other input:focus-visible { outline: 3px solid var(--lav-ink); outline-offset: 2px; }
   .note { margin: 14px 0 0; color: var(--muted); font-size: .88rem; font-weight: 500; }
 
+
+  /* ---------- Market Day: bold colours, calm shapes ---------- */
+  .label { font-weight: 800; letter-spacing: .08em; }
+  .big { font-weight: 900; letter-spacing: -0.045em; }
+  h1 { font-family: var(--font); font-size: clamp(2rem, 5.2vw, 3rem); font-weight: 900; line-height: 1.04; letter-spacing: -0.04em; }
+  h1 em { font-family: var(--serif); font-style: italic; font-weight: 800; letter-spacing: -0.01em; color: var(--accent-ink); }
+  .brand { color: var(--ink); font-family: var(--font); font-weight: 900; letter-spacing: -0.04em; }
+  .brand .dot { color: var(--accent-ink); }
+  .link-btn { color: var(--accent-ink); }
+  :focus-visible, .prefs-pad .other input:focus-visible { outline-color: var(--accent); }
+  .form-error, .danger { color: var(--accent-ink); }
+
+  .tile { border: 2px solid var(--edge); }
+  .t-head, .welcome, .cb-cover { box-shadow: none; }
+  .t-head { --px: 28px; --pb: 26px; padding: var(--pb) var(--px); }
+  .menu-foot { border-style: dashed; border-color: var(--line); box-shadow: none; }
+  .hint { border-color: var(--line); }
+
+  /* Everything on a coloured tile uses dark ink, in light and dark mode */
+  .t-meal, .t-time, .t-steps, .t-shop, .t-need, .t-method, .t-cooked, .reel-window, .week-banner,
+  .cb-card, .pg-cover, .pg-ing, .pg-method, .deck-card { color: var(--on-color); }
+  .t-shop .tap, .week-banner p { color: var(--on-color); }
+  .pill, .new-badge, .t-shop .arrow, .steps li::before, .pg-stars .star, .t-cooked .soft-btn, .week-banner .soft-btn, .dismiss {
+    background: var(--paper); color: var(--on-color); border: 1.5px solid var(--on-color);
+  }
+  .steps li::before { border-width: 1.5px; }
+  .amounts li { border-bottom-color: var(--line-on-color); }
+  .t-cooked .soft-btn:hover, .week-banner .soft-btn:hover { box-shadow: 2px 2px 0 var(--on-color); }
+  .t-cooked .pick { border-color: var(--on-color); box-shadow: 3px 3px 0 var(--on-color); }
+  .meal-name, .pg-title, .cb-card-name { font-family: var(--font); font-weight: 900; letter-spacing: -0.035em; }
+  .meal-name { font-size: clamp(1.8rem, 3.8vw, 2.5rem); }
+
+  /* Round "stickers" for the big emoji */
+  .meal-emoji, .cb-card-emoji, .pg-emoji, .deck-emo {
+    display: grid; place-items: center; flex: none;
+    border-radius: 50%; background: var(--paper); border: 2px solid var(--on-color);
+    transform: rotate(-6deg); line-height: 1;
+  }
+  .meal-emoji { width: 120px; height: 120px; font-size: 70px; }
+  .cb-card-emoji { width: 76px; height: 76px; font-size: 44px; }
+  .cb-card:hover .cb-card-emoji { transform: rotate(4deg) scale(1.06); }
+  .pg-emoji { width: 132px; height: 132px; font-size: 78px; }
+
+  /* Buttons press into their little shadow */
+  .pick {
+    border: 2px solid var(--edge); border-radius: 16px;
+    background: var(--accent); color: var(--on-color); font-weight: 800;
+    box-shadow: var(--pop); transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .pick:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--edge); }
+  .pick:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--edge); }
+  .pick:disabled { box-shadow: none; transform: none; }
+  .soft-btn {
+    border: 2px solid var(--edge); border-radius: 14px; box-shadow: none; font-weight: 800;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .soft-btn:hover { transform: translate(-1px, -1px); box-shadow: 2px 2px 0 var(--edge); }
+  .soft-btn:active { transform: translate(1px, 1px); box-shadow: none; }
+  .danger[data-armed="true"] { background: var(--peach); color: var(--on-color); }
+  .chip { background: var(--surface); border: 2px solid var(--edge); transition: transform .15s ease, box-shadow .15s ease, background .2s; }
+  .chip[aria-pressed="true"] { background: var(--butter); color: var(--on-color); box-shadow: 2px 2px 0 var(--edge); transform: translate(-1px, -1px); }
+  .nav-pill, .close, .round-btn, .dismiss { border: 2px solid var(--edge); box-shadow: none; }
+  .nav-pill, .round-btn { background: var(--surface); border-radius: 14px; }
+  .badge { background: var(--accent); color: var(--on-color); }
+  .star { border: 2px solid var(--edge); background: var(--surface); }
+  .star.on { background: var(--butter); color: var(--on-color); }
+  .pg-stars .star.on { background: var(--paper); color: var(--star-on); }
+  .sheet { border: 2px solid var(--edge); border-bottom: 0; }
+  .grabber { background: var(--edge); opacity: .3; }
+  .pad label { border: 1.5px solid var(--line); }
+  .toast { border: 2px solid var(--edge); border-radius: 14px; }
+  .stat { border: 1.5px solid var(--line); }
+  .cb-heading { font-family: var(--serif); font-style: italic; font-weight: 800; color: var(--accent-ink); letter-spacing: -0.01em; }
+  .cb-card { box-shadow: none; transition: transform .2s ease, box-shadow .2s ease; }
+  .cb-card:hover { transform: translate(-2px, -2px); box-shadow: var(--lift); }
+  .cb-card:active { transform: translate(1px, 1px); box-shadow: none; }
+  .pg-note { box-shadow: none; }
+
+  /* A slow ticker of dishes along the bottom of the top tile (pauses when you point at it) */
+  .ticker {
+    margin: 4px calc(-1 * var(--px)) calc(-1 * var(--pb));
+    border-top: 2px solid var(--edge);
+    background: var(--butter);
+    color: var(--on-color);
+    overflow: hidden;
+    white-space: nowrap;
+    font-weight: 800;
+    font-size: .82rem;
+    padding: 8px 0;
+  }
+  .ticker span { display: inline-block; animation: tick 70s linear infinite; }
+  .ticker:hover span { animation-play-state: paused; }
+  @keyframes tick { to { transform: translateX(-50%); } }
+
+  /* ---------- The card deck: swipe right to cook, left to skip ---------- */
+  .k-0 { --c: var(--peach); } .k-1 { --c: var(--mint); } .k-2 { --c: var(--lav); } .k-3 { --c: var(--sky); } .k-4 { --c: var(--butter); }
+  .deck { grid-column: 1 / -1; display: grid; justify-items: center; gap: 16px; padding: 6px 0 2px; }
+  .deck-stack { position: relative; width: min(100%, 440px); height: 430px; }
+  .deck-card {
+    --yes: 0; --no: 0;
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; gap: 10px;
+    padding: 24px;
+    border: 2px solid var(--edge); border-radius: 28px;
+    background: var(--c);
+    box-shadow: var(--pop);
+    touch-action: pan-y; user-select: none; -webkit-user-select: none;
+    cursor: grab;
+    transition: transform .45s var(--spring);
+  }
+  .deck-card[data-depth="1"] { transform: translateY(12px) scale(.95) rotate(2.5deg); }
+  .deck-card[data-depth="2"] { transform: translateY(24px) scale(.9) rotate(-2.5deg); }
+  .deck-card:active { cursor: grabbing; }
+  .deck-card .label { margin: auto 0 0; }
+  .deck-emo { width: 118px; height: 118px; font-size: 70px; }
+  .deck-name { margin: 0; font-size: clamp(1.7rem, 5vw, 2.1rem); font-weight: 900; line-height: 1.04; letter-spacing: -0.04em; text-wrap: balance; overflow-wrap: anywhere; }
+  .deck-desc { margin: 0; font-weight: 600; }
+  .deck-card .pills { margin-top: 4px; }
+  .deck-time {
+    position: absolute; top: 20px; right: 20px;
+    padding: 6px 12px; border-radius: 999px;
+    border: 1.5px solid var(--on-color); background: var(--paper);
+    font-weight: 900; font-size: .85rem; transform: rotate(5deg);
+  }
+  .deck-stamp {
+    position: absolute; top: 30px;
+    padding: 6px 12px; border: 3px solid currentColor; border-radius: 12px;
+    background: var(--paper);
+    font-weight: 900; font-size: 1.1rem; letter-spacing: .06em; text-transform: uppercase;
+    pointer-events: none;
+  }
+  .deck-stamp.yes { left: 22px; color: #1d6b2a; opacity: var(--yes); transform: rotate(-12deg); }
+  .deck-stamp.no { right: 22px; color: #b3301a; opacity: var(--no); transform: rotate(12deg); }
+  .deck-count { margin: 0; color: var(--muted); font-weight: 700; font-size: .9rem; text-align: center; }
+  .deck-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .deck-actions .soft-btn, .deck-actions .pick { min-width: 150px; padding: 14px 22px; font-size: 1rem; }
+  .deck-end { grid-column: 1 / -1; display: grid; justify-items: center; gap: 10px; padding: 40px 22px; text-align: center; }
+  .deck-end .big-emoji { font-size: 3.6rem; line-height: 1; }
+  .deck-end h2 { margin: 0; font-size: 1.5rem; font-weight: 900; letter-spacing: -0.03em; }
+  .deck-end p { margin: 0; color: var(--muted); font-weight: 500; max-width: 42ch; }
+  .meal-bar { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+  .meal-bar .deck-count { text-align: right; }
+
   /* ---------- Phone: two columns ---------- */
   @media (max-width: 640px) {
     main { padding-block: 16px 36px; gap: 12px; }
@@ -762,8 +920,26 @@
     .welcome { padding: 22px; }
     .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(130px, auto); gap: 12px; }
     .t-meal { grid-row: auto; min-height: 260px; }
-    .t-head { padding: 22px; }
+    .t-head { --px: 18px; --pb: 18px; gap: 12px; }
+    .t-head h1 { font-size: 1.85rem; }
+    .t-head .sub { font-size: .92rem; margin-top: 4px; }
+    /* Filter chips: one row each that slides sideways, so the deck stays in view */
+    #type-chips, #time-chips {
+      flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
+      margin-inline: calc(-1 * var(--px)); padding: 2px var(--px) 5px;
+    }
+    #type-chips::-webkit-scrollbar, #time-chips::-webkit-scrollbar { display: none; }
+    #type-chips .chip, #time-chips .chip, #time-chips .chip-label { flex: none; }
+    .t-head .pick-row { margin-top: 0; }
+    .t-head .pick { padding: 13px 20px; }
     .t-head .pick { width: 100%; }
+    .deck-stack { height: 360px; }
+    .deck-card { padding: 20px; }
+    .deck-emo { width: 100px; height: 100px; font-size: 60px; }
+    .deck-actions .soft-btn, .deck-actions .pick { min-width: 0; flex: 1 1 0; padding: 13px 14px; }
+    .deck-actions { width: 100%; }
+    .meal-emoji { width: 96px; height: 96px; font-size: 56px; }
+    .pg-emoji { width: 104px; height: 104px; font-size: 60px; }
     .tile { padding: 18px; }
     .cb-cover { padding: 22px; }
     .cb-stats { grid-template-columns: 1fr 1fr; }
@@ -783,7 +959,7 @@
   <main>
     <section id="welcome" class="tile welcome" hidden>
       <div class="brand-row">
-        <span class="brand">🍴 Forkcast</span>
+        <span class="brand">Forkcast<span class="dot" aria-hidden="true">.</span></span>
         <div class="chips" role="group" data-i18n-aria="ariaLang">
           <button class="chip" data-lang="en">EN</button>
           <button class="chip" data-lang="uk">УКР</button>
@@ -816,7 +992,7 @@
     <div id="app" class="app">
     <header class="tile t-head">
       <div class="brand-row">
-        <span class="brand">🍴 Forkcast</span>
+        <span class="brand">Forkcast<span class="dot" aria-hidden="true">.</span></span>
         <div class="brand-right">
           <button id="open-cookbook" class="nav-pill" hidden><span aria-hidden="true">📖</span><span class="profile-word" data-i18n="cookbookWord"></span><span id="cb-badge" class="badge" aria-hidden="true" hidden></span></button>
           <button id="open-profile" class="nav-pill" aria-haspopup="dialog" data-i18n-aria="profileWord" hidden><span aria-hidden="true">👤</span><span class="profile-word" data-i18n="profileWord"></span></button>
@@ -837,6 +1013,7 @@
         <button id="pick" class="pick" data-i18n="pick"></button>
         <span id="match-count" class="match-count" aria-live="polite"></span>
       </div>
+      <div class="ticker" aria-hidden="true"><span id="ticker-text"></span></div>
     </header>
     <div id="week-banner" class="tile week-banner" role="status" hidden>
       <p id="week-text"></p>
@@ -845,6 +1022,7 @@
         <button id="week-dismiss" class="dismiss" data-i18n-aria="ariaHide">✕</button>
       </div>
     </div>
+    <div id="meal-bar" class="meal-bar" hidden><button class="soft-btn" id="back-deck" data-i18n="backDeck"></button></div>
     <section id="result" class="grid" aria-live="polite">
       <p class="hint"></p>
     </section>
@@ -1522,7 +1700,10 @@ const I18N = {
     ingredients: "🧺 Ingredients", ariaPages: "Cookbook pages", prevPage: "Previous recipe", nextPage: "Next recipe",
     swipeHint: "Swipe ← → to turn the page",
     ariaAuth: "Sign up or sign in", ariaCloseProfile: "Close my profile",
-    title: type => `What’s for ${type}, ${callName()}? 🍽️`, tagline: "Can't decide? Let fate (and a button) choose.", pick: "Pick for me!", edit: "✎ Edit",
+    title: type => `What’s for <em>${type}, ${esc(callName())}?</em>`, tagline: "Swipe through tonight’s options, or let fate decide.", pick: "🎲 Surprise me", edit: "✎ Edit",
+    deckNope: "✕ Not tonight", deckYes: "♥ Let’s cook", stampYes: "Cook it!", stampNo: "Not tonight", deckCount: o => `${o.i} of ${o.n}`,
+    swipeDeck: "swipe right to cook, left to skip", ariaDeck: "Meal cards", deckEnd: "That’s every match!",
+    deckEndSub: "Shuffle the deck to see them again, or change the filters above.", shuffle: "🔀 Shuffle again", backDeck: "← Back to the deck",
     type_breakfast: "🥞 Breakfast", type_brunch: "🍳 Brunch", type_lunch: "🥗 Lunch", type_dinner: "🍝 Dinner",
     time: "⏱ Time", min: "min", any: "Any",
     match: n => n ? `${n} ${n === 1 ? "meal matches" : "meals match"}` : "No meals match",
@@ -1567,7 +1748,10 @@ const I18N = {
     ingredients: "🧺 Інгредієнти", ariaPages: "Сторінки книги", prevPage: "Попередній рецепт", nextPage: "Наступний рецепт",
     swipeHint: "Гортай ← →, щоб перегорнути сторінку",
     ariaAuth: "Реєстрація або вхід", ariaCloseProfile: "Закрити профіль",
-    title: type => `Що на ${UK_MEAL[type]}, ${callName()}? 🍽️`, tagline: "Не можеш вирішити? Нехай обере доля (і кнопка).", pick: "Обери за мене!", edit: "✎ Змінити",
+    title: type => `Що на <em>${UK_MEAL[type]}, ${esc(callName())}?</em>`, tagline: "Гортай варіанти на сьогодні або довірся долі.", pick: "🎲 Здивуй мене", edit: "✎ Змінити",
+    deckNope: "✕ Не сьогодні", deckYes: "♥ Готуємо", stampYes: "Готуємо!", stampNo: "Не сьогодні", deckCount: o => `${o.i} з ${o.n}`,
+    swipeDeck: "праворуч — готуємо, ліворуч — далі", ariaDeck: "Картки страв", deckEnd: "Це всі страви, що підходять!",
+    deckEndSub: "Перетасуй колоду, щоб побачити їх знову, або зміни фільтри вгорі.", shuffle: "🔀 Перетасувати", backDeck: "← Назад до колоди",
     type_breakfast: "🥞 Сніданок", type_brunch: "🍳 Бранч", type_lunch: "🥗 Обід", type_dinner: "🍝 Вечеря",
     time: "⏱ Час", min: "хв", any: "Будь-який",
     match: n => n ? `${n} ${ukCount(n, "страва підходить", "страви підходять", "страв підходять")}` : "Немає страв",
@@ -1643,6 +1827,8 @@ const settle = (p, ms) => Promise.race([Promise.resolve(p).catch(() => {}), new 
 const REEL_ROW = 84; // height of one reel row — must match .reel > div in the CSS
 let current = null;
 let listMeal = null;
+let pickerMode = "deck";   // the picker shows the card deck, or one meal's recipe tiles
+let deck = [], deckPos = 0, deckKey = "", deckBusy = false;
 let view = "picker";   // which screen is showing: picker | shelf | page (the cookbook)
 let navDepth = 0;      // how many cookbook screens we've stepped into, so Back can use the browser's history   // the meal whose shopping list is open (the picker's or a cookbook page's)
 
@@ -1719,6 +1905,8 @@ function renderTiles(m) {
 
 function showMeal(m) {
   current = m;
+  pickerMode = "meal";
+  $("meal-bar").hidden = false;
   renderTiles(m);
   if (reduceMotion) return;
   // Tiles pop in one after another
@@ -1726,6 +1914,124 @@ function showMeal(m) {
     { opacity: 0, transform: "translateY(24px) scale(.94)" },
     { opacity: 1, transform: "none" }
   ], { duration: 700, delay: k * 70, easing: SPRING, fill: "backwards" }));
+}
+
+
+// ---------- The card deck: swipe right to cook, left for the next card ----------
+function shuffled(list) {
+  const a = [...list];
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+function emptyText() {
+  const ofType = MEALS.filter(m => (m.type || "dinner") === FILTERS.type);
+  return ofType.length > 0 && ofType.every(m => isCooked(m.id)) ? t("allCooked", FILTERS.type) : t("empty");
+}
+// Reshuffles only when the matching meals change; otherwise just redraws (e.g. a language switch)
+function renderDeck(force) {
+  const list = pool();
+  const key = list.map(m => m.id).sort().join(",");
+  if (force || key !== deckKey) { deck = shuffled(list); deckPos = 0; deckKey = key; }
+  drawDeck(false);
+}
+function deckCardHTML(m, depth, k) {
+  const L = loc(m);
+  return `<article class="deck-card k-${k % 5}" data-depth="${depth}"${depth ? ' aria-hidden="true"' : ""}>
+    <span class="deck-stamp yes" aria-hidden="true">${esc(t("stampYes"))}</span>
+    <span class="deck-stamp no" aria-hidden="true">${esc(t("stampNo"))}</span>
+    <span class="deck-time">⏱ ${esc(m.t)} ${esc(t("min"))}</span>
+    <span class="deck-emo" aria-hidden="true">${esc(m.e)}</span>
+    <p class="label">${esc(t("pickLabel", m.type || "dinner"))}</p>
+    <h2 class="deck-name">${esc(L.name)}</h2>
+    <p class="deck-desc">${esc(L.d)}</p>
+    ${pillsHTML(m)}
+  </article>`;
+}
+function drawDeck(entering) {
+  const res = $("result");
+  if (!deck.length) { res.innerHTML = `<p class="hint">${esc(emptyText())}</p>`; return; }
+  if (deckPos >= deck.length) {
+    res.innerHTML = `<div class="tile deck-end"><span class="big-emoji" aria-hidden="true">🃏</span>
+      <h2>${esc(t("deckEnd"))}</h2><p>${esc(t("deckEndSub"))}</p>
+      <button class="pick" id="deck-shuffle">${esc(t("shuffle"))}</button></div>`;
+    $("deck-shuffle").addEventListener("click", () => { renderDeck(true); popDeck(); });
+    return;
+  }
+  const cards = deck.slice(deckPos, deckPos + 3).map((m, d) => deckCardHTML(m, d, deckPos + d)).reverse().join("");
+  res.innerHTML = `<section class="deck" aria-label="${esc(t("ariaDeck"))}">
+    <div class="deck-stack">${cards}</div>
+    <p class="deck-count">${esc(t("deckCount", { i: deckPos + 1, n: deck.length }))} · ${esc(t("swipeDeck"))}</p>
+    <div class="deck-actions">
+      <button class="soft-btn" id="deck-no">${esc(t("deckNope"))}</button>
+      <button class="pick" id="deck-yes">${esc(t("deckYes"))}</button>
+    </div></section>`;
+  $("deck-no").addEventListener("click", () => deckSwipe(-1));
+  $("deck-yes").addEventListener("click", () => deckSwipe(1));
+  bindDeckDrag(res.querySelector('.deck-card[data-depth="0"]'));
+  if (entering) popDeck();
+}
+function popDeck() {
+  if (reduceMotion) return;
+  [...$("result").querySelectorAll(".deck-card")].reverse().forEach((c, k) => c.animate([
+    { opacity: 0, translate: "0 40px", scale: ".9" }, { opacity: 1, translate: "0 0", scale: "1" }
+  ], { duration: 600, delay: k * 80, easing: SPRING, fill: "backwards" }));
+}
+function bindDeckDrag(card) {
+  if (!card) return;
+  let x0 = null, y0 = 0, dx = 0, dragging = false;
+  card.addEventListener("pointerdown", e => { if (!deckBusy) { x0 = e.clientX; y0 = e.clientY; dx = 0; dragging = false; } });
+  card.addEventListener("pointermove", e => {
+    if (x0 === null) return;
+    dx = e.clientX - x0;
+    if (!dragging && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(e.clientY - y0)) {
+      dragging = true; card.setPointerCapture(e.pointerId); card.style.transition = "none";
+    }
+    if (!dragging) return;
+    card.style.transform = `translateX(${dx}px) rotate(${dx / 18}deg)`;
+    card.style.setProperty("--yes", Math.min(1, Math.max(0, dx / 110)));
+    card.style.setProperty("--no", Math.min(1, Math.max(0, -dx / 110)));
+  });
+  const end = () => {
+    if (x0 === null) return;
+    const was = dragging;
+    x0 = null; dragging = false;
+    if (!was) return;
+    card.style.transition = "";
+    if (Math.abs(dx) > 100) deckSwipe(dx > 0 ? 1 : -1);
+    else { card.style.transform = ""; card.style.setProperty("--yes", 0); card.style.setProperty("--no", 0); }
+  };
+  card.addEventListener("pointerup", end);
+  card.addEventListener("pointercancel", end);
+}
+async function deckSwipe(dir) {
+  if (deckBusy || deckPos >= deck.length) return;
+  deckBusy = true;
+  const card = $("result").querySelector('.deck-card[data-depth="0"]');
+  const m = deck[deckPos];
+  if (card && !reduceMotion) {
+    card.style.setProperty(dir > 0 ? "--yes" : "--no", 1);
+    const from = card.style.transform || "none";
+    card.style.transition = "none";
+    await settle(card.animate([{ transform: from }, { transform: `translateX(${dir * 130}%) rotate(${dir * 22}deg)`, opacity: 0 }],
+      { duration: 360, easing: "cubic-bezier(.4,0,.7,1)", fill: "forwards" }).finished, 360);
+  }
+  deckPos++;
+  deckBusy = false;
+  if (dir > 0) { showMeal(m); $("result").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" }); return; }
+  drawDeck(false);
+  const top = $("result").querySelector('.deck-card[data-depth="0"]');
+  if (top && !reduceMotion) top.animate([{ transform: "translateY(12px) scale(.95) rotate(2.5deg)" }, { transform: "none" }], { duration: 450, easing: SPRING });
+}
+function backToDeck() {
+  current = null;
+  pickerMode = "deck";
+  $("meal-bar").hidden = true;
+  renderDeck();
+  popDeck();
+  renderHead();
+  $("result").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+  const no = $("deck-yes") || $("deck-shuffle");
+  if (no) no.focus({ preventScroll: true });
 }
 
 function toggleSteps() {
@@ -1753,6 +2059,7 @@ $("pick").addEventListener("click", () => {
 
   // A quick spin that eases to a stop on the pick
   btn.setAttribute("aria-busy", "true");
+  $("meal-bar").hidden = true;
   const rows = [];
   for (let i = 0; i < 24; i++) rows.push(list[Math.floor(Math.random() * list.length)]);
   rows.push(final);
@@ -1950,20 +2257,24 @@ function prefsSummary() {
 }
 
 function renderHead() {
-  $("title").textContent = t("title", FILTERS.type);
+  $("title").innerHTML = t("title", FILTERS.type);   // the name inside is escaped in t("title")
   document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
   $("type-chips").innerHTML = TYPES.map(v =>
     `<button class="chip" data-type="${v}" aria-pressed="${FILTERS.type === v}">${t("type_" + v)}</button>`).join("");
   $("time-chips").innerHTML = `<span class="chip-label">${t("time")}</span>` + TIME_CHIPS.map(v =>
     `<button class="chip" data-time="${v}" aria-pressed="${FILTERS.time === v}">${v ? `${v} ${t("min")}` : t("any")}</button>`).join("");
+  // On phones the chip rows slide sideways: keep the chosen chip in view
+  for (const id of ["type-chips", "time-chips"]) {
+    const row = $(id), on = row.querySelector('[aria-pressed="true"]');
+    if (on && row.scrollWidth > row.clientWidth) row.scrollLeft = on.offsetLeft - row.offsetLeft - (row.clientWidth - on.offsetWidth) / 2;
+  }
   $("prefs-summary").textContent = prefsSummary();
   const n = pool().length;
   $("match-count").textContent = t("match", n);
   if ($("pick").getAttribute("aria-busy") !== "true") $("pick").disabled = n === 0;
-  const hint = $("result").querySelector(".hint");
-  const ofType = MEALS.filter(m => (m.type || "dinner") === FILTERS.type);
-  const allCooked = ofType.length > 0 && ofType.every(m => isCooked(m.id));
-  if (hint) hint.textContent = n ? t("hint", FILTERS.type) : allCooked ? t("allCooked", FILTERS.type) : t("empty");
+  const ticker = MEALS.map(m => `${m.e} ${loc(m).name}`).join("   ✦   ") + "   ✦   ";
+  if ($("ticker-text").dataset.text !== ticker) { $("ticker-text").dataset.text = ticker; $("ticker-text").textContent = ticker + ticker; }
+  if (pickerMode === "deck" && $("pick").getAttribute("aria-busy") !== "true") renderDeck();
   $("cb-badge").textContent = cookbook.length;
   $("cb-badge").hidden = cookbook.length === 0;
   $("open-cookbook").setAttribute("aria-label", t("cookbookAria", cookbook.length));
@@ -1998,6 +2309,7 @@ $("avoid-other").addEventListener("input", e => {
 });
 $("edit-prefs").addEventListener("click", () => { renderPrefs(); openPanel("prefs", "close-prefs"); });
 $("prefs-done").addEventListener("click", closePanels);
+$("back-deck").addEventListener("click", backToDeck);
 $("close-prefs").addEventListener("click", closePanels);
 applyStatic();
 renderHead();
@@ -2043,7 +2355,9 @@ function showWelcome() {
   me = null;
   current = null;
   FILTERS.type = defaultType(); FILTERS.time = 0; FILTERS.diet = []; FILTERS.avoid = []; FILTERS.other = "";
-  $("result").innerHTML = `<p class="hint"></p>`;
+  $("result").innerHTML = "";
+  pickerMode = "deck"; deckKey = "";
+  $("meal-bar").hidden = true;
   cookbook = [];
   $("open-profile").hidden = true;
   $("open-cookbook").hidden = true;
@@ -2602,7 +2916,13 @@ $("cb-sort").addEventListener("click", e => {
   if (b) { shelfSort = b.dataset.shelfSort; renderShelf(true); }
 });
 document.addEventListener("keydown", e => {
-  if (view !== "page" || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  if (view === "picker" && pickerMode === "deck" && !document.querySelector(".sheet.open") && !(e.target.closest && e.target.closest("textarea, input, select"))) {
+    if (e.key === "ArrowRight") deckSwipe(1);
+    if (e.key === "ArrowLeft") deckSwipe(-1);
+    return;
+  }
+  if (view !== "page") return;
   if (document.querySelector(".sheet.open") || (e.target.closest && e.target.closest("textarea, input, select"))) return;
   if (e.key === "ArrowRight") turnPage(1);
   if (e.key === "ArrowLeft") turnPage(-1);
@@ -2813,7 +3133,7 @@ async function swapUsed(weekOf) {
   if (!saved) { showBanner("The new menu couldn't be saved. Nothing was changed; try again.", "Try again", () => swapUsed(weekOf)); renderFoot(); return; }
   applyMenu({ weekOf, meals: next });
   usedThisWeek = {}; usageExists = false;
-  if (current && !MEALS.some(m => m.id === current.id)) { current = null; $("result").innerHTML = `<p class="hint"></p>`; renderHead(); }
+  if (current && !MEALS.some(m => m.id === current.id)) { current = null; pickerMode = "deck"; deckKey = ""; $("meal-bar").hidden = true; renderHead(); }
   const kept = usedIds.length - replaced.length;
   showBanner(replaced.length
     ? `🗓️ New week! ${replaced.length} new ${replaced.length === 1 ? "meal" : "meals"}: ${replaced.map(([, n]) => n.e + " " + n.name).join(", ")}.` +
