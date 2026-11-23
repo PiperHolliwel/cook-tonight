@@ -44,7 +44,10 @@ Each must work. Use real clicks where possible.
 18. **Two profiles** — each keeps its own diet, allergies and language after signing out and back in.
 19. **Profile sheet** — change name and country; Sign out; Delete asks for a second tap and the profile is really gone.
 
-Use only `@example.com` test profiles and delete them when finished.
+20. **Cooked** — the rate sheet opens; stars and a private note save; that meal never appears in 200 picks and the counter drops; "Cooked again" counts up; Remove asks twice and puts it back in the picker.
+21. **📖 My cookbook** — lists cooked meals (both languages, date, ×times, stars, note); tapping one shows its recipe. A second profile can't see the first one's cookbook. With every meal of a meal time cooked, the kind "you've cooked every…" message shows.
+
+Use only `@example.com` test profiles and delete them when finished. Never touch Olena's own profile.
 
 ## 3. Recipes are clear
 Run this in the page with the browser's JavaScript tool and report the result:
