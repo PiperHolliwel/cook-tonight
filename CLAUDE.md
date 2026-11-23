@@ -15,6 +15,8 @@ This is a personal learning project, built alongside Anthropic Academy courses. 
 - An older version is published as a private Artifact: https://claude.ai/artifact/EXZQrzfa3KG1Huxcwx9gmR (capabilities: db + sample). Only republish when Olena asks; work is local first.
 - On the Artifact, the live 28 meals are in the page's notebook (`menu/current`), not the file. The cooking diary is `usage/<week>`, removed meals are `history/retired`. Every Sunday 21:00 (Kyiv) used meals are swapped like for like (same meal time, same diets, light stays light) for new ones written by Claude.
 - Look: clean bento grid — rounded tiles (28px corners), no paper textures. 4 columns on desktop, 2 on phones.
+- The cookbook is its own screen, not a sheet: a shelf of pastel cards (colour by meal time: breakfast butter, brunch peach, lunch mint, dinner lavender; a red ribbon on 5★ meals) and recipe pages you turn with ‹ ›, ← → or a swipe. Its warm touches are the only exception to the plain style: Playfair Display for titles, Caveat handwriting for private notes, and the ribbon. Still no paper textures or images.
+- Screens switch with a smooth slide (view transitions where the browser has them). Animations must never block anything: wait with `settle()`, never on `.finished` alone, and always respect reduced motion.
 - Colors: soft pastels, one per tile (peach, mint, lavender, butter, sky) on an off-white background; dark mode uses softly tinted dark tiles. Each pastel has its own darker "ink" color for labels.
 - Buttons are soft round pills (solid dark "Pick for me!", light secondary buttons).
 - Animations must feel smooth and springy, never jerky: tiles pop in one after another, steps expand smoothly, the list sheet slides up.

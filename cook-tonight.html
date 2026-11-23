@@ -4,7 +4,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #f7f4ef;
@@ -29,6 +29,11 @@
     --spring: cubic-bezier(.34, 1.45, .64, 1);
     --smooth: cubic-bezier(.32, .72, 0, 1);
     --font: "Plus Jakarta Sans", ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif;
+    /* Warm cookbook touches: a bookish serif for titles, handwriting for private notes */
+    --serif: "Playfair Display", Georgia, "Times New Roman", serif;
+    --hand: "Caveat", "Segoe Print", "Bradley Hand", cursive;
+    --ribbon: #d9485f;
+    --lift: 0 16px 34px -20px rgba(43, 36, 51, .55);
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
@@ -47,6 +52,8 @@
       --lav: #2b2640;    --lav-ink: #cdbfff;
       --butter: #352f1a; --butter-ink: #ffe38a;
       --sky: #1e2c3b;    --sky-ink: #a9d3ff;
+      --ribbon: #ff7a8e;
+      --lift: 0 16px 34px -18px rgba(0, 0, 0, .8);
       color-scheme: dark;
     }
   }
@@ -66,10 +73,13 @@
     --lav: #2b2640;    --lav-ink: #cdbfff;
     --butter: #352f1a; --butter-ink: #ffe38a;
     --sky: #1e2c3b;    --sky-ink: #a9d3ff;
+    --ribbon: #ff7a8e;
+    --lift: 0 16px 34px -18px rgba(0, 0, 0, .8);
     color-scheme: dark;
   }
 
   [hidden] { display: none !important; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   * { box-sizing: border-box; }
   body {
     margin: 0;
@@ -85,6 +95,7 @@
   :focus-visible { outline: 3px solid var(--lav-ink); outline-offset: 3px; }
 
   main {
+    overflow-x: clip;   /* pages slide in from the side; never let that make the page scroll sideways */
     max-width: 980px;
     margin: 0 auto;
     padding-block: 24px 48px;
@@ -130,10 +141,11 @@
   }
   h1 {
     margin: 0;
-    font-size: clamp(1.6rem, 4.2vw, 2.4rem);
-    font-weight: 800;
-    line-height: 1.1;
-    letter-spacing: -0.025em;
+    font-family: var(--serif);
+    font-size: clamp(1.7rem, 4.4vw, 2.6rem);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.01em;
     text-wrap: balance;
   }
   .sub { margin: 6px 0 0; color: var(--muted); font-weight: 500; }
@@ -350,6 +362,9 @@
     z-index: 20;
   }
   .backdrop.open { opacity: 1; pointer-events: auto; }
+  @supports ((backdrop-filter: blur(4px)) or (-webkit-backdrop-filter: blur(4px))) {
+    .backdrop { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  }
   .sheet {
     position: fixed;
     left: 50%;
@@ -437,14 +452,41 @@
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
   .brand-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  .brand { color: var(--lav-ink); font-weight: 800; letter-spacing: -0.01em; }
+  .brand { color: var(--lav-ink); font-family: var(--serif); font-size: 1.3rem; font-weight: 800; letter-spacing: -0.01em; }
 
   .app { display: grid; gap: 14px; }
   .brand { white-space: nowrap; }
   .brand-right { display: flex; align-items: center; gap: 10px; }
   .brand-row .chips { flex-wrap: nowrap; }
   .brand-row .chip { padding: 7px 13px; font-size: .85rem; }
-  #open-profile, #open-cookbook { white-space: nowrap; }
+  /* Top bar pills: 📖 cookbook (with a count) and 👤 profile */
+  .nav-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 0;
+    border-radius: 999px;
+    padding: 7px 13px;
+    background: var(--row);
+    color: var(--ink);
+    font-weight: 700;
+    font-size: .88rem;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform .3s var(--spring), background .2s;
+  }
+  .nav-pill:hover { transform: translateY(-1px); }
+  .nav-pill:active { transform: scale(.94); }
+  .badge {
+    min-width: 20px; height: 20px;
+    padding: 0 6px;
+    border-radius: 999px;
+    display: inline-grid; place-items: center;
+    background: var(--btn);
+    color: var(--btn-text);
+    font-size: .72rem;
+    font-weight: 800;
+  }
 
   /* Cooked tile, rating and cookbook */
   .t-cooked { grid-column: 1 / -1; background: var(--mint); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 18px; }
@@ -465,25 +507,159 @@
   }
   .star:active { transform: scale(.9); }
   .star.on { background: var(--butter); color: var(--butter-ink); }
-  .cookbook-list .cb-item {
-    width: 100%;
+
+  /* ---------- 📖 My cookbook: the shelf ---------- */
+  .serif { font-family: var(--serif); }
+  .c-breakfast { --c: var(--butter); --c-ink: var(--butter-ink); }
+  .c-brunch    { --c: var(--peach);  --c-ink: var(--peach-ink); }
+  .c-lunch     { --c: var(--mint);   --c-ink: var(--mint-ink); }
+  .c-dinner    { --c: var(--lav);    --c-ink: var(--lav-ink); }
+  .back-btn { padding: 8px 16px; }
+  .cb-cover { display: grid; gap: 16px; padding: 26px 28px; box-shadow: 0 1px 0 var(--line), 0 10px 30px -18px rgba(43, 36, 51, .35); }
+  .cb-kicker { margin: 0 0 4px; color: var(--muted); font-weight: 600; }
+  .cb-heading:focus { outline: none; }
+  .cb-heading:focus-visible { outline: 3px solid var(--lav-ink); outline-offset: 4px; border-radius: 8px; }
+  .cb-stats { display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 10px; }
+  .stat { min-width: 0; padding: 14px 16px; border-radius: 20px; background: var(--row); }
+  .stat b { display: block; font-size: 1.7rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
+  .stat span { display: block; color: var(--muted); font-size: .82rem; font-weight: 700; }
+  .stat .fav { font-size: 1.05rem; line-height: 1.35; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .shelf { grid-auto-rows: auto; }
+  .cb-card {
+    --i: 0;
     display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    padding: 12px 14px;
+    flex-direction: column;
+    gap: 6px;
+    min-height: 230px;
     border: 0;
-    border-radius: 16px;
-    background: var(--row);
+    background: var(--c);
     color: var(--ink);
-    text-align: left;
+    font: inherit;
     cursor: pointer;
+    transition: transform .45s var(--spring), box-shadow .35s;
+  }
+  .cb-card:hover { transform: translateY(-4px) rotate(-.4deg); box-shadow: var(--lift); }
+  .cb-card:active { transform: scale(.97); }
+  .cb-card .label { color: var(--c-ink); margin: auto 0 0; }
+  .cb-card-emoji { font-size: clamp(3.4rem, 8vw, 4.4rem); line-height: 1; transition: transform .5s var(--spring); }
+  .cb-card:hover .cb-card-emoji { transform: scale(1.08) rotate(-6deg); }
+  .cb-card-name { font-family: var(--serif); font-size: 1.25rem; font-weight: 700; line-height: 1.2; text-wrap: balance; overflow-wrap: anywhere; }
+  .cb-card-meta { color: var(--c-ink); font-weight: 700; font-size: .9rem; }
+  .ribbon {
+    position: absolute;
+    top: 0; right: 22px;
+    width: 20px; height: 38px;
+    background: var(--ribbon);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 76%, 0 100%);
+    box-shadow: 0 2px 0 rgba(0, 0, 0, .08);
+  }
+  .shelf-empty {
+    grid-column: 1 / -1;
+    display: grid;
+    justify-items: center;
+    gap: 10px;
+    padding: 44px 24px;
+    text-align: center;
+  }
+  .shelf-empty .big-emoji { font-size: 4.5rem; line-height: 1; }
+  .shelf-empty h2 { margin: 0; font-family: var(--serif); font-size: 1.6rem; text-wrap: balance; }
+  .shelf-empty p { margin: 0; max-width: 46ch; color: var(--muted); font-weight: 500; }
+  .shelf-empty .pick { margin-top: 8px; }
+
+  /* ---------- 📖 A recipe page you can turn ---------- */
+  .page-view { perspective: 1800px; }
+  .page-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .page-count { color: var(--muted); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .page-arrows { display: flex; gap: 8px; }
+  .round-btn {
+    width: 44px; height: 44px;
+    border: 0; border-radius: 50%;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 1.3rem; font-weight: 800;
+    cursor: pointer;
+    box-shadow: inset 0 0 0 1px var(--line);
     transition: transform .3s var(--spring);
   }
-  .cb-item:hover { transform: translateY(-1px); }
-  .cb-emoji { font-size: 1.6rem; line-height: 1.2; }
-  .cb-main { display: grid; gap: 2px; min-width: 0; }
-  .cb-meta { color: var(--muted); font-size: .85rem; font-weight: 600; }
-  .cb-note { font-size: .9rem; overflow-wrap: anywhere; white-space: pre-wrap; }
+  .round-btn:hover { transform: translateY(-1px); }
+  .round-btn:active { transform: scale(.9); }
+  .round-btn:disabled { opacity: .35; cursor: default; transform: none; }
+  .recipe-page { display: grid; gap: 14px; touch-action: pan-y; will-change: transform; }
+  .pg-cover {
+    display: grid;
+    gap: 10px;
+    padding: 30px 30px 26px;
+    background: var(--c);
+  }
+  .pg-cover .label { color: var(--c-ink); margin: 0; }
+  .pg-emoji { font-size: clamp(5rem, 14vw, 7.5rem); line-height: 1; }
+  .pg-title { margin: 0; font-family: var(--serif); font-size: clamp(2rem, 5vw, 3rem); font-weight: 700; line-height: 1.08; text-wrap: balance; overflow-wrap: anywhere; }
+  .pg-title:focus { outline: none; }
+  .pg-desc { margin: 0; font-size: 1.08rem; font-weight: 500; }
+  .pg-meta { margin: 0; color: var(--c-ink); font-weight: 700; font-size: .92rem; }
+  .pg-stars { margin: 4px 0 0; }
+  .pg-stars .star { width: 44px; height: 44px; background: var(--surface); color: var(--muted); font-size: 1.35rem; }
+  .pg-stars .star.on { background: var(--surface); color: var(--c-ink); }
+  .pg-stars .star:hover { transform: scale(1.1); }
+  .pg-note { background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+  .pg-note .label { color: var(--muted); }
+  .note-hand {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    font-family: var(--hand);
+    font-size: 1.6rem;
+    font-weight: 600;
+    line-height: 36px;
+    background-image: repeating-linear-gradient(to bottom, transparent 0 35px, var(--line) 35px 36px);
+    text-align: left;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    cursor: text;
+  }
+  .note-hand.placeholder { color: var(--muted); }
+  .note-edit textarea {
+    display: block;
+    width: 100%;
+    min-height: 144px;
+    border: 2px solid var(--line);
+    border-radius: 14px;
+    padding: 6px 12px;
+    background: var(--row);
+    color: var(--ink);
+    font-family: var(--hand);
+    font-size: 1.6rem;
+    font-weight: 600;
+    line-height: 36px;
+    resize: vertical;
+  }
+  .note-btns { display: flex; gap: 8px; margin-top: 10px; }
+  .pg-cols { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 14px; align-items: start; }
+  .pg-ing { background: var(--sky); }
+  .pg-ing .label { color: var(--sky-ink); }
+  .pg-method { background: var(--lav); }
+  .pg-method .label { color: var(--lav-ink); }
+  .pg-method .steps { margin-bottom: 0; }
+  .pg-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .swipe-hint { display: none; margin: 0; text-align: center; }
+  @media (pointer: coarse) { .swipe-hint { display: block; } }
+
+  /* Smooth screen changes (where the browser can do them) */
+  ::view-transition-old(root) { animation: vt-out .22s ease both; }
+  ::view-transition-new(root) { animation: vt-in .5s cubic-bezier(.32, .72, 0, 1) both; }
+  html.vt-back::view-transition-new(root) { animation-name: vt-in-back; }
+  ::view-transition-group(cb-hero) { animation-duration: .55s; animation-timing-function: cubic-bezier(.32, .72, 0, 1); }
+  ::view-transition-group(cb-emoji) { animation-duration: .55s; animation-timing-function: cubic-bezier(.34, 1.3, .64, 1); }
+  @keyframes vt-out { to { opacity: 0; } }
+  @keyframes vt-in { from { opacity: 0; transform: translateX(28px); } }
+  @keyframes vt-in-back { from { opacity: 0; transform: translateX(-28px); } }
+
+  /* The meal's emoji flying into 📖 after "Cooked" */
+  .flyer { position: fixed; z-index: 40; margin: 0; pointer-events: none; line-height: 1; }
 
   /* Welcome tile and profile forms */
   .welcome { display: grid; gap: 16px; padding: 26px 28px; max-width: 520px; width: 100%; margin: 0 auto; box-shadow: 0 1px 0 var(--line), 0 10px 30px -18px rgba(43, 36, 51, .35); }
@@ -575,14 +751,28 @@
   @media (max-width: 640px) {
     main { padding-block: 16px 36px; gap: 12px; }
     .app { gap: 12px; }
-    #open-profile, #open-cookbook { font-size: 1.15rem; text-decoration: none; }
-    #open-profile .profile-word, #open-cookbook .profile-word { display: none; }
+    .brand-row { flex-wrap: wrap; row-gap: 10px; }
+    .brand { font-size: 1.12rem; }
+    .brand-right { gap: 6px; }
+    .brand-row .chips { gap: 4px; }
+    .brand-row .chip { padding: 6px 10px; }
+    .nav-pill { padding: 6px 9px; font-size: .95rem; }
+    .nav-pill .profile-word { display: none; }
+    .t-head > *, .cb-cover > * { min-width: 0; }
     .welcome { padding: 22px; }
     .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(130px, auto); gap: 12px; }
     .t-meal { grid-row: auto; min-height: 260px; }
     .t-head { padding: 22px; }
     .t-head .pick { width: 100%; }
     .tile { padding: 18px; }
+    .cb-cover { padding: 22px; }
+    .cb-stats { grid-template-columns: 1fr 1fr; }
+    .cb-stats .stat:last-child { grid-column: 1 / -1; }
+    .cb-card { min-height: 200px; }
+    .cb-card-name { font-size: 1.08rem; }
+    .pg-cover { padding: 24px 22px 22px; }
+    .pg-cols { grid-template-columns: minmax(0, 1fr); }
+    .pg-actions .soft-btn { flex: 1 1 auto; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -628,8 +818,8 @@
       <div class="brand-row">
         <span class="brand">🍴 Forkcast</span>
         <div class="brand-right">
-          <button id="open-cookbook" class="link-btn" aria-haspopup="dialog" data-i18n-aria="cookbookWord" hidden><span aria-hidden="true">📖</span> <span class="profile-word" data-i18n="cookbookWord"></span></button>
-          <button id="open-profile" class="link-btn" aria-haspopup="dialog" data-i18n-aria="profileWord" hidden><span aria-hidden="true">👤</span> <span class="profile-word" data-i18n="profileWord"></span></button>
+          <button id="open-cookbook" class="nav-pill" hidden><span aria-hidden="true">📖</span><span class="profile-word" data-i18n="cookbookWord"></span><span id="cb-badge" class="badge" aria-hidden="true" hidden></span></button>
+          <button id="open-profile" class="nav-pill" aria-haspopup="dialog" data-i18n-aria="profileWord" hidden><span aria-hidden="true">👤</span><span class="profile-word" data-i18n="profileWord"></span></button>
           <div class="chips" role="group" data-i18n-aria="ariaLang">
             <button class="chip" data-lang="en">EN</button>
             <button class="chip" data-lang="uk">УКР</button>
@@ -663,6 +853,41 @@
       <button id="swap-now" class="soft-btn" hidden>Swap used meals now</button>
     </footer>
     </div>
+
+    <!-- 📖 My cookbook: a shelf of everything this person has cooked -->
+    <section id="shelf-view" class="app" hidden>
+      <header class="tile cb-cover">
+        <div class="brand-row">
+          <button id="shelf-back" class="soft-btn back-btn">‹ <span data-i18n="backPicking"></span></button>
+          <div class="chips" role="group" data-i18n-aria="ariaLang">
+            <button class="chip" data-lang="en">EN</button>
+            <button class="chip" data-lang="uk">УКР</button>
+          </div>
+        </div>
+        <div>
+          <p class="cb-kicker" id="cb-kicker"></p>
+          <h1 id="cb-heading" class="cb-heading" tabindex="-1" data-i18n="cbTitle"></h1>
+        </div>
+        <div class="cb-stats" id="cb-stats"></div>
+        <div class="chips" id="cb-types" role="group" data-i18n-aria="ariaType"></div>
+        <div class="chips" id="cb-sort" role="group" data-i18n-aria="sortLabel"></div>
+      </header>
+      <div id="shelf" class="grid shelf"></div>
+    </section>
+
+    <!-- 📖 One recipe page; swipe or use the arrows to turn pages -->
+    <section id="page-view" class="app page-view" hidden>
+      <nav class="page-nav" data-i18n-aria="ariaPages">
+        <button id="page-back" class="soft-btn back-btn">‹ <span data-i18n="backShelf"></span></button>
+        <span id="page-count" class="page-count" aria-live="polite"></span>
+        <span class="page-arrows">
+          <button id="page-prev" class="round-btn" data-i18n-aria="prevPage">‹</button>
+          <button id="page-next" class="round-btn" data-i18n-aria="nextPage">›</button>
+        </span>
+      </nav>
+      <article id="page" class="recipe-page"></article>
+      <p class="note swipe-hint" data-i18n="swipeHint"></p>
+    </section>
   </main>
 
   <div id="backdrop" class="backdrop"></div>
@@ -712,16 +937,6 @@
       <p class="note" data-i18n="leavesPicker"></p>
       <p id="rate-error" class="form-error" role="alert" hidden></p>
       <button id="rate-save" class="pick copy" data-i18n="save"></button>
-    </div>
-  </aside>
-
-  <aside id="cookbook-sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="cookbook-title" aria-hidden="true">
-    <div class="grabber" aria-hidden="true"></div>
-    <button id="close-cookbook" class="close" data-i18n-aria="ariaCloseCookbook">✕</button>
-    <div class="pad">
-      <h3 id="cookbook-title" data-i18n="cookbookTitle"></h3>
-      <p class="counter" id="cookbook-count"></p>
-      <ul id="cookbook-list" class="cookbook-list"></ul>
     </div>
   </aside>
 
@@ -1289,12 +1504,23 @@ const I18N = {
     email: "Email", name: "Your name", country: "Country", chooseCountry: "Choose your country…", practiceNote: "Practice version: no password, and everything stays on this computer.",
     profileWord: "Profile", profileTitle: "My profile", save: "Save", saved: "Saved ✓", saveFailed: "That couldn't be saved. Try again.", signOut: "Sign out", deleteProfile: "Delete my profile", deleteConfirm: "Tap again to delete it for good",
     err_bad_email: "That email doesn't look right.", err_bad_name: "Please enter your name.", err_bad_country: "Please choose your country.", err_email_taken: "That email already has a profile. Try Sign in.", err_no_profile: "No profile with that email yet. Try Sign up.", err_server: "Something went wrong. Please try again.",
-    cookbookWord: "Cookbook", cookbookTitle: "📖 My cookbook", cookedQ: "🍳 Cooked it?", cookedBtn: "✓ Cooked", inCookbook: "✓ In your cookbook",
+    cookbookWord: "Cookbook", cookedQ: "🍳 Cooked it?", cookedBtn: "✓ Cooked", inCookbook: "✓ In your cookbook",
     timesCooked: n => `Cooked ${n}×`, rateBtn: "✎ Rate & note", cookedAgain: "Cooked again", removeCb: "Remove from cookbook", removeConfirm: "Tap again to remove",
     rateTitle: "How was it?", noteLabel: "Private note", notePrivate: "🔒 Only you can see this note.", leavesPicker: "This meal won't come up in your picks again; you'll find it in 📖 My cookbook.",
-    starLabel: n => `${n} out of 5`, cookbookEmpty: "Nothing here yet. Tap “✓ Cooked” after you cook a meal.", cookbookCount: n => `${n} ${n === 1 ? "meal" : "meals"} cooked`,
+    starLabel: n => `${n} out of 5`,
     allCooked: type => `🎉 You've cooked every ${type} on the menu! New ones arrive with the weekly mix.`, cookedToast: "Saved to your cookbook 📖", removed: "Back in your picks",
-    ariaStars: "Rating", ariaCloseRate: "Close rating", ariaCloseCookbook: "Close my cookbook",
+    ariaStars: "Rating", ariaCloseRate: "Close rating", cookbookAria: n => `My cookbook, ${n} ${n === 1 ? "meal" : "meals"}`,
+    cbTitle: "My cookbook", cbKicker: o => `${o.name} · cooking since ${o.date}`, cbKickerNew: name => `${name}'s kitchen`,
+    backPicking: "Back to picking", backShelf: "Cookbook",
+    statMeals: "meals cooked", statTimes: "times at the stove", statFav: "favourite", favNone: "Rate a meal to crown a favourite ★",
+    allTypes: "📚 All", sortLabel: "Sort", sort_new: "Newest", sort_top: "Top rated", sort_most: "Most cooked",
+    shelfNoType: type => `No ${type} in your cookbook yet.`,
+    cbEmptyTitle: "Your cookbook is waiting for its first recipe", cbEmptySub: "Pick a meal, cook it, then tap “✓ Cooked”. It lands here with your stars and notes.", goPick: "🍽️ Pick something to cook",
+    favourite: "Favourite", serves2: "serves 2",
+    cookedOnce: date => `Cooked on ${date}`, cookedMany: o => `Cooked ${o.n}× · first ${o.first} · last ${o.last}`,
+    myNote: "✎ My note", notePh: "Tap to add a note: what worked, what you'd change next time…", cancel: "Cancel",
+    ingredients: "🧺 Ingredients", ariaPages: "Cookbook pages", prevPage: "Previous recipe", nextPage: "Next recipe",
+    swipeHint: "Swipe ← → to turn the page",
     ariaAuth: "Sign up or sign in", ariaCloseProfile: "Close my profile",
     title: type => `What’s for ${type}, ${callName()}? 🍽️`, tagline: "Can't decide? Let fate (and a button) choose.", pick: "Pick for me!", edit: "✎ Edit",
     type_breakfast: "🥞 Breakfast", type_brunch: "🍳 Brunch", type_lunch: "🥗 Lunch", type_dinner: "🍝 Dinner",
@@ -1323,12 +1549,23 @@ const I18N = {
     email: "Електронна пошта", name: "Твоє ім’я", country: "Країна", chooseCountry: "Обери свою країну…", practiceNote: "Тренувальна версія: без пароля, і все залишається на цьому комп’ютері.",
     profileWord: "Профіль", profileTitle: "Мій профіль", save: "Зберегти", saved: "Збережено ✓", saveFailed: "Не вдалося зберегти. Спробуй ще раз.", signOut: "Вийти", deleteProfile: "Видалити мій профіль", deleteConfirm: "Натисни ще раз, щоб видалити назавжди",
     err_bad_email: "Схоже, адреса пошти неправильна.", err_bad_name: "Будь ласка, введи своє ім’я.", err_bad_country: "Будь ласка, обери країну.", err_email_taken: "Ця пошта вже має профіль. Спробуй увійти.", err_no_profile: "Профілю з такою поштою ще немає. Спробуй зареєструватися.", err_server: "Щось пішло не так. Спробуй ще раз.",
-    cookbookWord: "Кулінарна книга", cookbookTitle: "📖 Моя кулінарна книга", cookedQ: "🍳 Уже приготовано?", cookedBtn: "✓ Приготовано", inCookbook: "✓ У твоїй кулінарній книзі",
+    cookbookWord: "Кулінарна книга", cookedQ: "🍳 Уже приготовано?", cookedBtn: "✓ Приготовано", inCookbook: "✓ У твоїй кулінарній книзі",
     timesCooked: n => `Приготовано ${n}×`, rateBtn: "✎ Оцінка й нотатка", cookedAgain: "Приготовано ще раз", removeCb: "Прибрати з книги", removeConfirm: "Натисни ще раз, щоб прибрати",
     rateTitle: "Як вийшло?", noteLabel: "Приватна нотатка", notePrivate: "🔒 Цю нотатку бачиш лише ти.", leavesPicker: "Ця страва більше не випадатиме у виборі — вона чекає в 📖 кулінарній книзі.",
-    starLabel: n => `${n} з 5`, cookbookEmpty: "Тут поки порожньо. Натисни «✓ Приготовано», коли щось приготуєш.", cookbookCount: n => `Приготовано страв: ${n}`,
+    starLabel: n => `${n} з 5`,
     allCooked: type => `🎉 Усі страви на ${UK_MEAL[type]} з меню вже приготовано! Нові з’являться з тижневим міксом.`, cookedToast: "Збережено в кулінарну книгу 📖", removed: "Знову у виборі",
-    ariaStars: "Оцінка", ariaCloseRate: "Закрити оцінку", ariaCloseCookbook: "Закрити кулінарну книгу",
+    ariaStars: "Оцінка", ariaCloseRate: "Закрити оцінку", cookbookAria: n => `Моя кулінарна книга, ${n} ${ukCount(n, "страва", "страви", "страв")}`,
+    cbTitle: "Моя кулінарна книга", cbKicker: o => `${o.name} · готує з ${o.date}`, cbKickerNew: name => `Кухня: ${name}`,
+    backPicking: "Назад до вибору", backShelf: "Книга",
+    statMeals: "страв приготовано", statTimes: "разів біля плити", statFav: "улюблена", favNone: "Оціни страву, щоб обрати улюблену ★",
+    allTypes: "📚 Усі", sortLabel: "Порядок", sort_new: "Нові", sort_top: "Найкращі", sort_most: "Найчастіші",
+    shelfNoType: type => `У книзі ще немає страв на ${UK_MEAL[type]}.`,
+    cbEmptyTitle: "Твоя кулінарна книга чекає на перший рецепт", cbEmptySub: "Обери страву, приготуй і натисни «✓ Приготовано». Вона з’явиться тут із твоїми зірками й нотатками.", goPick: "🍽️ Обрати, що приготувати",
+    favourite: "Улюблена", serves2: "2 порції",
+    cookedOnce: date => `Приготовано ${date}`, cookedMany: o => `Приготовано ${o.n}× · уперше ${o.first} · востаннє ${o.last}`,
+    myNote: "✎ Моя нотатка", notePh: "Натисни, щоб додати нотатку: що вдалося, що змінити наступного разу…", cancel: "Скасувати",
+    ingredients: "🧺 Інгредієнти", ariaPages: "Сторінки книги", prevPage: "Попередній рецепт", nextPage: "Наступний рецепт",
+    swipeHint: "Гортай ← →, щоб перегорнути сторінку",
     ariaAuth: "Реєстрація або вхід", ariaCloseProfile: "Закрити профіль",
     title: type => `Що на ${UK_MEAL[type]}, ${callName()}? 🍽️`, tagline: "Не можеш вирішити? Нехай обере доля (і кнопка).", pick: "Обери за мене!", edit: "✎ Змінити",
     type_breakfast: "🥞 Сніданок", type_brunch: "🍳 Бранч", type_lunch: "🥗 Обід", type_dinner: "🍝 Вечеря",
@@ -1391,6 +1628,8 @@ function setLang(next) {
   renderHead();
   if (me) quietly(saveProfile({ lang }));
   if (current && $("pick").getAttribute("aria-busy") !== "true") renderTiles(current);
+  if (view === "shelf") renderShelf(false);
+  if (view === "page") renderPage();
 }
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-lang]");
@@ -1399,8 +1638,13 @@ document.addEventListener("click", e => {
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const SMOOTH = "cubic-bezier(.32,.72,0,1)";
 const SPRING = "cubic-bezier(.34,1.45,.64,1)";
+// Wait for an animation, but never longer than its length (a hidden or background tab may never finish it)
+const settle = (p, ms) => Promise.race([Promise.resolve(p).catch(() => {}), new Promise(r => setTimeout(r, ms + 80))]);
 const REEL_ROW = 84; // height of one reel row — must match .reel > div in the CSS
 let current = null;
+let listMeal = null;
+let view = "picker";   // which screen is showing: picker | shelf | page (the cookbook)
+let navDepth = 0;      // how many cookbook screens we've stepped into, so Back can use the browser's history   // the meal whose shopping list is open (the picker's or a cookbook page's)
 
 let have = {};
 try { have = JSON.parse(localStorage.getItem("cook-tonight-have") || "{}"); } catch (e) {}
@@ -1468,7 +1712,7 @@ function tilesHTML(m) {
 
 function renderTiles(m) {
   $("result").innerHTML = tilesHTML(m);
-  $("open-list").addEventListener("click", () => { logUse("coupon"); openSheet(); });
+  $("open-list").addEventListener("click", () => { logUse("coupon"); openSheet(current); });
   $("toggle-steps").addEventListener("click", toggleSteps);
   bindCooked();
 }
@@ -1535,15 +1779,16 @@ function renderList(entering) {
   const before = {};
   pad.querySelectorAll("label[data-item]").forEach(l => before[l.dataset.item] = l.getBoundingClientRect().top);
 
-  const owned = new Set(have[current.name] || []);
-  const need = current.ing.filter(i => !owned.has(i.n));
-  const got = current.ing.filter(i => owned.has(i.n));
+  const m = listMeal;
+  const owned = new Set(have[m.name] || []);
+  const need = m.ing.filter(i => !owned.has(i.n));
+  const got = m.ing.filter(i => owned.has(i.n));
   let n = 0;
-  const shown = i => loc(current).ing[current.ing.indexOf(i)] || i;
+  const shown = i => loc(m).ing[m.ing.indexOf(i)] || i;
   const item = (i, checked) =>
     `<li><label data-item="${esc(i.n)}" style="--i:${n++}"><input type="checkbox" ${checked ? "checked" : ""}><span class="text">${esc(shown(i).n)} <span class="qty">${esc(shown(i).q)}</span></span></label></li>`;
 
-  $("sheet-title").textContent = `${current.e} ${loc(current).name}`;
+  $("sheet-title").textContent = `${m.e} ${loc(m).name}`;
   $("need").innerHTML = need.length ? need.map(i => item(i, false)).join("")
     : `<li class="empty">${t("haveAll")}</li>`;
   $("have").innerHTML = got.length ? got.map(i => item(i, true)).join("")
@@ -1552,7 +1797,7 @@ function renderList(entering) {
     : t("thingsToBuy", need.length);
   $("copy").disabled = need.length === 0;
   const tile = $("to-buy");
-  if (tile) tile.innerHTML = `${need.length}<small>${t("toBuy")}</small>`;
+  if (tile && current && current.id === m.id) tile.innerHTML = `${need.length}<small>${t("toBuy")}</small>`;
 
   pad.classList.toggle("entering", !!entering);
   if (entering || reduceMotion) return;
@@ -1567,10 +1812,10 @@ function renderList(entering) {
 $("pad").addEventListener("change", e => {
   const label = e.target.closest("label[data-item]");
   if (!label) return;
-  const owned = new Set(have[current.name] || []);
+  const owned = new Set(have[listMeal.name] || []);
   e.target.checked ? owned.add(label.dataset.item) : owned.delete(label.dataset.item);
-  if (e.target.checked) logUse("tick");
-  have[current.name] = [...owned];
+  if (e.target.checked && listMeal === current) logUse("tick");
+  have[listMeal.name] = [...owned];
   saveHave();
   // Let the tick draw first, then glide the item to its new list
   setTimeout(() => renderList(false), reduceMotion ? 0 : 280);
@@ -1584,18 +1829,19 @@ function openPanel(id, focusId) {
 }
 function closePanels() {
   let was = null;
-  for (const id of ["sheet", "prefs", "profile", "rate", "cookbook-sheet"]) {
+  for (const id of ["sheet", "prefs", "profile", "rate"]) {
     if (!$(id).classList.contains("open")) continue;
     was = id;
     $(id).classList.remove("open");
     $(id).setAttribute("aria-hidden", "true");
   }
   $("backdrop").classList.remove("open");
-  const back = { sheet: $("open-list"), prefs: $("edit-prefs"), profile: $("open-profile"), rate: document.querySelector(".t-cooked button"), "cookbook-sheet": $("open-cookbook") }[was];
+  const back = { sheet: view === "page" ? $("page-shop") : $("open-list"), prefs: $("edit-prefs"), profile: $("open-profile"), rate: document.querySelector(".t-cooked button") }[was];
   disarmDelete();
   if (back) back.focus({ preventScroll: true });
 }
-function openSheet() {
+function openSheet(m) {
+  listMeal = m;
   renderList(true);
   $("pad").scrollTop = 0;
   openPanel("sheet", "close");
@@ -1613,10 +1859,10 @@ function toast(msg) {
 }
 
 $("copy").addEventListener("click", async () => {
-  const owned = new Set(have[current.name] || []);
-  const L = loc(current);
+  const owned = new Set(have[listMeal.name] || []);
+  const L = loc(listMeal);
   const text = t("listFor", L.name) + "\n" +
-    current.ing.map((i, k) => [i, L.ing[k] || i]).filter(([i]) => !owned.has(i.n)).map(([, s]) => `- ${s.n} — ${s.q}`).join("\n");
+    listMeal.ing.map((i, k) => [i, L.ing[k] || i]).filter(([i]) => !owned.has(i.n)).map(([, s]) => `- ${s.n} — ${s.q}`).join("\n");
   try {
     await navigator.clipboard.writeText(text);
   } catch (e) {
@@ -1625,7 +1871,7 @@ $("copy").addEventListener("click", async () => {
     document.execCommand("copy"); ta.remove();
   }
   toast(t("copied"));
-  logUse("copy");
+  if (listMeal === current) logUse("copy");
 });
 
 // ---------- Filters: meal time, time limit, diet & allergies ----------
@@ -1718,6 +1964,9 @@ function renderHead() {
   const ofType = MEALS.filter(m => (m.type || "dinner") === FILTERS.type);
   const allCooked = ofType.length > 0 && ofType.every(m => isCooked(m.id));
   if (hint) hint.textContent = n ? t("hint", FILTERS.type) : allCooked ? t("allCooked", FILTERS.type) : t("empty");
+  $("cb-badge").textContent = cookbook.length;
+  $("cb-badge").hidden = cookbook.length === 0;
+  $("open-cookbook").setAttribute("aria-label", t("cookbookAria", cookbook.length));
 }
 $("type-chips").addEventListener("click", e => {
   const b = e.target.closest("[data-type]");
@@ -1799,6 +2048,11 @@ function showWelcome() {
   $("open-profile").hidden = true;
   $("open-cookbook").hidden = true;
   $("app").hidden = true;
+  $("shelf-view").hidden = true;
+  $("page-view").hidden = true;
+  view = "picker";
+  navDepth = 0;
+  history.replaceState({ view: "picker", d: 0 }, "");
   $("welcome").hidden = false;
   renderHead();
 }
@@ -1941,9 +2195,38 @@ async function markCooked(ev) {
   let entry;
   try { entry = await api("POST", "/api/cookbook", { recipe: current }); } catch (e) { btn.disabled = false; return cookbookFailed(e); }
   cookbook = [entry, ...cookbook.filter(x => x.recipeId !== entry.recipeId)];
+  const from = btn.getBoundingClientRect();
   renderTiles(current);
+  if (again) { renderHead(); toast(t("cookedToast")); return; }
+  await flyToCookbook(current.e, from);
   renderHead();
-  if (again) toast(t("cookedToast")); else openRate();
+  bounce($("open-cookbook"));
+  openRate();
+}
+// A copy of the meal's emoji arcs from the button up into the 📖 pill
+function flyToCookbook(emoji, from) {
+  if (reduceMotion) return Promise.resolve();
+  const to = $("open-cookbook").getBoundingClientRect();
+  const el = document.createElement("span");
+  el.className = "flyer";
+  el.textContent = emoji;
+  el.setAttribute("aria-hidden", "true");
+  const size = 56;
+  el.style.cssText = `left:${from.left + from.width / 2 - size / 2}px;top:${from.top + from.height / 2 - size / 2}px;font-size:${size}px;`;
+  document.body.appendChild(el);
+  const dx = to.left + to.width / 2 - (from.left + from.width / 2);
+  const dy = Math.max(to.top + to.height / 2, 14) - (from.top + from.height / 2);
+  const anim = el.animate([
+    { transform: "translate(0, 0) scale(.6) rotate(0)", opacity: 0 },
+    { transform: `translate(${dx * .35}px, ${dy * .35 - 70}px) scale(1.15) rotate(-12deg)`, opacity: 1, offset: .35 },
+    { transform: `translate(${dx}px, ${dy}px) scale(.3) rotate(8deg)`, opacity: .9 }
+  ], { duration: 750, easing: "cubic-bezier(.45,0,.2,1)" });
+  return settle(anim.finished, 750).then(() => el.remove());
+}
+function bounce(el) {
+  if (reduceMotion || !el) return;
+  el.animate([{ transform: "scale(1)" }, { transform: "scale(1.22)" }, { transform: "scale(.94)" }, { transform: "scale(1)" }],
+    { duration: 520, easing: "ease-out" });
 }
 async function removeFromCookbook(ev) {
   const btn = ev.currentTarget;
@@ -1992,28 +2275,353 @@ $("rate-save").addEventListener("click", async () => {
 });
 $("close-rate").addEventListener("click", closePanels);
 
-function renderCookbook() {
-  $("cookbook-count").textContent = cookbook.length ? t("cookbookCount", cookbook.length) : t("cookbookEmpty");
-  const date = new Intl.DateTimeFormat(lang, { day: "numeric", month: "long", year: "numeric" });
-  $("cookbook-list").innerHTML = cookbook.map(e => {
-    const meta = [date.format(new Date(e.lastCooked)), e.times > 1 ? "×" + e.times : "", starsText(e.stars)].filter(Boolean).join(" · ");
-    return `<li><button class="cb-item" data-id="${esc(e.recipeId)}">
-      <span class="cb-emoji" aria-hidden="true">${esc(e.recipe.e || "🍽️")}</span>
-      <span class="cb-main"><b>${esc(loc(e.recipe).name)}</b><span class="cb-meta">${esc(meta)}</span>
-        ${e.note ? `<span class="cb-note">${esc(e.note)}</span>` : ""}</span></button></li>`;
-  }).join("");
+// ---------- 📖 The cookbook screens: a shelf of cards and recipe pages ----------
+let shelfType = "all", shelfSort = "new";
+let shelfList = [];           // the cards on the shelf right now, in order; pages turn through these
+let pageIdx = 0, editingNote = false, pageRemoveArmed = false, skipHero = false;
+const TYPE_ORDER = ["breakfast", "brunch", "lunch", "dinner"];
+const typeOf = r => TYPE_ORDER.includes(r.type) ? r.type : "dinner";
+const dateFmt = opts => new Intl.DateTimeFormat(lang === "uk" ? "uk-UA" : "en-GB", opts);
+const shortDate = iso => dateFmt({ day: "numeric", month: "long" }).format(new Date(iso));
+
+function sortedEntries() {
+  const list = cookbook.filter(e => shelfType === "all" || typeOf(e.recipe) === shelfType);
+  const newest = (a, b) => b.lastCooked.localeCompare(a.lastCooked);
+  const by = {
+    new: newest,
+    top: (a, b) => (b.stars || 0) - (a.stars || 0) || b.times - a.times || newest(a, b),
+    most: (a, b) => b.times - a.times || (b.stars || 0) - (a.stars || 0) || newest(a, b)
+  }[shelfSort];
+  return list.sort(by);
 }
-$("open-cookbook").addEventListener("click", () => { renderCookbook(); openPanel("cookbook-sheet", "close-cookbook"); });
-$("close-cookbook").addEventListener("click", closePanels);
-$("cookbook-list").addEventListener("click", e => {
-  const b = e.target.closest("[data-id]");
-  const entry = b && entryOf(b.dataset.id);
-  if (!entry) return;
+
+function renderShelf(entering) {
+  const first = cookbook.reduce((a, e) => !a || e.firstCooked < a ? e.firstCooked : a, "");
+  $("cb-kicker").textContent = first ? t("cbKicker", { name: me.name, date: shortDate(first) }) : t("cbKickerNew", me.name);
+  const fav = cookbook.filter(e => e.stars).sort((a, b) => b.stars - a.stars || b.times - a.times)[0];
+  const times = cookbook.reduce((n, e) => n + e.times, 0);
+  $("cb-stats").innerHTML = `
+    <div class="stat"><b>${cookbook.length}</b><span>${esc(t("statMeals"))}</span></div>
+    <div class="stat"><b>${times}</b><span>${esc(t("statTimes"))}</span></div>
+    <div class="stat"><b class="fav">${fav ? esc(fav.recipe.e + " " + loc(fav.recipe).name) : esc(t("favNone"))}</b><span>${esc(t("statFav"))}</span></div>`;
+  $("cb-types").innerHTML = ["all", ...TYPE_ORDER].map(v =>
+    `<button class="chip" data-shelf-type="${v}" aria-pressed="${shelfType === v}">${esc(v === "all" ? t("allTypes") : t("type_" + v))}</button>`).join("");
+  $("cb-sort").innerHTML = `<span class="chip-label">${esc(t("sortLabel"))}</span>` + ["new", "top", "most"].map(v =>
+    `<button class="chip" data-shelf-sort="${v}" aria-pressed="${shelfSort === v}">${esc(t("sort_" + v))}</button>`).join("");
+  $("cb-types").hidden = $("cb-sort").hidden = cookbook.length === 0;
+  $("cb-stats").hidden = cookbook.length === 0;
+
+  shelfList = sortedEntries();
+  if (!cookbook.length) {
+    $("shelf").innerHTML = `<div class="tile shelf-empty">
+      <span class="big-emoji" aria-hidden="true">📖</span>
+      <h2>${esc(t("cbEmptyTitle"))}</h2><p>${esc(t("cbEmptySub"))}</p>
+      <button class="pick" id="shelf-go-pick">${esc(t("goPick"))}</button></div>`;
+    $("shelf-go-pick").addEventListener("click", () => goBack("picker"));
+    return;
+  }
+  if (!shelfList.length) {
+    $("shelf").innerHTML = `<p class="hint">${esc(t("shelfNoType", shelfType))}</p>`;
+    return;
+  }
+  $("shelf").innerHTML = shelfList.map((e, k) => {
+    const r = e.recipe, type = typeOf(r);
+    const meta = [starsText(e.stars), e.times > 1 ? "×" + e.times : ""].filter(Boolean).join(" · ");
+    return `<button class="tile cb-card c-${type}" data-page="${k}">
+      ${e.stars === 5 ? `<span class="ribbon" title="${esc(t("favourite"))}"></span>` : ""}
+      <span class="cb-card-emoji" aria-hidden="true">${esc(r.e || "🍽️")}</span>
+      <span class="label">${esc(t("type_" + type))}</span>
+      <span class="cb-card-name">${esc(loc(r).name)}</span>
+      ${meta ? `<span class="cb-card-meta">${esc(meta)}${e.stars ? `<span class="sr-only"> (${esc(t("starLabel", e.stars))})</span>` : ""}</span>` : ""}
+    </button>`;
+  }).join("");
+  if (entering && !reduceMotion) {
+    [...$("shelf").children].forEach((c, k) => c.animate([
+      { opacity: 0, transform: "translateY(22px) scale(.94)" }, { opacity: 1, transform: "none" }
+    ], { duration: 650, delay: 80 + Math.min(k, 12) * 55, easing: SPRING, fill: "backwards" }));
+  }
+}
+
+function renderPage() {
+  const e = shelfList[pageIdx];
+  if (!e) return;
+  const r = e.recipe, L = loc(r), type = typeOf(r);
+  const meta = e.times > 1
+    ? t("cookedMany", { n: e.times, first: shortDate(e.firstCooked), last: shortDate(e.lastCooked) })
+    : t("cookedOnce", shortDate(e.lastCooked));
+  const stars = [1, 2, 3, 4, 5].map(n => `<button class="star${e.stars >= n ? " on" : ""}" data-pstar="${n}" aria-pressed="${e.stars >= n}" aria-label="${esc(t("starLabel", n))}">${e.stars >= n ? "★" : "☆"}</button>`).join("");
+  const note = editingNote
+    ? `<div class="note-edit"><textarea id="note-input" maxlength="1000" aria-label="${esc(t("noteLabel"))}">${esc(e.note)}</textarea>
+        <div class="note-btns"><button class="pick" id="note-save">${esc(t("save"))}</button><button class="soft-btn" id="note-cancel">${esc(t("cancel"))}</button></div></div>`
+    : `<button class="note-hand${e.note ? "" : " placeholder"}" id="note-open">${esc(e.note || t("notePh"))}</button>`;
+  $("page").className = `recipe-page c-${type}`;
+  $("page").innerHTML = `
+    <header class="tile pg-cover">
+      <span class="pg-emoji" aria-hidden="true">${esc(r.e || "🍽️")}</span>
+      <p class="label">${esc(t("type_" + type))} · ${esc(r.t)} ${esc(t("min"))} · ${esc(t("serves2"))}</p>
+      <h2 class="pg-title" id="page-title" tabindex="-1">${esc(L.name)}</h2>
+      <p class="pg-desc">${esc(L.d)}</p>
+      <div class="stars pg-stars" role="group" aria-label="${esc(t("ariaStars"))}">${stars}</div>
+      <p class="pg-meta">${esc(meta)}</p>
+    </header>
+    <section class="tile pg-note">
+      <p class="label">${esc(t("myNote"))}</p>
+      ${note}
+      <p class="note">${esc(t("notePrivate"))}</p>
+    </section>
+    <div class="pg-cols">
+      <section class="tile pg-ing">
+        <p class="label">${esc(t("ingredients"))}</p>
+        <ul class="amounts">${L.ing.map(i => `<li><span>${esc(i.n)}</span><b>${esc(i.q)}</b></li>`).join("")}</ul>
+      </section>
+      <section class="tile pg-method">
+        <p class="label">${esc(t("stepByStep"))}</p>
+        <ol class="steps open">${L.steps.map(st => `<li>${esc(st)}</li>`).join("")}</ol>
+      </section>
+    </div>
+    <div class="pg-actions">
+      <button class="soft-btn" id="page-again">${esc(t("cookedAgain"))}</button>
+      <button class="soft-btn" id="page-shop" aria-haspopup="dialog">${esc(t("shopping"))}</button>
+      <button class="soft-btn danger" id="page-remove">${esc(pageRemoveArmed ? t("removeConfirm") : t("removeCb"))}</button>
+    </div>`;
+  $("page-count").textContent = `${pageIdx + 1} / ${shelfList.length}`;
+  $("page-prev").disabled = pageIdx === 0;
+  $("page-next").disabled = pageIdx >= shelfList.length - 1;
+  if (editingNote) { const ta = $("note-input"); ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); }
+}
+
+// Switch screens smoothly: a slide where the browser supports view transitions, a soft fade otherwise
+function swapView(next, update, { back = false, hero = null } = {}) {
+  const apply = () => {
+    update();
+    view = next;
+    $("app").hidden = next !== "picker";
+    $("shelf-view").hidden = next !== "shelf";
+    $("page-view").hidden = next !== "page";
+  };
+  if (reduceMotion) { apply(); window.scrollTo(0, 0); return Promise.resolve(); }
+  if (document.startViewTransition) {
+    document.documentElement.classList.toggle("vt-back", back);
+    if (hero) hero.from.forEach(([el, name]) => el.style.viewTransitionName = name);
+    const vt = document.startViewTransition(() => {
+      if (hero) hero.from.forEach(([el]) => el.style.viewTransitionName = "");
+      apply();
+      window.scrollTo(0, 0);
+      if (hero) hero.to().forEach(([el, name]) => el && (el.style.viewTransitionName = name));
+    });
+    vt.ready.catch(() => {});   // a hidden tab skips the animation; the screen still changes
+    return settle(vt.finished, 600).then(() => {
+      document.documentElement.classList.remove("vt-back");
+      document.querySelectorAll("[style*='view-transition-name']").forEach(el => el.style.viewTransitionName = "");
+    });
+  }
+  apply();
+  window.scrollTo(0, 0);
+  const shown = { picker: $("app"), shelf: $("shelf-view"), page: $("page-view") }[next];
+  shown.animate([{ opacity: 0, transform: `translateX(${back ? -24 : 24}px)` }, { opacity: 1, transform: "none" }],
+    { duration: 450, easing: SMOOTH });
+  return Promise.resolve();
+}
+const heroPair = (card, page = true) => page
+  ? [[card, "cb-hero"], [card.querySelector(".cb-card-emoji"), "cb-emoji"]]
+  : [[$("page").querySelector(".pg-cover"), "cb-hero"], [$("page").querySelector(".pg-emoji"), "cb-emoji"]];
+
+function openShelf(push = true) {
   closePanels();
-  showMeal(entry.recipe);   // the saved copy, so it still works after the menu changes
-  $("result").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+  editingNote = false;
+  if (push) history.pushState({ view: "shelf", d: ++navDepth }, "");
+  swapView("shelf", () => renderShelf(true)).then(() => $("cb-heading").focus({ preventScroll: true }));
+}
+function backToPicker() {
+  swapView("picker", () => {}, { back: true }).then(() => $("open-cookbook").focus({ preventScroll: true }));
+}
+function openPage(k, push = true) {
+  const card = $("shelf").querySelector(`[data-page="${k}"]`);
+  pageIdx = k; editingNote = false; pageRemoveArmed = false;
+  if (push) history.pushState({ view: "page", d: ++navDepth }, "");
+  swapView("page", renderPage, card ? { hero: { from: heroPair(card), to: () => heroPair(null, false) } } : {})
+    .then(() => $("page-title") && $("page-title").focus({ preventScroll: true }));
+}
+function backToShelf() {
+  const k = pageIdx, hero = !skipHero;
+  editingNote = false; skipHero = false;
+  swapView("shelf", () => renderShelf(false), {
+    back: true,
+    hero: hero && { from: $("page").querySelector(".pg-cover") ? heroPair(null, false) : [], to: () => {
+      const card = $("shelf").querySelector(`[data-page="${k}"]`);
+      return card ? heroPair(card) : [];
+    } }
+  }).then(() => {
+    const card = hero && $("shelf").querySelector(`[data-page="${k}"]`);
+    if (card) { card.scrollIntoView({ block: "center" }); card.focus({ preventScroll: true }); }
+    else $("cb-heading").focus({ preventScroll: true });
+  });
+}
+
+// Turning a page: the old page tilts away like paper, the new one swings in
+let turning = false;
+async function turnPage(dir) {
+  const next = pageIdx + dir;
+  if (turning || next < 0 || next >= shelfList.length) { if (!turning) nudge(dir); return; }
+  turning = true;
+  editingNote = false; pageRemoveArmed = false;
+  const pg = $("page");
+  if (!reduceMotion) {
+    await settle(pg.animate([
+      { transform: getComputedStyle(pg).transform === "none" ? "none" : getComputedStyle(pg).transform, opacity: 1 },
+      { transform: `translateX(${dir * -18}%) rotateY(${dir * 22}deg)`, opacity: 0 }
+    ], { duration: 200, easing: "ease-in", fill: "forwards" }).finished, 200);
+  }
+  pageIdx = next;
+  renderPage();
+  window.scrollTo({ top: 0, behavior: "instant" });
+  pg.getAnimations().forEach(a => a.cancel());
+  pg.style.transform = "";
+  if (!reduceMotion) {
+    pg.animate([
+      { transform: `translateX(${dir * 18}%) rotateY(${dir * -22}deg)`, opacity: 0 },
+      { transform: "none", opacity: 1 }
+    ], { duration: 520, easing: SMOOTH });
+  }
+  turning = false;
+}
+function nudge(dir) {   // at the first or last page: a small "that's the end" wobble
+  if (reduceMotion) return;
+  $("page").animate([{ transform: "none" }, { transform: `translateX(${dir * -14}px)` }, { transform: "none" }],
+    { duration: 380, easing: SPRING });
+}
+
+// Swiping on phones (pointer events; up-and-down scrolling is left to the browser)
+(() => {
+  const pg = $("page");
+  let x0 = null, y0 = 0, dx = 0, dragging = false;
+  pg.addEventListener("pointerdown", e => {
+    if (e.pointerType === "mouse" || e.target.closest("button, textarea, input, a")) return;
+    x0 = e.clientX; y0 = e.clientY; dx = 0; dragging = false;
+  });
+  pg.addEventListener("pointermove", e => {
+    if (x0 === null || turning) return;
+    dx = e.clientX - x0;
+    if (!dragging && Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(e.clientY - y0)) { dragging = true; pg.setPointerCapture(e.pointerId); }
+    if (dragging && !reduceMotion) pg.style.transform = `translateX(${dx * .6}px) rotateY(${dx / -40}deg)`;
+  });
+  const end = () => {
+    if (x0 === null) return;
+    const was = dragging, d = dx;
+    x0 = null; dragging = false;
+    if (!was) return;
+    if (Math.abs(d) > 60) turnPage(d < 0 ? 1 : -1);
+    else if (!reduceMotion) {
+      const from = pg.style.transform;
+      pg.style.transform = "";
+      pg.animate([{ transform: from }, { transform: "none" }], { duration: 420, easing: SPRING });
+    } else pg.style.transform = "";
+  };
+  pg.addEventListener("pointerup", end);
+  pg.addEventListener("pointercancel", end);
+})();
+
+async function savePageEntry(changes) {
+  const e = shelfList[pageIdx];
+  let entry;
+  try { entry = await api("PUT", "/api/cookbook/" + encodeURIComponent(e.recipeId), changes); }
+  catch (err) { cookbookFailed(err); return null; }
+  cookbook = cookbook.map(x => x.recipeId === entry.recipeId ? entry : x);
+  shelfList[pageIdx] = entry;
+  if (current && current.id === entry.recipeId && view === "picker") renderTiles(current);
+  return entry;
+}
+
+$("page").addEventListener("click", async ev => {
+  const b = ev.target.closest("button");
+  if (!b) return;
+  const e = shelfList[pageIdx];
+  if (b.dataset.pstar) {
+    const n = Number(b.dataset.pstar);
+    const stars = e.stars === n ? null : n;   // tapping the same star again clears it
+    if (await savePageEntry({ stars })) {
+      renderPage();
+      const again = $("page").querySelector(`[data-pstar="${n}"]`);
+      again.focus();
+      if (!reduceMotion) $("page").querySelectorAll(".pg-stars .star.on").forEach((s, k) =>
+        s.animate([{ transform: "scale(.6)" }, { transform: "scale(1.15)" }, { transform: "scale(1)" }], { duration: 420, delay: k * 45, easing: "ease-out" }));
+    }
+  } else if (b.id === "note-open") {
+    editingNote = true; renderPage();
+  } else if (b.id === "note-cancel") {
+    editingNote = false; renderPage(); $("note-open").focus();
+  } else if (b.id === "note-save") {
+    b.disabled = true;
+    if (await savePageEntry({ note: $("note-input").value })) { editingNote = false; renderPage(); $("note-open").focus(); toast(t("saved")); }
+    else b.disabled = false;
+  } else if (b.id === "page-again") {
+    b.disabled = true;
+    let entry;
+    try { entry = await api("POST", "/api/cookbook", { recipe: e.recipe }); } catch (err) { b.disabled = false; return cookbookFailed(err); }
+    cookbook = [entry, ...cookbook.filter(x => x.recipeId !== entry.recipeId)];
+    shelfList[pageIdx] = entry;
+    renderPage(); renderHead();
+    bounce($("page").querySelector(".pg-meta"));
+    toast(t("cookedToast"));
+  } else if (b.id === "page-shop") {
+    openSheet(e.recipe);
+  } else if (b.id === "page-remove") {
+    if (!pageRemoveArmed) { pageRemoveArmed = true; b.textContent = t("removeConfirm"); b.dataset.armed = "true"; return; }
+    try { await api("DELETE", "/api/cookbook/" + encodeURIComponent(e.recipeId)); } catch (err) { return cookbookFailed(err); }
+    cookbook = cookbook.filter(x => x.recipeId !== e.recipeId);
+    pageRemoveArmed = false;
+    renderHead();
+    if (current && current.id === e.recipeId) renderTiles(current);
+    toast(t("removed"));
+    skipHero = true;
+    goBack("shelf");   // back to the shelf, where the card is gone
+  }
 });
 
+$("open-cookbook").addEventListener("click", () => openShelf());
+// Back uses the browser's history when we came here step by step; otherwise it goes straight there
+function goBack(to) {
+  if (navDepth > 0) { history.back(); return; }
+  history.replaceState({ view: to, d: 0 }, "");
+  if (to === "picker") backToPicker(); else backToShelf();
+}
+$("shelf-back").addEventListener("click", () => goBack("picker"));
+$("page-back").addEventListener("click", () => goBack("shelf"));
+$("page-prev").addEventListener("click", () => turnPage(-1));
+$("page-next").addEventListener("click", () => turnPage(1));
+$("shelf").addEventListener("click", e => {
+  const c = e.target.closest("[data-page]");
+  if (c) openPage(Number(c.dataset.page));
+});
+$("cb-types").addEventListener("click", e => {
+  const b = e.target.closest("[data-shelf-type]");
+  if (b) { shelfType = b.dataset.shelfType; renderShelf(true); }
+});
+$("cb-sort").addEventListener("click", e => {
+  const b = e.target.closest("[data-shelf-sort]");
+  if (b) { shelfSort = b.dataset.shelfSort; renderShelf(true); }
+});
+document.addEventListener("keydown", e => {
+  if (view !== "page" || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (document.querySelector(".sheet.open") || (e.target.closest && e.target.closest("textarea, input, select"))) return;
+  if (e.key === "ArrowRight") turnPage(1);
+  if (e.key === "ArrowLeft") turnPage(-1);
+});
+// The browser's (and phone's) back gesture moves between the screens
+history.replaceState({ view: "picker", d: 0 }, "");
+window.addEventListener("popstate", ev => {
+  const want = (ev.state && ev.state.view) || "picker";
+  navDepth = (ev.state && ev.state.d) || 0;
+  if (!me) return;
+  closePanels();
+  if (want === "picker" && view !== "picker") backToPicker();
+  else if (want === "shelf" && view === "page") backToShelf();
+  else if (want === "shelf" && view === "picker") openShelf(false);
+  else if (want === "page" && view !== "page" && shelfList.length) {
+    if (view === "picker") { renderShelf(false); }
+    openPage(Math.min(pageIdx, shelfList.length - 1), false);
+  }
+});
 
 // ---------- Weekly menu: notebook (db) + cooking diary + Sunday refresh ----------
 // menu/current     {weekOf, meals[20], updatedAt}
