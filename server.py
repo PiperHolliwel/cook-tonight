@@ -55,7 +55,21 @@ CREATE TABLE IF NOT EXISTS sessions (
   token TEXT PRIMARY KEY,
   user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE
 );
+CREATE TABLE IF NOT EXISTS cookbook (
+  id INTEGER PRIMARY KEY,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  recipe_id TEXT NOT NULL,
+  recipe TEXT NOT NULL,
+  first_cooked TEXT NOT NULL,
+  last_cooked TEXT NOT NULL,
+  times INTEGER NOT NULL DEFAULT 1,
+  stars INTEGER CHECK (stars BETWEEN 1 AND 5),
+  note TEXT NOT NULL DEFAULT '',
+  visibility TEXT NOT NULL DEFAULT 'private',
+  UNIQUE (user_id, recipe_id)
+);
 """
+RECIPE_ID = re.compile(r"[a-z0-9-]{1,80}")
 
 
 class ApiError(Exception):
@@ -111,6 +125,57 @@ def clean_other(value):
     return value
 
 
+def now():
+    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+
+
+def slug(text):
+    # Same rule as the page's slug(), so a recipe's id always matches its English name
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+
+
+def clean_recipe_id(value):
+    if not isinstance(value, str) or not RECIPE_ID.fullmatch(value):
+        raise ApiError(404, "not_found")
+    return value
+
+
+def clean_recipe(value):
+    if not isinstance(value, dict):
+        raise ApiError(400, "bad_request")
+    name = value.get("name")
+    if not isinstance(name, str) or not 1 <= len(name) <= 120:
+        raise ApiError(400, "bad_request")
+    recipe_id = value.get("id")
+    if recipe_id != slug(name) or not RECIPE_ID.fullmatch(recipe_id):
+        raise ApiError(400, "bad_request")
+    if not isinstance(value.get("ing"), list) or not isinstance(value.get("steps"), list):
+        raise ApiError(400, "bad_request")
+    return recipe_id, json.dumps(value, ensure_ascii=False)
+
+
+def clean_stars(value):
+    if value is None:
+        return None
+    if isinstance(value, bool) or not isinstance(value, int) or not 1 <= value <= 5:
+        raise ApiError(400, "bad_request")
+    return value
+
+
+def clean_note(value):
+    if not isinstance(value, str) or len(value) > 1000:
+        raise ApiError(400, "bad_request")
+    return value
+
+
+def public_entry(row):
+    return {
+        "recipeId": row["recipe_id"], "recipe": json.loads(row["recipe"]), "firstCooked": row["first_cooked"],
+        "lastCooked": row["last_cooked"], "times": row["times"], "stars": row["stars"], "note": row["note"],
+        "visibility": row["visibility"],
+    }
+
+
 def public(user):
     return {
         "email": user["email"], "name": user["name"], "country": user["country"], "lang": user["lang"],
@@ -147,6 +212,9 @@ class Handler(BaseHTTPRequestHandler):
             origin = self.headers.get("Origin")
             if origin is not None and origin not in ALLOWED_ORIGINS:
                 raise ApiError(403, "forbidden")
+            key, arg = path, None
+            if path.startswith("/api/cookbook/"):
+                key, arg = "/api/cookbook/*", path[len("/api/cookbook/"):]
             action = {
                 ("GET", "/api/countries"): self.countries,
                 ("POST", "/api/signup"): self.signup,
@@ -155,13 +223,17 @@ class Handler(BaseHTTPRequestHandler):
                 ("GET", "/api/me"): self.get_me,
                 ("PUT", "/api/me"): self.put_me,
                 ("DELETE", "/api/me"): self.delete_me,
-            }.get((method, path))
+                ("GET", "/api/cookbook"): self.list_cookbook,
+                ("POST", "/api/cookbook"): self.add_cookbook,
+                ("PUT", "/api/cookbook/*"): self.update_cookbook,
+                ("DELETE", "/api/cookbook/*"): self.remove_cookbook,
+            }.get((method, key))
             if action is None:
                 raise ApiError(404, "not_found")
             db = connect()
             try:
                 with db:   # saves everything before the reply goes out; undoes it all on an error
-                    reply = action(db)
+                    reply = action(db) if arg is None else action(db, arg)
             finally:
                 db.close()
             self.send_json(*reply)
@@ -243,7 +315,7 @@ class Handler(BaseHTTPRequestHandler):
         try:
             cursor = db.execute(
                 "INSERT INTO users (email, name, country, lang, created_at) VALUES (?, ?, ?, ?, ?)",
-                (email, name, country, lang, time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())),
+                (email, name, country, lang, now()),
             )
         except sqlite3.IntegrityError:
             raise ApiError(409, "email_taken")
@@ -282,6 +354,50 @@ class Handler(BaseHTTPRequestHandler):
         user = self.current_user(db)
         db.execute("DELETE FROM users WHERE id = ?", (user["id"],))
         return {"ok": True}, 200, self.clear_cookie()
+
+    # ---------- My cookbook: every query is limited to the signed-in person's own rows ----------
+    def entry(self, db, user, recipe_id):
+        row = db.execute("SELECT * FROM cookbook WHERE user_id = ? AND recipe_id = ?", (user["id"], recipe_id)).fetchone()
+        if row is None:
+            raise ApiError(404, "not_found")
+        return row
+
+    def list_cookbook(self, db):
+        user = self.current_user(db)
+        rows = db.execute("SELECT * FROM cookbook WHERE user_id = ? ORDER BY last_cooked DESC, id DESC", (user["id"],))
+        return {"entries": [public_entry(r) for r in rows]}, 200
+
+    def add_cookbook(self, db):
+        user = self.current_user(db)
+        recipe_id, recipe = clean_recipe(self.read_json().get("recipe"))
+        stamp = now()
+        # Cooking it again counts once more and refreshes the date and the saved copy of the recipe
+        db.execute(
+            """INSERT INTO cookbook (user_id, recipe_id, recipe, first_cooked, last_cooked) VALUES (?, ?, ?, ?, ?)
+               ON CONFLICT (user_id, recipe_id) DO UPDATE SET times = times + 1, last_cooked = excluded.last_cooked, recipe = excluded.recipe""",
+            (user["id"], recipe_id, recipe, stamp, stamp),
+        )
+        return public_entry(self.entry(db, user, recipe_id)), 200
+
+    def update_cookbook(self, db, recipe_id):
+        user = self.current_user(db)
+        recipe_id = clean_recipe_id(recipe_id)
+        self.entry(db, user, recipe_id)
+        data = self.read_json()
+        cleaners = {"stars": clean_stars, "note": clean_note}
+        changes = {field: clean(data[field]) for field, clean in cleaners.items() if field in data}
+        if changes:
+            # Column names come from the fixed list above, never from the request
+            columns = ", ".join(f"{field} = ?" for field in changes)
+            db.execute(f"UPDATE cookbook SET {columns} WHERE user_id = ? AND recipe_id = ?", (*changes.values(), user["id"], recipe_id))
+        return public_entry(self.entry(db, user, recipe_id)), 200
+
+    def remove_cookbook(self, db, recipe_id):
+        user = self.current_user(db)
+        recipe_id = clean_recipe_id(recipe_id)
+        if db.execute("DELETE FROM cookbook WHERE user_id = ? AND recipe_id = ?", (user["id"], recipe_id)).rowcount == 0:
+            raise ApiError(404, "not_found")
+        return {"ok": True}, 200
 
 
 def main():

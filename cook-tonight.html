@@ -267,7 +267,7 @@
     border-bottom: 1px solid var(--line);
   }
   .amounts li:last-child { border-bottom: 0; }
-  .amounts b { color: var(--sky-ink); font-weight: 700; text-align: right; }
+  .amounts b { color: var(--sky-ink); font-weight: 700; text-align: right; white-space: nowrap; }
 
   .t-method { grid-column: span 2; background: var(--lav); display: flex; flex-direction: column; }
   .t-method .label { color: var(--lav-ink); }
@@ -444,13 +444,52 @@
   .brand-right { display: flex; align-items: center; gap: 10px; }
   .brand-row .chips { flex-wrap: nowrap; }
   .brand-row .chip { padding: 7px 13px; font-size: .85rem; }
-  #open-profile { white-space: nowrap; }
+  #open-profile, #open-cookbook { white-space: nowrap; }
+
+  /* Cooked tile, rating and cookbook */
+  .t-cooked { grid-column: 1 / -1; background: var(--mint); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 18px; }
+  .t-cooked .label { color: var(--mint-ink); margin: 0; }
+  .cooked-info { display: grid; gap: 4px; min-width: 0; }
+  .cooked-meta { margin: 0; color: var(--mint-ink); font-weight: 700; }
+  .cooked-note { margin: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+  .cooked-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .stars { display: flex; gap: 8px; margin: 8px 0 16px; }
+  .star {
+    width: 48px; height: 48px;
+    border: 0; border-radius: 50%;
+    background: var(--row);
+    color: var(--muted);
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: transform .35s var(--spring), background .2s, color .2s;
+  }
+  .star:active { transform: scale(.9); }
+  .star.on { background: var(--butter); color: var(--butter-ink); }
+  .cookbook-list .cb-item {
+    width: 100%;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 0;
+    border-radius: 16px;
+    background: var(--row);
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+    transition: transform .3s var(--spring);
+  }
+  .cb-item:hover { transform: translateY(-1px); }
+  .cb-emoji { font-size: 1.6rem; line-height: 1.2; }
+  .cb-main { display: grid; gap: 2px; min-width: 0; }
+  .cb-meta { color: var(--muted); font-size: .85rem; font-weight: 600; }
+  .cb-note { font-size: .9rem; overflow-wrap: anywhere; white-space: pre-wrap; }
 
   /* Welcome tile and profile forms */
   .welcome { display: grid; gap: 16px; padding: 26px 28px; max-width: 520px; width: 100%; margin: 0 auto; box-shadow: 0 1px 0 var(--line), 0 10px 30px -18px rgba(43, 36, 51, .35); }
   .form { display: grid; gap: 14px; }
   .field, .pad .field { display: grid; gap: 6px; padding: 0; background: none; cursor: default; font-weight: 700; font-size: .92rem; }
-  .field input, .field select, .pad .field input {
+  .field input, .field select, .field textarea, .pad .field input {
     display: block;
     place-items: normal;
     width: 100%;
@@ -536,8 +575,8 @@
   @media (max-width: 640px) {
     main { padding-block: 16px 36px; gap: 12px; }
     .app { gap: 12px; }
-    #open-profile { font-size: 1.15rem; text-decoration: none; }
-    #open-profile .profile-word { display: none; }
+    #open-profile, #open-cookbook { font-size: 1.15rem; text-decoration: none; }
+    #open-profile .profile-word, #open-cookbook .profile-word { display: none; }
     .welcome { padding: 22px; }
     .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(130px, auto); gap: 12px; }
     .t-meal { grid-row: auto; min-height: 260px; }
@@ -589,6 +628,7 @@
       <div class="brand-row">
         <span class="brand">🍴 Forkcast</span>
         <div class="brand-right">
+          <button id="open-cookbook" class="link-btn" aria-haspopup="dialog" data-i18n-aria="cookbookWord" hidden><span aria-hidden="true">📖</span> <span class="profile-word" data-i18n="cookbookWord"></span></button>
           <button id="open-profile" class="link-btn" aria-haspopup="dialog" data-i18n-aria="profileWord" hidden><span aria-hidden="true">👤</span> <span class="profile-word" data-i18n="profileWord"></span></button>
           <div class="chips" role="group" data-i18n-aria="ariaLang">
             <button class="chip" data-lang="en">EN</button>
@@ -655,6 +695,33 @@
       </label>
       <p class="note" data-i18n="medical"></p>
       <button id="prefs-done" class="pick copy" data-i18n="done"></button>
+    </div>
+  </aside>
+
+  <aside id="rate" class="sheet" role="dialog" aria-modal="true" aria-labelledby="rate-title" aria-hidden="true">
+    <div class="grabber" aria-hidden="true"></div>
+    <button id="close-rate" class="close" data-i18n-aria="ariaCloseRate">✕</button>
+    <div class="pad">
+      <h3 id="rate-title" data-i18n="rateTitle"></h3>
+      <p class="counter" id="rate-meal"></p>
+      <div class="stars" id="stars" role="group" data-i18n-aria="ariaStars"></div>
+      <label class="field"><span data-i18n="noteLabel"></span>
+        <textarea id="rate-note" rows="4" maxlength="1000"></textarea>
+      </label>
+      <p class="note" data-i18n="notePrivate"></p>
+      <p class="note" data-i18n="leavesPicker"></p>
+      <p id="rate-error" class="form-error" role="alert" hidden></p>
+      <button id="rate-save" class="pick copy" data-i18n="save"></button>
+    </div>
+  </aside>
+
+  <aside id="cookbook-sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="cookbook-title" aria-hidden="true">
+    <div class="grabber" aria-hidden="true"></div>
+    <button id="close-cookbook" class="close" data-i18n-aria="ariaCloseCookbook">✕</button>
+    <div class="pad">
+      <h3 id="cookbook-title" data-i18n="cookbookTitle"></h3>
+      <p class="counter" id="cookbook-count"></p>
+      <ul id="cookbook-list" class="cookbook-list"></ul>
     </div>
   </aside>
 
@@ -1222,6 +1289,12 @@ const I18N = {
     email: "Email", name: "Your name", country: "Country", chooseCountry: "Choose your country…", practiceNote: "Practice version: no password, and everything stays on this computer.",
     profileWord: "Profile", profileTitle: "My profile", save: "Save", saved: "Saved ✓", saveFailed: "That couldn't be saved. Try again.", signOut: "Sign out", deleteProfile: "Delete my profile", deleteConfirm: "Tap again to delete it for good",
     err_bad_email: "That email doesn't look right.", err_bad_name: "Please enter your name.", err_bad_country: "Please choose your country.", err_email_taken: "That email already has a profile. Try Sign in.", err_no_profile: "No profile with that email yet. Try Sign up.", err_server: "Something went wrong. Please try again.",
+    cookbookWord: "Cookbook", cookbookTitle: "📖 My cookbook", cookedQ: "🍳 Cooked it?", cookedBtn: "✓ Cooked", inCookbook: "✓ In your cookbook",
+    timesCooked: n => `Cooked ${n}×`, rateBtn: "✎ Rate & note", cookedAgain: "Cooked again", removeCb: "Remove from cookbook", removeConfirm: "Tap again to remove",
+    rateTitle: "How was it?", noteLabel: "Private note", notePrivate: "🔒 Only you can see this note.", leavesPicker: "This meal won't come up in your picks again; you'll find it in 📖 My cookbook.",
+    starLabel: n => `${n} out of 5`, cookbookEmpty: "Nothing here yet. Tap “✓ Cooked” after you cook a meal.", cookbookCount: n => `${n} ${n === 1 ? "meal" : "meals"} cooked`,
+    allCooked: type => `🎉 You've cooked every ${type} on the menu! New ones arrive with the weekly mix.`, cookedToast: "Saved to your cookbook 📖", removed: "Back in your picks",
+    ariaStars: "Rating", ariaCloseRate: "Close rating", ariaCloseCookbook: "Close my cookbook",
     ariaAuth: "Sign up or sign in", ariaCloseProfile: "Close my profile",
     title: type => `What’s for ${type}, ${callName()}? 🍽️`, tagline: "Can't decide? Let fate (and a button) choose.", pick: "Pick for me!", edit: "✎ Edit",
     type_breakfast: "🥞 Breakfast", type_brunch: "🍳 Brunch", type_lunch: "🥗 Lunch", type_dinner: "🍝 Dinner",
@@ -1250,6 +1323,12 @@ const I18N = {
     email: "Електронна пошта", name: "Твоє ім’я", country: "Країна", chooseCountry: "Обери свою країну…", practiceNote: "Тренувальна версія: без пароля, і все залишається на цьому комп’ютері.",
     profileWord: "Профіль", profileTitle: "Мій профіль", save: "Зберегти", saved: "Збережено ✓", saveFailed: "Не вдалося зберегти. Спробуй ще раз.", signOut: "Вийти", deleteProfile: "Видалити мій профіль", deleteConfirm: "Натисни ще раз, щоб видалити назавжди",
     err_bad_email: "Схоже, адреса пошти неправильна.", err_bad_name: "Будь ласка, введи своє ім’я.", err_bad_country: "Будь ласка, обери країну.", err_email_taken: "Ця пошта вже має профіль. Спробуй увійти.", err_no_profile: "Профілю з такою поштою ще немає. Спробуй зареєструватися.", err_server: "Щось пішло не так. Спробуй ще раз.",
+    cookbookWord: "Кулінарна книга", cookbookTitle: "📖 Моя кулінарна книга", cookedQ: "🍳 Уже приготовано?", cookedBtn: "✓ Приготовано", inCookbook: "✓ У твоїй кулінарній книзі",
+    timesCooked: n => `Приготовано ${n}×`, rateBtn: "✎ Оцінка й нотатка", cookedAgain: "Приготовано ще раз", removeCb: "Прибрати з книги", removeConfirm: "Натисни ще раз, щоб прибрати",
+    rateTitle: "Як вийшло?", noteLabel: "Приватна нотатка", notePrivate: "🔒 Цю нотатку бачиш лише ти.", leavesPicker: "Ця страва більше не випадатиме у виборі — вона чекає в 📖 кулінарній книзі.",
+    starLabel: n => `${n} з 5`, cookbookEmpty: "Тут поки порожньо. Натисни «✓ Приготовано», коли щось приготуєш.", cookbookCount: n => `Приготовано страв: ${n}`,
+    allCooked: type => `🎉 Усі страви на ${UK_MEAL[type]} з меню вже приготовано! Нові з’являться з тижневим міксом.`, cookedToast: "Збережено в кулінарну книгу 📖", removed: "Знову у виборі",
+    ariaStars: "Оцінка", ariaCloseRate: "Закрити оцінку", ariaCloseCookbook: "Закрити кулінарну книгу",
     ariaAuth: "Реєстрація або вхід", ariaCloseProfile: "Закрити профіль",
     title: type => `Що на ${UK_MEAL[type]}, ${callName()}? 🍽️`, tagline: "Не можеш вирішити? Нехай обере доля (і кнопка).", pick: "Обери за мене!", edit: "✎ Змінити",
     type_breakfast: "🥞 Сніданок", type_brunch: "🍳 Бранч", type_lunch: "🥗 Обід", type_dinner: "🍝 Вечеря",
@@ -1274,7 +1353,7 @@ const I18N = {
     ariaLang: "Мова", ariaType: "Прийом їжі", ariaTime: "Обмеження часу", ariaHide: "Сховати повідомлення", ariaCloseList: "Закрити список покупок", ariaClosePrefs: "Закрити вподобання"
   }
 };
-let me = null, authMode = "signup", COUNTRIES = [];
+let me = null, authMode = "signup", COUNTRIES = [], cookbook = [];
 // How the greeting addresses someone. Ukrainian calls people with a changed ending (Олена → Олено);
 // only the two endings that are safe to change are changed, other names stay as typed.
 function callName() {
@@ -1383,13 +1462,15 @@ function tilesHTML(m) {
       <p class="label">${t("stepByStep")}</p>
       <ol class="steps" id="steps">${L.steps.map((s, k) => `<li${k > 1 ? ' class="more"' : ""}>${esc(s)}</li>`).join("")}</ol>
       <button class="soft-btn" id="toggle-steps" aria-expanded="false" aria-controls="steps">${t("showAll", m.steps.length)}</button>
-    </section>`;
+    </section>
+    ${me ? cookedTileHTML(m) : ""}`;
 }
 
 function renderTiles(m) {
   $("result").innerHTML = tilesHTML(m);
   $("open-list").addEventListener("click", () => { logUse("coupon"); openSheet(); });
   $("toggle-steps").addEventListener("click", toggleSteps);
+  bindCooked();
 }
 
 function showMeal(m) {
@@ -1503,14 +1584,14 @@ function openPanel(id, focusId) {
 }
 function closePanels() {
   let was = null;
-  for (const id of ["sheet", "prefs", "profile"]) {
+  for (const id of ["sheet", "prefs", "profile", "rate", "cookbook-sheet"]) {
     if (!$(id).classList.contains("open")) continue;
     was = id;
     $(id).classList.remove("open");
     $(id).setAttribute("aria-hidden", "true");
   }
   $("backdrop").classList.remove("open");
-  const back = was === "sheet" ? $("open-list") : was === "prefs" ? $("edit-prefs") : was === "profile" ? $("open-profile") : null;
+  const back = { sheet: $("open-list"), prefs: $("edit-prefs"), profile: $("open-profile"), rate: document.querySelector(".t-cooked button"), "cookbook-sheet": $("open-cookbook") }[was];
   disarmDelete();
   if (back) back.focus({ preventScroll: true });
 }
@@ -1605,6 +1686,7 @@ function avoidHit(m, word) {
 }
 function matches(m) {
   if ((m.type || "dinner") !== FILTERS.type) return false;
+  if (isCooked(m.id)) return false;   // cooked meals live in the cookbook, not in the picker
   if (FILTERS.time && m.t > FILTERS.time) return false;
   const words = otherWords();
   const labelled = Array.isArray(m.diet) && Array.isArray(m.contains);
@@ -1633,7 +1715,9 @@ function renderHead() {
   $("match-count").textContent = t("match", n);
   if ($("pick").getAttribute("aria-busy") !== "true") $("pick").disabled = n === 0;
   const hint = $("result").querySelector(".hint");
-  if (hint) hint.textContent = n ? t("hint", FILTERS.type) : t("empty");
+  const ofType = MEALS.filter(m => (m.type || "dinner") === FILTERS.type);
+  const allCooked = ofType.length > 0 && ofType.every(m => isCooked(m.id));
+  if (hint) hint.textContent = n ? t("hint", FILTERS.type) : allCooked ? t("allCooked", FILTERS.type) : t("empty");
 }
 $("type-chips").addEventListener("click", e => {
   const b = e.target.closest("[data-type]");
@@ -1711,7 +1795,9 @@ function showWelcome() {
   current = null;
   FILTERS.type = defaultType(); FILTERS.time = 0; FILTERS.diet = []; FILTERS.avoid = []; FILTERS.other = "";
   $("result").innerHTML = `<p class="hint"></p>`;
+  cookbook = [];
   $("open-profile").hidden = true;
+  $("open-cookbook").hidden = true;
   $("app").hidden = true;
   $("welcome").hidden = false;
   renderHead();
@@ -1722,10 +1808,12 @@ function applyProfile(user) {
   lang = user.lang;
   try { localStorage.setItem("forkcast-lang", lang); } catch (e) {}
   $("open-profile").hidden = false;
+  $("open-cookbook").hidden = false;
   $("welcome").hidden = true;
   $("app").hidden = false;
   applyStatic();
   renderHead();
+  loadCookbook();
 }
 async function saveProfile(changes) {
   try {
@@ -1808,6 +1896,124 @@ async function initBrain() {
   }
 }
 initBrain();
+
+// ---------- My cookbook: cooked meals, stars and private notes (needs the local brain) ----------
+// Written as functions (not arrows) so the picker can use them before this part of the page has run
+function isCooked(id) { return cookbook.some(e => e.recipeId === id); }
+function entryOf(id) { return cookbook.find(e => e.recipeId === id); }
+function starsText(n) { return n ? "★".repeat(n) + "☆".repeat(5 - n) : ""; }
+let rateValue = null;
+
+async function loadCookbook() {
+  try { cookbook = (await api("GET", "/api/cookbook")).entries; } catch (e) { cookbook = []; }
+  renderHead();
+  if (current && $("pick").getAttribute("aria-busy") !== "true") renderTiles(current);
+}
+function cookbookFailed(e) {
+  if (e && e.code === "signed_out") showWelcome(); else toast(t("saveFailed"));
+}
+function cookedTileHTML(m) {
+  const e = entryOf(m.id);
+  if (!e) {
+    return `<section class="tile t-cooked"><p class="label">${t("cookedQ")}</p>
+      <div class="cooked-actions"><button class="pick" id="cooked-btn">${t("cookedBtn")}</button></div></section>`;
+  }
+  const meta = [t("timesCooked", e.times), starsText(e.stars)].filter(Boolean).join(" · ");
+  return `<section class="tile t-cooked">
+      <div class="cooked-info"><p class="label">${t("inCookbook")}</p><p class="cooked-meta">${esc(meta)}</p>
+        ${e.note ? `<p class="cooked-note">${esc(e.note)}</p>` : ""}</div>
+      <div class="cooked-actions">
+        <button class="soft-btn" id="rate-btn">${t("rateBtn")}</button>
+        <button class="soft-btn" id="again-btn">${t("cookedAgain")}</button>
+        <button class="soft-btn danger" id="remove-cb" data-armed="false">${t("removeCb")}</button>
+      </div></section>`;
+}
+function bindCooked() {
+  const on = (id, f) => { const b = $(id); if (b) b.addEventListener("click", f); };
+  on("cooked-btn", markCooked);
+  on("again-btn", markCooked);
+  on("rate-btn", openRate);
+  on("remove-cb", removeFromCookbook);
+}
+async function markCooked(ev) {
+  const btn = ev.currentTarget, again = btn.id === "again-btn";
+  btn.disabled = true;
+  let entry;
+  try { entry = await api("POST", "/api/cookbook", { recipe: current }); } catch (e) { btn.disabled = false; return cookbookFailed(e); }
+  cookbook = [entry, ...cookbook.filter(x => x.recipeId !== entry.recipeId)];
+  renderTiles(current);
+  renderHead();
+  if (again) toast(t("cookedToast")); else openRate();
+}
+async function removeFromCookbook(ev) {
+  const btn = ev.currentTarget;
+  if (btn.dataset.armed !== "true") { btn.dataset.armed = "true"; btn.textContent = t("removeConfirm"); return; }
+  try { await api("DELETE", "/api/cookbook/" + encodeURIComponent(current.id)); } catch (e) { return cookbookFailed(e); }
+  cookbook = cookbook.filter(x => x.recipeId !== current.id);
+  renderTiles(current);
+  renderHead();
+  toast(t("removed"));
+}
+
+function renderStars() {
+  $("stars").innerHTML = [1, 2, 3, 4, 5].map(n =>
+    `<button class="star${rateValue >= n ? " on" : ""}" data-star="${n}" aria-pressed="${rateValue >= n}" aria-label="${esc(t("starLabel", n))}">★</button>`).join("");
+}
+function openRate() {
+  const e = entryOf(current.id);
+  if (!e) return;
+  rateValue = e.stars;
+  $("rate-note").value = e.note;
+  $("rate-meal").textContent = `${current.e} ${loc(current).name}`;
+  $("rate-error").hidden = true;
+  renderStars();
+  openPanel("rate", "close-rate");
+}
+$("stars").addEventListener("click", e => {
+  const b = e.target.closest("[data-star]");
+  if (!b) return;
+  const n = Number(b.dataset.star);
+  rateValue = rateValue === n ? null : n;   // tapping the same star again clears the rating
+  renderStars();
+  $("stars").querySelector(`[data-star="${n}"]`).focus();
+});
+$("rate-save").addEventListener("click", async () => {
+  let entry;
+  try {
+    entry = await api("PUT", "/api/cookbook/" + encodeURIComponent(current.id), { stars: rateValue, note: $("rate-note").value });
+  } catch (e) {
+    if (e.code === "signed_out") return showWelcome();
+    return showError("rate-error", e);
+  }
+  cookbook = cookbook.map(x => x.recipeId === entry.recipeId ? entry : x);
+  closePanels();
+  renderTiles(current);
+  toast(t("saved"));
+});
+$("close-rate").addEventListener("click", closePanels);
+
+function renderCookbook() {
+  $("cookbook-count").textContent = cookbook.length ? t("cookbookCount", cookbook.length) : t("cookbookEmpty");
+  const date = new Intl.DateTimeFormat(lang, { day: "numeric", month: "long", year: "numeric" });
+  $("cookbook-list").innerHTML = cookbook.map(e => {
+    const meta = [date.format(new Date(e.lastCooked)), e.times > 1 ? "×" + e.times : "", starsText(e.stars)].filter(Boolean).join(" · ");
+    return `<li><button class="cb-item" data-id="${esc(e.recipeId)}">
+      <span class="cb-emoji" aria-hidden="true">${esc(e.recipe.e || "🍽️")}</span>
+      <span class="cb-main"><b>${esc(loc(e.recipe).name)}</b><span class="cb-meta">${esc(meta)}</span>
+        ${e.note ? `<span class="cb-note">${esc(e.note)}</span>` : ""}</span></button></li>`;
+  }).join("");
+}
+$("open-cookbook").addEventListener("click", () => { renderCookbook(); openPanel("cookbook-sheet", "close-cookbook"); });
+$("close-cookbook").addEventListener("click", closePanels);
+$("cookbook-list").addEventListener("click", e => {
+  const b = e.target.closest("[data-id]");
+  const entry = b && entryOf(b.dataset.id);
+  if (!entry) return;
+  closePanels();
+  showMeal(entry.recipe);   // the saved copy, so it still works after the menu changes
+  $("result").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+});
+
 
 // ---------- Weekly menu: notebook (db) + cooking diary + Sunday refresh ----------
 // menu/current     {weekOf, meals[20], updatedAt}

@@ -11,6 +11,7 @@ This is a personal learning project, built alongside Anthropic Academy courses. 
 - Run it with the preview server `cook-tonight`, or `python3 server.py`. Profiles live in `forkcast.db`, which git ignores and the server never serves.
 - Sign-up is a practice version with no password. It's safe only because `server.py` answers this computer alone (127.0.0.1); it must get real sign-in before ever going online.
 - Every profile field is checked in `server.py`, and always passed to SQL as values, never pasted in. Anything a person typed goes into the page as text, never as HTML.
+- My cookbook: tapping "Cooked" saves a copy of the recipe in the `cookbook` table with stars (1–5) and a private note. Cooked meals never come up in that person's picker again; removing one from the cookbook puts it back. Every cookbook query is limited to the signed-in person's own rows. Notes are private (`visibility` is always 'private' for now).
 - An older version is published as a private Artifact: https://claude.ai/artifact/EXZQrzfa3KG1Huxcwx9gmR (capabilities: db + sample). Only republish when Olena asks; work is local first.
 - On the Artifact, the live 28 meals are in the page's notebook (`menu/current`), not the file. The cooking diary is `usage/<week>`, removed meals are `history/retired`. Every Sunday 21:00 (Kyiv) used meals are swapped like for like (same meal time, same diets, light stays light) for new ones written by Claude.
 - Look: clean bento grid — rounded tiles (28px corners), no paper textures. 4 columns on desktop, 2 on phones.
