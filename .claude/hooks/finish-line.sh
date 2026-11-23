@@ -63,6 +63,14 @@ function run() {
     ing.forEach(function (i) { if (!real(i.q)) out.push(name + ": \"" + i.n + "\" has no real amount (\"" + (i.q || "") + "\")."); });
     if (steps.length < 4 || steps.length > 7) out.push(name + ": has " + steps.length + " steps (needs 4-7).");
     if (check && m) check(m).forEach(function (p) { out.push(name + ": " + p + "."); });
+    // Every recipe needs a Ukrainian version with the same ingredients and steps, in the same order
+    var uk = m && m.uk, cyr = /[\u0400-\u04FF]/;
+    if (!uk) { out.push(name + ": has no Ukrainian version (uk)."); return; }
+    if (!uk.name || !cyr.test(uk.name) || !uk.d) out.push(name + ": Ukrainian name or description missing.");
+    if (!Array.isArray(uk.ing) || uk.ing.length !== ing.length) out.push(name + ": Ukrainian version has " + (uk.ing || []).length + " ingredients, English has " + ing.length + ".");
+    else uk.ing.forEach(function (i, k) { if (!i.n || !i.q) out.push(name + ": Ukrainian ingredient " + (k + 1) + " is empty."); });
+    if (!Array.isArray(uk.steps) || uk.steps.length !== steps.length) out.push(name + ": Ukrainian version has " + (uk.steps || []).length + " steps, English has " + steps.length + ".");
+    else uk.steps.forEach(function (x, k) { if (!x || !cyr.test(x)) out.push(name + ": Ukrainian step " + (k + 1) + " is empty or not Ukrainian."); });
   });
   return out.join("\n");
 }

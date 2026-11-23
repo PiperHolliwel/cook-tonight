@@ -1,0 +1,39 @@
+---
+name: forkcast-recipes
+description: Write, translate or review Forkcast recipes — the meals in cook-tonight.html (STARTER_MEALS) and new recipes for the weekly menu. Use whenever a recipe is added, changed, checked, or translated into Ukrainian, so every recipe has real amounts, correct diet and allergy labels, and natural Ukrainian.
+---
+
+# Forkcast recipes
+
+Every Forkcast recipe serves 2 and lives in `cook-tonight.html`, between the `// MEALS-START` and `// MEALS-END` markers.
+
+## Shape of a recipe
+```js
+{ e: "🥗", name: "Greek Salad & Pita", d: "Fresh, salty and bright.", t: 15,
+  type: "lunch", kcal: 480, diet: VEGGIE, contains: ["gluten", "dairy"],
+  ing: [{ n: "Feta", q: "150 g" }, …],          // 5–10 ingredients, each with a real amount
+  steps: ["Cut the cucumber …", …],              // 4–7 steps, one clear action each
+  uk: { name: "Грецький салат з пітою", d: "…", ing: [{ n: "Фета", q: "150 г" }, …], steps: ["Наріж огірок …", …] } }
+```
+- `t` is total minutes. `kcal` is an honest estimate per portion.
+- `type` is breakfast, brunch, lunch or dinner. There are exactly 7 of each.
+- An amount is concrete ("200 g", "2 cloves", "1 can (400 g)"). Never just "to taste" or "to serve".
+- Steps include heat and time where it matters.
+
+## Writing or changing a recipe
+1. Write the English version following the shape above.
+2. Set `diet` and `contains` using [labels.md](labels.md). **A wrong allergy label is a safety bug: when unsure, list the allergen.**
+3. Add the `uk` version (see below).
+
+## Translating into Ukrainian
+Follow [ukrainian.md](ukrainian.md). The `uk` block must have:
+- the **same number of ingredients and steps, in the same order**, as the English;
+- every amount converted to Ukrainian units;
+- nothing added or removed. A swap suggestion goes in brackets inside an ingredient name and must keep the recipe's labels (see labels.md, "Swaps").
+
+## Checking your work
+Run the finish-line gate. It also checks that every recipe has a `uk` version with matching counts. It must print nothing:
+```bash
+echo '{}' | CLAUDE_PROJECT_DIR="$PWD" .claude/hooks/finish-line.sh
+```
+Then reread 3 translated recipes as a Ukrainian home cook would. Is each step a natural sentence with the right amount, heat and time?
