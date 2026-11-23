@@ -19,7 +19,9 @@ This is a personal learning project, built alongside Anthropic Academy courses. 
 - Animations must feel smooth and springy, never jerky: tiles pop in one after another, steps expand smoothly, the list sheet slides up.
 - This design is the blueprint for the future iPhone app (SwiftUI), so keep it simple and tile-based.
 - Text must be easy to read on every tile color (contrast at least 4.5), in light and dark mode.
-- All interface text goes through the `I18N` table, in both English and Ukrainian (informal "ти"). Recipes are still English only, so the free-text allergy box warns when someone types Cyrillic; remove that warning once recipes are translated.
+- All interface text goes through the `I18N` table, in both English and Ukrainian (informal "ти").
+- Every recipe has a Ukrainian version in its `uk` field, written with the `forkcast-recipes` skill (`.claude/skills/forkcast-recipes/`, with Olena's style guide in `ukrainian.md`). `loc(m)` picks the language. Ingredient keys stay English, so shopping-list ticks survive a language switch. The finish-line gate checks every recipe has a complete translation.
+- The allergy box matches Ukrainian words by their stem (гриби, грибів, грибами all hide mushrooms). Matching too much is safer than too little.
 - Every meal needs: emoji, name, short description, time, ingredients, and step-by-step recipe.
 - The menu is 28 meals: 7 each for breakfast, brunch, lunch and dinner. Every meal also has labels: `type`, `kcal` (per portion), `diet` (vegetarian / vegan / pescatarian it suits) and `contains` (gluten, dairy, nuts, eggs, fish, shellfish, soy, sesame).
 - Labels must match the ingredients: `labelProblems()` (between the LABEL-RULES markers) checks them, and the finish-line gate runs it. A wrong allergy label is a safety bug, so when unsure, list the allergen.
