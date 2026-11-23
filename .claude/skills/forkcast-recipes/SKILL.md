@@ -7,6 +7,12 @@ description: Write, translate or review Forkcast recipes — the meals in cook-t
 
 Every Forkcast recipe serves 2 and lives in `cook-tonight.html`, between the `// MEALS-START` and `// MEALS-END` markers.
 
+## The menu
+- 28 meals: exactly 7 each for breakfast, brunch, lunch and dinner.
+- Every meal needs an emoji, name, short description, time, ingredients and step-by-step recipe, plus the labels `type`, `kcal`, `diet` and `contains`.
+- `labelProblems()` (between the `LABEL-RULES` markers) compares labels with ingredients, and the finish-line gate runs it.
+- The page shows the recipe in the chosen language through `loc(m)`. Shopping-list ticks are keyed by the English ingredient name, so never change an English `n` just to fix wording, or people lose their ticks.
+
 ## Shape of a recipe
 ```js
 { e: "🥗", name: "Greek Salad & Pita", d: "Fresh, salty and bright.", t: 15,
