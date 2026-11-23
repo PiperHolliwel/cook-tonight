@@ -24,6 +24,13 @@ PAGE = HERE / "cook-tonight.html"
 DB_PATH = HERE / "forkcast.db"
 COOKIE = "forkcast_session"
 MAX_BODY = 16 * 1024
+MAX_PHOTO = 4 * 1024 * 1024   # the page shrinks photos first, so real ones are far smaller
+# A photo must really be the kind of picture it says it is (checked by its first bytes)
+PHOTO_TYPES = {
+    "image/jpeg": lambda b: b[:3] == b"\xff\xd8\xff",
+    "image/png": lambda b: b[:8] == b"\x89PNG\r\n\x1a\n",
+    "image/webp": lambda b: b[:4] == b"RIFF" and b[8:12] == b"WEBP",
+}
 ALLOWED_HOSTS = {f"localhost:{PORT}", f"127.0.0.1:{PORT}"}
 ALLOWED_ORIGINS = {f"http://{h}" for h in ALLOWED_HOSTS}
 
@@ -68,7 +75,19 @@ CREATE TABLE IF NOT EXISTS cookbook (
   visibility TEXT NOT NULL DEFAULT 'private',
   UNIQUE (user_id, recipe_id)
 );
+CREATE TABLE IF NOT EXISTS photos (
+  user_id INTEGER NOT NULL,
+  recipe_id TEXT NOT NULL,
+  type TEXT NOT NULL,
+  data BLOB NOT NULL,
+  updated TEXT NOT NULL,
+  PRIMARY KEY (user_id, recipe_id),
+  FOREIGN KEY (user_id, recipe_id) REFERENCES cookbook (user_id, recipe_id) ON DELETE CASCADE
+);
 """
+# Cookbook rows with the time their photo was last changed (empty when there is none)
+COOKBOOK_ROWS = """SELECT cookbook.*, photos.updated AS photo_at FROM cookbook
+  LEFT JOIN photos ON photos.user_id = cookbook.user_id AND photos.recipe_id = cookbook.recipe_id"""
 RECIPE_ID = re.compile(r"[a-z0-9-]{1,80}")
 
 
@@ -172,7 +191,7 @@ def public_entry(row):
     return {
         "recipeId": row["recipe_id"], "recipe": json.loads(row["recipe"]), "firstCooked": row["first_cooked"],
         "lastCooked": row["last_cooked"], "times": row["times"], "stars": row["stars"], "note": row["note"],
-        "visibility": row["visibility"],
+        "visibility": row["visibility"], "photo": row["photo_at"] if "photo_at" in row.keys() else None,
     }
 
 
@@ -215,6 +234,8 @@ class Handler(BaseHTTPRequestHandler):
             key, arg = path, None
             if path.startswith("/api/cookbook/"):
                 key, arg = "/api/cookbook/*", path[len("/api/cookbook/"):]
+                if arg.endswith("/photo"):
+                    key, arg = "/api/cookbook/*/photo", arg[:-len("/photo")]
             action = {
                 ("GET", "/api/countries"): self.countries,
                 ("POST", "/api/signup"): self.signup,
@@ -227,6 +248,9 @@ class Handler(BaseHTTPRequestHandler):
                 ("POST", "/api/cookbook"): self.add_cookbook,
                 ("PUT", "/api/cookbook/*"): self.update_cookbook,
                 ("DELETE", "/api/cookbook/*"): self.remove_cookbook,
+                ("GET", "/api/cookbook/*/photo"): self.get_photo,
+                ("PUT", "/api/cookbook/*/photo"): self.put_photo,
+                ("DELETE", "/api/cookbook/*/photo"): self.remove_photo,
             }.get((method, key))
             if action is None:
                 raise ApiError(404, "not_found")
@@ -236,6 +260,8 @@ class Handler(BaseHTTPRequestHandler):
                     reply = action(db) if arg is None else action(db, arg)
             finally:
                 db.close()
+            if isinstance(reply, bytes) or (isinstance(reply, tuple) and isinstance(reply[0], bytes)):
+                return self.send_photo(*reply)
             self.send_json(*reply)
         except ApiError as e:
             self.send_json({"error": e.code}, e.status)
@@ -262,6 +288,31 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header("Set-Cookie", cookie)
         self.end_headers()
         self.wfile.write(body)
+
+    def send_photo(self, body, content_type):
+        self.send_response(200)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "private, no-cache")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.end_headers()
+        self.wfile.write(body)
+
+    def read_photo(self):
+        content_type = self.headers.get_content_type()
+        if content_type not in PHOTO_TYPES:
+            raise ApiError(415, "bad_photo")
+        try:
+            length = int(self.headers.get("Content-Length", ""))
+        except ValueError:
+            raise ApiError(400, "bad_request")
+        if length <= 0 or length > MAX_PHOTO:
+            self.close_connection = True
+            raise ApiError(413, "too_large")
+        data = self.rfile.read(length)
+        if len(data) != length or not PHOTO_TYPES[content_type](data):
+            raise ApiError(400, "bad_photo")
+        return content_type, data
 
     def read_json(self):
         if self.headers.get_content_type() != "application/json":
@@ -357,14 +408,14 @@ class Handler(BaseHTTPRequestHandler):
 
     # ---------- My cookbook: every query is limited to the signed-in person's own rows ----------
     def entry(self, db, user, recipe_id):
-        row = db.execute("SELECT * FROM cookbook WHERE user_id = ? AND recipe_id = ?", (user["id"], recipe_id)).fetchone()
+        row = db.execute(COOKBOOK_ROWS + " WHERE cookbook.user_id = ? AND cookbook.recipe_id = ?", (user["id"], recipe_id)).fetchone()
         if row is None:
             raise ApiError(404, "not_found")
         return row
 
     def list_cookbook(self, db):
         user = self.current_user(db)
-        rows = db.execute("SELECT * FROM cookbook WHERE user_id = ? ORDER BY last_cooked DESC, id DESC", (user["id"],))
+        rows = db.execute(COOKBOOK_ROWS + " WHERE cookbook.user_id = ? ORDER BY cookbook.last_cooked DESC, cookbook.id DESC", (user["id"],))
         return {"entries": [public_entry(r) for r in rows]}, 200
 
     def add_cookbook(self, db):
@@ -398,6 +449,33 @@ class Handler(BaseHTTPRequestHandler):
         if db.execute("DELETE FROM cookbook WHERE user_id = ? AND recipe_id = ?", (user["id"], recipe_id)).rowcount == 0:
             raise ApiError(404, "not_found")
         return {"ok": True}, 200
+
+    # ---------- Photos of cooked dishes: one per cookbook entry, only for its owner ----------
+    def get_photo(self, db, recipe_id):
+        user = self.current_user(db)
+        recipe_id = clean_recipe_id(recipe_id)
+        row = db.execute("SELECT type, data FROM photos WHERE user_id = ? AND recipe_id = ?", (user["id"], recipe_id)).fetchone()
+        if row is None:
+            raise ApiError(404, "not_found")
+        return bytes(row["data"]), row["type"]
+
+    def put_photo(self, db, recipe_id):
+        user = self.current_user(db)
+        recipe_id = clean_recipe_id(recipe_id)
+        self.entry(db, user, recipe_id)   # only for a meal in this person's own cookbook
+        content_type, data = self.read_photo()
+        db.execute(
+            """INSERT INTO photos (user_id, recipe_id, type, data, updated) VALUES (?, ?, ?, ?, ?)
+               ON CONFLICT (user_id, recipe_id) DO UPDATE SET type = excluded.type, data = excluded.data, updated = excluded.updated""",
+            (user["id"], recipe_id, content_type, data, now() + "." + secrets.token_hex(2)),
+        )
+        return public_entry(self.entry(db, user, recipe_id)), 200
+
+    def remove_photo(self, db, recipe_id):
+        user = self.current_user(db)
+        recipe_id = clean_recipe_id(recipe_id)
+        db.execute("DELETE FROM photos WHERE user_id = ? AND recipe_id = ?", (user["id"], recipe_id))
+        return public_entry(self.entry(db, user, recipe_id)), 200
 
 
 def main():
