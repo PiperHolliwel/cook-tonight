@@ -515,13 +515,8 @@
   .star.on { background: var(--butter); color: var(--butter-ink); }
 
 
-  /* ---------- 📖 My cookbook: a real book ---------- */
-  /* The book is a paper object, so it looks the same in light and dark mode */
-  .book-view {
-    --p-bg: #fbf6ea; --p-ink: #2a211b; --p-muted: #6f6152; --p-red: #a32a37; --p-blue: #26398a; --p-line: #dccfb8;
-    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .14 .5 0 0 0 -.18'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    gap: 14px;
-  }
+  /* ---------- 📖 My cookbook: a nod to a real book, in FORKCAST style ---------- */
+  .book-view { gap: 14px; }
   .book-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
   .back-btn { padding: 8px 16px; }
   .page-count { color: var(--muted); font-weight: 700; font-variant-numeric: tabular-nums; }
@@ -533,137 +528,130 @@
   }
   .round-btn:hover { transform: translate(-1px, -1px); box-shadow: 2px 2px 0 var(--edge); }
   .round-btn:disabled { opacity: .35; cursor: default; transform: none; box-shadow: none; }
-  .desk { display: grid; justify-items: center; padding: 14px 0 6px; overflow: visible; }
+  .desk { display: grid; justify-items: center; padding: 8px 0 6px; }
   .book {
-    --pw: min(500px, calc((100vw - 72px) / 2));
-    --ph: min(calc(var(--pw) * 1.38), calc(100vh - var(--topbar) - 150px));
+    --pw: min(480px, calc((100vw - 72px) / 2));
+    --ph: min(calc(var(--pw) * 1.32), calc(100vh - var(--topbar) - 150px));
     position: relative; width: calc(var(--pw) * 2); height: var(--ph);
-    perspective: 2600px; transform-style: preserve-3d;
-    transition: transform .9s var(--smooth);
+    perspective: 2400px; transform-style: preserve-3d;
+    transition: transform .8s var(--smooth);
   }
   .book.closed { transform: translateX(-25%); }
-  .book.closed .page.side-l, .book.closed .corner, .book.closed .ribbon-mark { visibility: hidden; }
+  .book.closed .page.side-l, .book.closed .corner { visibility: hidden; }
   .page { position: absolute; top: 0; width: var(--pw); height: var(--ph); }
   .page.side-l { left: 0; }
   .page.side-r { left: var(--pw); }
-  .paper { background-color: var(--p-bg); color: var(--p-ink); font-family: var(--font); }
-  .paper.side-l {
-    border-radius: 8px 2px 2px 8px;
-    background-image: linear-gradient(to left, rgba(70, 45, 20, .22), rgba(70, 45, 20, .06) 4%, rgba(70, 45, 20, 0) 12%), var(--grain);
-  }
-  .paper.side-r {
-    border-radius: 2px 8px 8px 2px;
-    background-image: linear-gradient(to right, rgba(70, 45, 20, .24), rgba(70, 45, 20, .06) 4%, rgba(70, 45, 20, 0) 12%), var(--grain);
-  }
-  /* The edges of the stacked pages, and the book's shadow on the desk */
-  .page.side-l { box-shadow: -1px 1px 0 #efe6d3, -2px 2px 0 #ddd1b9, -3px 3px 0 #efe6d3, -4px 4px 0 #d6c9b0, -5px 5px 0 #ece2cf, -14px 26px 40px -16px rgba(0, 0, 0, .55); }
-  .page.side-r { box-shadow: 1px 1px 0 #efe6d3, 2px 2px 0 #ddd1b9, 3px 3px 0 #efe6d3, 4px 4px 0 #d6c9b0, 5px 5px 0 #ece2cf, 14px 26px 40px -16px rgba(0, 0, 0, .55); }
-  .pg-in { position: absolute; inset: 36px 36px 46px; overflow-x: hidden; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--p-line) transparent; }
-  .folio { position: absolute; bottom: 16px; font-family: var(--serif); font-style: italic; font-size: .85rem; color: var(--p-muted); }
-  .side-l .pg-in { right: 46px; } .side-r .pg-in { left: 46px; }
-  .side-l .folio { left: 36px; } .side-r .folio { right: 36px; }
-  .runhead { position: absolute; top: 14px; left: 34px; right: 34px; font-size: .62rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--p-muted); }
-  .side-r .runhead { text-align: right; right: 48px; }
-  .ribbon-mark { position: absolute; z-index: 4; top: -6px; left: calc(var(--pw) * 2 - 30px); width: 14px; height: calc(var(--ph) + 34px); background: linear-gradient(to right, #8f1f2b, #c93a48 45%, #8f1f2b); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 94%, 0 100%); pointer-events: none; opacity: .92; }
+  /* Pages are tiles: our surface, a thin outline, rounded outer corners, a soft fold at the spine */
+  .paper { background: var(--surface); color: var(--ink); font-family: var(--font); border: 2px solid var(--edge); }
+  .paper.side-l { border-radius: var(--radius) 4px 4px var(--radius); border-right-width: 1px;
+    background-image: linear-gradient(to left, rgba(0, 0, 0, .07), transparent 7%); }
+  .paper.side-r { border-radius: 4px var(--radius) var(--radius) 4px; border-left-width: 1px;
+    background-image: linear-gradient(to right, rgba(0, 0, 0, .07), transparent 7%); }
+  .page.side-l { box-shadow: 0 4px 0 var(--edge); }
+  .page.side-r { box-shadow: 4px 4px 0 var(--edge); }
+  .pg-in { position: absolute; inset: 40px 34px 44px; overflow-x: hidden; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+  .side-l .pg-in { right: 40px; } .side-r .pg-in { left: 40px; }
+  .folio { position: absolute; bottom: 14px; font-size: .78rem; font-weight: 700; color: var(--muted); }
+  .side-l .folio { left: 34px; } .side-r .folio { right: 34px; }
+  .runhead { position: absolute; top: 16px; left: 34px; right: 34px; font-size: .66rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .side-r .runhead { text-align: right; }
 
-  /* The cloth cover with a pressed-in title */
-  .cover { position: absolute; z-index: 5; top: -7px; left: var(--pw); width: calc(var(--pw) + 7px); height: calc(var(--ph) + 14px); transform-origin: left center; transform-style: preserve-3d; transition: transform 1.1s var(--smooth); }
+  /* The cover: a bold cherry tile */
+  .cover { position: absolute; z-index: 5; top: 0; left: var(--pw); width: var(--pw); height: var(--ph); transform-origin: left center; transform-style: preserve-3d; transition: transform 1s var(--smooth); }
   .book.open .cover { transform: rotateY(-180deg); }
-  .cover-front, .cover-back { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 4px 12px 12px 4px; }
+  .cover-front, .cover-back { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 6px var(--radius) var(--radius) 6px; border: 2px solid var(--edge); }
   .cover-front {
-    display: grid; place-items: center; padding: 30px; text-align: center; color: #f0cf7a; cursor: pointer; border: 0; font: inherit;
-    background-color: #7a1e2a;
-    background-image: radial-gradient(120% 90% at 30% 15%, rgba(255, 255, 255, .1), transparent 55%),
-      repeating-linear-gradient(45deg, rgba(255, 255, 255, .035) 0 1px, transparent 1px 3px),
-      repeating-linear-gradient(-45deg, rgba(0, 0, 0, .07) 0 1px, transparent 1px 3px);
-    box-shadow: inset 14px 0 16px -12px rgba(0, 0, 0, .7), inset -2px 0 0 rgba(255, 255, 255, .06), 5px 5px 0 #5a141d, 16px 28px 44px -16px rgba(0, 0, 0, .65);
+    display: grid; place-items: center; padding: 28px; text-align: center; cursor: pointer; font: inherit;
+    background: var(--accent); color: var(--on-accent);
+    box-shadow: inset 14px 0 0 rgba(0, 0, 0, .12), 4px 4px 0 var(--edge);
+    transition: transform .25s var(--spring);
   }
-  .cover-frame { position: absolute; inset: 22px; border: 2px solid rgba(240, 207, 122, .7); outline: 1px solid rgba(240, 207, 122, .45); outline-offset: 5px; border-radius: 6px; pointer-events: none; }
+  .cover-front:hover { transform: translate(-2px, -2px) rotate(-.5deg); }
   .cover-inner { display: grid; gap: 14px; justify-items: center; }
-  .cover-orn { font-size: 1.1rem; letter-spacing: .5em; text-shadow: 0 1px 0 rgba(0, 0, 0, .45); }
-  .cover-title { margin: 0; font-weight: 900; font-size: clamp(1.9rem, 4.4vw, 3rem); letter-spacing: .2em; text-indent: .2em; text-shadow: 0 2px 0 rgba(0, 0, 0, .45), 0 -1px 0 rgba(255, 240, 200, .25); }
-  .cover-sub { margin: 0; font-family: var(--serif); font-style: italic; font-weight: 800; font-size: clamp(1.2rem, 2.6vw, 1.7rem); color: #f6dfa3; }
-  .cover-owner { margin: 8px 0 0; font-size: .8rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: #e9c879; }
-  .cover-open { margin-top: 16px; padding: 10px 20px; border: 2px solid #f0cf7a; border-radius: 999px; color: #fff3cf; font-weight: 800; font-size: .95rem; background: rgba(0, 0, 0, .18); }
-  .cover-front:hover .cover-open { background: rgba(0, 0, 0, .3); }
-  .cover-back { transform: rotateY(180deg); background-color: #f3e8d2; background-image: radial-gradient(circle at 10px 10px, rgba(163, 42, 55, .22) 2px, transparent 2.5px), var(--grain); background-size: 20px 20px, auto; }
+  .cover-stickers { display: flex; gap: 8px; }
+  .cover-stickers span { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--paper); border: 2px solid var(--on-color); font-size: 26px; }
+  .cover-stickers span:nth-child(odd) { transform: rotate(-8deg); } .cover-stickers span:nth-child(even) { transform: rotate(6deg) translateY(4px); }
+  .cover-title { margin: 6px 0 0; font-weight: 900; font-size: clamp(2rem, 4.6vw, 3rem); letter-spacing: .12em; text-indent: .12em; line-height: 1; }
+  .cover-sub { margin: 0; font-family: var(--serif); font-style: italic; font-weight: 800; font-size: clamp(1.3rem, 2.8vw, 1.8rem); }
+  .cover-owner { margin: 0; font-size: .78rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; opacity: .9; }
+  .cover-open { margin-top: 10px; padding: 11px 20px; border: 2px solid var(--on-color); border-radius: 14px; background: var(--paper); color: var(--on-color); font-weight: 800; font-size: .95rem; box-shadow: 3px 3px 0 var(--on-color); }
+  .cover-back { transform: rotateY(180deg); background: var(--surface); }
 
   /* A page while it turns */
   .flipper { position: absolute; z-index: 6; top: 0; width: var(--pw); height: var(--ph); transform-style: preserve-3d; pointer-events: none; }
   .flipper .face { position: absolute; inset: 0; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
   .flipper .back { transform: rotateY(180deg); }
-  .flipper .shade { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
-  .flipper .front.side-r .shade, .flipper .back.side-r .shade { background: linear-gradient(to right, rgba(40, 25, 10, .05), rgba(40, 25, 10, .35)); }
-  .flipper .front.side-l .shade, .flipper .back.side-l .shade { background: linear-gradient(to left, rgba(40, 25, 10, .05), rgba(40, 25, 10, .35)); }
-  .flipper .face { box-shadow: 0 10px 30px -10px rgba(0, 0, 0, .45); }
+  .flipper .shade { position: absolute; inset: 0; opacity: 0; pointer-events: none; background: rgba(0, 0, 0, .28); }
   .book.dragging, .book.dragging * { user-select: none; -webkit-user-select: none; cursor: grabbing; }
 
   /* Page corners you can tap to turn */
-  .corner { position: absolute; z-index: 4; bottom: 0; width: 56px; height: 56px; padding: 0; border: 0; background: none; cursor: pointer; }
-  .corner.next { left: calc(var(--pw) * 2 - 56px); border-bottom-right-radius: 8px; }
-  .corner.prev { left: 0; border-bottom-left-radius: 8px; }
-  .corner::before { content: ""; position: absolute; bottom: 0; width: 0; height: 0; transition: width .25s var(--spring), height .25s var(--spring); }
-  .corner.next::before { right: 0; background: linear-gradient(315deg, var(--bg) 0 50%, #e2d6bf 50% 62%, #f3ebdb 100%); box-shadow: -2px -2px 6px rgba(0, 0, 0, .15); border-top-left-radius: 6px; }
-  .corner.prev::before { left: 0; background: linear-gradient(45deg, var(--bg) 0 50%, #e2d6bf 50% 62%, #f3ebdb 100%); box-shadow: 2px -2px 6px rgba(0, 0, 0, .15); border-top-right-radius: 6px; }
-  .corner:hover::before, .corner:focus-visible::before { width: 40px; height: 40px; }
+  .corner { position: absolute; z-index: 4; bottom: 10px; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 2px solid transparent; border-radius: 50%; background: none; color: var(--muted); font-size: 1.2rem; font-weight: 800; cursor: pointer; opacity: .55; transition: opacity .2s, background .2s, border-color .2s, transform .2s var(--spring); }
+  .corner.next { left: calc(var(--pw) * 2 - 52px); }
+  .corner.prev { left: 12px; }
+  .corner.next::before { content: "›"; } .corner.prev::before { content: "‹"; }
+  .corner:hover, .corner:focus-visible { opacity: 1; background: var(--butter); border-color: var(--edge); color: var(--on-color); transform: scale(1.08); }
   .corner[hidden] { display: none; }
+  .book:not(.closed) .folio { display: none; }   /* the corner buttons sit where the numbers were; numbers show in the bar above */
 
-  /* What's written on the pages */
-  .pg-h { margin: 0; font-family: var(--serif); font-weight: 700; font-size: clamp(1.6rem, 3vw, 2.1rem); line-height: 1.08; color: var(--p-ink); text-wrap: balance; }
-  .pg-kicker { margin: 0 0 6px; font-size: .7rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--p-red); }
-  .pg-desc { margin: 8px 0 4px; font-family: var(--serif); font-style: italic; color: var(--p-muted); }
-  .sec { margin: 18px 0 6px; font-size: .7rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--p-red); }
-  .ing { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; font-size: .95rem; }
-  .ing li, .toc button { display: flex; align-items: baseline; gap: 6px; }
-  .dots { flex: 1; min-width: 12px; border-bottom: 1.5px dotted var(--p-line); transform: translateY(-4px); }
-  .ing b { font-weight: 700; text-align: right; max-width: 55%; }
+  /* What's on the pages */
+  .pg-h { margin: 0; font-weight: 900; font-size: clamp(1.6rem, 3vw, 2.1rem); line-height: 1.05; letter-spacing: -0.035em; text-wrap: balance; overflow-wrap: anywhere; }
+  .pg-kicker { margin: 0 0 8px; font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-ink); }
+  .pg-desc { margin: 8px 0 4px; color: var(--muted); font-weight: 500; }
+  .sec { margin: 20px 0 8px; font-size: .74rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .ing { list-style: none; margin: 0; padding: 0; display: grid; }
+  .ing li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+  .ing li:last-child { border-bottom: 0; }
+  .ing .dots, .toc .dots { display: none; }
   .ing span:first-child { min-width: 0; overflow-wrap: anywhere; }
-  .method { margin: 0; padding-left: 22px; display: grid; gap: 7px; font-size: .95rem; line-height: 1.5; }
-  .method li::marker { font-family: var(--serif); font-style: italic; font-weight: 700; color: var(--p-red); }
-  .ink-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; padding-top: 14px; border-top: 1.5px dashed var(--p-line); }
-  .ink-btn { padding: 7px 12px; border: 1.5px solid var(--p-ink); border-radius: 10px; background: transparent; color: var(--p-ink); font-weight: 700; font-size: .85rem; cursor: pointer; }
-  .ink-btn:hover { background: rgba(42, 33, 27, .06); }
-  .ink-btn.danger { border-color: var(--p-red); color: var(--p-red); }
-  .ink-btn.danger[data-armed="true"] { background: var(--p-red); color: #fff8ee; }
-  .ink-btn.solid { background: var(--p-red); border-color: var(--p-red); color: #fff8ee; }
+  .ing b { font-weight: 800; text-align: right; max-width: 55%; }
+  .method { list-style: none; margin: 0; padding: 0; counter-reset: step; display: grid; gap: 10px; }
+  .method li { counter-increment: step; display: grid; grid-template-columns: 30px 1fr; gap: 10px; align-items: start; line-height: 1.45; }
+  .method li::before { content: counter(step); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid var(--on-color); background: var(--butter); color: var(--on-color); font-weight: 800; font-size: .88rem; }
+  .ink-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .ink-btn { padding: 9px 14px; border: 2px solid var(--edge); border-radius: 14px; background: var(--surface); color: var(--ink); font-weight: 800; font-size: .88rem; cursor: pointer; transition: transform .15s ease, box-shadow .15s ease; }
+  .ink-btn:hover { transform: translate(-1px, -1px); box-shadow: 2px 2px 0 var(--edge); }
+  .ink-btn.danger { color: var(--accent-ink); }
+  .ink-btn.danger[data-armed="true"] { background: var(--peach); color: var(--on-color); }
+  .ink-btn.solid { background: var(--accent); color: var(--on-accent); box-shadow: 3px 3px 0 var(--edge); }
 
-  .title-pg { display: grid; align-content: center; justify-items: center; gap: 12px; height: 100%; text-align: center; }
-  .orn { color: var(--p-red); letter-spacing: .5em; font-size: 1rem; }
-  .smallcaps { margin: 0; font-size: .72rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: var(--p-muted); }
-  .hand { font-family: var(--hand); font-weight: 600; color: var(--p-blue); }
-  .owner { margin: 0; font-size: 2.8rem; line-height: 1; }
-  .tally { display: grid; gap: 6px; margin: 10px 0 0; width: min(100%, 300px); }
-  .tally div { display: flex; align-items: baseline; gap: 6px; font-size: .9rem; color: var(--p-muted); }
-  .tally dt { font-weight: 600; } .tally dd { margin: 0; font-weight: 800; color: var(--p-ink); }
-  .toc-type { margin: 16px 0 4px; font-size: .72rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--p-red); }
-  .toc { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
-  .toc button { width: 100%; padding: 5px 2px; border: 0; background: none; color: var(--p-ink); font: inherit; font-weight: 600; text-align: left; cursor: pointer; border-radius: 6px; }
-  .toc button:hover { background: rgba(163, 42, 55, .07); }
-  .toc b { font-family: var(--serif); font-style: italic; color: var(--p-red); }
-  .toc-empty { display: grid; gap: 12px; justify-items: start; margin-top: 14px; color: var(--p-muted); }
+  .title-pg { display: grid; align-content: center; gap: 14px; height: 100%; }
+  .title-pg .label { margin: 0; color: var(--muted); }
+  .owner { margin: 0; font-family: var(--serif); font-style: italic; font-weight: 800; font-size: clamp(2.2rem, 4.5vw, 3rem); line-height: 1; color: var(--accent-ink); overflow-wrap: anywhere; }
+  .tally { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 10px 0 0; }
+  .tally div { padding: 14px; border-radius: 18px; border: 2px solid var(--on-color); color: var(--on-color); }
+  .tally div:nth-child(1) { background: var(--mint); } .tally div:nth-child(2) { background: var(--lav); } .tally div:nth-child(3) { background: var(--peach); grid-column: 1 / -1; }
+  .tally dd { margin: 0; font-size: 1.8rem; font-weight: 900; letter-spacing: -0.03em; line-height: 1.1; }
+  .tally dt { font-size: .8rem; font-weight: 700; }
+  .toc-type { margin: 18px 0 6px; font-size: .74rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .toc { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .toc button { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--row); color: var(--ink); font: inherit; font-weight: 700; text-align: left; cursor: pointer; transition: transform .15s ease, border-color .15s; }
+  .toc button:hover { transform: translateX(3px); border-color: var(--edge); }
+  .toc b { flex: none; min-width: 30px; padding: 2px 8px; border-radius: 999px; background: var(--butter); color: var(--on-color); font-size: .8rem; text-align: center; }
+  .toc-empty { display: grid; gap: 14px; justify-items: start; margin-top: 14px; color: var(--muted); }
 
-  .polaroid { position: relative; width: min(84%, 320px); margin: 10px auto 0; padding: 12px 12px 40px; background: #fff; box-shadow: 0 10px 22px -10px rgba(0, 0, 0, .45), 0 1px 2px rgba(0, 0, 0, .15); transform: rotate(var(--tilt, -3deg)); }
-  .polaroid .ph { display: grid; place-items: center; width: 100%; aspect-ratio: 4 / 3; padding: 0; border: 0; cursor: pointer; overflow: hidden; color: var(--p-muted); font: inherit; font-weight: 700; font-size: .9rem; background: repeating-linear-gradient(45deg, #f2eadb 0 10px, #ece2cf 10px 20px); }
-  .polaroid .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .polaroid figcaption { position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; font-size: 1.35rem; }
-  .tape { position: absolute; z-index: 1; top: -12px; left: 50%; width: 92px; height: 26px; margin-left: -46px; background: rgba(245, 214, 110, .72); box-shadow: 0 1px 2px rgba(0, 0, 0, .12); transform: rotate(3deg); }
-  .ph-x { position: absolute; z-index: 1; top: -10px; right: -10px; width: 30px; height: 30px; border: 1.5px solid var(--p-ink); border-radius: 50%; background: #fff; color: var(--p-ink); font-weight: 800; cursor: pointer; }
-  .ph-x[data-armed="true"] { background: var(--p-red); border-color: var(--p-red); color: #fff8ee; }
-  .ink-stars { display: flex; justify-content: center; gap: 2px; margin-top: 16px; }
-  .ink-stars button { width: 40px; height: 40px; padding: 0; border: 0; background: none; color: var(--p-muted); font-size: 1.7rem; line-height: 1; cursor: pointer; transition: transform .2s var(--spring); }
-  .ink-stars button.on { color: var(--p-red); }
-  .ink-stars button:hover { transform: scale(1.15) rotate(-6deg); }
-  .cooked-line { margin: 4px 0 0; text-align: center; font-size: .8rem; font-weight: 700; color: var(--p-muted); }
+  /* Photo of the dish, in a rounded frame */
+  .dish-photo { position: relative; margin: 0; }
+  .dish-photo .ph { display: grid; place-items: center; width: 100%; aspect-ratio: 4 / 3; padding: 0; border: 2px dashed var(--line); border-radius: 20px; overflow: hidden; background: var(--row); color: var(--muted); font: inherit; font-weight: 700; cursor: pointer; transition: border-color .2s; }
+  .dish-photo .ph:hover { border-color: var(--edge); }
+  .dish-photo.has .ph { border: 2px solid var(--edge); box-shadow: 3px 3px 0 var(--edge); }
+  .dish-photo .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ph-x { position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border: 2px solid var(--on-color); border-radius: 50%; background: var(--paper); color: var(--on-color); font-weight: 800; cursor: pointer; }
+  .ph-x[data-armed="true"] { background: var(--peach); }
+  .ink-stars { display: flex; gap: 4px; margin-top: 16px; }
+  .ink-stars button { width: 40px; height: 40px; padding: 0; border: 0; background: none; color: var(--muted); font-size: 1.7rem; line-height: 1; cursor: pointer; transition: transform .2s var(--spring); }
+  .ink-stars button.on { color: var(--accent-ink); }
+  .ink-stars button:hover { transform: scale(1.15); }
+  .cooked-line { margin: 2px 0 0; font-size: .82rem; font-weight: 700; color: var(--muted); }
+  /* Your note on a sunflower sticky note, in handwriting */
   .ruled {
-    display: block; width: 100%; min-height: 140px; margin: 14px 0 0; padding: 0 4px; border: 0;
-    background: repeating-linear-gradient(to bottom, transparent 0 33px, var(--p-line) 33px 34px);
-    font-family: var(--hand); font-weight: 600; font-size: 1.55rem; line-height: 34px; color: var(--p-blue);
-    text-align: left; white-space: pre-wrap; overflow-wrap: anywhere; cursor: text;
+    display: block; width: 100%; min-height: 120px; margin: 16px 0 0; padding: 14px 16px; border: 2px solid var(--on-color); border-radius: 18px;
+    background: var(--butter); color: var(--on-color); box-shadow: 3px 3px 0 var(--on-color); transform: rotate(-.6deg);
+    font-family: var(--hand); font-weight: 600; font-size: 1.5rem; line-height: 1.3; text-align: left; white-space: pre-wrap; overflow-wrap: anywhere; cursor: text;
   }
-  .ruled.placeholder { color: var(--p-muted); }
-  textarea.ruled { resize: none; outline: none; }
-  textarea.ruled:focus-visible { outline: 2px dashed var(--p-blue); outline-offset: 4px; }
-  .note-private { margin: 6px 0 0; font-size: .78rem; color: var(--p-muted); }
+  .ruled.placeholder { font-family: var(--font); font-size: .95rem; font-weight: 600; }
+  textarea.ruled { resize: none; outline: none; transform: none; }
+  textarea.ruled:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .note-private { margin: 8px 0 0; font-size: .78rem; color: var(--muted); }
   .book-hint { margin: 0; text-align: center; }
   @media (max-width: 899px) {
     /* Phones and tablets: one page at a time */
@@ -671,11 +659,11 @@
     .book.closed { transform: none; }
     .page.side-r, .cover { left: 0; }
     .page.side-l, .corner.prev { display: none; }
-    .corner.next { left: calc(var(--pw) - 56px); }
-    .ribbon-mark { left: calc(var(--pw) - 28px); }
-    .pg-in, .side-r .pg-in { inset: 30px 34px 42px 28px; }
-    .side-r .folio { right: 44px; }
-    .runhead, .side-r .runhead { left: 28px; right: 44px; }
+    .paper.side-r { border-left-width: 2px; border-radius: var(--radius); background-image: none; }
+    .cover-front, .cover-back { border-radius: var(--radius); }
+    .corner.next { left: calc(var(--pw) - 52px); }
+    .pg-in, .side-r .pg-in { inset: 38px 22px 52px; }
+    .runhead, .side-r .runhead { left: 22px; right: 22px; }
     .book-nav .soft-btn { padding: 8px 12px; }
   }
 
@@ -1165,17 +1153,14 @@
         <div id="book" class="book closed" role="region" data-i18n-aria="cbTitle">
           <div id="page-l" class="page paper side-l"></div>
           <div id="page-r" class="page paper side-r"></div>
-          <span class="ribbon-mark" aria-hidden="true"></span>
           <button class="corner prev" id="corner-prev" data-i18n-aria="prevPage"></button>
           <button class="corner next" id="corner-next" data-i18n-aria="nextPage"></button>
           <div class="cover" id="cover">
             <button class="cover-front" id="cover-front">
-              <span class="cover-frame" aria-hidden="true"></span>
               <span class="cover-inner">
-                <span class="cover-orn" aria-hidden="true">✿ ❀ ✿</span>
+                <span class="cover-stickers" aria-hidden="true"><span>🥞</span><span>🍳</span><span>🥗</span><span>🍝</span></span>
                 <span class="cover-title">FORKCAST</span>
                 <span class="cover-sub" data-i18n="cbTitle"></span>
-                <span class="cover-orn" aria-hidden="true">❀</span>
                 <span class="cover-owner" id="cover-owner"></span>
                 <span class="cover-open" data-i18n="openBook"></span>
               </span>
@@ -2797,21 +2782,18 @@ function buildPages() {
   bookAt = Math.min(bookAt, last);
   if (isSpread()) bookAt -= bookAt % 2;
 }
-const tiltOf = id => [...id].reduce((n, c) => n + c.charCodeAt(0), 0) % 7 - 3;   // each photo is taped in a little crooked
 
 function titlePage() {
   const first = cookbook.reduce((a, e) => !a || e.firstCooked < a ? e.firstCooked : a, "");
   const times = cookbook.reduce((n, e) => n + e.times, 0);
   return `<div class="title-pg">
-    <span class="orn" aria-hidden="true">✿ ❀ ✿</span>
-    <p class="smallcaps">${esc(t("bookBelongs"))}</p>
-    <p class="hand owner">${esc(me.name)}</p>
+    <p class="label">${esc(t("bookBelongs"))}</p>
+    <p class="owner">${esc(me.name)}</p>
     <dl class="tally">
-      <div><dt>${esc(t("statMeals"))}</dt><span class="dots"></span><dd>${cookbook.length}</dd></div>
-      <div><dt>${esc(t("statTimes"))}</dt><span class="dots"></span><dd>${times}</dd></div>
-      ${first ? `<div><dt>${esc(t("cookingSince"))}</dt><span class="dots"></span><dd>${esc(shortDate(first))}</dd></div>` : ""}
+      <div><dd>${cookbook.length}</dd><dt>${esc(t("statMeals"))}</dt></div>
+      <div><dd>${times}</dd><dt>${esc(t("statTimes"))}</dt></div>
+      ${first ? `<div><dd>${esc(shortDate(first))}</dd><dt>${esc(t("cookingSince"))}</dt></div>` : ""}
     </dl>
-    <span class="orn" aria-hidden="true">❀</span>
   </div>`;
 }
 function contentsPage() {
@@ -2836,12 +2818,10 @@ function photoPage(e) {
     : `<span>${esc(t("addPhoto"))}</span>`;
   const note = noteEditing === id
     ? `<textarea class="ruled" id="note-input" maxlength="1000" aria-label="${esc(t("noteLabel"))}">${esc(e.note)}</textarea>
-       <div class="ink-btns" style="margin-top:8px;border:0;padding:0"><button class="ink-btn solid" data-act="note-save">${esc(t("save"))}</button><button class="ink-btn" data-act="note-cancel">${esc(t("cancel"))}</button></div>`
+       <div class="ink-btns" style="margin-top:12px"><button class="ink-btn solid" data-act="note-save">${esc(t("save"))}</button><button class="ink-btn" data-act="note-cancel">${esc(t("cancel"))}</button></div>`
     : `<button class="ruled${e.note ? "" : " placeholder"}" data-act="note-edit">${esc(e.note || t("notePh"))}</button>`;
-  return `<figure class="polaroid" style="--tilt:${tiltOf(id)}deg">
-      <span class="tape" aria-hidden="true"></span>
+  return `<figure class="dish-photo${e.photo ? " has" : ""}">
       <button class="ph" data-act="photo" aria-label="${esc(e.photo ? t("changePhoto") : t("addPhoto"))}">${photo}</button>
-      <figcaption class="hand">${esc(shortDate(e.lastCooked))}</figcaption>
       ${e.photo ? `<button class="ph-x" data-act="photo-remove" data-armed="false" aria-label="${esc(t("removePhoto"))}">✕</button>` : ""}
     </figure>
     <div class="ink-stars" role="group" aria-label="${esc(t("ariaStars"))}">${stars}</div>
