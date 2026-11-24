@@ -741,6 +741,9 @@
 
   /* Labels on the meal tile */
   .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .pg-src { margin: 4px 0 0; font-size: .8rem; font-style: italic; color: var(--muted); }
+  .src-line a, .pg-src a { color: inherit; font-weight: 700; text-underline-offset: 2px; }
+  .src-line { margin: 0; font-size: .82rem; font-weight: 600; font-style: italic; color: var(--on-color); }
   .pill { padding: 5px 11px; border-radius: 999px; background: var(--surface); color: var(--peach-ink); font-size: .8rem; font-weight: 700; }
   .contains-line { margin: 12px 0 0; font-size: .88rem; font-weight: 600; color: var(--sky-ink); }
 
@@ -1112,6 +1115,7 @@
         <p class="sub" data-i18n="tagline"></p>
       </div>
       <div class="chips" id="type-chips" role="group" data-i18n-aria="ariaType"></div>
+      <div class="chips local-row" id="local-chips" role="group" data-i18n-aria="ariaLocal" hidden></div>
       <div class="chips" id="time-chips" role="group" data-i18n-aria="ariaTime"></div>
       <div class="prefs-line"><span id="prefs-summary"></span><button id="edit-prefs" class="link-btn" aria-haspopup="dialog" data-i18n="edit"></button></div>
       <div class="pick-row">
@@ -1268,7 +1272,7 @@ const ALLERGENS = ["gluten", "dairy", "nuts", "eggs", "fish", "shellfish", "soy"
 const KEYWORDS = {
   meat: { has: ["chicken", "beef", "pork", "bacon", "ham", "chorizo", "sausage", "lamb", "turkey", "pepperoni", "salami", "prosciutto", "steak", "duck"], not: [] },
   pork: { has: ["pork", "bacon", "ham", "chorizo", "sausage", "pepperoni", "salami", "prosciutto"], not: [] },
-  fish: { has: ["fish", "salmon", "tuna", "cod", "anchov", "sardine", "mackerel", "trout", "haddock"], not: [] },
+  fish: { has: ["fish", "salmon", "tuna", "cod", "anchov", "sardine", "mackerel", "trout", "haddock", "herring", "sprat", "pike", "carp", "hake", "pollock", "caviar"], not: [] },
   shellfish: { has: ["shrimp", "prawn", "crab", "lobster", "mussel", "clam", "scallop", "oyster", "squid"], not: [] },
   dairy: { has: ["milk", "cheese", "cheddar", "mozzarella", "feta", "parmesan", "halloumi", "ricotta", "butter", "cream", "yogurt", "yoghurt", "ghee", "paneer"],
     not: ["coconut milk", "oat milk", "soy milk", "almond milk", "rice milk", "plant milk", "peanut butter", "almond butter", "nut butter",
@@ -1276,8 +1280,8 @@ const KEYWORDS = {
   eggs: { has: ["egg", "mayonnaise", "mayo"], not: ["eggplant"] },
   honey: { has: ["honey"], not: [] },
   gluten: { has: ["flour", "bread", "pita", "bagel", "pasta", "spaghetti", "linguine", "penne", "noodle", "tortilla", "bun", "wrap", "couscous",
-      "bulgur", "barley", "oat", "granola", "soy sauce", "dumpling", "flatbread", "cracker", "croissant", "seitan"],
-    not: ["rice noodle", "corn tortilla", "rice flour", "almond flour", "gluten-free", "bunch"] },
+      "bulgur", "barley", "oat", "granola", "soy sauce", "dumpling", "flatbread", "cracker", "croissant", "seitan", "wheat", "semolina", "rye", "spelt"],
+    not: ["rice noodle", "corn tortilla", "rice flour", "almond flour", "gluten-free", "bunch", "buckwheat"] },
   nuts: { has: ["peanut", "almond", "cashew", "walnut", "hazelnut", "pecan", "pistachio", "macadamia", "nut butter", "pine nut"], not: [] },
   soy: { has: ["soy", "tofu", "miso", "edamame", "tempeh"], not: [] },
   sesame: { has: ["sesame", "tahini", "hummus"], not: [] }
@@ -2023,8 +2027,353 @@ const STARTER_MEALS = [
         "Розріж груші навпіл і чайною ложкою виріж серцевину.",
         "Виклади їх зрізом догори у форму, поклади зверху шматочки масла, полий медом і посип корицею.",
         "Запікай 20–25 хв до м’якості, за 5 хв до кінця додай подрібнені горіхи.",
-        "Подавай теплими з йогуртом і медовим соком із форми."] } }
+        "Подавай теплими з йогуртом і медовим соком із форми."] } },
 
+  // ===== Local dishes: Ukraine (country "UA") — famous dishes + everyday meals from Ukrainian shops =====
+  // ---------- Ukraine: breakfast ----------
+  { e: "🥣", name: "Kasha Zozulia (Millet Porridge with Poppy Seeds)", d: "Creamy millet cooked in milk with poppy seeds, egg and butter — an old village breakfast.", t: 60,
+    type: "breakfast", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/samobutnya-ukrayinska-strava-avtentychna-kasha-zozulya/", kcal: 750, diet: VEGGIE, contains: ["dairy", "eggs"],
+    ing: [{ n: "Millet", q: "150 g" }, { n: "Milk", q: "500 ml" }, { n: "Poppy seeds", q: "40 g" }, { n: "Eggs", q: "1" },
+      { n: "Sugar", q: "3 tbsp" }, { n: "Butter", q: "40 g" }, { n: "Salt", q: "1 pinch" }],
+    steps: ["Pour boiling water over the poppy seeds and leave them for 30 min.",
+      "Meanwhile cover the millet with boiling water for 15 min, then drain it and rinse under hot water.",
+      "Put the millet in a pan with the milk and the salt and bring to the boil, stirring. Cook on medium-low heat for 15 min, until almost soft.",
+      "Drain the poppy seeds well in a fine sieve and stir them into the porridge.",
+      "Whisk the egg with the sugar and stir it in with half of the butter. Cover and cook on the lowest heat for 15 min, stirring now and then.",
+      "Stir in the rest of the butter and serve warm."],
+    uk: { name: "Каша «Зозуля» з пшона й маку", d: "Ніжне пшоно в молоці з маком, яйцем і маслом — давній сільський сніданок.",
+      ing: [{ n: "Пшоно", q: "150 г" }, { n: "Молоко", q: "500 мл" }, { n: "Мак", q: "40 г" }, { n: "Яйце", q: "1" },
+        { n: "Цукор", q: "3 ст. л." }, { n: "Вершкове масло", q: "40 г" }, { n: "Сіль", q: "1 дрібка" }],
+      steps: ["Залий мак окропом і залиш на 30 хв.",
+        "Тим часом залий пшоно окропом на 15 хв, тоді злий воду й промий його гарячою водою.",
+        "Переклади пшоно в каструлю, влий молоко, посоли й доведи до кипіння, помішуючи. Вари на вогні нижче середнього 15 хв, доки крупа майже не зм’якне.",
+        "Добре відціди мак через дрібне сито й вмішай у кашу.",
+        "Збий яйце з цукром і вмішай у кашу разом із половиною масла. Накрий кришкою й томи на найменшому вогні 15 хв, час від часу помішуючи.",
+        "Вмішай решту масла й подавай теплою."] } },
+  { e: "🥔", name: "Deruny (Potato Pancakes)", d: "Crispy grated-potato pancakes with cool sour cream.", t: 35,
+    type: "breakfast", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/kartoplyani-deruny-u-blenderi-reczept-vid-yevgena-klopotenka/", kcal: 540, diet: VEGGIE, contains: ["gluten", "dairy", "eggs"],
+    ing: [{ n: "Potatoes", q: "600 g" }, { n: "Onion", q: "1" }, { n: "Eggs", q: "1" }, { n: "Wheat flour", q: "2 tbsp" },
+      { n: "Salt", q: "1 tsp" }, { n: "Black pepper", q: "1 pinch" }, { n: "Sunflower oil", q: "4 tbsp" }, { n: "Sour cream", q: "100 g" }],
+    steps: ["Peel the potatoes and the onion and grate both on the fine side of a grater.",
+      "Squeeze out the extra juice with your hands and pour it away.",
+      "Mix in the egg, flour, salt and pepper until you have a thick batter.",
+      "Heat 2 tbsp of oil in a frying pan over medium-high heat.",
+      "Spoon in small flat pancakes and fry 3–4 min per side until deep golden. Add the rest of the oil for the second batch.",
+      "Drain on paper towels and serve hot with sour cream."],
+    uk: { name: "Деруни зі сметаною", d: "Хрусткі картопляні деруни з прохолодною сметаною.",
+      ing: [{ n: "Картопля", q: "600 г" }, { n: "Цибуля", q: "1" }, { n: "Яйце", q: "1" }, { n: "Пшеничне борошно", q: "2 ст. л." },
+        { n: "Сіль", q: "1 ч. л." }, { n: "Чорний перець", q: "1 дрібка" }, { n: "Соняшникова олія", q: "4 ст. л." }, { n: "Сметана", q: "100 г" }],
+      steps: ["Почисть картоплю й цибулю та натри їх на дрібній тертці.",
+        "Віджми руками зайвий сік і вилий його.",
+        "Додай яйце, борошно, сіль і перець та перемішай до однорідної маси.",
+        "Розігрій 2 ст. л. олії на сковорідці на вогні вище середнього.",
+        "Викладай ложкою невеликі пласкі деруни й смаж по 3–4 хв з кожного боку до насиченого золотистого кольору. Для другої партії долий решту олії.",
+        "Виклади на паперовий рушник і подавай гарячими зі сметаною."] } },
+  { e: "🫓", name: "Nalysnyky (Crepes with Sweet Cottage Cheese)", d: "Thin crepes rolled around sweet tvorog and baked until golden.", t: 50,
+    type: "breakfast", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/ukrayinska-lyubov-nalysnyky-z-syrom-vid-yevgena-klopotenka/", kcal: 800, diet: VEGGIE, contains: ["gluten", "dairy", "eggs"],
+    ing: [{ n: "Milk", q: "300 ml" }, { n: "Eggs", q: "2" }, { n: "Wheat flour", q: "120 g" }, { n: "Sugar", q: "2 tbsp" },
+      { n: "Sunflower oil", q: "2 tbsp" }, { n: "Salt", q: "1 pinch" }, { n: "Cottage cheese (tvorog)", q: "300 g" }, { n: "Butter", q: "20 g" },
+      { n: "Sour cream", q: "80 g" }],
+    steps: ["Whisk the eggs with 1 tbsp sugar, the salt and the milk, then whisk in the flour and 1 tbsp of the oil until smooth. Let it rest 10 min.",
+      "Grease a frying pan with a little of the remaining 1 tbsp oil and heat it over medium heat. Pour in a thin layer of batter and cook about 1 min per side. Make about 8 crepes, greasing the pan again when needed.",
+      "Mash the cottage cheese with the remaining 1 tbsp sugar.",
+      "Heat the oven to 180°C. Put a spoonful of filling on each crepe, fold in the sides and roll up into a little parcel.",
+      "Lay them in a buttered baking dish, dot with the rest of the butter and bake for 15 min.",
+      "Serve warm with sour cream."],
+    uk: { name: "Налисники з сиром", d: "Тонкі млинці з солодким сиром, запечені до золотинки.",
+      ing: [{ n: "Молоко", q: "300 мл" }, { n: "Яйця", q: "2" }, { n: "Пшеничне борошно", q: "120 г" }, { n: "Цукор", q: "2 ст. л." },
+        { n: "Соняшникова олія", q: "2 ст. л." }, { n: "Сіль", q: "1 дрібка" }, { n: "Кисломолочний сир", q: "300 г" }, { n: "Вершкове масло", q: "20 г" },
+        { n: "Сметана", q: "80 г" }],
+      steps: ["Збий яйця з 1 ст. л. цукру, сіллю й молоком, потім вмішай борошно й 1 ст. л. олії до однорідності. Дай тісту постояти 10 хв.",
+        "Змасти сковорідку рештою олії (1 ст. л. на всі млинці) й розігрій на середньому вогні. Вилий тонкий шар тіста й смаж приблизно по 1 хв з кожного боку. Спечи близько 8 млинців, за потреби знову змащуючи сковорідку.",
+        "Розімни сир виделкою з рештою цукру (1 ст. л.).",
+        "Розігрій духовку до 180 °C. Поклади ложку начинки на кожен млинець і загорни конвертиком.",
+        "Виклади налисники у змащену маслом форму, зверху поклади шматочки решти масла й запікай 15 хв.",
+        "Подавай теплими зі сметаною."] } },
+  // ---------- Ukraine: brunch ----------
+  { e: "🥒", name: "Kabachkovi Oladky (Zucchini Fritters)", d: "Soft, garlicky zucchini fritters with dill and sour cream.", t: 35,
+    type: "brunch", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/oladky-z-kabachkiv-iz-jogurtovym-sousom/", kcal: 540, diet: VEGGIE, contains: ["gluten", "dairy", "eggs"],
+    ing: [{ n: "Zucchini", q: "500 g" }, { n: "Eggs", q: "2" }, { n: "Wheat flour", q: "80 g" }, { n: "Garlic", q: "2 cloves" },
+      { n: "Dill", q: "15 g" }, { n: "Salt", q: "1 tsp" }, { n: "Sunflower oil", q: "4 tbsp" }, { n: "Sour cream", q: "100 g" }],
+    steps: ["Grate the zucchini coarsely, mix with the salt and leave for 10 min.",
+      "Squeeze the zucchini hard with your hands to get rid of the water.",
+      "Mix in the eggs, flour, crushed garlic and chopped dill.",
+      "Heat 2 tbsp of oil in a frying pan over medium heat.",
+      "Spoon in small fritters and fry 3 min per side until golden. Add the rest of the oil for the second batch.",
+      "Serve warm with sour cream."],
+    uk: { name: "Кабачкові оладки", d: "Ніжні оладки з кабачків із часником, кропом і сметаною.",
+      ing: [{ n: "Кабачки", q: "500 г" }, { n: "Яйця", q: "2" }, { n: "Пшеничне борошно", q: "80 г" }, { n: "Часник", q: "2 зубчики" },
+        { n: "Кріп", q: "15 г" }, { n: "Сіль", q: "1 ч. л." }, { n: "Соняшникова олія", q: "4 ст. л." }, { n: "Сметана", q: "100 г" }],
+      steps: ["Натри кабачки на великій тертці, посоли й залиш на 10 хв.",
+        "Добре віджми кабачки руками, щоб позбутися води.",
+        "Додай яйця, борошно, подрібнений часник і порубаний кріп та перемішай.",
+        "Розігрій 2 ст. л. олії на сковорідці на середньому вогні.",
+        "Викладай ложкою невеликі оладки й смаж по 3 хв з кожного боку до золотистого кольору. Для другої партії долий решту олії.",
+        "Подавай теплими зі сметаною."] } },
+  { e: "🌽", name: "Banosh (Hutsul Cornmeal with Brynza and Mushrooms)", d: "Creamy Carpathian cornmeal topped with salty brynza and fried mushrooms.", t: 35,
+    type: "brunch", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/avtentychnyj-karpatskyj-banosh-na-smetani/", kcal: 740, diet: VEGGIE, contains: ["dairy"],
+    ing: [{ n: "Sour cream", q: "200 g" }, { n: "Milk", q: "300 ml" }, { n: "Cornmeal", q: "120 g" }, { n: "Salt", q: "½ tsp" },
+      { n: "Mushrooms (champignons)", q: "200 g" }, { n: "Onion", q: "1" }, { n: "Butter", q: "20 g" }, { n: "Brynza (sheep cheese)", q: "100 g" }],
+    steps: ["Bring the sour cream, milk and salt to a gentle boil in a heavy pan over medium heat.",
+      "Pour in the cornmeal in a thin stream, stirring all the time with a wooden spoon.",
+      "Turn the heat to low and cook for 15–20 min, stirring often, until thick and little drops of fat appear on top.",
+      "Meanwhile slice the mushrooms and chop the onion. Fry them in the butter over medium-high heat for 8–10 min until golden.",
+      "Spoon the banosh onto plates, crumble the brynza over it and top with the mushrooms."],
+    uk: { name: "Банош з бринзою та грибами", d: "Ніжний карпатський банош із солоною бринзою й смаженими грибами.",
+      ing: [{ n: "Сметана", q: "200 г" }, { n: "Молоко", q: "300 мл" }, { n: "Кукурудзяна крупа", q: "120 г" }, { n: "Сіль", q: "½ ч. л." },
+        { n: "Печериці", q: "200 г" }, { n: "Цибуля", q: "1" }, { n: "Вершкове масло", q: "20 г" }, { n: "Бринза", q: "100 г" }],
+      steps: ["Доведи сметану з молоком і сіллю до легкого кипіння в каструлі з товстим дном на середньому вогні.",
+        "Тонкою цівкою всип кукурудзяну крупу, весь час помішуючи дерев’яною ложкою.",
+        "Зменш вогонь до малого й вари 15–20 хв, часто помішуючи, доки банош не загусне й на поверхні не з’являться крапельки жиру.",
+        "Тим часом наріж печериці й цибулю. Обсмаж їх на маслі на вогні вище середнього 8–10 хв до золотистого кольору.",
+        "Виклади банош на тарілки, покриши зверху бринзу й додай гриби."] } },
+  { e: "🐟", name: "Kanapky (Rye Toasts with Herring, Egg and Green Onion)", d: "Little open sandwiches with buttery rye, salty herring and egg.", t: 20,
+    type: "brunch", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/kanapky-z-oseledczem-ta-girchyczeyu-za-reczeptom-yevgena-klopotenka/", kcal: 550, diet: FISHY, contains: ["gluten", "dairy", "eggs", "fish"],
+    ing: [{ n: "Rye bread", q: "4 slices (160 g)" }, { n: "Butter", q: "30 g" }, { n: "Herring fillet (salted fish)", q: "150 g" }, { n: "Eggs", q: "2" },
+      { n: "Green onions", q: "3 stalks" }, { n: "Black pepper", q: "1 pinch" }],
+    steps: ["Boil the eggs for 10 min, cool them in cold water, peel and slice into rounds.",
+      "Cut each bread slice in half and toast in a dry frying pan over medium heat, 1–2 min per side.",
+      "Spread the warm toasts with butter.",
+      "Cut the herring into small pieces and finely chop the green onions.",
+      "Top each toast with egg, then herring, sprinkle with green onion and a little pepper, and serve."],
+    uk: { name: "Канапки з оселедцем, яйцем і зеленою цибулею", d: "Маленькі бутерброди з житнім хлібом, маслом, оселедцем і яйцем.",
+      ing: [{ n: "Житній хліб", q: "4 скибки (160 г)" }, { n: "Вершкове масло", q: "30 г" }, { n: "Філе оселедця (солоне)", q: "150 г" }, { n: "Яйця", q: "2" },
+        { n: "Зелена цибуля", q: "3 стеблини" }, { n: "Чорний перець", q: "1 дрібка" }],
+      steps: ["Звари яйця 10 хв, охолоди в холодній воді, почисть і наріж кружальцями.",
+        "Розріж кожну скибку хліба навпіл і підсмаж на сухій сковорідці на середньому вогні по 1–2 хв з кожного боку.",
+        "Намаж теплі грінки маслом.",
+        "Наріж оселедець невеликими шматочками й дрібно поріж зелену цибулю.",
+        "Виклади на кожну грінку яйце, потім оселедець, посип зеленою цибулею й дрібкою перцю та подавай."] } },
+  // ---------- Ukraine: lunch ----------
+  { e: "🍲", name: "Red Borscht (Beet Soup)", d: "Ukraine's famous ruby soup — slow, deep and even better the next day.", t: 120,
+    type: "lunch", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/ukrainskij-borshh-na-svinaychuh-rebrah/", kcal: 560, diet: [], contains: ["dairy"],
+    ing: [{ n: "Pork ribs", q: "400 g" }, { n: "Beetroot", q: "1 (250 g)" }, { n: "Potatoes", q: "2 (250 g)" }, { n: "White cabbage", q: "200 g" },
+      { n: "Carrot", q: "1" }, { n: "Onion", q: "1" }, { n: "Tomato paste", q: "1 tbsp" }, { n: "Garlic", q: "2 cloves" },
+      { n: "Sunflower oil", q: "2 tbsp" }, { n: "Sour cream", q: "4 tbsp" }],
+    steps: ["Put the ribs in a pot with 1.2 l cold water. Bring to the boil, skim off the foam, then cover and simmer on low heat for 1 hour.",
+      "Meanwhile, grate the beetroot and carrot and finely chop the onion.",
+      "Fry the onion and carrot in the oil over medium heat for 5 min. Add the beetroot, tomato paste and a ladle of stock, and stew on low heat for 15 min.",
+      "Add the diced potatoes to the stock and cook for 10 min, then add the shredded cabbage and cook 5 min more.",
+      "Stir in the beetroot mix, the crushed garlic and about 1 tsp salt, then taste. Simmer 5 min, then turn off the heat and let it rest 15 min.",
+      "Serve hot with a spoonful of sour cream on top."],
+    uk: { name: "Червоний борщ", d: "Знаменитий рубіновий борщ — неспішний, насичений і ще смачніший наступного дня.",
+      ing: [{ n: "Свинячі ребра", q: "400 г" }, { n: "Буряк", q: "1 (250 г)" }, { n: "Картопля", q: "2 (250 г)" }, { n: "Білокачанна капуста", q: "200 г" },
+        { n: "Морква", q: "1" }, { n: "Цибуля", q: "1" }, { n: "Томатна паста", q: "1 ст. л." }, { n: "Часник", q: "2 зубчики" },
+        { n: "Соняшникова олія", q: "2 ст. л." }, { n: "Сметана", q: "4 ст. л." }],
+      steps: ["Поклади ребра в каструлю й залий 1,2 л холодної води. Доведи до кипіння, зніми піну, накрий кришкою й вари на слабкому вогні 1 год.",
+        "Тим часом натри буряк і моркву, дрібно наріж цибулю.",
+        "Обсмаж цибулю й моркву на олії на середньому вогні 5 хв. Додай буряк, томатну пасту й черпак бульйону та туши на слабкому вогні 15 хв.",
+        "Вкинь у бульйон картоплю кубиками й вари 10 хв, потім додай нашатковану капусту й вари ще 5 хв.",
+        "Додай засмажку з буряком, розчавлений часник і близько 1 ч. л. солі, тоді скуштуй. Повари 5 хв, вимкни вогонь і дай борщу настоятися 15 хв.",
+        "Подавай гарячим із ложкою сметани."] } },
+  { e: "🥬", name: "Green Borscht (Sorrel Soup)", d: "A tangy spring soup with sorrel, dill and boiled egg.", t: 40,
+    type: "lunch", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/zelenyj-borshh-klasychnyj-reczept-vid-yevgena-klopotenka/", kcal: 380, diet: VEGGIE, contains: ["eggs", "dairy"],
+    ing: [{ n: "Sorrel (fresh, frozen or jarred)", q: "150 g" }, { n: "Potatoes", q: "3 (350 g)" }, { n: "Carrot", q: "1" }, { n: "Onion", q: "1" },
+      { n: "Eggs", q: "3" }, { n: "Dill", q: "20 g" }, { n: "Sunflower oil", q: "1 tbsp" }, { n: "Salt", q: "1 tsp" }, { n: "Sour cream", q: "3 tbsp" }],
+    steps: ["Boil the eggs for 10 min, cool them in cold water and peel.",
+      "Bring 1.2 l water to the boil, add the diced potatoes and cook on medium heat for 10 min.",
+      "Meanwhile, fry the chopped onion and grated carrot in the oil over medium heat for 5 min. Add them to the pot and cook 5 min.",
+      "Add the chopped sorrel and dill and cook 3 min — the sorrel turns olive green, that's normal.",
+      "Chop 2 eggs, stir them in and add the salt, then taste.",
+      "Serve with the third egg cut in halves and a spoonful of sour cream."],
+    uk: { name: "Зелений борщ зі щавлем", d: "Кислуватий весняний борщ зі щавлем, кропом і яйцем.",
+      ing: [{ n: "Щавель (свіжий, заморожений або консервований)", q: "150 г" }, { n: "Картопля", q: "3 (350 г)" }, { n: "Морква", q: "1" }, { n: "Цибуля", q: "1" },
+        { n: "Яйця", q: "3" }, { n: "Кріп", q: "20 г" }, { n: "Соняшникова олія", q: "1 ст. л." }, { n: "Сіль", q: "1 ч. л." }, { n: "Сметана", q: "3 ст. л." }],
+      steps: ["Звари яйця 10 хв, остуди в холодній воді й очисть.",
+        "Доведи до кипіння 1,2 л води, вкинь картоплю кубиками й вари на середньому вогні 10 хв.",
+        "Тим часом обсмаж нарізану цибулю й натерту моркву на олії на середньому вогні 5 хв. Переклади в каструлю й вари 5 хв.",
+        "Додай нарізаний щавель і кріп і вари 3 хв — щавель стане оливковим, так і має бути.",
+        "Поріж 2 яйця, вмішай у борщ, посоли й скуштуй.",
+        "Подавай із половинками третього яйця та ложкою сметани."] } },
+  { e: "🥗", name: "Vinegret (Beet & Pickle Salad)", d: "A bright, tangy winter salad of beets, pickles and sauerkraut.", t: 90,
+    type: "lunch", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/klasychnyj-reczept-vinegretu-gotuyemo-z-kvasoleyu-ta-zapravkoyu-z-vynnogo-ocztu/", kcal: 450, diet: VEGAN, contains: [],
+    ing: [{ n: "Beetroot", q: "1 (300 g)" }, { n: "Potatoes", q: "2 (250 g)" }, { n: "Carrot", q: "1" }, { n: "Pickled cucumbers", q: "2 (150 g)" },
+      { n: "Sauerkraut", q: "150 g" }, { n: "Canned green peas", q: "150 g" }, { n: "Red onion", q: "½" }, { n: "Unrefined sunflower oil", q: "3 tbsp" },
+      { n: "Salt", q: "1 pinch" }],
+    steps: ["Put the whole beetroot, potatoes and carrot in a pot of cold water. Boil on medium heat: carrot and potatoes 20–25 min, beetroot about 45 min.",
+      "Cool the vegetables, peel them and cut into small cubes.",
+      "Toss the beetroot cubes with 1 tbsp of the oil first, so they don't turn everything pink.",
+      "Dice the pickles and onion, squeeze the sauerkraut and drain the peas.",
+      "Mix everything with the rest of the oil and the salt. Leave 10 min before serving."],
+    uk: { name: "Вінегрет", d: "Яскравий кислуватий зимовий салат із буряком, огірками й квашеною капустою.",
+      ing: [{ n: "Буряк", q: "1 (300 г)" }, { n: "Картопля", q: "2 (250 г)" }, { n: "Морква", q: "1" }, { n: "Квашені огірки", q: "2 (150 г)" },
+        { n: "Квашена капуста", q: "150 г" }, { n: "Консервований зелений горошок", q: "150 г" }, { n: "Червона цибуля", q: "½" }, { n: "Нерафінована соняшникова олія", q: "3 ст. л." },
+        { n: "Сіль", q: "1 дрібка" }],
+      steps: ["Поклади цілі буряк, картоплю й моркву в каструлю з холодною водою. Вари на середньому вогні: моркву й картоплю 20–25 хв, буряк — приблизно 45 хв.",
+        "Остуди овочі, очисть і наріж дрібними кубиками.",
+        "Спершу перемішай буряк з 1 ст. л. олії, щоб він не пофарбував усе в рожевий.",
+        "Наріж огірки й цибулю кубиками, віджми капусту й злий рідину з горошку.",
+        "Змішай усе з рештою олії та сіллю. Дай постояти 10 хв перед подачею."] } },
+  // ---------- Ukraine: snack & lunchbox ----------
+  { e: "🥕", name: "Morkvyani Oladky (Carrot Fritters)", d: "Fluffy kefir pancakes made with sweet carrot purée — just as good cold in a lunchbox.", t: 65,
+    type: "snack", country: "UA", src: "Slava Johnson (klopotenko.com)", url: "https://klopotenko.com/z-ameryky-z-lyubovyu-pyshni-morkvyani-oladky-za-reczeptom-slavy-dzhonson/", kcal: 560, diet: VEGGIE, contains: ["gluten", "eggs", "dairy"],
+    ing: [{ n: "Carrots", q: "2 (250 g)" }, { n: "Kefir", q: "100 ml" }, { n: "Eggs", q: "1" }, { n: "Wheat flour", q: "100 g" },
+      { n: "Sugar", q: "1 tbsp" }, { n: "Baking soda", q: "¼ tsp" }, { n: "Ground cinnamon", q: "½ tsp" }, { n: "Salt", q: "1 pinch" },
+      { n: "Sunflower oil", q: "4 tbsp" }, { n: "Sour cream", q: "4 tbsp" }],
+    steps: ["Peel the carrots, cut them into chunks and simmer in a little water, covered, for 25–30 min until very soft. Drain well.",
+      "Mash or blend the carrots into a smooth purée and let it cool for 10 min.",
+      "Whisk the egg with the sugar, salt and baking soda, then whisk in the kefir.",
+      "Stir in the flour and cinnamon, then the carrot purée. The batter should be as thick as sour cream. Let it rest 10 min.",
+      "Heat 2 tbsp of oil in a frying pan over medium heat. Spoon in small fritters and fry about 2 min per side, turning when bubbles appear, until golden. Add the rest of the oil for the second batch.",
+      "Drain on a paper towel and serve warm or cold with sour cream for dipping."],
+    uk: { name: "Морквяні оладки на кефірі", d: "Пишні оладки на кефірі з солодким морквяним пюре — смачні навіть холодними в ланчбоксі.",
+      ing: [{ n: "Морква", q: "2 (250 г)" }, { n: "Кефір", q: "100 мл" }, { n: "Яйце", q: "1" }, { n: "Пшеничне борошно", q: "100 г" },
+        { n: "Цукор", q: "1 ст. л." }, { n: "Харчова сода", q: "¼ ч. л." }, { n: "Мелена кориця", q: "½ ч. л." }, { n: "Сіль", q: "1 дрібка" },
+        { n: "Соняшникова олія", q: "4 ст. л." }, { n: "Сметана", q: "4 ст. л." }],
+      steps: ["Почисть моркву, наріж великими шматками й вари під кришкою в невеликій кількості води 25–30 хв, доки вона не стане зовсім м’якою. Добре відціди.",
+        "Розімни або збий моркву блендером у гладке пюре й дай охолонути 10 хв.",
+        "Збий яйце з цукром, сіллю й содою, тоді влий кефір і перемішай.",
+        "Вмішай борошно з корицею, а потім морквяне пюре. Тісто має бути густим, як сметана. Дай йому постояти 10 хв.",
+        "Розігрій 2 ст. л. олії на сковорідці на середньому вогні. Викладай ложкою невеликі оладки й смаж приблизно по 2 хв з кожного боку: перевертай, коли з’являться бульбашки, і смаж до золотистого кольору. Для другої партії долий решту олії.",
+        "Виклади на паперовий рушник і подавай теплими чи холодними зі сметаною."] } },
+  { e: "🫑", name: "Roasted Peppers with Brynza (and Rye Bread)", d: "Soft, smoky roasted peppers with salty sheep cheese and herbs — bread packed on the side.", t: 50,
+    type: "snack", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/bilshe-nizh-salat-zakuska-z-perczyu-i-brynzy-vid-yevgena-klopotenka/", kcal: 530, diet: VEGGIE, contains: ["gluten", "dairy"],
+    ing: [{ n: "Sweet peppers", q: "3 (450 g)" }, { n: "Brynza (sheep cheese)", q: "120 g" }, { n: "Dill", q: "10 g" }, { n: "Parsley", q: "10 g" },
+      { n: "Sunflower oil", q: "2 tbsp" }, { n: "Black pepper", q: "1 pinch" }, { n: "Rye bread", q: "4 slices (160 g)" }],
+    steps: ["Heat the oven to 200°C. Put the whole peppers on a lined tray and roast for 30 min, turning once, until soft and charred in places.",
+      "Put the peppers in a bowl, cover with a plate and leave for 10 min, so the skins come off easily.",
+      "Peel the peppers, remove the stems and seeds and cut them into strips.",
+      "Finely chop the dill and parsley. Lay the peppers in a lunchbox, crumble the brynza over them and sprinkle with the herbs.",
+      "Drizzle with the oil and add the black pepper. Pack the bread separately, so it stays crisp."],
+    uk: { name: "Запечений перець із бринзою та житнім хлібом", d: "М’який запечений перець із солоною бринзою й зеленню — хліб окремо в ланчбоксі.",
+      ing: [{ n: "Солодкий перець", q: "3 (450 г)" }, { n: "Бринза", q: "120 г" }, { n: "Кріп", q: "10 г" }, { n: "Петрушка", q: "10 г" },
+        { n: "Соняшникова олія", q: "2 ст. л." }, { n: "Чорний перець", q: "1 дрібка" }, { n: "Житній хліб", q: "4 скибки (160 г)" }],
+      steps: ["Розігрій духовку до 200 °C. Виклади цілі перці на деко з папером і запікай 30 хв, раз перевернувши, доки вони не стануть м’якими й місцями не підрум’яняться.",
+        "Переклади перці в миску, накрий тарілкою й залиш на 10 хв, щоб шкірка легко знялася.",
+        "Зніми з перців шкірку, вийми плодоніжки й насіння та наріж смужками.",
+        "Дрібно поріж кріп і петрушку. Виклади перець у ланчбокс, покриши зверху бринзу й посип зеленню.",
+        "Полий олією й поперчи. Хліб поклади окремо, щоб він лишився хрустким."] } },
+  { e: "🍎", name: "Baked Apples with Cottage Cheese", d: "Soft, warm apples filled with sweet tvorog and raisins.", t: 35,
+    type: "snack", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/zapecheni-yabluka-z-sirom-zgushhenim-molokom-i-gorihami/", kcal: 370, diet: VEGGIE, contains: ["dairy", "eggs"],
+    ing: [{ n: "Apples", q: "4" }, { n: "Cottage cheese (tvorog)", q: "150 g" }, { n: "Eggs", q: "1 yolk" }, { n: "Sugar", q: "1 tbsp" },
+      { n: "Raisins", q: "30 g" }, { n: "Cinnamon", q: "1 pinch" }],
+    steps: ["Heat the oven to 180°C.",
+      "Cut the tops off the apples and scoop out the cores with a teaspoon, leaving the bottoms whole.",
+      "Mix the cottage cheese with the egg yolk, sugar, raisins and cinnamon.",
+      "Fill the apples, put the tops back on and set them in a baking dish.",
+      "Bake for 20–25 min until the apples are soft. Eat warm, or cool and pack in a box."],
+    uk: { name: "Печені яблука з сиром", d: "М’які теплі яблука з солодким сиром і родзинками.",
+      ing: [{ n: "Яблука", q: "4" }, { n: "Кисломолочний сир", q: "150 г" }, { n: "Яєчний жовток", q: "1" }, { n: "Цукор", q: "1 ст. л." },
+        { n: "Родзинки", q: "30 г" }, { n: "Кориця", q: "1 дрібка" }],
+      steps: ["Розігрій духовку до 180 °C.",
+        "Зріж у яблук верхівки й чайною ложкою вийми серцевину, не пробиваючи дна.",
+        "Змішай сир із жовтком, цукром, родзинками й корицею.",
+        "Наповни яблука, накрий верхівками й постав у форму для запікання.",
+        "Запікай 20–25 хв, доки яблука не стануть м’якими. Їж теплими або остуди й поклади в ланчбокс."] } },
+  // ---------- Ukraine: dinner ----------
+  { e: "🥬", name: "Holubtsi (Cabbage Rolls with Pork & Rice)", d: "Soft cabbage leaves wrapped round pork and rice, slowly stewed in tomato.", t: 100,
+    type: "dinner", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/zi-svynynoyu-ta-paprykoyu-golubczi-po-zakarpatsky-vid-yevgena-klopotenka/", kcal: 760, diet: [], contains: ["dairy"],
+    ing: [{ n: "White cabbage", q: "1 head (1 kg)" }, { n: "Pork mince", q: "300 g" }, { n: "Rice", q: "80 g" }, { n: "Onion", q: "1" },
+      { n: "Carrot", q: "1" }, { n: "Tomato paste", q: "2 tbsp" }, { n: "Sunflower oil", q: "2 tbsp" }, { n: "Water", q: "400 ml" },
+      { n: "Bay leaves", q: "2" }, { n: "Sour cream", q: "4 tbsp" }],
+    steps: ["Cut the core out of the cabbage and put the whole head in a big pot of boiling water for 3–4 min. Peel off 8 soft leaves and trim the thick vein.",
+      "Boil the rice in salted water for 8 min, until half cooked, then drain.",
+      "Chop the onion, grate the carrot and fry them in the oil over medium heat for 7 min, until soft.",
+      "Mix the mince with the rice, half of the fried vegetables and ½ tsp salt.",
+      "Put a spoonful of filling on each leaf, fold in the sides and roll up tightly.",
+      "Lay the rolls in a pot, seam down. Stir the tomato paste into the water with the rest of the vegetables, pour over, add the bay leaves and simmer covered on low heat for 50 min.",
+      "Serve hot with a spoonful of sour cream."],
+    uk: { name: "Голубці", d: "Ніжне капустяне листя зі свининою й рисом, повільно тушковане в томаті.",
+      ing: [{ n: "Білокачанна капуста", q: "1 качан (1 кг)" }, { n: "Свинячий фарш", q: "300 г" }, { n: "Рис", q: "80 г" }, { n: "Цибуля", q: "1" }, { n: "Морква", q: "1" }, { n: "Томатна паста", q: "2 ст. л." }, { n: "Соняшникова олія", q: "2 ст. л." }, { n: "Вода", q: "400 мл" }, { n: "Лавровий лист", q: "2" }, { n: "Сметана", q: "4 ст. л." }],
+      steps: ["Виріж кочерижку й опусти весь качан у велику каструлю з окропом на 3–4 хв. Зніми 8 м’яких листків і зріж товсті прожилки.",
+      "Відвари рис у підсоленій воді 8 хв, до напівготовності, і відціди.",
+      "Наріж цибулю, натри моркву й обсмаж їх на олії на середньому вогні 7 хв, доки зм’якнуть.",
+      "Змішай фарш із рисом, половиною засмажки й ½ ч. л. солі.",
+      "Поклади ложку начинки на кожен листок, загорни краї й щільно скрути.",
+      "Склади голубці в каструлю швом донизу. Розведи томатну пасту у воді з рештою засмажки, залий, додай лавровий лист і туши під кришкою на малому вогні 50 хв.",
+      "Подавай гарячими з ложкою сметани."] } },
+  { e: "🍖", name: "Kotlety with Mashed Potatoes (Homestyle Meat Patties)", d: "Juicy pan-fried patties with buttery mash, just like at home.", t: 50,
+    type: "dinner", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/myasni-kotlety-v-aerogryli-prostyj-reczept-vid-yevgena-klopotenka/", kcal: 880, diet: [], contains: ["gluten", "dairy", "eggs"],
+    ing: [{ n: "Pork and beef mince", q: "300 g" }, { n: "White bread", q: "1 slice (40 g)" }, { n: "Milk", q: "150 ml" }, { n: "Onion", q: "1" },
+      { n: "Garlic", q: "1 clove" }, { n: "Eggs", q: "1" }, { n: "Wheat flour", q: "2 tbsp" }, { n: "Potatoes", q: "600 g" },
+      { n: "Butter", q: "20 g" }, { n: "Sunflower oil", q: "3 tbsp" }],
+    steps: ["Peel the potatoes, cut them in half and boil in salted water for 20 min, until soft.",
+      "Meanwhile soak the bread in 50 ml of the milk for 5 min. Grate the onion finely and crush the garlic.",
+      "Mix the mince with the squeezed bread, onion, garlic, egg and ½ tsp salt. Shape 4–6 oval patties with wet hands.",
+      "Roll the patties in the flour and fry in the oil over medium heat for 4–5 min on each side, until golden.",
+      "Cover the pan, turn the heat to low and cook 5 min more, until cooked through.",
+      "Drain the potatoes, add the butter and the rest of the milk (warm) and mash until smooth. Serve with the kotlety."],
+    uk: { name: "Домашні котлети з картопляним пюре", d: "Соковиті смажені котлети з ніжним пюре на маслі — як удома.",
+      ing: [{ n: "Фарш свинячо-яловичий", q: "300 г" }, { n: "Білий хліб", q: "1 скибка (40 г)" }, { n: "Молоко", q: "150 мл" }, { n: "Цибуля", q: "1" }, { n: "Часник", q: "1 зубчик" }, { n: "Яйце", q: "1" }, { n: "Пшеничне борошно", q: "2 ст. л." }, { n: "Картопля", q: "600 г" }, { n: "Вершкове масло", q: "20 г" }, { n: "Соняшникова олія", q: "3 ст. л." }],
+      steps: ["Почисть картоплю, розріж навпіл і вари в підсоленій воді 20 хв, доки стане м’якою.",
+      "Тим часом замочи хліб у 50 мл молока на 5 хв. Дрібно натри цибулю й розчави часник.",
+      "Змішай фарш із віджатим хлібом, цибулею, часником, яйцем і ½ ч. л. солі. Мокрими руками сформуй 4–6 овальних котлет.",
+      "Обваляй котлети в борошні й смаж на олії на середньому вогні по 4–5 хв з кожного боку до золотистої скоринки.",
+      "Накрий сковорідку кришкою, зменш вогонь до малого й готуй ще 5 хв, доки котлети не просмажаться.",
+      "Злий воду з картоплі, додай масло й решту теплого молока та розтовчи в пюре. Подавай із котлетами."] } },
+  { e: "🥟", name: "Varenyky with Potatoes & Fried Onion (Dumplings)", d: "Soft boiled dumplings with potato filling, golden onions and sour cream.", t: 75,
+    type: "dinner", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/klasychni-varenyky-z-kartopleyu-za-reczeptom-yevgena-klopotenka/", kcal: 840, diet: VEGGIE, contains: ["gluten", "dairy"],
+    ing: [{ n: "Wheat flour", q: "200 g" }, { n: "Water", q: "100 ml" }, { n: "Sunflower oil", q: "3 tbsp" }, { n: "Potatoes", q: "400 g" },
+      { n: "Onions", q: "2" }, { n: "Butter", q: "20 g" }, { n: "Salt", q: "1 tsp" }, { n: "Sour cream", q: "4 tbsp" }],
+    steps: ["Mix the flour with a pinch of the salt, the water and 1 tbsp of the oil. Knead for 5 min into a smooth, soft dough, cover and rest for 30 min.",
+      "Meanwhile peel and boil the potatoes in salted water for 20 min, drain and mash with the butter and the rest of the salt.",
+      "Chop the onions and fry them in the rest of the oil over medium heat for 10 min, until golden. Stir half into the mash and let it cool.",
+      "Roll the dough out thin (2 mm) and cut circles with a glass. Put 1 tsp of filling on each, fold in half and pinch the edges tightly.",
+      "Boil the varenyky in plenty of salted water in batches. Once they float, cook 3 min more.",
+      "Lift them out with a slotted spoon, top with the rest of the fried onion and serve with sour cream."],
+    uk: { name: "Вареники з картоплею й засмажкою", d: "Ніжні вареники з картоплею, золотистою цибулькою та сметаною.",
+      ing: [{ n: "Пшеничне борошно", q: "200 г" }, { n: "Вода", q: "100 мл" }, { n: "Соняшникова олія", q: "3 ст. л." }, { n: "Картопля", q: "400 г" }, { n: "Цибуля", q: "2" }, { n: "Вершкове масло", q: "20 г" }, { n: "Сіль", q: "1 ч. л." }, { n: "Сметана", q: "4 ст. л." }],
+      steps: ["Змішай борошно з дрібкою солі, водою й 1 ст. л. олії. Вимішуй 5 хв до гладкого м’якого тіста, накрий і залиш на 30 хв.",
+      "Тим часом почисть картоплю, відвари в підсоленій воді 20 хв, злий воду й розтовчи з маслом і рештою солі.",
+      "Наріж цибулю й обсмаж на решті олії на середньому вогні 10 хв до золотистого кольору. Половину вмішай у пюре й остуди.",
+      "Тонко розкачай тісто (2 мм) і виріж склянкою кружечки. На кожен поклади 1 ч. л. начинки, склади навпіл і щільно зліпи краї.",
+      "Вари вареники партіями у великій кількості підсоленої води. Коли спливуть, вари ще 3 хв.",
+      "Вийми шумівкою, полий рештою засмажки й подавай зі сметаною."] } },
+  // ---------- Ukraine: dessert ----------
+  { e: "🍒", name: "Varenyky with Cherries (Sweet Dumplings)", d: "Tender dumplings bursting with sweet-sour cherries, with sour cream.", t: 70,
+    type: "dessert", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/en/sour-cherry-dumplings/", kcal: 630, diet: VEGGIE, contains: ["gluten", "eggs", "dairy"],
+    ing: [{ n: "Wheat flour", q: "200 g" }, { n: "Water", q: "90 ml" }, { n: "Eggs", q: "1" }, { n: "Pitted cherries (frozen)", q: "300 g" },
+      { n: "Sugar", q: "4 tbsp" }, { n: "Potato starch", q: "1 tbsp" }, { n: "Salt", q: "1 pinch" }, { n: "Sour cream", q: "4 tbsp" }],
+    steps: ["Thaw the cherries in a sieve over a bowl for 20 min, so the juice drains off. Keep the juice.",
+      "Mix the flour with the salt, the egg and the water. Knead for 5 min into a smooth dough, cover and rest for 20 min.",
+      "Just before filling, toss the cherries with 3 tbsp of the sugar and the starch.",
+      "Roll the dough out thin (2 mm) and cut circles with a glass. Put 3–4 cherries on each, fold in half and pinch the edges very tightly.",
+      "Boil in plenty of water in batches. Once they float, cook 3 min more and lift out with a slotted spoon.",
+      "Warm the cherry juice with the last 1 tbsp of sugar for 2 min. Pour it over the varenyky and serve with sour cream."],
+    uk: { name: "Вареники з вишнями", d: "Ніжні вареники з кисло-солодкими вишнями й сметаною.",
+      ing: [{ n: "Пшеничне борошно", q: "200 г" }, { n: "Вода", q: "90 мл" }, { n: "Яйце", q: "1" }, { n: "Вишні без кісточок (заморожені)", q: "300 г" }, { n: "Цукор", q: "4 ст. л." }, { n: "Картопляний крохмаль", q: "1 ст. л." }, { n: "Сіль", q: "1 дрібка" }, { n: "Сметана", q: "4 ст. л." }],
+      steps: ["Розморозь вишні в ситі над мискою 20 хв, щоб стік сік. Сік збережи.",
+      "Змішай борошно із сіллю, яйцем і водою. Вимішуй 5 хв до гладкого тіста, накрий і залиш на 20 хв.",
+      "Перед ліпленням перемішай вишні з 3 ст. л. цукру й крохмалем.",
+      "Тонко розкачай тісто (2 мм) і виріж склянкою кружечки. На кожен поклади 3–4 вишні, склади навпіл і дуже щільно зліпи краї.",
+      "Вари партіями у великій кількості води. Коли спливуть, вари ще 3 хв і вийми шумівкою.",
+      "Прогрій вишневий сік з останньою 1 ст. л. цукру 2 хв. Полий ним вареники й подавай зі сметаною."] } },
+  { e: "🥧", name: "Sharlotka (Fluffy Apple Sponge Cake)", d: "A light, airy sponge packed with juicy apples and a hint of cinnamon.", t: 60,
+    type: "dessert", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/sharlotka-prostuj-retsept/", kcal: 490, diet: VEGGIE, contains: ["gluten", "eggs", "dairy"],
+    ing: [{ n: "Eggs", q: "2" }, { n: "Sugar", q: "80 g" }, { n: "Wheat flour", q: "80 g" }, { n: "Baking powder", q: "½ tsp" },
+      { n: "Apples", q: "2 (300 g)" }, { n: "Cinnamon", q: "½ tsp" }, { n: "Butter", q: "10 g" }],
+    steps: ["Heat the oven to 180°C. Grease a small round tin (18 cm) with the butter.",
+      "Peel the apples if you like, core them and cut into thin slices. Toss with the cinnamon and lay them in the tin.",
+      "Beat the eggs with the sugar on high speed for 5–7 min, until pale and doubled in size.",
+      "Sift in the flour with the baking powder and fold in gently with a spatula, so the batter stays airy.",
+      "Pour the batter over the apples and bake for 30–35 min, until golden and a skewer comes out dry.",
+      "Let it cool in the tin for 10 min, then turn out and slice."],
+    uk: { name: "Шарлотка з яблуками", d: "Легкий повітряний бісквіт із соковитими яблуками й ноткою кориці.",
+      ing: [{ n: "Яйця", q: "2" }, { n: "Цукор", q: "80 г" }, { n: "Пшеничне борошно", q: "80 г" }, { n: "Розпушувач", q: "½ ч. л." }, { n: "Яблука", q: "2 (300 г)" }, { n: "Кориця", q: "½ ч. л." }, { n: "Вершкове масло", q: "10 г" }],
+      steps: ["Розігрій духовку до 180 °C. Змасти маслом невелику круглу форму (18 см).",
+      "За бажання почисть яблука, виріж серцевину й наріж тонкими скибочками. Перемішай з корицею й виклади у форму.",
+      "Збивай яйця з цукром на високій швидкості 5–7 хв, доки маса посвітлішає й збільшиться вдвічі.",
+      "Просій борошно з розпушувачем і обережно вмішай лопаткою, щоб тісто лишилося пишним.",
+      "Вилий тісто на яблука й випікай 30–35 хв, доки шарлотка зарум’яниться, а шпажка виходитиме сухою.",
+      "Дай охолонути у формі 10 хв, тоді вийми й наріж."] } },
+  { e: "🍰", name: "Syrna Zapikanka (Baked Cottage Cheese Pudding)", d: "A soft, creamy tvorog bake with raisins — a childhood favourite.", t: 75,
+    type: "dessert", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/syrna-zapikanka-v-duhov/", kcal: 600, diet: VEGGIE, contains: ["dairy", "eggs", "gluten"],
+    ing: [{ n: "Cottage cheese (tvorog)", q: "400 g" }, { n: "Eggs", q: "2" }, { n: "Sugar", q: "3 tbsp" }, { n: "Semolina (wheat)", q: "2 tbsp" },
+      { n: "Sour cream", q: "3 tbsp" }, { n: "Raisins", q: "40 g" }, { n: "Vanilla sugar", q: "1 tsp" }, { n: "Butter", q: "10 g" }],
+    steps: ["Pour boiling water over the raisins and leave for 10 min, then drain. Heat the oven to 180°C.",
+      "Mash the cottage cheese with a fork (or blend it) until smooth.",
+      "Mix in the eggs, sugar, vanilla sugar, semolina and 1 tbsp of the sour cream, then the raisins. Leave for 10 min so the semolina swells.",
+      "Grease a small baking dish with the butter and spread the mixture in it. Brush the top with 1 tbsp of the sour cream.",
+      "Bake for 35–40 min, until set and golden on top.",
+      "Let it cool for 10 min, then slice and serve with the last 1 tbsp of sour cream."],
+    uk: { name: "Сирна запіканка", d: "Ніжна сирна запіканка з родзинками — смак дитинства.",
+      ing: [{ n: "Кисломолочний сир", q: "400 г" }, { n: "Яйця", q: "2" }, { n: "Цукор", q: "3 ст. л." }, { n: "Манна крупа", q: "2 ст. л." }, { n: "Сметана", q: "3 ст. л." }, { n: "Родзинки", q: "40 г" }, { n: "Ванільний цукор", q: "1 ч. л." }, { n: "Вершкове масло", q: "10 г" }],
+      steps: ["Залий родзинки окропом на 10 хв, тоді відціди. Розігрій духовку до 180 °C.",
+      "Розімни сир виделкою (або збий блендером) до однорідності.",
+      "Вмішай яйця, цукор, ванільний цукор, манку й 1 ст. л. сметани, а тоді родзинки. Залиш на 10 хв, щоб манка набухла.",
+      "Змасти невелику форму маслом і розподіли в ній масу. Змасти верх 1 ст. л. сметани.",
+      "Випікай 35–40 хв, доки запіканка схопиться й зарум’яниться зверху.",
+      "Дай охолонути 10 хв, тоді наріж і подавай з останньою 1 ст. л. сметани."] } }
 ];
 // MEALS-END
 const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -2072,7 +2421,7 @@ const I18N = {
     swipeDeck: "swipe right to cook, left to skip", ariaDeck: "Meal cards", deckEnd: "That’s every match!",
     deckEndSub: "Shuffle the deck to see them again, or change the filters above.", shuffle: "🔀 Shuffle again", backDeck: "← Back to the deck",
     tabIng: "🧺 Ingredients", tabSteps: "📋 Steps", dockList: n => `🛒 List · ${n}`, ariaTabs: "Recipe parts",
-    type_breakfast: "🥞 Breakfast", type_brunch: "🍳 Brunch", type_lunch: "🥗 Lunch", type_snack: "🍎 Snack & lunchbox", type_dinner: "🍝 Dinner", type_dessert: "🍰 Dessert",
+    type_breakfast: "🥞 Breakfast", type_brunch: "🍳 Brunch", type_lunch: "🥗 Lunch", type_snack: "🍎 Snack & lunchbox", type_dinner: "🍝 Dinner", type_dessert: "🍰 Dessert", local: "Local dishes", ariaLocal: "Only dishes from your country", inspired: "Inspired by",
     time: "⏱ Time", min: "min", any: "Any",
     match: n => n ? `${n} ${n === 1 ? "meal matches" : "meals match"}` : "No meals match",
     hint: type => `Press the button for your ${type} ✨`,
@@ -2125,7 +2474,7 @@ const I18N = {
     swipeDeck: "праворуч — готуємо, ліворуч — далі", ariaDeck: "Картки страв", deckEnd: "Це всі страви, що підходять!",
     deckEndSub: "Перетасуй колоду, щоб побачити їх знову, або зміни фільтри вгорі.", shuffle: "🔀 Перетасувати", backDeck: "← Назад до колоди",
     tabIng: "🧺 Інгредієнти", tabSteps: "📋 Кроки", dockList: n => `🛒 Список · ${n}`, ariaTabs: "Частини рецепта",
-    type_breakfast: "🥞 Сніданок", type_brunch: "🍳 Бранч", type_lunch: "🥗 Обід", type_snack: "🍎 Перекус і ланчбокс", type_dinner: "🍝 Вечеря", type_dessert: "🍰 Десерт",
+    type_breakfast: "🥞 Сніданок", type_brunch: "🍳 Бранч", type_lunch: "🥗 Обід", type_snack: "🍎 Перекус і ланчбокс", type_dinner: "🍝 Вечеря", type_dessert: "🍰 Десерт", local: "Місцеві страви", ariaLocal: "Лише страви з твоєї країни", inspired: "За мотивами:",
     time: "⏱ Час", min: "хв", any: "Будь-який",
     match: n => n ? `${n} ${ukCount(n, "страва підходить", "страви підходять", "страв підходять")}` : "Немає страв",
     hint: type => `Натисни кнопку, щоб обрати ${UK_MEAL[type]} ✨`,
@@ -2257,8 +2606,8 @@ function fmtNum(v, unit, fraction) {
   return (w ? String(w) : "") + ({ .25: "¼", .5: "½", .75: "¾" }[f] || "");
 }
 // Words that change with the number: English plurals, Ukrainian 1 / 2–4 / 5+ forms
-const EN_FORMS = { can: "cans", clove: "cloves", slice: "slices", stick: "sticks", loaf: "loaves", block: "blocks", head: "heads", piece: "pieces", litre: "litres", nest: "nests", tortilla: "tortillas" };
-const UK_FORMS = [["банка", "банки", "банок"], ["зубчик", "зубчики", "зубчиків"], ["скибка", "скибки", "скибок"], ["стеблина", "стеблини", "стеблин"],
+const EN_FORMS = { can: "cans", clove: "cloves", slice: "slices", stick: "sticks", loaf: "loaves", block: "blocks", head: "heads", piece: "pieces", litre: "litres", nest: "nests", tortilla: "tortillas", yolk: "yolks" };
+const UK_FORMS = [["банка", "банки", "банок"], ["жовток", "жовтки", "жовтків"], ["качан", "качани", "качанів"], ["зубчик", "зубчики", "зубчиків"], ["скибка", "скибки", "скибок"], ["стеблина", "стеблини", "стеблин"],
   ["стебло", "стебла", "стебел"], ["упаковка", "упаковки", "упаковок"], ["головка", "головки", "головок"], ["гніздо", "гнізда", "гнізд"],
   ["невелика", "невеликі", "невеликих"], ["невеликий", "невеликі", "невеликих"], ["велика", "великі", "великих"], ["велике", "великі", "великих"],
   ["середня", "середні", "середніх"], ["середній", "середні", "середніх"], ["стигле", "стиглі", "стиглих"], ["стиглий", "стиглі", "стиглих"]];
@@ -2322,6 +2671,7 @@ document.addEventListener("click", e => {
 function pillsHTML(m) {
   const d = Array.isArray(m.diet) ? m.diet : [];
   const pills = [];
+  if (m.country) pills.push(`${flagOf(m.country)} ${countryName(m.country)}`);
   if (d.includes("vegan")) pills.push(t("diet_vegan"));
   else if (d.includes("vegetarian")) pills.push(t("diet_vegetarian"));
   else if (d.includes("pescatarian")) pills.push(t("diet_pescatarian"));
@@ -2370,6 +2720,7 @@ function tilesHTML(m) {
       <p class="label">${t("stepByStep")}</p>
       <ol class="steps" id="steps">${L.steps.map((s, k) => `<li${k > 1 ? ' class="more"' : ""}>${esc(s)}</li>`).join("")}</ol>
       <button class="soft-btn" id="toggle-steps" aria-expanded="false" aria-controls="steps">${t("showAll", m.steps.length)}</button>
+      ${m.src ? `<p class="src-line">${srcHTML(m)}</p>` : ""}
     </section>
     ${me ? cookedTileHTML(m) : ""}`;
 }
@@ -2708,7 +3059,17 @@ function defaultType(now = new Date()) {
   return h < 10.5 ? "breakfast" : h < 12 ? "brunch" : h < 15 ? "lunch" : h < 17 ? "snack" : "dinner";
 }
 // Meal time and time limit start fresh each visit; diet and allergies are remembered
-const FILTERS = { type: defaultType(), time: 0, diet: [], avoid: [], other: "" };
+const FILTERS = { type: defaultType(), time: 0, diet: [], avoid: [], other: "", local: false };
+try { FILTERS.local = localStorage.getItem("forkcast-local") === "1"; } catch (e) {}
+// Local dishes: the 🇺🇦 Local chip appears only when the menu has dishes from the profile's country
+function flagOf(code) { return /^[A-Z]{2}$/.test(code || "") ? String.fromCodePoint(...[...code].map(c => 0x1F1A5 + c.charCodeAt(0))) : ""; }
+function countryName(code) { try { return new Intl.DisplayNames([lang], { type: "region" }).of(code); } catch (e) { return code; } }
+function srcHTML(m) {
+  if (!m.src) return "";
+  const name = esc(m.src), ok = /^https:\/\/[^\s"'<>]+$/.test(m.url || "");
+  return `${esc(t("inspired"))} ${ok ? `<a href="${esc(m.url)}" target="_blank" rel="noopener noreferrer">${name} ↗</a>` : name}`;
+}
+function localCode() { return me && MEALS.some(m => m.country === me.country) ? me.country : ""; }
 try {
   const s = JSON.parse(localStorage.getItem("cook-tonight-filters") || "{}");
   if (Array.isArray(s.diet)) FILTERS.diet = s.diet.filter(d => DIET_OPTS.includes(d));
@@ -2748,6 +3109,7 @@ function avoidHit(m, word) {
 function matches(m) {
   if ((m.type || "dinner") !== FILTERS.type) return false;
   if (isCooked(m.id)) return false;   // cooked meals live in the cookbook, not in the picker
+  if (FILTERS.local && localCode() && m.country !== localCode()) return false;
   if (FILTERS.time && m.t > FILTERS.time) return false;
   const words = otherWords();
   const labelled = Array.isArray(m.diet) && Array.isArray(m.contains);
@@ -2772,6 +3134,9 @@ function renderHead() {
   const timeChips = TIME_CHIPS.map(v =>
     `<button class="chip" data-time="${v}" aria-pressed="${FILTERS.time === v}">${v ? `${v} ${t("min")}` : t("any")}</button>`).join("");
   $("time-chips").innerHTML = `<span class="chip-label">${t("time")}</span>` + timeChips;
+  const here = localCode();
+  $("local-chips").hidden = !here;
+  $("local-chips").innerHTML = here ? `<button class="chip" id="local-chip" aria-pressed="${FILTERS.local}">${flagOf(here)} ${esc(t("local"))}</button>` : "";
   $("time-chips-2").innerHTML = timeChips;
   // On phones the chip rows slide sideways: keep the chosen chip in view
   for (const id of ["type-chips", "time-chips"]) {
@@ -2792,6 +3157,12 @@ function renderHead() {
 $("type-chips").addEventListener("click", e => {
   const b = e.target.closest("[data-type]");
   if (b) { FILTERS.type = b.dataset.type; renderHead(); }
+});
+$("local-chips").addEventListener("click", e => {
+  if (!e.target.closest("#local-chip")) return;
+  FILTERS.local = !FILTERS.local;
+  try { localStorage.setItem("forkcast-local", FILTERS.local ? "1" : "0"); } catch (e) {}
+  renderHead();
 });
 $("time-chips-2").addEventListener("click", e => {
   const b = e.target.closest("[data-time]");
@@ -3185,6 +3556,7 @@ function recipePage(e) {
     <ul class="ing">${L.ing.map(i => `<li><span>${esc(i.n)}</span><span class="dots"></span><b>${esc(scaleQty(i.q))}</b></li>`).join("")}</ul>
     <h3 class="sec">${esc(t("stepByStep"))}</h3>
     <ol class="method">${L.steps.map(st => `<li>${esc(st)}</li>`).join("")}</ol>
+    ${r.src ? `<p class="pg-src">${r.country ? flagOf(r.country) + " " : ""}${srcHTML(r)}</p>` : ""}
     <div class="ink-btns">
       <button class="ink-btn" data-act="again">${esc(t("cookedAgain"))}</button>
       <button class="ink-btn" data-act="list" aria-haspopup="dialog">${esc(t("shopping"))}</button>

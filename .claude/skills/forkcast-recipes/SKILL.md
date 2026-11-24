@@ -8,7 +8,8 @@ description: Write, translate or review Forkcast recipes — the meals in cook-t
 Every Forkcast recipe serves 2 and lives in `cook-tonight.html`, between the `// MEALS-START` and `// MEALS-END` markers.
 
 ## The menu
-- 42 meals: exactly 7 each for breakfast, brunch, lunch, snack (snack & lunchbox, kid-friendly), dinner and dessert.
+- 42 international meals: exactly 7 each for breakfast, brunch, lunch, snack (snack & lunchbox, kid-friendly), dinner and dessert.
+- Plus **local dishes** (see "Local dishes" below), the same number per meal time for each country.
 - Every meal needs an emoji, name, short description, time, ingredients and step-by-step recipe, plus the labels `type`, `kcal`, `diet` and `contains`.
 - `labelProblems()` (between the `LABEL-RULES` markers) compares labels with ingredients, and the finish-line gate runs it.
 - The page shows the recipe in the chosen language through `loc(m)`. Shopping-list ticks are keyed by the English ingredient name, so never change an English `n` just to fix wording, or people lose their ticks.
@@ -22,10 +23,22 @@ Every Forkcast recipe serves 2 and lives in `cook-tonight.html`, between the `//
   uk: { name: "Грецький салат з пітою", d: "…", ing: [{ n: "Фета", q: "150 г" }, …], steps: ["Наріж огірок …", …] } }
 ```
 - `t` is total minutes. `kcal` is an honest estimate per portion.
-- `type` is breakfast, brunch, lunch, snack, dinner or dessert. There are exactly 7 of each.
+- `type` is breakfast, brunch, lunch, snack, dinner or dessert. There are exactly 7 international ones of each.
 - An amount is concrete ("200 g", "2 cloves", "1 can (400 g)"). Never just "to taste" or "to serve".
 - Write amounts as "number unit" (a space between), so the portions stepper can recalculate them.
 - Steps include heat and time where it matters.
+
+## Local dishes (Olena, 2026-11-24)
+A local dish adds two fields after `type`:
+```js
+  type: "dinner", country: "UA", src: "Based on Ievgen Klopotenko's borscht (klopotenko.com)",
+```
+- `country` is the 2-letter code of the profile's country (UA, GB, PL…). The 🇺🇦 Local chip shows only these.
+- `src` names the well-known source the recipe is based on (a famous cook, cookbook or trusted food site). Write our own wording; never copy a source's text.
+- Each country's set mixes its **famous dishes** with **everyday home meals**.
+- Every ingredient must be easy to buy in that country's ordinary supermarkets and markets (for Ukraine: АТБ, Сільпо, Novus, a bazaar), in season most of the year. No hard-to-find imports.
+- The name and wording follow that country's own kitchen: for Ukraine, the Ukrainian name is the real one (Вареники з картоплею), and the English name explains it ("Varenyky (Potato Dumplings)").
+- Don't repeat a dish that's already in the menu (check the names first).
 
 ## Writing or changing a recipe
 1. Write the English version following the shape above.
@@ -39,7 +52,7 @@ Follow [ukrainian.md](ukrainian.md). The `uk` block must have:
 - nothing added or removed. A swap suggestion goes in brackets inside an ingredient name and must keep the recipe's labels (see labels.md, "Swaps").
 
 ## Checking your work
-Run the finish-line gate. It also checks that every recipe has a `uk` version with matching counts. It must print nothing:
+Run the finish-line gate. It also checks that every recipe has a `uk` version with matching counts, and that local dishes have a country and a source. It must print nothing:
 ```bash
 echo '{}' | CLAUDE_PROJECT_DIR="$PWD" .claude/hooks/finish-line.sh
 ```
