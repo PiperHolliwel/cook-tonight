@@ -8,7 +8,7 @@ description: Write, translate or review Forkcast recipes — the meals in cook-t
 Every Forkcast recipe serves 2 and lives in `cook-tonight.html`, between the `// MEALS-START` and `// MEALS-END` markers.
 
 ## The menu
-- 28 meals: exactly 7 each for breakfast, brunch, lunch and dinner.
+- 42 meals: exactly 7 each for breakfast, brunch, lunch, snack (snack & lunchbox, kid-friendly), dinner and dessert.
 - Every meal needs an emoji, name, short description, time, ingredients and step-by-step recipe, plus the labels `type`, `kcal`, `diet` and `contains`.
 - `labelProblems()` (between the `LABEL-RULES` markers) compares labels with ingredients, and the finish-line gate runs it.
 - The page shows the recipe in the chosen language through `loc(m)`. Shopping-list ticks are keyed by the English ingredient name, so never change an English `n` just to fix wording, or people lose their ticks.
@@ -22,8 +22,9 @@ Every Forkcast recipe serves 2 and lives in `cook-tonight.html`, between the `//
   uk: { name: "Грецький салат з пітою", d: "…", ing: [{ n: "Фета", q: "150 г" }, …], steps: ["Наріж огірок …", …] } }
 ```
 - `t` is total minutes. `kcal` is an honest estimate per portion.
-- `type` is breakfast, brunch, lunch or dinner. There are exactly 7 of each.
+- `type` is breakfast, brunch, lunch, snack, dinner or dessert. There are exactly 7 of each.
 - An amount is concrete ("200 g", "2 cloves", "1 can (400 g)"). Never just "to taste" or "to serve".
+- Write amounts as "number unit" (a space between), so the portions stepper can recalculate them.
 - Steps include heat and time where it matters.
 
 ## Writing or changing a recipe

@@ -108,6 +108,7 @@
     padding-left: max(16px, env(safe-area-inset-left, 0px));
     padding-right: max(16px, env(safe-area-inset-right, 0px));
     display: grid;
+    grid-template-columns: minmax(0, 1fr);   /* nothing inside can make the page wider than the screen */
     gap: 14px;
   }
 
@@ -515,13 +516,8 @@
   .star.on { background: var(--butter); color: var(--butter-ink); }
 
 
-  /* ---------- 📖 My cookbook: a real book ---------- */
-  /* The book is a paper object, so it looks the same in light and dark mode */
-  .book-view {
-    --p-bg: #fbf6ea; --p-ink: #2a211b; --p-muted: #6f6152; --p-red: #a32a37; --p-blue: #26398a; --p-line: #dccfb8;
-    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .14 .5 0 0 0 -.18'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    gap: 14px;
-  }
+  /* ---------- 📖 My cookbook: a nod to a real book, in FORKCAST style ---------- */
+  .book-view { gap: 14px; }
   .book-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
   .back-btn { padding: 8px 16px; }
   .page-count { color: var(--muted); font-weight: 700; font-variant-numeric: tabular-nums; }
@@ -533,137 +529,130 @@
   }
   .round-btn:hover { transform: translate(-1px, -1px); box-shadow: 2px 2px 0 var(--edge); }
   .round-btn:disabled { opacity: .35; cursor: default; transform: none; box-shadow: none; }
-  .desk { display: grid; justify-items: center; padding: 14px 0 6px; overflow: visible; }
+  .desk { display: grid; justify-items: center; padding: 8px 0 6px; }
   .book {
-    --pw: min(500px, calc((100vw - 72px) / 2));
-    --ph: min(calc(var(--pw) * 1.38), calc(100vh - var(--topbar) - 150px));
+    --pw: min(480px, calc((100vw - 72px) / 2));
+    --ph: min(calc(var(--pw) * 1.32), calc(100vh - var(--topbar) - 150px));
     position: relative; width: calc(var(--pw) * 2); height: var(--ph);
-    perspective: 2600px; transform-style: preserve-3d;
-    transition: transform .9s var(--smooth);
+    perspective: 2400px; transform-style: preserve-3d;
+    transition: transform .8s var(--smooth);
   }
   .book.closed { transform: translateX(-25%); }
-  .book.closed .page.side-l, .book.closed .corner, .book.closed .ribbon-mark { visibility: hidden; }
+  .book.closed .page.side-l, .book.closed .corner { visibility: hidden; }
   .page { position: absolute; top: 0; width: var(--pw); height: var(--ph); }
   .page.side-l { left: 0; }
   .page.side-r { left: var(--pw); }
-  .paper { background-color: var(--p-bg); color: var(--p-ink); font-family: var(--font); }
-  .paper.side-l {
-    border-radius: 8px 2px 2px 8px;
-    background-image: linear-gradient(to left, rgba(70, 45, 20, .22), rgba(70, 45, 20, .06) 4%, rgba(70, 45, 20, 0) 12%), var(--grain);
-  }
-  .paper.side-r {
-    border-radius: 2px 8px 8px 2px;
-    background-image: linear-gradient(to right, rgba(70, 45, 20, .24), rgba(70, 45, 20, .06) 4%, rgba(70, 45, 20, 0) 12%), var(--grain);
-  }
-  /* The edges of the stacked pages, and the book's shadow on the desk */
-  .page.side-l { box-shadow: -1px 1px 0 #efe6d3, -2px 2px 0 #ddd1b9, -3px 3px 0 #efe6d3, -4px 4px 0 #d6c9b0, -5px 5px 0 #ece2cf, -14px 26px 40px -16px rgba(0, 0, 0, .55); }
-  .page.side-r { box-shadow: 1px 1px 0 #efe6d3, 2px 2px 0 #ddd1b9, 3px 3px 0 #efe6d3, 4px 4px 0 #d6c9b0, 5px 5px 0 #ece2cf, 14px 26px 40px -16px rgba(0, 0, 0, .55); }
-  .pg-in { position: absolute; inset: 36px 36px 46px; overflow-x: hidden; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--p-line) transparent; }
-  .folio { position: absolute; bottom: 16px; font-family: var(--serif); font-style: italic; font-size: .85rem; color: var(--p-muted); }
-  .side-l .pg-in { right: 46px; } .side-r .pg-in { left: 46px; }
-  .side-l .folio { left: 36px; } .side-r .folio { right: 36px; }
-  .runhead { position: absolute; top: 14px; left: 34px; right: 34px; font-size: .62rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--p-muted); }
-  .side-r .runhead { text-align: right; right: 48px; }
-  .ribbon-mark { position: absolute; z-index: 4; top: -6px; left: calc(var(--pw) * 2 - 30px); width: 14px; height: calc(var(--ph) + 34px); background: linear-gradient(to right, #8f1f2b, #c93a48 45%, #8f1f2b); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 94%, 0 100%); pointer-events: none; opacity: .92; }
+  /* Pages are tiles: our surface, a thin outline, rounded outer corners, a soft fold at the spine */
+  .paper { background: var(--surface); color: var(--ink); font-family: var(--font); border: 2px solid var(--edge); }
+  .paper.side-l { border-radius: var(--radius) 4px 4px var(--radius); border-right-width: 1px;
+    background-image: linear-gradient(to left, rgba(0, 0, 0, .07), transparent 7%); }
+  .paper.side-r { border-radius: 4px var(--radius) var(--radius) 4px; border-left-width: 1px;
+    background-image: linear-gradient(to right, rgba(0, 0, 0, .07), transparent 7%); }
+  .page.side-l { box-shadow: 0 4px 0 var(--edge); }
+  .page.side-r { box-shadow: 4px 4px 0 var(--edge); }
+  .pg-in { position: absolute; inset: 40px 34px 44px; overflow-x: hidden; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+  .side-l .pg-in { right: 40px; } .side-r .pg-in { left: 40px; }
+  .folio { position: absolute; bottom: 14px; font-size: .78rem; font-weight: 700; color: var(--muted); }
+  .side-l .folio { left: 34px; } .side-r .folio { right: 34px; }
+  .runhead { position: absolute; top: 16px; left: 34px; right: 34px; font-size: .66rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .side-r .runhead { text-align: right; }
 
-  /* The cloth cover with a pressed-in title */
-  .cover { position: absolute; z-index: 5; top: -7px; left: var(--pw); width: calc(var(--pw) + 7px); height: calc(var(--ph) + 14px); transform-origin: left center; transform-style: preserve-3d; transition: transform 1.1s var(--smooth); }
+  /* The cover: a bold cherry tile */
+  .cover { position: absolute; z-index: 5; top: 0; left: var(--pw); width: var(--pw); height: var(--ph); transform-origin: left center; transform-style: preserve-3d; transition: transform 1s var(--smooth); }
   .book.open .cover { transform: rotateY(-180deg); }
-  .cover-front, .cover-back { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 4px 12px 12px 4px; }
+  .cover-front, .cover-back { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 6px var(--radius) var(--radius) 6px; border: 2px solid var(--edge); }
   .cover-front {
-    display: grid; place-items: center; padding: 30px; text-align: center; color: #f0cf7a; cursor: pointer; border: 0; font: inherit;
-    background-color: #7a1e2a;
-    background-image: radial-gradient(120% 90% at 30% 15%, rgba(255, 255, 255, .1), transparent 55%),
-      repeating-linear-gradient(45deg, rgba(255, 255, 255, .035) 0 1px, transparent 1px 3px),
-      repeating-linear-gradient(-45deg, rgba(0, 0, 0, .07) 0 1px, transparent 1px 3px);
-    box-shadow: inset 14px 0 16px -12px rgba(0, 0, 0, .7), inset -2px 0 0 rgba(255, 255, 255, .06), 5px 5px 0 #5a141d, 16px 28px 44px -16px rgba(0, 0, 0, .65);
+    display: grid; place-items: center; padding: 28px; text-align: center; cursor: pointer; font: inherit;
+    background: var(--accent); color: var(--on-accent);
+    box-shadow: inset 14px 0 0 rgba(0, 0, 0, .12), 4px 4px 0 var(--edge);
+    transition: transform .25s var(--spring);
   }
-  .cover-frame { position: absolute; inset: 22px; border: 2px solid rgba(240, 207, 122, .7); outline: 1px solid rgba(240, 207, 122, .45); outline-offset: 5px; border-radius: 6px; pointer-events: none; }
+  .cover-front:hover { transform: translate(-2px, -2px) rotate(-.5deg); }
   .cover-inner { display: grid; gap: 14px; justify-items: center; }
-  .cover-orn { font-size: 1.1rem; letter-spacing: .5em; text-shadow: 0 1px 0 rgba(0, 0, 0, .45); }
-  .cover-title { margin: 0; font-weight: 900; font-size: clamp(1.9rem, 4.4vw, 3rem); letter-spacing: .2em; text-indent: .2em; text-shadow: 0 2px 0 rgba(0, 0, 0, .45), 0 -1px 0 rgba(255, 240, 200, .25); }
-  .cover-sub { margin: 0; font-family: var(--serif); font-style: italic; font-weight: 800; font-size: clamp(1.2rem, 2.6vw, 1.7rem); color: #f6dfa3; }
-  .cover-owner { margin: 8px 0 0; font-size: .8rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: #e9c879; }
-  .cover-open { margin-top: 16px; padding: 10px 20px; border: 2px solid #f0cf7a; border-radius: 999px; color: #fff3cf; font-weight: 800; font-size: .95rem; background: rgba(0, 0, 0, .18); }
-  .cover-front:hover .cover-open { background: rgba(0, 0, 0, .3); }
-  .cover-back { transform: rotateY(180deg); background-color: #f3e8d2; background-image: radial-gradient(circle at 10px 10px, rgba(163, 42, 55, .22) 2px, transparent 2.5px), var(--grain); background-size: 20px 20px, auto; }
+  .cover-stickers { display: flex; gap: 8px; }
+  .cover-stickers span { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--paper); border: 2px solid var(--on-color); font-size: 26px; }
+  .cover-stickers span:nth-child(odd) { transform: rotate(-8deg); } .cover-stickers span:nth-child(even) { transform: rotate(6deg) translateY(4px); }
+  .cover-title { margin: 6px 0 0; font-weight: 900; font-size: clamp(2rem, 4.6vw, 3rem); letter-spacing: .12em; text-indent: .12em; line-height: 1; }
+  .cover-sub { margin: 0; font-family: var(--serif); font-style: italic; font-weight: 800; font-size: clamp(1.3rem, 2.8vw, 1.8rem); }
+  .cover-owner { margin: 0; font-size: .78rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; opacity: .9; }
+  .cover-open { margin-top: 10px; padding: 11px 20px; border: 2px solid var(--on-color); border-radius: 14px; background: var(--paper); color: var(--on-color); font-weight: 800; font-size: .95rem; box-shadow: 3px 3px 0 var(--on-color); }
+  .cover-back { transform: rotateY(180deg); background: var(--surface); }
 
   /* A page while it turns */
   .flipper { position: absolute; z-index: 6; top: 0; width: var(--pw); height: var(--ph); transform-style: preserve-3d; pointer-events: none; }
   .flipper .face { position: absolute; inset: 0; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
   .flipper .back { transform: rotateY(180deg); }
-  .flipper .shade { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
-  .flipper .front.side-r .shade, .flipper .back.side-r .shade { background: linear-gradient(to right, rgba(40, 25, 10, .05), rgba(40, 25, 10, .35)); }
-  .flipper .front.side-l .shade, .flipper .back.side-l .shade { background: linear-gradient(to left, rgba(40, 25, 10, .05), rgba(40, 25, 10, .35)); }
-  .flipper .face { box-shadow: 0 10px 30px -10px rgba(0, 0, 0, .45); }
+  .flipper .shade { position: absolute; inset: 0; opacity: 0; pointer-events: none; background: rgba(0, 0, 0, .28); }
   .book.dragging, .book.dragging * { user-select: none; -webkit-user-select: none; cursor: grabbing; }
 
   /* Page corners you can tap to turn */
-  .corner { position: absolute; z-index: 4; bottom: 0; width: 56px; height: 56px; padding: 0; border: 0; background: none; cursor: pointer; }
-  .corner.next { left: calc(var(--pw) * 2 - 56px); border-bottom-right-radius: 8px; }
-  .corner.prev { left: 0; border-bottom-left-radius: 8px; }
-  .corner::before { content: ""; position: absolute; bottom: 0; width: 0; height: 0; transition: width .25s var(--spring), height .25s var(--spring); }
-  .corner.next::before { right: 0; background: linear-gradient(315deg, var(--bg) 0 50%, #e2d6bf 50% 62%, #f3ebdb 100%); box-shadow: -2px -2px 6px rgba(0, 0, 0, .15); border-top-left-radius: 6px; }
-  .corner.prev::before { left: 0; background: linear-gradient(45deg, var(--bg) 0 50%, #e2d6bf 50% 62%, #f3ebdb 100%); box-shadow: 2px -2px 6px rgba(0, 0, 0, .15); border-top-right-radius: 6px; }
-  .corner:hover::before, .corner:focus-visible::before { width: 40px; height: 40px; }
+  .corner { position: absolute; z-index: 4; bottom: 10px; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 2px solid transparent; border-radius: 50%; background: none; color: var(--muted); font-size: 1.2rem; font-weight: 800; cursor: pointer; opacity: .55; transition: opacity .2s, background .2s, border-color .2s, transform .2s var(--spring); }
+  .corner.next { left: calc(var(--pw) * 2 - 52px); }
+  .corner.prev { left: 12px; }
+  .corner.next::before { content: "›"; } .corner.prev::before { content: "‹"; }
+  .corner:hover, .corner:focus-visible { opacity: 1; background: var(--butter); border-color: var(--edge); color: var(--on-color); transform: scale(1.08); }
   .corner[hidden] { display: none; }
+  .book:not(.closed) .folio { display: none; }   /* the corner buttons sit where the numbers were; numbers show in the bar above */
 
-  /* What's written on the pages */
-  .pg-h { margin: 0; font-family: var(--serif); font-weight: 700; font-size: clamp(1.6rem, 3vw, 2.1rem); line-height: 1.08; color: var(--p-ink); text-wrap: balance; }
-  .pg-kicker { margin: 0 0 6px; font-size: .7rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--p-red); }
-  .pg-desc { margin: 8px 0 4px; font-family: var(--serif); font-style: italic; color: var(--p-muted); }
-  .sec { margin: 18px 0 6px; font-size: .7rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--p-red); }
-  .ing { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; font-size: .95rem; }
-  .ing li, .toc button { display: flex; align-items: baseline; gap: 6px; }
-  .dots { flex: 1; min-width: 12px; border-bottom: 1.5px dotted var(--p-line); transform: translateY(-4px); }
-  .ing b { font-weight: 700; text-align: right; max-width: 55%; }
+  /* What's on the pages */
+  .pg-h { margin: 0; font-weight: 900; font-size: clamp(1.6rem, 3vw, 2.1rem); line-height: 1.05; letter-spacing: -0.035em; text-wrap: balance; overflow-wrap: anywhere; }
+  .pg-kicker { margin: 0 0 8px; font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-ink); }
+  .pg-desc { margin: 8px 0 4px; color: var(--muted); font-weight: 500; }
+  .sec { margin: 20px 0 8px; font-size: .74rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .ing { list-style: none; margin: 0; padding: 0; display: grid; }
+  .ing li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+  .ing li:last-child { border-bottom: 0; }
+  .ing .dots, .toc .dots { display: none; }
   .ing span:first-child { min-width: 0; overflow-wrap: anywhere; }
-  .method { margin: 0; padding-left: 22px; display: grid; gap: 7px; font-size: .95rem; line-height: 1.5; }
-  .method li::marker { font-family: var(--serif); font-style: italic; font-weight: 700; color: var(--p-red); }
-  .ink-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; padding-top: 14px; border-top: 1.5px dashed var(--p-line); }
-  .ink-btn { padding: 7px 12px; border: 1.5px solid var(--p-ink); border-radius: 10px; background: transparent; color: var(--p-ink); font-weight: 700; font-size: .85rem; cursor: pointer; }
-  .ink-btn:hover { background: rgba(42, 33, 27, .06); }
-  .ink-btn.danger { border-color: var(--p-red); color: var(--p-red); }
-  .ink-btn.danger[data-armed="true"] { background: var(--p-red); color: #fff8ee; }
-  .ink-btn.solid { background: var(--p-red); border-color: var(--p-red); color: #fff8ee; }
+  .ing b { font-weight: 800; text-align: right; max-width: 55%; }
+  .method { list-style: none; margin: 0; padding: 0; counter-reset: step; display: grid; gap: 10px; }
+  .method li { counter-increment: step; display: grid; grid-template-columns: 30px 1fr; gap: 10px; align-items: start; line-height: 1.45; }
+  .method li::before { content: counter(step); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid var(--on-color); background: var(--butter); color: var(--on-color); font-weight: 800; font-size: .88rem; }
+  .ink-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .ink-btn { padding: 9px 14px; border: 2px solid var(--edge); border-radius: 14px; background: var(--surface); color: var(--ink); font-weight: 800; font-size: .88rem; cursor: pointer; transition: transform .15s ease, box-shadow .15s ease; }
+  .ink-btn:hover { transform: translate(-1px, -1px); box-shadow: 2px 2px 0 var(--edge); }
+  .ink-btn.danger { color: var(--accent-ink); }
+  .ink-btn.danger[data-armed="true"] { background: var(--peach); color: var(--on-color); }
+  .ink-btn.solid { background: var(--accent); color: var(--on-accent); box-shadow: 3px 3px 0 var(--edge); }
 
-  .title-pg { display: grid; align-content: center; justify-items: center; gap: 12px; height: 100%; text-align: center; }
-  .orn { color: var(--p-red); letter-spacing: .5em; font-size: 1rem; }
-  .smallcaps { margin: 0; font-size: .72rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: var(--p-muted); }
-  .hand { font-family: var(--hand); font-weight: 600; color: var(--p-blue); }
-  .owner { margin: 0; font-size: 2.8rem; line-height: 1; }
-  .tally { display: grid; gap: 6px; margin: 10px 0 0; width: min(100%, 300px); }
-  .tally div { display: flex; align-items: baseline; gap: 6px; font-size: .9rem; color: var(--p-muted); }
-  .tally dt { font-weight: 600; } .tally dd { margin: 0; font-weight: 800; color: var(--p-ink); }
-  .toc-type { margin: 16px 0 4px; font-size: .72rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--p-red); }
-  .toc { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
-  .toc button { width: 100%; padding: 5px 2px; border: 0; background: none; color: var(--p-ink); font: inherit; font-weight: 600; text-align: left; cursor: pointer; border-radius: 6px; }
-  .toc button:hover { background: rgba(163, 42, 55, .07); }
-  .toc b { font-family: var(--serif); font-style: italic; color: var(--p-red); }
-  .toc-empty { display: grid; gap: 12px; justify-items: start; margin-top: 14px; color: var(--p-muted); }
+  .title-pg { display: grid; align-content: center; gap: 14px; height: 100%; }
+  .title-pg .label { margin: 0; color: var(--muted); }
+  .owner { margin: 0; font-family: var(--serif); font-style: italic; font-weight: 800; font-size: clamp(2.2rem, 4.5vw, 3rem); line-height: 1; color: var(--accent-ink); overflow-wrap: anywhere; }
+  .tally { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 10px 0 0; }
+  .tally div { padding: 14px; border-radius: 18px; border: 2px solid var(--on-color); color: var(--on-color); }
+  .tally div:nth-child(1) { background: var(--mint); } .tally div:nth-child(2) { background: var(--lav); } .tally div:nth-child(3) { background: var(--peach); grid-column: 1 / -1; }
+  .tally dd { margin: 0; font-size: 1.8rem; font-weight: 900; letter-spacing: -0.03em; line-height: 1.1; }
+  .tally dt { font-size: .8rem; font-weight: 700; }
+  .toc-type { margin: 18px 0 6px; font-size: .74rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .toc { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .toc button { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--row); color: var(--ink); font: inherit; font-weight: 700; text-align: left; cursor: pointer; transition: transform .15s ease, border-color .15s; }
+  .toc button:hover { transform: translateX(3px); border-color: var(--edge); }
+  .toc b { flex: none; min-width: 30px; padding: 2px 8px; border-radius: 999px; background: var(--butter); color: var(--on-color); font-size: .8rem; text-align: center; }
+  .toc-empty { display: grid; gap: 14px; justify-items: start; margin-top: 14px; color: var(--muted); }
 
-  .polaroid { position: relative; width: min(84%, 320px); margin: 10px auto 0; padding: 12px 12px 40px; background: #fff; box-shadow: 0 10px 22px -10px rgba(0, 0, 0, .45), 0 1px 2px rgba(0, 0, 0, .15); transform: rotate(var(--tilt, -3deg)); }
-  .polaroid .ph { display: grid; place-items: center; width: 100%; aspect-ratio: 4 / 3; padding: 0; border: 0; cursor: pointer; overflow: hidden; color: var(--p-muted); font: inherit; font-weight: 700; font-size: .9rem; background: repeating-linear-gradient(45deg, #f2eadb 0 10px, #ece2cf 10px 20px); }
-  .polaroid .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .polaroid figcaption { position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; font-size: 1.35rem; }
-  .tape { position: absolute; z-index: 1; top: -12px; left: 50%; width: 92px; height: 26px; margin-left: -46px; background: rgba(245, 214, 110, .72); box-shadow: 0 1px 2px rgba(0, 0, 0, .12); transform: rotate(3deg); }
-  .ph-x { position: absolute; z-index: 1; top: -10px; right: -10px; width: 30px; height: 30px; border: 1.5px solid var(--p-ink); border-radius: 50%; background: #fff; color: var(--p-ink); font-weight: 800; cursor: pointer; }
-  .ph-x[data-armed="true"] { background: var(--p-red); border-color: var(--p-red); color: #fff8ee; }
-  .ink-stars { display: flex; justify-content: center; gap: 2px; margin-top: 16px; }
-  .ink-stars button { width: 40px; height: 40px; padding: 0; border: 0; background: none; color: var(--p-muted); font-size: 1.7rem; line-height: 1; cursor: pointer; transition: transform .2s var(--spring); }
-  .ink-stars button.on { color: var(--p-red); }
-  .ink-stars button:hover { transform: scale(1.15) rotate(-6deg); }
-  .cooked-line { margin: 4px 0 0; text-align: center; font-size: .8rem; font-weight: 700; color: var(--p-muted); }
+  /* Photo of the dish, in a rounded frame */
+  .dish-photo { position: relative; margin: 0; }
+  .dish-photo .ph { display: grid; place-items: center; width: 100%; aspect-ratio: 4 / 3; padding: 0; border: 2px dashed var(--line); border-radius: 20px; overflow: hidden; background: var(--row); color: var(--muted); font: inherit; font-weight: 700; cursor: pointer; transition: border-color .2s; }
+  .dish-photo .ph:hover { border-color: var(--edge); }
+  .dish-photo.has .ph { border: 2px solid var(--edge); box-shadow: 3px 3px 0 var(--edge); }
+  .dish-photo .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ph-x { position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border: 2px solid var(--on-color); border-radius: 50%; background: var(--paper); color: var(--on-color); font-weight: 800; cursor: pointer; }
+  .ph-x[data-armed="true"] { background: var(--peach); }
+  .ink-stars { display: flex; gap: 4px; margin-top: 16px; }
+  .ink-stars button { width: 40px; height: 40px; padding: 0; border: 0; background: none; color: var(--muted); font-size: 1.7rem; line-height: 1; cursor: pointer; transition: transform .2s var(--spring); }
+  .ink-stars button.on { color: var(--accent-ink); }
+  .ink-stars button:hover { transform: scale(1.15); }
+  .cooked-line { margin: 2px 0 0; font-size: .82rem; font-weight: 700; color: var(--muted); }
+  /* Your note on a sunflower sticky note, in handwriting */
   .ruled {
-    display: block; width: 100%; min-height: 140px; margin: 14px 0 0; padding: 0 4px; border: 0;
-    background: repeating-linear-gradient(to bottom, transparent 0 33px, var(--p-line) 33px 34px);
-    font-family: var(--hand); font-weight: 600; font-size: 1.55rem; line-height: 34px; color: var(--p-blue);
-    text-align: left; white-space: pre-wrap; overflow-wrap: anywhere; cursor: text;
+    display: block; width: 100%; min-height: 120px; margin: 16px 0 0; padding: 14px 16px; border: 2px solid var(--on-color); border-radius: 18px;
+    background: var(--butter); color: var(--on-color); box-shadow: 3px 3px 0 var(--on-color); transform: rotate(-.6deg);
+    font-family: var(--hand); font-weight: 600; font-size: 1.5rem; line-height: 1.3; text-align: left; white-space: pre-wrap; overflow-wrap: anywhere; cursor: text;
   }
-  .ruled.placeholder { color: var(--p-muted); }
-  textarea.ruled { resize: none; outline: none; }
-  textarea.ruled:focus-visible { outline: 2px dashed var(--p-blue); outline-offset: 4px; }
-  .note-private { margin: 6px 0 0; font-size: .78rem; color: var(--p-muted); }
+  .ruled.placeholder { font-family: var(--font); font-size: .95rem; font-weight: 600; }
+  textarea.ruled { resize: none; outline: none; transform: none; }
+  textarea.ruled:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .note-private { margin: 8px 0 0; font-size: .78rem; color: var(--muted); }
   .book-hint { margin: 0; text-align: center; }
   @media (max-width: 899px) {
     /* Phones and tablets: one page at a time */
@@ -671,11 +660,11 @@
     .book.closed { transform: none; }
     .page.side-r, .cover { left: 0; }
     .page.side-l, .corner.prev { display: none; }
-    .corner.next { left: calc(var(--pw) - 56px); }
-    .ribbon-mark { left: calc(var(--pw) - 28px); }
-    .pg-in, .side-r .pg-in { inset: 30px 34px 42px 28px; }
-    .side-r .folio { right: 44px; }
-    .runhead, .side-r .runhead { left: 28px; right: 44px; }
+    .paper.side-r { border-left-width: 2px; border-radius: var(--radius); background-image: none; }
+    .cover-front, .cover-back { border-radius: var(--radius); }
+    .corner.next { left: calc(var(--pw) - 52px); }
+    .pg-in, .side-r .pg-in { inset: 38px 22px 52px; }
+    .runhead, .side-r .runhead { left: 22px; right: 22px; }
     .book-nav .soft-btn { padding: 8px 12px; }
   }
 
@@ -860,6 +849,18 @@
   .ticker:hover span { animation-play-state: paused; }
   @keyframes tick { to { transform: translateX(-50%); } }
 
+  /* ---------- Portions stepper ( − 2 + ) ---------- */
+  .need-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .need-head .label, .need-head .sec { margin: 0; }
+  .servings { display: inline-flex; align-items: center; gap: 2px; height: 36px; padding: 2px; border: 2px solid var(--on-color); border-radius: 999px; background: var(--paper); color: var(--on-color); }
+  .servings button { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; font-size: 1.1rem; font-weight: 800; line-height: 1; cursor: pointer; transition: background .15s, transform .15s var(--spring); }
+  .servings button:hover:not(:disabled) { background: var(--butter); }
+  .servings button:active:not(:disabled) { transform: scale(.88); }
+  .servings button:disabled { opacity: .3; cursor: default; }
+  .servings output { min-width: 22px; text-align: center; font-weight: 900; font-variant-numeric: tabular-nums; }
+  .sheet-serv { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 2px 0 12px; color: var(--muted); font-weight: 700; font-size: .92rem; }
+  .icon-pill { justify-content: center; width: 40px; padding: 0; font-size: 1rem; }
+
   /* ---------- The card deck: swipe right to cook, left to skip ---------- */
   .k-0 { --c: var(--peach); } .k-1 { --c: var(--mint); } .k-2 { --c: var(--lav); } .k-3 { --c: var(--sky); } .k-4 { --c: var(--butter); }
   .deck { grid-column: 1 / -1; display: grid; justify-items: center; gap: 16px; padding: 6px 0 2px; }
@@ -920,18 +921,26 @@
     box-shadow: 0 0 0 100vmax var(--bg), 0 2px 0 100vmax var(--line);
     clip-path: inset(0 -100vmax -2px);
   }
-  .topbar .brand { font-size: 1.45rem; }
+  .topbar .brand { font-size: 1.45rem; line-height: 1; }
+  .topbar .brand-right { gap: 8px; }
+  .topbar .nav-pill, .topbar .chip { height: 40px; display: inline-flex; align-items: center; padding-block: 0; }
+  .topbar .chips { gap: 6px; }
   .stage { display: grid; gap: 14px; min-width: 0; align-content: start; }
   #result, #meal-bar { scroll-margin-top: calc(var(--topbar) + 12px); }
   .phone-only, .deck-dice, .recipe-tabs, .dock { display: none; }
   main { padding-top: 0; }
   .welcome { margin-top: 24px; }
-  .up-next { display: none; }
 
   /* ---------- Computer: filters in a left column that stays put, the deck gets the space ---------- */
   @media (min-width: 1024px) {
     main { max-width: 1260px; }
-    #app { grid-template-columns: 340px minmax(0, 1fr); align-items: start; gap: 22px; }
+    #app { grid-template-columns: 380px minmax(0, 1fr); align-items: start; gap: 24px; }
+    /* Filters in neat, even rows */
+    #type-chips, #time-chips { display: grid; gap: 8px; }
+    #type-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #time-chips { grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.45fr); }
+    #type-chips .chip, #time-chips .chip { justify-content: center; padding: 9px 2px; font-size: .85rem; white-space: nowrap; text-align: center; }
+    #time-chips .chip-label { grid-column: 1 / -1; margin: 2px 0 -2px; }
     #app > .t-head {
       position: sticky; top: calc(var(--topbar) + 18px);
       max-height: calc(100vh - var(--topbar) - 36px);
@@ -940,7 +949,7 @@
     #app > .t-head h1 { font-size: 2.3rem; }
     #app > .t-head .pick { width: 100%; }
     .deck { grid-template-columns: minmax(0, 1fr); }
-    .deck-stack { height: 470px; }
+    .deck-stack { width: min(100%, 480px); height: 500px; }
     /* Pop-up panels slide in from the right instead of from the bottom */
     .sheet {
       left: auto; right: 0; top: 0; bottom: 0;
@@ -957,25 +966,6 @@
     #result.grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     #result .t-meal { grid-row: auto; }
   }
-  /* Wide screens: "Up next" beside the deck */
-  @media (min-width: 1200px) {
-    .deck { grid-template-columns: minmax(0, 1fr) 230px; align-items: start; justify-items: stretch; }
-    .deck-main { display: grid; justify-items: center; gap: 16px; }
-    .up-next { display: grid; gap: 8px; align-content: start; padding-top: 4px; }
-    .up-next h3 { margin: 0 0 2px; font-size: .78rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-    .up-next button {
-      display: flex; align-items: center; gap: 10px; width: 100%;
-      padding: 10px 12px; border: 2px solid var(--edge); border-radius: 16px;
-      background: var(--surface); color: var(--ink); text-align: left; font-weight: 700; cursor: pointer;
-      transition: transform .15s ease, box-shadow .15s ease;
-    }
-    .up-next button:hover { transform: translate(-1px, -1px); box-shadow: 2px 2px 0 var(--edge); }
-    .up-next .un-emo { font-size: 1.6rem; line-height: 1; }
-    .up-next .un-main { display: grid; min-width: 0; }
-    .up-next .un-main b { font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .up-next .un-main span { color: var(--muted); font-size: .82rem; }
-    .up-next .note { margin: 4px 2px 0; }
-  }
   .deck-main { display: grid; justify-items: center; gap: 16px; width: 100%; }
 
   /* ---------- Phone: two columns ---------- */
@@ -986,6 +976,9 @@
     main { padding-block: 0 120px; }
     .topbar .brand { font-size: 1.05rem; letter-spacing: .03em; }
     .topbar .chips { flex-wrap: nowrap; }
+    /* One language button on phones: it shows the other language, tap to switch */
+    .topbar .chip[aria-pressed="true"] { display: none; }
+    .topbar .brand-right { gap: 6px; }
     .book-nav { row-gap: 8px; }
     .t-head .sub, .t-head .ticker, #time-chips, .t-head .pick-row .pick { display: none; }
     .t-head .pick-row { margin: -4px 0 0; }
@@ -1103,6 +1096,7 @@
       <span class="brand">Forkcast<span class="dot" aria-hidden="true">.</span></span>
       <div class="brand-right">
         <button id="open-cookbook" class="nav-pill" hidden><span aria-hidden="true">📖</span><span class="profile-word" data-i18n="cookbookWord"></span><span id="cb-badge" class="badge" aria-hidden="true" hidden></span></button>
+        <button id="theme-btn" class="nav-pill icon-pill" type="button"></button>
         <button id="open-profile" class="nav-pill" aria-haspopup="dialog" data-i18n-aria="profileWord" hidden><span aria-hidden="true">👤</span><span class="profile-word" data-i18n="profileWord"></span></button>
         <div class="chips" role="group" data-i18n-aria="ariaLang">
           <button class="chip" data-lang="en">EN</button>
@@ -1165,17 +1159,14 @@
         <div id="book" class="book closed" role="region" data-i18n-aria="cbTitle">
           <div id="page-l" class="page paper side-l"></div>
           <div id="page-r" class="page paper side-r"></div>
-          <span class="ribbon-mark" aria-hidden="true"></span>
           <button class="corner prev" id="corner-prev" data-i18n-aria="prevPage"></button>
           <button class="corner next" id="corner-next" data-i18n-aria="nextPage"></button>
           <div class="cover" id="cover">
             <button class="cover-front" id="cover-front">
-              <span class="cover-frame" aria-hidden="true"></span>
               <span class="cover-inner">
-                <span class="cover-orn" aria-hidden="true">✿ ❀ ✿</span>
+                <span class="cover-stickers" aria-hidden="true"><span>🥞</span><span>🍳</span><span>🥗</span><span>🍝</span></span>
                 <span class="cover-title">FORKCAST</span>
                 <span class="cover-sub" data-i18n="cbTitle"></span>
-                <span class="cover-orn" aria-hidden="true">❀</span>
                 <span class="cover-owner" id="cover-owner"></span>
                 <span class="cover-open" data-i18n="openBook"></span>
               </span>
@@ -1195,6 +1186,7 @@
     <button id="close" class="close" data-i18n-aria="ariaCloseList">✕</button>
     <div class="pad" id="pad">
       <h3 id="sheet-title"></h3>
+      <div class="sheet-serv"><span data-i18n="portions"></span><span id="sheet-servings"></span></div>
       <p class="counter" id="counter"></p>
       <p class="group-title" data-i18n="needBuy"></p>
       <ul id="need"></ul>
@@ -1269,7 +1261,7 @@
   <div id="toast" class="toast" role="status"></div>
 <script>
 // LABEL-RULES-START (the finish-line gate in .claude/hooks/finish-line.sh runs this block too)
-const TYPES = ["breakfast", "brunch", "lunch", "dinner"];
+const TYPES = ["breakfast", "brunch", "lunch", "snack", "dinner", "dessert"];
 const DIETS = ["vegetarian", "vegan", "pescatarian"];
 const ALLERGENS = ["gluten", "dairy", "nuts", "eggs", "fish", "shellfish", "soy", "sesame"];
 // Words in an ingredient name that show what's in it; "not" phrases are removed first (coconut milk isn't dairy)
@@ -1318,7 +1310,7 @@ function labelProblems(m) {
 // LABEL-RULES-END
 
 // MEALS-START (the finish-line gate checks this block)
-// The starter menu: 7 meals for each meal time. Every recipe serves 2. Each ingredient: n = name, q = amount.
+// The starter menu: 7 meals for each of the 6 meal times (42). Every recipe serves 2. Each ingredient: n = name, q = amount.
 // uk = the Ukrainian version: same ingredients and steps, in the same order.
 // Labels: type = meal time, kcal = per portion (estimate), diet = diets it suits, contains = allergens.
 // On Claude, the live menu lives in the page's notebook (db) and replaces this list.
@@ -1787,7 +1779,252 @@ const STARTER_MEALS = [
       "Розігрій 1 ст. л. олії на антипригарній сковорідці й смаж дамплінги пласким боком донизу 2 хв до золотистого кольору.",
       "Влий 4 ст. л. води й одразу накрий кришкою. Готуй на парі 6–8 хв, доки вода випарується.",
       "Зніми кришку й підсмаж денця ще 1 хв до хрусткості.",
-      "Посип нарізаною зеленою цибулею й подавай із соусом."] } }
+      "Посип нарізаною зеленою цибулею й подавай із соусом."] } },
+  // ---------- Snack & lunchbox (kid-friendly) ----------
+  { e: "🍎", name: "Apple & Peanut Butter Slices", d: "Crunchy, sweet and ready in five minutes.", t: 5,
+    type: "snack", kcal: 290, diet: VEGAN, contains: ["nuts"],
+    ing: [{ n: "Apples", q: "2" }, { n: "Peanut butter", q: "3 tbsp" }, { n: "Lemon juice", q: "1 tsp" }, { n: "Sunflower seeds", q: "20 g" },
+      { n: "Raisins", q: "20 g" }, { n: "Ground cinnamon", q: "a pinch" }],
+    steps: ["Core the apples and cut them into 1 cm rings or slices.",
+      "Toss the slices with the lemon juice so they don't turn brown.",
+      "Spread a little peanut butter on each slice.",
+      "Sprinkle with the sunflower seeds, raisins and a pinch of cinnamon.",
+      "Pack into a lunchbox, or eat straight away."],
+    uk: { name: "Яблучні скибочки з арахісовою пастою", d: "Хрусткі, солодкі й готові за п’ять хвилин.",
+      ing: [{ n: "Яблука", q: "2" }, { n: "Арахісова паста", q: "3 ст. л." }, { n: "Лимонний сік", q: "1 ч. л." }, { n: "Соняшникове насіння", q: "20 г" },
+        { n: "Родзинки", q: "20 г" }, { n: "Мелена кориця", q: "дрібка" }],
+      steps: ["Виріж серцевину з яблук і наріж їх кільцями або скибочками по 1 см.",
+        "Збризни скибочки лимонним соком, щоб вони не потемніли.",
+        "Намаж кожну скибочку тонким шаром арахісової пасти.",
+        "Посип соняшниковим насінням, родзинками й дрібкою кориці.",
+        "Склади в ланчбокс або їж одразу."] } },
+  { e: "🌯", name: "Hummus Veggie Pinwheels", d: "Rolled-up wraps cut into bite-size swirls.", t: 10,
+    type: "snack", kcal: 380, diet: VEGAN, contains: ["gluten", "sesame"],
+    ing: [{ n: "Large flour tortillas", q: "2" }, { n: "Hummus", q: "120 g" }, { n: "Carrot", q: "1" }, { n: "Cucumber", q: "½" },
+      { n: "Red pepper", q: "½" }, { n: "Baby spinach", q: "a handful (30 g)" }],
+    steps: ["Grate the carrot and cut the cucumber and pepper into thin strips.",
+      "Spread the hummus evenly over both tortillas, right to the edges.",
+      "Lay the spinach, carrot, cucumber and pepper over the bottom half.",
+      "Roll up tightly, starting from the filled side.",
+      "Cut each roll into 3 cm slices and pack them cut side up."],
+    uk: { name: "Рулетики з хумусом і овочами", d: "Згорнуті тортильї, нарізані на маленькі завитки.",
+      ing: [{ n: "Великі пшеничні тортильї", q: "2" }, { n: "Хумус", q: "120 г" }, { n: "Морква", q: "1" }, { n: "Огірок", q: "½" },
+        { n: "Червоний перець", q: "½" }, { n: "Молодий шпинат", q: "жменя (30 г)" }],
+      steps: ["Натри моркву, а огірок і перець наріж тонкою соломкою.",
+        "Рівномірно намаж хумус на обидві тортильї аж до країв.",
+        "Виклади шпинат, моркву, огірок і перець на нижню половину.",
+        "Щільно згорни рулетом, починаючи з боку начинки.",
+        "Наріж кожен рулет шматочками по 3 см і склади зрізом догори."] } },
+  { e: "🧀", name: "Ham & Cheese Cracker Box", d: "A build-your-own lunchbox kids love.", t: 10,
+    type: "snack", kcal: 460, diet: [], contains: ["gluten", "dairy"],
+    ing: [{ n: "Wholegrain crackers", q: "12" }, { n: "Cheddar", q: "80 g" }, { n: "Ham", q: "4 slices (80 g)" }, { n: "Cherry tomatoes", q: "8" },
+      { n: "Cucumber", q: "½" }, { n: "Grapes", q: "150 g" }],
+    steps: ["Cut the cheddar into squares about the size of the crackers.",
+      "Roll up the ham slices and cut them in half.",
+      "Halve the cherry tomatoes and grapes, and cut the cucumber into sticks.",
+      "Arrange everything in the separate sections of two lunchboxes.",
+      "Keep in the fridge until it's time to go."],
+    uk: { name: "Ланчбокс із шинкою, сиром і крекерами", d: "Ланчбокс-конструктор, який люблять діти.",
+      ing: [{ n: "Цільнозернові крекери", q: "12" }, { n: "Чедер", q: "80 г" }, { n: "Шинка", q: "4 скибки (80 г)" }, { n: "Помідори черрі", q: "8" },
+        { n: "Огірок", q: "½" }, { n: "Виноград", q: "150 г" }],
+      steps: ["Наріж чедер квадратиками приблизно розміром із крекер.",
+        "Згорни скибки шинки рулетиками й розріж навпіл.",
+        "Розріж черрі й виноград навпіл, а огірок наріж брусочками.",
+        "Розклади все по відділеннях двох ланчбоксів.",
+        "Тримай у холодильнику, доки не час виходити."] } },
+  { e: "🧁", name: "Mini Egg & Veggie Muffins", d: "Fluffy, savoury and easy to pack.", t: 25,
+    type: "snack", kcal: 250, diet: VEGGIE, contains: ["eggs", "dairy"],
+    ing: [{ n: "Eggs", q: "4" }, { n: "Milk", q: "3 tbsp" }, { n: "Grated cheddar", q: "40 g" }, { n: "Red pepper", q: "½" },
+      { n: "Baby spinach", q: "a handful (30 g)" }, { n: "Spring onion", q: "1" }, { n: "Sunflower oil", q: "1 tsp" }, { n: "Salt", q: "a pinch" }],
+    steps: ["Heat the oven to 190 °C and brush a 6-hole muffin tin with the oil.",
+      "Finely chop the pepper, spinach and spring onion and divide them between the holes.",
+      "Whisk the eggs with the milk and salt, then pour over the vegetables.",
+      "Sprinkle with the cheddar.",
+      "Bake for 15–18 min until set and lightly golden.",
+      "Cool for 5 min, then loosen each muffin with a knife."],
+    uk: { name: "Міні-мафіни з яйцем і овочами", d: "Пухкі, несолодкі й зручні для ланчбокса.",
+      ing: [{ n: "Яйця", q: "4" }, { n: "Молоко", q: "3 ст. л." }, { n: "Тертий чедер", q: "40 г" }, { n: "Червоний перець", q: "½" },
+        { n: "Молодий шпинат", q: "жменя (30 г)" }, { n: "Зелена цибуля", q: "1 стеблина" }, { n: "Соняшникова олія", q: "1 ч. л." }, { n: "Сіль", q: "дрібка" }],
+      steps: ["Розігрій духовку до 190 °C і змасти олією форму на 6 мафінів.",
+        "Дрібно наріж перець, шпинат і зелену цибулю та розклади по формочках.",
+        "Збий яйця з молоком і сіллю та залий овочі.",
+        "Посип тертим чедером.",
+        "Випікай 15–18 хв, доки яйця схопляться й ледь зарум’яняться.",
+        "Остуди 5 хв, а тоді обережно відокрем кожен мафін ножем."] } },
+  { e: "🍪", name: "Banana Oat Cookies", d: "Soft and naturally sweet, with no sugar added.", t: 25,
+    type: "snack", kcal: 300, diet: VEGAN, contains: ["gluten"],
+    ing: [{ n: "Ripe bananas", q: "2" }, { n: "Rolled oats", q: "100 g" }, { n: "Raisins", q: "30 g" }, { n: "Ground cinnamon", q: "½ tsp" },
+      { n: "Salt", q: "a pinch" }],
+    steps: ["Heat the oven to 180 °C and line a baking tray with baking paper.",
+      "Mash the bananas with a fork until smooth.",
+      "Stir in the oats, raisins, cinnamon and salt.",
+      "Drop 10 spoonfuls onto the tray and flatten them slightly.",
+      "Bake for 15 min until golden at the edges.",
+      "Leave on the tray for 5 min to firm up."],
+    uk: { name: "Бананово-вівсяне печиво", d: "М’яке, природно солодке, без доданого цукру.",
+      ing: [{ n: "Стиглі банани", q: "2" }, { n: "Вівсяні пластівці", q: "100 г" }, { n: "Родзинки", q: "30 г" }, { n: "Мелена кориця", q: "½ ч. л." },
+        { n: "Сіль", q: "дрібка" }],
+      steps: ["Розігрій духовку до 180 °C і застели деко пергаментом.",
+        "Розімни банани виделкою до однорідності.",
+        "Додай пластівці, родзинки, корицю й сіль та перемішай.",
+        "Виклади на деко 10 ложок тіста й трохи приплющ.",
+        "Випікай 15 хв, доки краї стануть золотистими.",
+        "Залиш на деку на 5 хв, щоб печиво застигло."] } },
+  { e: "🥕", name: "Veggie Sticks with Tzatziki", d: "Cool, garlicky dip with crunchy vegetables.", t: 10,
+    type: "snack", kcal: 190, diet: VEGGIE, contains: ["dairy"],
+    ing: [{ n: "Greek yogurt", q: "150 g" }, { n: "Cucumber", q: "1" }, { n: "Carrots", q: "2" }, { n: "Red pepper", q: "1" },
+      { n: "Garlic", q: "1 small clove" }, { n: "Dill", q: "a few sprigs" }, { n: "Lemon juice", q: "1 tsp" }, { n: "Salt", q: "a pinch" }],
+    steps: ["Grate a third of the cucumber and squeeze out the water.",
+      "Mix it into the yogurt with the crushed garlic, chopped dill, lemon juice and salt.",
+      "Cut the rest of the cucumber, the carrots and the pepper into sticks.",
+      "Spoon the dip into small pots and pack them with the sticks."],
+    uk: { name: "Овочеві палички з дзадзикі", d: "Прохолодний часниковий соус і хрусткі овочі.",
+      ing: [{ n: "Грецький йогурт", q: "150 г" }, { n: "Огірок", q: "1" }, { n: "Морква", q: "2" }, { n: "Червоний перець", q: "1" },
+        { n: "Часник", q: "1 невеликий зубчик" }, { n: "Кріп", q: "кілька гілочок" }, { n: "Лимонний сік", q: "1 ч. л." }, { n: "Сіль", q: "дрібка" }],
+      steps: ["Натри третину огірка й відтисни воду.",
+        "Змішай його з йогуртом, роздавленим часником, нарізаним кропом, лимонним соком і сіллю.",
+        "Решту огірка, моркву й перець наріж паличками.",
+        "Розклади соус у маленькі баночки й додай до них палички."] } },
+  { e: "🫘", name: "Crunchy Roasted Chickpeas", d: "A salty, crunchy snack straight from the oven.", t: 35,
+    type: "snack", kcal: 280, diet: VEGAN, contains: [],
+    ing: [{ n: "Chickpeas", q: "1 can (400 g)" }, { n: "Olive oil", q: "1 tbsp" }, { n: "Smoked paprika", q: "1 tsp" }, { n: "Ground cumin", q: "½ tsp" },
+      { n: "Salt", q: "½ tsp" }],
+    steps: ["Heat the oven to 200 °C.",
+      "Drain and rinse the chickpeas, then pat them very dry with a towel.",
+      "Toss with the oil, paprika, cumin and salt and spread out on a tray.",
+      "Roast for 25–30 min until crisp, shaking the tray halfway.",
+      "Let them cool on the tray — they get crunchier as they cool."],
+    uk: { name: "Хрусткий запечений нут", d: "Солоний хрусткий перекус просто з духовки.",
+      ing: [{ n: "Нут", q: "1 банка (400 г)" }, { n: "Оливкова олія", q: "1 ст. л." }, { n: "Копчена паприка", q: "1 ч. л." }, { n: "Мелена зіра", q: "½ ч. л." },
+        { n: "Сіль", q: "½ ч. л." }],
+      steps: ["Розігрій духовку до 200 °C.",
+        "Злий рідину з нуту, промий його й добре обсуши рушником.",
+        "Перемішай з олією, паприкою, зірою та сіллю й розклади на деку.",
+        "Запікай 25–30 хв до хрусткості, на півдорозі струсни деко.",
+        "Дай охолонути на деку — так нут стане ще хрусткішим."] } },
+  // ---------- Dessert ----------
+  { e: "🍫", name: "Chocolate Mug Cakes", d: "Warm, gooey chocolate cake in two minutes.", t: 10,
+    type: "dessert", kcal: 460, diet: VEGGIE, contains: ["gluten", "dairy", "eggs", "soy"],
+    ing: [{ n: "Plain flour", q: "50 g" }, { n: "Cocoa powder", q: "2 tbsp" }, { n: "Sugar", q: "3 tbsp" }, { n: "Baking powder", q: "½ tsp" },
+      { n: "Egg", q: "1" }, { n: "Milk", q: "4 tbsp" }, { n: "Butter, melted", q: "30 g" }, { n: "Dark chocolate chips", q: "20 g" }],
+    steps: ["Mix the flour, cocoa, sugar and baking powder and divide between 2 large mugs.",
+      "Whisk the egg with the milk and melted butter and divide between the mugs.",
+      "Stir well until smooth, then drop in the chocolate chips.",
+      "Microwave one mug at a time for 70–90 s at 800 W, until risen but still a little gooey.",
+      "Let them rest for 1 min before eating — they're very hot."],
+    uk: { name: "Шоколадні кекси в чашці", d: "Теплий тягучий шоколадний кекс за дві хвилини.",
+      ing: [{ n: "Пшеничне борошно", q: "50 г" }, { n: "Какао-порошок", q: "2 ст. л." }, { n: "Цукор", q: "3 ст. л." }, { n: "Розпушувач", q: "½ ч. л." },
+        { n: "Яйце", q: "1" }, { n: "Молоко", q: "4 ст. л." }, { n: "Вершкове масло, розтоплене", q: "30 г" }, { n: "Краплі чорного шоколаду", q: "20 г" }],
+      steps: ["Змішай борошно, какао, цукор і розпушувач та розділи між 2 великими чашками.",
+        "Збий яйце з молоком і розтопленим маслом та розлий по чашках.",
+        "Добре перемішай до однорідності, а тоді додай шоколадні краплі.",
+        "Готуй кожну чашку окремо в мікрохвильовці 70–90 с на 800 Вт, доки кекс підніметься, але всередині залишиться трохи тягучим.",
+        "Дай постояти 1 хв перед тим, як їсти, — кекси дуже гарячі."] } },
+  { e: "🍏", name: "Apple Crumble", d: "Soft cinnamon apples under a buttery crunch.", t: 45,
+    type: "dessert", kcal: 520, diet: VEGGIE, contains: ["gluten", "dairy"],
+    ing: [{ n: "Apples", q: "3" }, { n: "Sugar", q: "1 tbsp" }, { n: "Ground cinnamon", q: "1 tsp" }, { n: "Lemon juice", q: "1 tsp" },
+      { n: "Plain flour", q: "80 g" }, { n: "Cold butter", q: "50 g" }, { n: "Rolled oats", q: "30 g" }, { n: "Brown sugar", q: "40 g" }],
+    steps: ["Heat the oven to 190 °C.",
+      "Peel, core and slice the apples, then toss them with the sugar, cinnamon and lemon juice in a small baking dish.",
+      "Rub the flour and butter together with your fingertips until it looks like breadcrumbs.",
+      "Stir in the oats and brown sugar and scatter over the apples.",
+      "Bake for 30–35 min until golden and bubbling.",
+      "Rest for 5 min before serving."],
+    uk: { name: "Яблучний крамбл", d: "М’які яблука з корицею під хрусткою масляною крихтою.",
+      ing: [{ n: "Яблука", q: "3" }, { n: "Цукор", q: "1 ст. л." }, { n: "Мелена кориця", q: "1 ч. л." }, { n: "Лимонний сік", q: "1 ч. л." },
+        { n: "Пшеничне борошно", q: "80 г" }, { n: "Холодне вершкове масло", q: "50 г" }, { n: "Вівсяні пластівці", q: "30 г" }, { n: "Коричневий цукор", q: "40 г" }],
+      steps: ["Розігрій духовку до 190 °C.",
+        "Очисть яблука, виріж серцевину, наріж скибочками й перемішай із цукром, корицею та лимонним соком у невеликій формі.",
+        "Перетри борошно з маслом кінчиками пальців до стану крихти.",
+        "Додай пластівці й коричневий цукор та розсип поверх яблук.",
+        "Випікай 30–35 хв, доки верх зарум’яниться, а сік почне булькати.",
+        "Дай постояти 5 хв перед подаванням."] } },
+  { e: "🥮", name: "Syrnyky with Sour Cream", d: "Golden Ukrainian cottage cheese pancakes.", t: 25,
+    type: "dessert", kcal: 480, diet: VEGGIE, contains: ["dairy", "eggs", "gluten"],
+    ing: [{ n: "Cottage cheese", q: "300 g" }, { n: "Egg", q: "1" }, { n: "Sugar", q: "2 tbsp" }, { n: "Vanilla sugar", q: "1 tsp" },
+      { n: "Plain flour", q: "5 tbsp (40 g)" }, { n: "Salt", q: "a pinch" }, { n: "Sunflower oil", q: "2 tbsp" }, { n: "Sour cream", q: "4 tbsp" }],
+    steps: ["Mash the cottage cheese with a fork until there are no big lumps.",
+      "Mix in the egg, sugar, vanilla sugar and salt, then stir in most of the flour, keeping a little for dusting.",
+      "With floured hands, shape 8 small patties and dust them with the rest of the flour.",
+      "Fry in the oil over medium heat for 3–4 min on each side until golden.",
+      "Serve warm with the sour cream."],
+    uk: { name: "Сирники зі сметаною", d: "Золотисті сирники — українська класика.",
+      ing: [{ n: "Кисломолочний сир", q: "300 г" }, { n: "Яйце", q: "1" }, { n: "Цукор", q: "2 ст. л." }, { n: "Ванільний цукор", q: "1 ч. л." },
+        { n: "Пшеничне борошно", q: "5 ст. л. (40 г)" }, { n: "Сіль", q: "дрібка" }, { n: "Соняшникова олія", q: "2 ст. л." }, { n: "Сметана", q: "4 ст. л." }],
+      steps: ["Розімни сир виделкою, щоб не залишилося великих грудочок.",
+        "Додай яйце, цукор, ванільний цукор і сіль, а тоді вмішай більшу частину борошна, залишивши трохи для обвалювання.",
+        "Борошнистими руками сформуй 8 невеликих сирників і обваляй їх у решті борошна.",
+        "Смаж на олії на середньому вогні по 3–4 хв з кожного боку до золотистого кольору.",
+        "Подавай теплими зі сметаною."] } },
+  { e: "🍓", name: "Strawberry Eton Mess", d: "Strawberries, cream and crunchy meringue — a British classic.", t: 10,
+    type: "dessert", kcal: 420, diet: VEGGIE, contains: ["dairy", "eggs"],
+    ing: [{ n: "Strawberries", q: "250 g" }, { n: "Double cream", q: "150 ml" }, { n: "Meringue nests", q: "2 (30 g)" }, { n: "Icing sugar", q: "1 tbsp" },
+      { n: "Vanilla extract", q: "½ tsp" }, { n: "Fresh mint", q: "a few sprigs" }],
+    steps: ["Hull and quarter the strawberries, then mash a third of them with the icing sugar.",
+      "Whip the cream with the vanilla to soft peaks.",
+      "Break the meringue nests into rough pieces.",
+      "Gently fold the cream, meringue, mashed and whole strawberries together.",
+      "Spoon into glasses, top with mint leaves and serve straight away."],
+    uk: { name: "Ітон-мес із полуницею", d: "Полуниця, вершки й хрустке безе — британська класика.",
+      ing: [{ n: "Полуниця", q: "250 г" }, { n: "Вершки 33%", q: "150 мл" }, { n: "Безе-гнізда", q: "2 (30 г)" }, { n: "Цукрова пудра", q: "1 ст. л." },
+        { n: "Ванільний екстракт", q: "½ ч. л." }, { n: "Свіжа м’ята", q: "кілька гілочок" }],
+      steps: ["Видали плодоніжки й розріж полуницю на четвертинки, а третину розімни з цукровою пудрою.",
+        "Збий вершки з ваніллю до м’яких піків.",
+        "Поламай безе на нерівні шматочки.",
+        "Обережно перемішай вершки, безе, розім’яту й цілу полуницю.",
+        "Розклади по склянках, прикрась листочками м’яти й подавай одразу."] } },
+  { e: "🍌", name: "Chocolate Banana Nice Cream", d: "Creamy “ice cream” made from frozen bananas.", t: 10,
+    type: "dessert", kcal: 280, diet: VEGAN, contains: ["nuts"],
+    ing: [{ n: "Frozen sliced ripe bananas", q: "3" }, { n: "Cocoa powder", q: "1 tbsp" }, { n: "Peanut butter", q: "1 tbsp" }, { n: "Coconut milk", q: "3 tbsp" },
+      { n: "Raspberries", q: "50 g" }],
+    steps: ["Let the frozen banana slices sit for 2 min to soften slightly.",
+      "Blend them for 1–2 min, scraping down the sides, until creamy like soft ice cream.",
+      "Add the cocoa, peanut butter and coconut milk and blend for 30 s more.",
+      "Serve straight away, or freeze for 30 min for a firmer scoop.",
+      "Top with the raspberries."],
+    uk: { name: "Бананове морозиво з какао", d: "Кремове «морозиво» із заморожених бананів.",
+      ing: [{ n: "Заморожені стиглі банани, нарізані", q: "3" }, { n: "Какао-порошок", q: "1 ст. л." }, { n: "Арахісова паста", q: "1 ст. л." }, { n: "Кокосове молоко", q: "3 ст. л." },
+        { n: "Малина", q: "50 г" }],
+      steps: ["Дай замороженим бананам постояти 2 хв, щоб вони трохи відтанули.",
+        "Збивай їх блендером 1–2 хв, зчищаючи масу зі стінок, доки вона не стане кремовою, як м’яке морозиво.",
+        "Додай какао, арахісову пасту й кокосове молоко та збивай ще 30 с.",
+        "Подавай одразу або заморозь на 30 хв, щоб було щільніше.",
+        "Прикрась малиною."] } },
+  { e: "🍚", name: "Creamy Rice Pudding", d: "Slow-simmered, vanilla-scented and cosy.", t: 40,
+    type: "dessert", kcal: 430, diet: VEGGIE, contains: ["dairy"],
+    ing: [{ n: "Pudding rice", q: "80 g" }, { n: "Whole milk", q: "600 ml" }, { n: "Sugar", q: "2 tbsp" }, { n: "Butter", q: "10 g" },
+      { n: "Vanilla extract", q: "1 tsp" }, { n: "Raisins", q: "30 g" }, { n: "Ground cinnamon", q: "a pinch" }],
+    steps: ["Rinse the rice in a sieve.",
+      "Put the rice, milk, sugar and butter in a pan and bring to a gentle simmer.",
+      "Cook on low heat for 30–35 min, stirring often, until thick and creamy.",
+      "Stir in the vanilla and raisins for the last 5 min.",
+      "Serve warm with a pinch of cinnamon on top."],
+    uk: { name: "Молочний рисовий пудинг", d: "Повільно томлений, ароматний і затишний.",
+      ing: [{ n: "Круглий рис", q: "80 г" }, { n: "Незбиране молоко", q: "600 мл" }, { n: "Цукор", q: "2 ст. л." }, { n: "Вершкове масло", q: "10 г" },
+        { n: "Ванільний екстракт", q: "1 ч. л." }, { n: "Родзинки", q: "30 г" }, { n: "Мелена кориця", q: "дрібка" }],
+      steps: ["Промий рис у ситі.",
+        "Поклади рис, молоко, цукор і масло в каструлю й доведи до легкого кипіння.",
+        "Вари на слабкому вогні 30–35 хв, часто помішуючи, доки пудинг не загусне й не стане кремовим.",
+        "За 5 хв до готовності додай ваніль і родзинки.",
+        "Подавай теплим, посипавши дрібкою кориці."] } },
+  { e: "🍐", name: "Baked Pears with Honey & Walnuts", d: "Soft, warm pears with a crunchy, sticky top.", t: 30,
+    type: "dessert", kcal: 330, diet: VEGGIE, contains: ["nuts", "dairy"],
+    ing: [{ n: "Pears", q: "2" }, { n: "Walnuts", q: "30 g" }, { n: "Honey", q: "2 tbsp" }, { n: "Ground cinnamon", q: "½ tsp" },
+      { n: "Butter", q: "10 g" }, { n: "Greek yogurt", q: "4 tbsp" }],
+    steps: ["Heat the oven to 190 °C.",
+      "Halve the pears and scoop out the cores with a teaspoon.",
+      "Place them cut side up in a baking dish, dot with the butter, drizzle with honey and dust with cinnamon.",
+      "Bake for 20–25 min until soft, adding the chopped walnuts for the last 5 min.",
+      "Serve warm with the yogurt and the honey juices from the dish."],
+    uk: { name: "Печені груші з медом і волоськими горіхами", d: "М’які теплі груші з хрусткою липкою верхівкою.",
+      ing: [{ n: "Груші", q: "2" }, { n: "Волоські горіхи", q: "30 г" }, { n: "Мед", q: "2 ст. л." }, { n: "Мелена кориця", q: "½ ч. л." },
+        { n: "Вершкове масло", q: "10 г" }, { n: "Грецький йогурт", q: "4 ст. л." }],
+      steps: ["Розігрій духовку до 190 °C.",
+        "Розріж груші навпіл і чайною ложкою виріж серцевину.",
+        "Виклади їх зрізом догори у форму, поклади зверху шматочки масла, полий медом і посип корицею.",
+        "Запікай 20–25 хв до м’якості, за 5 хв до кінця додай подрібнені горіхи.",
+        "Подавай теплими з йогуртом і медовим соком із форми."] } }
+
 ];
 // MEALS-END
 const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -1796,7 +2033,8 @@ let MEALS = STARTER_MEALS.map(m => ({ ...m, id: slug(m.name) }));
 const $ = id => document.getElementById(id);
 
 // ---------- Languages: English and Ukrainian (the recipes themselves are still English) ----------
-const UK_MEAL = { breakfast: "сніданок", brunch: "бранч", lunch: "обід", dinner: "вечерю" };   // as in "що на ..."
+const UK_MEAL = { breakfast: "сніданок", brunch: "бранч", lunch: "обід", snack: "перекус", dinner: "вечерю", dessert: "десерт" };   // as in "що на ..."
+const EN_MEAL = { breakfast: "breakfast", brunch: "brunch", lunch: "lunch", snack: "a snack", dinner: "dinner", dessert: "dessert" };   // as in "what's for ..."
 const ukCount = (n, one, few, many) => {   // 1 страва, 2–4 страви, 5+ страв
   const a = n % 10, b = n % 100;
   return a === 1 && b !== 11 ? one : a >= 2 && a <= 4 && (b < 12 || b > 14) ? few : many;
@@ -1813,6 +2051,7 @@ const I18N = {
     starLabel: n => `${n} out of 5`,
     allCooked: type => `🎉 You've cooked every ${type} on the menu! New ones arrive with the weekly mix.`, cookedToast: "Saved to your cookbook 📖", removed: "Back in your picks",
     ariaStars: "Rating", ariaCloseRate: "Close rating", cookbookAria: n => `My cookbook, ${n} ${n === 1 ? "meal" : "meals"}`,
+    theme_auto: "Theme: follows your device", theme_light: "Theme: light", theme_dark: "Theme: dark",
     cbTitle: "My cookbook", openBook: "Open the book", bookBelongs: "This cookbook belongs to", cookingSince: "cooking since", contents: "Contents", contentsBtn: "☰ Contents",
     addPhoto: "📷 Add a photo of your dish", changePhoto: "Change the photo", removePhoto: "Remove the photo", photoOf: name => `My photo of ${name}`,
     photoFailed: "That photo couldn't be read. Try a JPEG or PNG.", photoSaved: "Photo added 📷", pagesOf: o => `pages ${o.a}–${o.b} of ${o.n}`, pageOf: o => `page ${o.a} of ${o.n}`,
@@ -1828,12 +2067,12 @@ const I18N = {
     ingredients: "🧺 Ingredients", ariaPages: "Cookbook pages", prevPage: "Previous recipe", nextPage: "Next recipe",
     swipeHint: "Swipe ← → to turn the page",
     ariaAuth: "Sign up or sign in", ariaCloseProfile: "Close my profile",
-    title: type => `What’s for <em>${type}, ${esc(callName())}?</em>`, tagline: "Swipe through tonight’s options, or let fate decide.", pick: "🎲 Surprise me", edit: "✎ Edit",
+    title: type => `What’s for <em>${EN_MEAL[type]}, ${esc(callName())}?</em>`, tagline: "Swipe through tonight’s options, or let fate decide.", pick: "🎲 Surprise me", edit: "✎ Edit",
     deckNope: "✕ Not tonight", deckYes: "♥ Let’s cook", stampYes: "Cook it!", stampNo: "Not tonight", deckCount: o => `${o.i} of ${o.n}`,
     swipeDeck: "swipe right to cook, left to skip", ariaDeck: "Meal cards", deckEnd: "That’s every match!",
     deckEndSub: "Shuffle the deck to see them again, or change the filters above.", shuffle: "🔀 Shuffle again", backDeck: "← Back to the deck",
-    upNext: "Up next", upNextHint: "Tap one to see it now", tabIng: "🧺 Ingredients", tabSteps: "📋 Steps", dockList: n => `🛒 List · ${n}`, ariaTabs: "Recipe parts",
-    type_breakfast: "🥞 Breakfast", type_brunch: "🍳 Brunch", type_lunch: "🥗 Lunch", type_dinner: "🍝 Dinner",
+    tabIng: "🧺 Ingredients", tabSteps: "📋 Steps", dockList: n => `🛒 List · ${n}`, ariaTabs: "Recipe parts",
+    type_breakfast: "🥞 Breakfast", type_brunch: "🍳 Brunch", type_lunch: "🥗 Lunch", type_snack: "🍎 Snack & lunchbox", type_dinner: "🍝 Dinner", type_dessert: "🍰 Dessert",
     time: "⏱ Time", min: "min", any: "Any",
     match: n => n ? `${n} ${n === 1 ? "meal matches" : "meals match"}` : "No meals match",
     hint: type => `Press the button for your ${type} ✨`,
@@ -1844,7 +2083,7 @@ const I18N = {
     a_gluten: "gluten", a_dairy: "dairy", a_nuts: "nuts", a_eggs: "eggs", a_fish: "fish", a_shellfish: "shellfish", a_soy: "soy", a_sesame: "sesame",
     glutenFree: "Gluten-free", kcal: "kcal", newBadge: "✨ New this week", pickLabel: type => `${type} pick`,
     readyIn: "⏱ Ready in", method: "👩‍🍳 Method", steps: n => "steps", shopping: "🛒 Shopping list", toBuy: "to buy", tap: "Tap to tick off what you already have",
-    need: "🧺 You'll need · serves 2", contains: "Contains: ", freeFrom: "Free from gluten, dairy, nuts, eggs, fish, shellfish, soy and sesame",
+    need: "🧺 You'll need", portions: "Portions", ariaServings: "Portions", fewerServings: "Fewer portions", moreServings: "More portions", contains: "Contains: ", freeFrom: "Free from gluten, dairy, nuts, eggs, fish, shellfish, soy and sesame",
     stepByStep: "📋 Step by step", showAll: n => `Show all ${n} steps`, showLess: "Show less",
     needBuy: "Need to buy", alreadyHave: "Already have", copy: "📋 Copy what I need", haveAll: "Nothing — you have it all! 🎉", tickHint: "Tick what's already in your kitchen",
     allSet: "All set — time to cook! 👩‍🍳", thingsToBuy: n => `${n} ${n === 1 ? "thing" : "things"} to buy`,
@@ -1865,6 +2104,7 @@ const I18N = {
     starLabel: n => `${n} з 5`,
     allCooked: type => `🎉 Усі страви на ${UK_MEAL[type]} з меню вже приготовано! Нові з’являться з тижневим міксом.`, cookedToast: "Збережено в кулінарну книгу 📖", removed: "Знову у виборі",
     ariaStars: "Оцінка", ariaCloseRate: "Закрити оцінку", cookbookAria: n => `Моя кулінарна книга, ${n} ${ukCount(n, "страва", "страви", "страв")}`,
+    theme_auto: "Тема: як на пристрої", theme_light: "Тема: світла", theme_dark: "Тема: темна",
     cbTitle: "Моя кулінарна книга", openBook: "Відкрити книгу", bookBelongs: "Ця кулінарна книга належить", cookingSince: "готує з", contents: "Зміст", contentsBtn: "☰ Зміст",
     addPhoto: "📷 Додай фото своєї страви", changePhoto: "Змінити фото", removePhoto: "Прибрати фото", photoOf: name => `Моє фото: ${name}`,
     photoFailed: "Не вдалося прочитати фото. Спробуй JPEG або PNG.", photoSaved: "Фото додано 📷", pagesOf: o => `сторінки ${o.a}–${o.b} з ${o.n}`, pageOf: o => `сторінка ${o.a} з ${o.n}`,
@@ -1884,8 +2124,8 @@ const I18N = {
     deckNope: "✕ Не сьогодні", deckYes: "♥ Готуємо", stampYes: "Готуємо!", stampNo: "Не сьогодні", deckCount: o => `${o.i} з ${o.n}`,
     swipeDeck: "праворуч — готуємо, ліворуч — далі", ariaDeck: "Картки страв", deckEnd: "Це всі страви, що підходять!",
     deckEndSub: "Перетасуй колоду, щоб побачити їх знову, або зміни фільтри вгорі.", shuffle: "🔀 Перетасувати", backDeck: "← Назад до колоди",
-    upNext: "Далі в колоді", upNextHint: "Натисни, щоб побачити зараз", tabIng: "🧺 Інгредієнти", tabSteps: "📋 Кроки", dockList: n => `🛒 Список · ${n}`, ariaTabs: "Частини рецепта",
-    type_breakfast: "🥞 Сніданок", type_brunch: "🍳 Бранч", type_lunch: "🥗 Обід", type_dinner: "🍝 Вечеря",
+    tabIng: "🧺 Інгредієнти", tabSteps: "📋 Кроки", dockList: n => `🛒 Список · ${n}`, ariaTabs: "Частини рецепта",
+    type_breakfast: "🥞 Сніданок", type_brunch: "🍳 Бранч", type_lunch: "🥗 Обід", type_snack: "🍎 Перекус і ланчбокс", type_dinner: "🍝 Вечеря", type_dessert: "🍰 Десерт",
     time: "⏱ Час", min: "хв", any: "Будь-який",
     match: n => n ? `${n} ${ukCount(n, "страва підходить", "страви підходять", "страв підходять")}` : "Немає страв",
     hint: type => `Натисни кнопку, щоб обрати ${UK_MEAL[type]} ✨`,
@@ -1896,7 +2136,7 @@ const I18N = {
     a_gluten: "глютен", a_dairy: "молочне", a_nuts: "горіхи", a_eggs: "яйця", a_fish: "риба", a_shellfish: "морепродукти", a_soy: "соя", a_sesame: "кунжут",
     glutenFree: "Без глютену", kcal: "ккал", newBadge: "✨ Нове цього тижня", pickLabel: type => `Вибір на ${UK_MEAL[type]}`,
     readyIn: "⏱ Готово за", method: "👩‍🍳 Приготування", steps: n => ukCount(n, "крок", "кроки", "кроків"), shopping: "🛒 Список покупок", toBuy: "купити", tap: "Натисни, щоб позначити, що вже є",
-    need: "🧺 Знадобиться · на 2 порції", contains: "Містить: ", freeFrom: "Без глютену, молочного, горіхів, яєць, риби, морепродуктів, сої та кунжуту",
+    need: "🧺 Знадобиться", portions: "Порції", ariaServings: "Порції", fewerServings: "Менше порцій", moreServings: "Більше порцій", contains: "Містить: ", freeFrom: "Без глютену, молочного, горіхів, яєць, риби, морепродуктів, сої та кунжуту",
     stepByStep: "📋 Крок за кроком", showAll: n => `Показати всі кроки (${n})`, showLess: "Згорнути",
     needBuy: "Треба купити", alreadyHave: "Уже є", copy: "📋 Копіювати, що треба", haveAll: "Нічого — у тебе все є! 🎉", tickHint: "Познач те, що вже є на кухні",
     allSet: "Усе готово — час готувати! 👩‍🍳", thingsToBuy: n => `Купити: ${n}`,
@@ -1934,9 +2174,28 @@ function applyStatic() {
   document.querySelectorAll("[data-i18n-ph]").forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
   fillCountries("f-country"); fillCountries("p-country");
   renderAuthMode();
+  applyTheme();
   $("delete-profile").dataset.armed = "false";
   $("delete-profile").textContent = t("deleteProfile");
 }
+// ---------- Light / dark: follow the device, or choose. Remembered on this device ----------
+const THEMES = ["auto", "light", "dark"];
+let theme = "auto";
+try { theme = THEMES.includes(localStorage.getItem("forkcast-theme")) ? localStorage.getItem("forkcast-theme") : "auto"; } catch (e) {}
+function applyTheme() {
+  if (theme === "auto") delete document.documentElement.dataset.theme;
+  else document.documentElement.dataset.theme = theme;
+  const btn = $("theme-btn");
+  btn.textContent = { auto: "🖥️", light: "☀️", dark: "🌙" }[theme];
+  btn.setAttribute("aria-label", t("theme_" + theme));
+  btn.title = t("theme_" + theme);
+}
+$("theme-btn").addEventListener("click", () => {
+  theme = THEMES[(THEMES.indexOf(theme) + 1) % THEMES.length];
+  try { localStorage.setItem("forkcast-theme", theme); } catch (e) {}
+  applyTheme();
+  toast(t("theme_" + theme));
+});
 function setLang(next) {
   if (next === lang || !I18N[next]) return;
   lang = next;
@@ -1981,6 +2240,85 @@ function toBuyCount(m) {
   return m.ing.filter(i => !owned.has(i.n)).length;
 }
 
+// ---------- Portions: recipes are written for 2; amounts are recalculated for 1–8 ----------
+let servings = 2;
+try { servings = Math.min(8, Math.max(1, Number(localStorage.getItem("forkcast-servings")) || 2)); } catch (e) {}
+const FRAC = { "½": .5, "¼": .25, "¾": .75, "⅓": 1 / 3, "⅔": 2 / 3 };
+const NUM = "\\d+(?:[.,]\\d+)?(?:\\s?[½¼¾⅓⅔])?|[½¼¾⅓⅔]";
+const parseNum = s => { const m = s.replace(/\s/g, "").match(/^(\d+(?:[.,]\d+)?)?([½¼¾⅓⅔])?$/); return m ? (m[1] ? parseFloat(m[1].replace(",", ".")) : 0) + (m[2] ? FRAC[m[2]] : 0) : NaN; };
+const END = "(?![a-zа-щьюяєіїґ])";   // the unit word ends here (works for Ukrainian letters too)
+const WEIGHT = new RegExp(`^(g|ml|г|мл)${END}`, "i"), BIG = new RegExp(`^(kg|l|litres?|кг|л)${END}`, "i"), SPOON = /^(tbsp|tsp|ст\.|ч\.)/i;
+const decimal = v => { const r = String(Math.round(v * 10) / 10); return lang === "uk" ? r.replace(".", ",") : r; };
+function fmtNum(v, unit, fraction) {
+  if (WEIGHT.test(unit)) return String(Math.max(1, v < 20 ? Math.round(v) : v < 100 ? Math.round(v / 5) * 5 : Math.round(v / 10) * 10));
+  if (BIG.test(unit)) return decimal(v);
+  const step = SPOON.test(unit) ? (/^(tsp|ч\.)/i.test(unit) ? 4 : 2) : fraction ? 4 : 1;   // spoons to ½ or ¼, things you count to whole ones
+  const q = Math.max(1 / step, Math.round(v * step) / step), w = Math.floor(q), f = Math.round((q - w) * 4) / 4;
+  return (w ? String(w) : "") + ({ .25: "¼", .5: "½", .75: "¾" }[f] || "");
+}
+// Words that change with the number: English plurals, Ukrainian 1 / 2–4 / 5+ forms
+const EN_FORMS = { can: "cans", clove: "cloves", slice: "slices", stick: "sticks", loaf: "loaves", block: "blocks", head: "heads", piece: "pieces", litre: "litres", nest: "nests", tortilla: "tortillas" };
+const UK_FORMS = [["банка", "банки", "банок"], ["зубчик", "зубчики", "зубчиків"], ["скибка", "скибки", "скибок"], ["стеблина", "стеблини", "стеблин"],
+  ["стебло", "стебла", "стебел"], ["упаковка", "упаковки", "упаковок"], ["головка", "головки", "головок"], ["гніздо", "гнізда", "гнізд"],
+  ["невелика", "невеликі", "невеликих"], ["невеликий", "невеликі", "невеликих"], ["велика", "великі", "великих"], ["велике", "великі", "великих"],
+  ["середня", "середні", "середніх"], ["середній", "середні", "середніх"], ["стигле", "стиглі", "стиглих"], ["стиглий", "стиглі", "стиглих"]];
+function agree(text, v) {
+  if (lang === "uk") {
+    const k = Number.isInteger(v) ? (v % 10 === 1 && v % 100 !== 11 ? 0 : [2, 3, 4].includes(v % 10) && !(v % 100 >= 12 && v % 100 <= 14) ? 1 : 2) : 1;
+    return text.replace(/[а-щьюяєіїґ’]+/gi, w => { const f = UK_FORMS.find(forms => forms.includes(w)); return f ? f[k] : w; });
+  }
+  return text.replace(/[a-z]+/gi, w => {
+    const lower = w.toLowerCase(), plural = EN_FORMS[lower], single = Object.keys(EN_FORMS).find(k => EN_FORMS[k] === lower);
+    return v > 1 && plural ? plural : v <= 1 && single ? single : w;
+  });
+}
+// "200 g" → "300 g", "1 can (400 g)" → "2 cans (800 g)", "16–20" → "24–30"; a pinch or "to taste" stays as it is
+function bigUnits(text) {
+  return text.replace(/(\d+) (g|ml|г|мл)(?![a-zа-щьюяєіїґ])/gi, (all, num, unit) => {
+    const v = Number(num);
+    if (v < 1000) return all;
+    const to = { g: "kg", ml: "l", "г": "кг", "мл": "л" }[unit.toLowerCase()];
+    return `${decimal(v / 1000)} ${to}`;
+  });
+}
+function scaleQty(q, n = servings) {
+  const k = n / 2;
+  if (k === 1 || !q) return q;
+  const paren = q.indexOf("(");
+  let head = paren < 0 ? q : q.slice(0, paren), tail = paren < 0 ? "" : q.slice(paren);
+  tail = tail.replace(new RegExp(`(${NUM})(\\s*)(\\S*)`, "g"), (all, num, sp, unit) => { const v = parseNum(num); return isNaN(v) ? all : fmtNum(v * k, unit, /[½¼¾⅓⅔]/.test(num)) + sp + unit; });
+  const lead = head.match(new RegExp(`^(${NUM})(?:\\s?[–-]\\s?(${NUM}))?(\\s*)`));
+  if (lead) {
+    const rest = head.slice(lead[0].length), unit = rest.trim().split(/\s+/)[0] || "", frac = /[½¼¾⅓⅔]/.test(lead[0]);
+    const a = parseNum(lead[1]) * k, b = lead[2] ? parseNum(lead[2]) * k : null;
+    const shown = fmtNum(a, unit, frac) + (b !== null ? "–" + fmtNum(b, unit, frac) : "");
+    const v = parseNum(fmtNum(b !== null ? b : a, unit, frac));
+    head = shown + lead[3] + agree(rest, v);
+  }
+  return bigUnits(head + tail);
+}
+function servingsHTML() {
+  return `<span class="servings" role="group" aria-label="${esc(t("ariaServings"))}">
+    <button type="button" data-serv="-1" aria-label="${esc(t("fewerServings"))}"${servings <= 1 ? " disabled" : ""}>−</button>
+    <output aria-live="polite">${servings}</output>
+    <button type="button" data-serv="1" aria-label="${esc(t("moreServings"))}"${servings >= 8 ? " disabled" : ""}>+</button></span>`;
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-serv]");
+  if (!b || b.disabled) return;
+  servings = Math.min(8, Math.max(1, servings + Number(b.dataset.serv)));
+  try { localStorage.setItem("forkcast-servings", servings); } catch (err) {}
+  const where = b.closest("#book") ? "book" : b.closest("#pad") ? "list" : "tiles";
+  if (current && $("result").querySelector(".t-need")) {
+    const keepTab = $("result").dataset.tab;
+    $("result").querySelector(".t-need").outerHTML = needTileHTML(current);
+    if (keepTab) $("result").dataset.tab = keepTab;
+  }
+  if ($("sheet").classList.contains("open") && listMeal) renderList(false);
+  if (view === "book") renderSlots();
+  const again = (where === "book" ? $("book") : where === "list" ? $("pad") : $("result")).querySelector(`[data-serv="${b.dataset.serv}"]`);
+  if (again && !again.disabled) again.focus(); else if (again) (again.parentElement.querySelector("button:not([disabled])") || again).focus();
+});
 function pillsHTML(m) {
   const d = Array.isArray(m.diet) ? m.diet : [];
   const pills = [];
@@ -1992,6 +2330,15 @@ function pillsHTML(m) {
   return pills.length ? `<div class="pills">${pills.map(x => `<span class="pill">${esc(x)}</span>`).join("")}</div>` : "";
 }
 
+function needTileHTML(m) {
+  const L = loc(m);
+  return `<section class="tile t-need">
+      <div class="need-head"><p class="label">${t("need")}</p>${servingsHTML()}</div>
+      <ul class="amounts">${L.ing.map(i => `<li><span>${esc(i.n)}</span><b>${esc(scaleQty(i.q))}</b></li>`).join("")}</ul>
+      ${Array.isArray(m.contains) ? `<p class="contains-line">${m.contains.length ? t("contains") + esc(m.contains.map(a => t("a_" + a) || a).join(", "))
+        : t("freeFrom")}</p>` : ""}
+    </section>`;
+}
 function tilesHTML(m) {
   const L = loc(m);
   const isNew = m.isNewSince && m.isNewSince === menuWeekOf;
@@ -2018,12 +2365,7 @@ function tilesHTML(m) {
       <button role="tab" data-tab="ingredients" aria-selected="true">${t("tabIng")}</button>
       <button role="tab" data-tab="steps" aria-selected="false">${t("tabSteps")}</button>
     </div>
-    <section class="tile t-need">
-      <p class="label">${t("need")}</p>
-      <ul class="amounts">${L.ing.map(i => `<li><span>${esc(i.n)}</span><b>${esc(i.q)}</b></li>`).join("")}</ul>
-      ${Array.isArray(m.contains) ? `<p class="contains-line">${m.contains.length ? t("contains") + esc(m.contains.map(a => t("a_" + a) || a).join(", "))
-        : t("freeFrom")}</p>` : ""}
-    </section>
+    ${needTileHTML(m)}
     <section class="tile t-method">
       <p class="label">${t("stepByStep")}</p>
       <ol class="steps" id="steps">${L.steps.map((s, k) => `<li${k > 1 ? ' class="more"' : ""}>${esc(s)}</li>`).join("")}</ol>
@@ -2115,9 +2457,6 @@ function drawDeck(entering) {
     return;
   }
   const cards = deck.slice(deckPos, deckPos + 3).map((m, d) => deckCardHTML(m, d, deckPos + d)).reverse().join("");
-  const next = deck.slice(deckPos + 1, deckPos + 5).map((m, k) =>
-    `<button data-jump="${deckPos + 1 + k}"><span class="un-emo" aria-hidden="true">${esc(m.e)}</span>
-      <span class="un-main"><b>${esc(loc(m).name)}</b><span>⏱ ${esc(m.t)} ${esc(t("min"))}</span></span></button>`).join("");
   res.innerHTML = `<section class="deck" aria-label="${esc(t("ariaDeck"))}">
     <div class="deck-main">
       <div class="deck-stack">${cards}</div>
@@ -2128,18 +2467,10 @@ function drawDeck(entering) {
         <button class="pick" id="deck-yes">${esc(t("deckYes"))}</button>
       </div>
     </div>
-    ${next ? `<aside class="up-next"><h3>${esc(t("upNext"))}</h3>${next}<p class="note">${esc(t("upNextHint"))}</p></aside>` : ""}
   </section>`;
   $("deck-no").addEventListener("click", () => deckSwipe(-1));
   $("deck-yes").addEventListener("click", () => deckSwipe(1));
   $("deck-dice").addEventListener("click", () => $("pick").click());
-  res.querySelectorAll("[data-jump]").forEach(b => b.addEventListener("click", () => {
-    const [m] = deck.splice(Number(b.dataset.jump), 1);   // bring that card to the top
-    deck.splice(deckPos, 0, m);
-    drawDeck(false);
-    const top = res.querySelector('.deck-card[data-depth="0"]');
-    if (top && !reduceMotion) top.animate([{ transform: "translateX(40px) rotate(4deg)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 450, easing: SPRING });
-  }));
   bindDeckDrag(res.querySelector('.deck-card[data-depth="0"]'));
   if (entering) popDeck();
 }
@@ -2268,9 +2599,10 @@ function renderList(entering) {
   let n = 0;
   const shown = i => loc(m).ing[m.ing.indexOf(i)] || i;
   const item = (i, checked) =>
-    `<li><label data-item="${esc(i.n)}" style="--i:${n++}"><input type="checkbox" ${checked ? "checked" : ""}><span class="text">${esc(shown(i).n)} <span class="qty">${esc(shown(i).q)}</span></span></label></li>`;
+    `<li><label data-item="${esc(i.n)}" style="--i:${n++}"><input type="checkbox" ${checked ? "checked" : ""}><span class="text">${esc(shown(i).n)} <span class="qty">${esc(scaleQty(shown(i).q))}</span></span></label></li>`;
 
   $("sheet-title").textContent = `${m.e} ${loc(m).name}`;
+  $("sheet-servings").innerHTML = servingsHTML();
   $("need").innerHTML = need.length ? need.map(i => item(i, false)).join("")
     : `<li class="empty">${t("haveAll")}</li>`;
   $("have").innerHTML = got.length ? got.map(i => item(i, true)).join("")
@@ -2345,7 +2677,7 @@ $("copy").addEventListener("click", async () => {
   const owned = new Set(have[listMeal.name] || []);
   const L = loc(listMeal);
   const text = t("listFor", L.name) + "\n" +
-    listMeal.ing.map((i, k) => [i, L.ing[k] || i]).filter(([i]) => !owned.has(i.n)).map(([, s]) => `- ${s.n} — ${s.q}`).join("\n");
+    listMeal.ing.map((i, k) => [i, L.ing[k] || i]).filter(([i]) => !owned.has(i.n)).map(([, s]) => `- ${s.n} — ${scaleQty(s.q)}`).join("\n");
   try {
     await navigator.clipboard.writeText(text);
   } catch (e) {
@@ -2373,7 +2705,7 @@ const UK_AVOID_GROUPS = [["глютен", ["gluten"]], ["пшени", ["gluten"]
 
 function defaultType(now = new Date()) {
   const h = now.getHours() + now.getMinutes() / 60;
-  return h < 10.5 ? "breakfast" : h < 12 ? "brunch" : h < 16 ? "lunch" : "dinner";
+  return h < 10.5 ? "breakfast" : h < 12 ? "brunch" : h < 15 ? "lunch" : h < 17 ? "snack" : "dinner";
 }
 // Meal time and time limit start fresh each visit; diet and allergies are remembered
 const FILTERS = { type: defaultType(), time: 0, diet: [], avoid: [], other: "" };
@@ -2777,7 +3109,7 @@ $("close-rate").addEventListener("click", closePanels);
 // ---------- 📖 My cookbook as a real book: cover, contents, and a spread per cooked meal ----------
 // Pages: 0 = "this cookbook belongs to", 1 = contents, then for every meal a photo-and-note page and a recipe page.
 // On a computer two pages show side by side (a spread); below 900px one page at a time.
-const TYPE_ORDER = ["breakfast", "brunch", "lunch", "dinner"];
+const TYPE_ORDER = TYPES;
 const typeOf = r => TYPE_ORDER.includes(r.type) ? r.type : "dinner";
 const dateFmt = opts => new Intl.DateTimeFormat(lang === "uk" ? "uk-UA" : "en-GB", opts);
 const shortDate = iso => dateFmt({ day: "numeric", month: "long" }).format(new Date(iso));
@@ -2797,21 +3129,18 @@ function buildPages() {
   bookAt = Math.min(bookAt, last);
   if (isSpread()) bookAt -= bookAt % 2;
 }
-const tiltOf = id => [...id].reduce((n, c) => n + c.charCodeAt(0), 0) % 7 - 3;   // each photo is taped in a little crooked
 
 function titlePage() {
   const first = cookbook.reduce((a, e) => !a || e.firstCooked < a ? e.firstCooked : a, "");
   const times = cookbook.reduce((n, e) => n + e.times, 0);
   return `<div class="title-pg">
-    <span class="orn" aria-hidden="true">✿ ❀ ✿</span>
-    <p class="smallcaps">${esc(t("bookBelongs"))}</p>
-    <p class="hand owner">${esc(me.name)}</p>
+    <p class="label">${esc(t("bookBelongs"))}</p>
+    <p class="owner">${esc(me.name)}</p>
     <dl class="tally">
-      <div><dt>${esc(t("statMeals"))}</dt><span class="dots"></span><dd>${cookbook.length}</dd></div>
-      <div><dt>${esc(t("statTimes"))}</dt><span class="dots"></span><dd>${times}</dd></div>
-      ${first ? `<div><dt>${esc(t("cookingSince"))}</dt><span class="dots"></span><dd>${esc(shortDate(first))}</dd></div>` : ""}
+      <div><dd>${cookbook.length}</dd><dt>${esc(t("statMeals"))}</dt></div>
+      <div><dd>${times}</dd><dt>${esc(t("statTimes"))}</dt></div>
+      ${first ? `<div><dd>${esc(shortDate(first))}</dd><dt>${esc(t("cookingSince"))}</dt></div>` : ""}
     </dl>
-    <span class="orn" aria-hidden="true">❀</span>
   </div>`;
 }
 function contentsPage() {
@@ -2836,12 +3165,10 @@ function photoPage(e) {
     : `<span>${esc(t("addPhoto"))}</span>`;
   const note = noteEditing === id
     ? `<textarea class="ruled" id="note-input" maxlength="1000" aria-label="${esc(t("noteLabel"))}">${esc(e.note)}</textarea>
-       <div class="ink-btns" style="margin-top:8px;border:0;padding:0"><button class="ink-btn solid" data-act="note-save">${esc(t("save"))}</button><button class="ink-btn" data-act="note-cancel">${esc(t("cancel"))}</button></div>`
+       <div class="ink-btns" style="margin-top:12px"><button class="ink-btn solid" data-act="note-save">${esc(t("save"))}</button><button class="ink-btn" data-act="note-cancel">${esc(t("cancel"))}</button></div>`
     : `<button class="ruled${e.note ? "" : " placeholder"}" data-act="note-edit">${esc(e.note || t("notePh"))}</button>`;
-  return `<figure class="polaroid" style="--tilt:${tiltOf(id)}deg">
-      <span class="tape" aria-hidden="true"></span>
+  return `<figure class="dish-photo${e.photo ? " has" : ""}">
       <button class="ph" data-act="photo" aria-label="${esc(e.photo ? t("changePhoto") : t("addPhoto"))}">${photo}</button>
-      <figcaption class="hand">${esc(shortDate(e.lastCooked))}</figcaption>
       ${e.photo ? `<button class="ph-x" data-act="photo-remove" data-armed="false" aria-label="${esc(t("removePhoto"))}">✕</button>` : ""}
     </figure>
     <div class="ink-stars" role="group" aria-label="${esc(t("ariaStars"))}">${stars}</div>
@@ -2851,11 +3178,11 @@ function photoPage(e) {
 }
 function recipePage(e) {
   const r = e.recipe, L = loc(r);
-  return `<p class="pg-kicker">${esc(t("type_" + typeOf(r)))} · ${esc(r.t)} ${esc(t("min"))} · ${esc(t("serves2"))}</p>
+  return `<p class="pg-kicker">${esc(t("type_" + typeOf(r)))} · ${esc(r.t)} ${esc(t("min"))}</p>
     <h2 class="pg-h">${esc(L.name)}</h2>
     <p class="pg-desc">${esc(L.d)}</p>
-    <h3 class="sec">${esc(t("ingredients"))}</h3>
-    <ul class="ing">${L.ing.map(i => `<li><span>${esc(i.n)}</span><span class="dots"></span><b>${esc(i.q)}</b></li>`).join("")}</ul>
+    <div class="need-head"><h3 class="sec">${esc(t("ingredients"))}</h3>${servingsHTML()}</div>
+    <ul class="ing">${L.ing.map(i => `<li><span>${esc(i.n)}</span><span class="dots"></span><b>${esc(scaleQty(i.q))}</b></li>`).join("")}</ul>
     <h3 class="sec">${esc(t("stepByStep"))}</h3>
     <ol class="method">${L.steps.map(st => `<li>${esc(st)}</li>`).join("")}</ol>
     <div class="ink-btns">
