@@ -1,6 +1,6 @@
 #!/bin/bash
 # Finish-line gate (Stop hook): when cook-tonight.html has uncommitted changes,
-# Claude may only finish once the page script parses and all 28 starter recipes
+# Claude may only finish once the page script parses and all starter recipes (7 per meal time)
 # pass the recipe rules, including correct diet and allergen labels. Otherwise the stop is blocked with the reason.
 cd "${CLAUDE_PROJECT_DIR:-$(dirname "$0")/../..}" || exit 0
 input=$(cat)
@@ -33,17 +33,18 @@ function run() {
   };
   var out = [];
   try { new Function(read("page.js")); } catch (e) { out.push("The page script has a problem: " + e); }
-  var M = [], check = null;
+  var M = [], check = null, got = {};
   try {
-    var got = (0, eval)(read("meals.js") + "\n({ M: STARTER_MEALS, check: labelProblems, types: TYPES })");
+    got = (0, eval)(read("meals.js") + "\n({ M: STARTER_MEALS, check: labelProblems, types: TYPES })");
     M = got.M; check = got.check;
   } catch (e) { out.push("STARTER_MEALS or the label rules cannot be read: " + e); }
-  if (M.length !== 28) out.push("STARTER_MEALS has " + M.length + " meals, expected 28 (7 per meal time).");
+  var TYPES_ = got.types || []; var want = 7 * TYPES_.length;
+  if (M.length !== want) out.push("STARTER_MEALS has " + M.length + " meals, expected " + want + " (7 per meal time).");
   if (check) {
     // The label checker must catch a mislabelled meal, or it cannot be trusted
     var fake = check({ type: "breakfast", kcal: 300, diet: ["vegetarian", "vegan", "pescatarian"], contains: [], ing: [{ n: "Butter", q: "1" }, { n: "Bread", q: "1" }] });
     if (fake.length < 2) out.push("The label checker missed a fake vegan meal with butter and bread — the rules are broken.");
-    ["breakfast", "brunch", "lunch", "dinner"].forEach(function (t) {
+    TYPES_.forEach(function (t) {
       var n = M.filter(function (m) { return m && m.type === t; }).length;
       if (n !== 7) out.push("There are " + n + " " + t + " meals, expected 7.");
     });

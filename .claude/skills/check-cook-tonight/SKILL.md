@@ -49,7 +49,11 @@ Each must work. Use real clicks where possible.
 22. **📖 Turning pages, photos and notes** — ‹ ›, ← →, the page corner, contents links and a drag (mouse or finger; a short drag springs back) turn pages in 3D, and the "pages 3–4 of 8" counter follows; two-page spreads from 900px, one page below. On a photo page: add a photo (a big picture is shrunk to ≤1400px and appears in the rounded frame; a non-image shows a friendly error), remove it with two taps; stars and the note on the sticky note save (a note with `<b>` shows as text). On a recipe page: Cooked again adds one, 🛒 opens that list, Remove takes two taps and the meal returns to the picker. No sideways scrolling.
 23. **Cooked moment** — ✓ Cooked makes the emoji fly into 📖, the count goes up, then the rating sheet opens.
 24. **Card deck** — the picker shows a stack of matching meals; a short drag springs back, a long drag (or ✕ / ←) shows the next card with the right "2 of 7" count, and right (or ♥ / →) opens the recipe with "← Back to the deck" above it, which continues at the next card. At the end, "Shuffle again" starts over. Changing a filter reshuffles; cooked meals never appear. On a phone the chip rows slide sideways and the chosen chip is in view.
-25. **Each screen size** — check at 1440, 1100, 768 and 375 px wide. Computer: filters stay in the left column while scrolling, "Up next" (1200px+) jumps a card to the top, the shopping list slides in from the right. Phone: ✕ 🎲 ♥ bar at the bottom with one-line buttons, the "1 of 7" count above the card, time chips inside ✎ Edit, recipe tabs switch Ingredients/Steps, the bottom bar's 🛒 count follows ticks and ✓ Cooked works. No sideways scrolling at any size.
+25. **Each screen size** — check at 1440, 1100, 768 and 375 px wide. Computer: filters stay in the left column while scrolling, the shopping list slides in from the right. Phone: ✕ 🎲 ♥ bar at the bottom with one-line buttons, the "1 of 7" count above the card, time chips inside ✎ Edit, recipe tabs switch Ingredients/Steps, the bottom bar's 🛒 count follows ticks and ✓ Cooked works. No sideways scrolling at any size.
+26. **New meal times** — 🍎 Snack & lunchbox and 🍰 Dessert chips show 7 cards each ("What's for *a snack*", «Що на перекус»); the book's contents groups them.
+27. **Portions** — the − n + stepper (1–8) recalculates amounts on the ingredients tile, in the shopping list (and its copied text) and on book recipe pages; e.g. 50 g → 100 g at 4, ½ tsp → 1 tsp, "2 зубчики" → "5 зубчиків" at 5; a pinch stays; the choice is remembered after a reload.
+28. **Theme switch** — the top-bar button cycles 🖥️ device → ☀️ light → 🌙 dark, the colours follow, and the choice is remembered; readable in both.
+29. **Pixel check** — at 1440 and 375 px in both languages no button, chip or heading is cut off (scrollWidth ≤ clientWidth), top-bar controls are all 40px tall, and the page never scrolls sideways.
 
 Use only `@example.com` test profiles and delete them when finished. Never touch Olena's own profile.
 
@@ -86,7 +90,7 @@ Then read 3 random recipes as a beginner cook: is each step a clear action with 
 
 ## 4. Weekly menu (published page only)
 Use the `ArtifactData` tool on https://claude.ai/artifact/EXZQrzfa3KG1Huxcwx9gmR:
-- `menu/current` has exactly 28 meals (7 per meal time), unique `id`s, and every meal passes the section 3 checks, labels included.
+- `menu/current` has exactly 7 meals per meal time, unique `id`s, and every meal passes the section 3 checks, labels included.
 - After the user picks a meal and opens all steps / opens the shopping list / ticks / copies, `usage/<weekOf>` lists that meal with those actions (stored as `flip` / `coupon` / `tick` / `copy`).
 - After a swap (Sunday, or the "Swap used meals now" button): still 20 meals, the used ones are gone, new ones have `isNewSince` = the new `weekOf`, and the removed names were added to `history/retired`.
 Swaps spend the user's Claude usage — only the user starts one.
