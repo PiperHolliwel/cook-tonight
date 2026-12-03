@@ -232,16 +232,6 @@
     text-wrap: balance;
   }
   .meal-desc { margin: 8px 0 0; font-weight: 500; }
-  .new-badge {
-    position: absolute;
-    top: 18px; right: 18px;
-    padding: 6px 12px;
-    border-radius: 999px;
-    background: var(--surface);
-    color: var(--peach-ink);
-    font-size: .8rem;
-    font-weight: 800;
-  }
 
   .t-time { background: var(--mint); }
   .t-time .label, .t-time .big { color: var(--mint-ink); }
@@ -305,37 +295,6 @@
   .steps:not(.open) li.more { display: none; }
   .t-method .soft-btn { align-self: flex-start; margin-top: auto; }
 
-  /* The spin while choosing */
-  .reel-window {
-    grid-column: 1 / -1;
-    height: 84px;
-    padding: 0;
-    background: var(--lav);
-    -webkit-mask-image: linear-gradient(transparent, #000 30%, #000 70%, transparent);
-            mask-image: linear-gradient(transparent, #000 30%, #000 70%, transparent);
-  }
-  .reel > div {
-    height: 84px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 14px;
-    font-size: 1.5rem;
-    font-weight: 800;
-    color: var(--lav-ink);
-  }
-  .reel > div span:first-child { font-size: 2.2rem; }
-
-  /* Weekly menu tiles */
-  .week-banner {
-    background: var(--mint);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 12px 16px;
-    padding: 18px 22px;
-  }
-  .week-banner p { margin: 0; flex: 1 1 260px; font-weight: 600; color: var(--ink); }
   .banner-actions { display: flex; align-items: center; gap: 8px; }
   .dismiss {
     width: 36px; height: 36px;
@@ -343,19 +302,6 @@
     background: var(--surface);
     color: var(--ink);
     cursor: pointer;
-  }
-  .menu-foot {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px 16px;
-    padding: 18px 22px;
-    background: transparent;
-    box-shadow: inset 0 0 0 1px var(--line);
-    color: var(--muted);
-    font-size: .9rem;
-    font-weight: 500;
   }
 
   /* ---------- Shopping list sheet ---------- */
@@ -514,7 +460,6 @@
   }
   .star:active { transform: scale(.9); }
   .star.on { background: var(--butter); color: var(--butter-ink); }
-
 
   /* ---------- 📖 My cookbook: a nod to a real book, in FORKCAST style ---------- */
   .book-view { gap: 14px; }
@@ -736,8 +681,6 @@
     text-decoration: underline;
     text-underline-offset: 3px;
   }
-  .pick-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 4px; }
-  .match-count { color: var(--muted); font-weight: 600; font-size: .92rem; }
 
   /* Labels on the meal tile */
   .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
@@ -768,7 +711,6 @@
   .prefs-pad .other input:focus-visible { outline: 3px solid var(--lav-ink); outline-offset: 2px; }
   .note { margin: 14px 0 0; color: var(--muted); font-size: .88rem; font-weight: 500; }
 
-
   /* ---------- Market Day: bold colours, calm shapes ---------- */
   .label { font-weight: 800; letter-spacing: .08em; }
   .big { font-weight: 900; letter-spacing: -0.045em; }
@@ -783,25 +725,24 @@
   .tile { border: 2px solid var(--edge); }
   .t-head, .welcome { box-shadow: none; }
   .t-head { --px: 28px; --pb: 26px; padding: var(--pb) var(--px); }
-  .menu-foot { border-style: dashed; border-color: var(--line); box-shadow: none; }
+
   .hint { border-color: var(--line); }
 
   /* Everything on a coloured tile uses dark ink, in light and dark mode */
-  .t-meal, .t-time, .t-steps, .t-shop, .t-need, .t-method, .t-cooked, .reel-window, .week-banner,
-  .deck-card { color: var(--on-color); }
-  .t-shop .tap, .week-banner p { color: var(--on-color); }
-  .pill, .new-badge, .t-shop .arrow, .steps li::before, .t-cooked .soft-btn, .week-banner .soft-btn, .dismiss {
+  .t-meal, .t-time, .t-steps, .t-shop, .t-need, .t-method, .t-cooked { color: var(--on-color); }
+  .t-shop .tap { color: var(--on-color); }
+  .pill, .t-shop .arrow, .steps li::before, .t-cooked .soft-btn, .dismiss {
     background: var(--paper); color: var(--on-color); border: 1.5px solid var(--on-color);
   }
   .steps li::before { border-width: 1.5px; }
   .amounts li { border-bottom-color: var(--line-on-color); }
-  .t-cooked .soft-btn:hover, .week-banner .soft-btn:hover { box-shadow: 2px 2px 0 var(--on-color); }
+  .t-cooked .soft-btn:hover { box-shadow: 2px 2px 0 var(--on-color); }
   .t-cooked .pick { border-color: var(--on-color); box-shadow: 3px 3px 0 var(--on-color); }
   .meal-name { font-family: var(--font); font-weight: 900; letter-spacing: -0.035em; }
   .meal-name { font-size: clamp(1.8rem, 3.8vw, 2.5rem); }
 
   /* Round "stickers" for the big emoji */
-  .meal-emoji, .deck-emo {
+  .meal-emoji {
     display: grid; place-items: center; flex: none;
     border-radius: 50%; background: var(--paper); border: 2px solid var(--on-color);
     transform: rotate(-6deg); line-height: 1;
@@ -836,22 +777,6 @@
   .pad label { border: 1.5px solid var(--line); }
   .toast { border: 2px solid var(--edge); border-radius: 14px; }
 
-  /* A slow ticker of dishes along the bottom of the top tile (pauses when you point at it) */
-  .ticker {
-    margin: 4px calc(-1 * var(--px)) calc(-1 * var(--pb));
-    border-top: 2px solid var(--edge);
-    background: var(--butter);
-    color: var(--on-color);
-    overflow: hidden;
-    white-space: nowrap;
-    font-weight: 800;
-    font-size: .82rem;
-    padding: 8px 0;
-  }
-  .ticker span { display: inline-block; animation: tick 70s linear infinite; }
-  .ticker:hover span { animation-play-state: paused; }
-  @keyframes tick { to { transform: translateX(-50%); } }
-
   /* ---------- Portions stepper ( − 2 + ) ---------- */
   .need-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
   .need-head .label, .need-head .sec { margin: 0; }
@@ -864,55 +789,10 @@
   .sheet-serv { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 2px 0 12px; color: var(--muted); font-weight: 700; font-size: .92rem; }
   .icon-pill { justify-content: center; width: 40px; padding: 0; font-size: 1rem; }
 
-  /* ---------- The card deck: swipe right to cook, left to skip ---------- */
+  /* Tile colours by position */
   .k-0 { --c: var(--peach); } .k-1 { --c: var(--mint); } .k-2 { --c: var(--lav); } .k-3 { --c: var(--sky); } .k-4 { --c: var(--butter); }
-  .deck { grid-column: 1 / -1; display: grid; justify-items: center; gap: 16px; padding: 6px 0 2px; }
-  .deck-stack { position: relative; width: min(100%, 440px); height: 430px; }
-  .deck-card {
-    --yes: 0; --no: 0;
-    position: absolute; inset: 0;
-    display: flex; flex-direction: column; gap: 10px;
-    padding: 24px;
-    border: 2px solid var(--edge); border-radius: 28px;
-    background: var(--c);
-    box-shadow: var(--pop);
-    touch-action: pan-y; user-select: none; -webkit-user-select: none;
-    cursor: grab;
-    transition: transform .45s var(--spring);
-  }
-  .deck-card[data-depth="1"] { transform: translateY(12px) scale(.95) rotate(2.5deg); }
-  .deck-card[data-depth="2"] { transform: translateY(24px) scale(.9) rotate(-2.5deg); }
-  .deck-card:active { cursor: grabbing; }
-  .deck-card .label { margin: auto 0 0; }
-  .deck-emo { width: 118px; height: 118px; font-size: 70px; }
-  .deck-name { margin: 0; font-size: clamp(1.7rem, 5vw, 2.1rem); font-weight: 900; line-height: 1.04; letter-spacing: -0.04em; text-wrap: balance; overflow-wrap: anywhere; }
-  .deck-desc { margin: 0; font-weight: 600; }
-  .deck-card .pills { margin-top: 4px; }
-  .deck-time {
-    position: absolute; top: 20px; right: 20px;
-    padding: 6px 12px; border-radius: 999px;
-    border: 1.5px solid var(--on-color); background: var(--paper);
-    font-weight: 900; font-size: .85rem; transform: rotate(5deg);
-  }
-  .deck-stamp {
-    position: absolute; top: 30px;
-    padding: 6px 12px; border: 3px solid currentColor; border-radius: 12px;
-    background: var(--paper);
-    font-weight: 900; font-size: 1.1rem; letter-spacing: .06em; text-transform: uppercase;
-    pointer-events: none;
-  }
-  .deck-stamp.yes { left: 22px; color: #1d6b2a; opacity: var(--yes); transform: rotate(-12deg); }
-  .deck-stamp.no { right: 22px; color: #b3301a; opacity: var(--no); transform: rotate(12deg); }
-  .deck-count { margin: 0; color: var(--muted); font-weight: 700; font-size: .9rem; text-align: center; }
-  .deck-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-  .deck-actions .soft-btn, .deck-actions .pick { min-width: 150px; padding: 14px 22px; font-size: 1rem; }
-  .deck-end { grid-column: 1 / -1; display: grid; justify-items: center; gap: 10px; padding: 40px 22px; text-align: center; }
-  .deck-end .big-emoji { font-size: 3.6rem; line-height: 1; }
-  .deck-end h2 { margin: 0; font-size: 1.5rem; font-weight: 900; letter-spacing: -0.03em; }
-  .deck-end p { margin: 0; color: var(--muted); font-weight: 500; max-width: 42ch; }
-  .meal-bar { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
-  .meal-bar .deck-count { text-align: right; }
 
+  .meal-bar { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
 
   /* ---------- Top bar: stays at the top on every screen ---------- */
   .topbar {
@@ -930,29 +810,13 @@
   .topbar .chips { gap: 6px; }
   .stage { display: grid; gap: 14px; min-width: 0; align-content: start; }
   #result, #meal-bar { scroll-margin-top: calc(var(--topbar) + 12px); }
-  .phone-only, .deck-dice, .recipe-tabs, .dock { display: none; }
+  .recipe-tabs, .dock { display: none; }
   main { padding-top: 0; }
   .welcome { margin-top: 24px; }
 
-  /* ---------- Computer: filters in a left column that stays put, the deck gets the space ---------- */
+  /* ---------- Computer: wider page, panels from the right ---------- */
   @media (min-width: 1024px) {
     main { max-width: 1260px; }
-    #app { grid-template-columns: 380px minmax(0, 1fr); align-items: start; gap: 24px; }
-    /* Filters in neat, even rows */
-    #type-chips, #time-chips { display: grid; gap: 8px; }
-    #type-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    #time-chips { grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.45fr); }
-    #type-chips .chip, #time-chips .chip { justify-content: center; padding: 9px 2px; font-size: .85rem; white-space: nowrap; text-align: center; }
-    #time-chips .chip-label { grid-column: 1 / -1; margin: 2px 0 -2px; }
-    #app > .t-head {
-      position: sticky; top: calc(var(--topbar) + 18px);
-      max-height: calc(100vh - var(--topbar) - 36px);
-      overflow-y: auto; scrollbar-width: thin;
-    }
-    #app > .t-head h1 { font-size: 2.3rem; }
-    #app > .t-head .pick { width: 100%; }
-    .deck { grid-template-columns: minmax(0, 1fr); }
-    .deck-stack { width: min(100%, 480px); height: 500px; }
     /* Pop-up panels slide in from the right instead of from the bottom */
     .sheet {
       left: auto; right: 0; top: 0; bottom: 0;
@@ -964,12 +828,6 @@
     .sheet.open { transform: translateX(0); }
     .grabber { display: none; }
   }
-  /* Medium computer screens: two tile columns next to the filters */
-  @media (min-width: 1024px) and (max-width: 1279px) {
-    #result.grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    #result .t-meal { grid-row: auto; }
-  }
-  .deck-main { display: grid; justify-items: center; gap: 16px; width: 100%; }
 
   /* ---------- Phone: two columns ---------- */
   @media (max-width: 640px) {
@@ -983,12 +841,9 @@
     .topbar .chip[aria-pressed="true"] { display: none; }
     .topbar .brand-right { gap: 6px; }
     .book-nav { row-gap: 8px; }
-    .t-head .sub, .t-head .ticker, #time-chips, .t-head .pick-row .pick { display: none; }
-    .t-head .pick-row { margin: -4px 0 0; }
-    .phone-only { display: block; }
-    .phone-only .chips { margin-bottom: 4px; }
-    .deck-stack { height: min(56svh, 440px); }
-    .deck-actions, .dock {
+    .t-head .sub { display: none; }
+
+    .dock {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 15;
       display: flex; gap: 10px; align-items: center;
       padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
@@ -997,15 +852,8 @@
     }
     .dock[hidden] { display: none; }
     .dock .soft-btn, .dock .pick { flex: 1 1 0; padding: 13px 12px; }
-    .deck-actions .soft-btn, .deck-actions .pick, .dock .soft-btn, .dock .pick { white-space: nowrap; padding: 13px 8px; font-size: .95rem; }
-    .deck-count { order: -1; }
-    .deck-dice {
-      display: grid; place-items: center; flex: none;
-      width: 52px; height: 52px; padding: 0;
-      border: 2px solid var(--edge); border-radius: 50%;
-      background: var(--butter); color: var(--on-color); font-size: 1.4rem; cursor: pointer;
-    }
-    .deck-dice:active { transform: translate(1px, 1px); }
+    .dock .soft-btn, .dock .pick { white-space: nowrap; padding: 13px 8px; font-size: .95rem; }
+
     .toast { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
     /* Recipe: tabs for ingredients and steps */
     .recipe-tabs {
@@ -1038,21 +886,10 @@
     .t-head { --px: 18px; --pb: 18px; gap: 12px; }
     .t-head h1 { font-size: 1.85rem; }
     .t-head .sub { font-size: .92rem; margin-top: 4px; }
-    /* Filter chips: one row each that slides sideways, so the deck stays in view */
-    #type-chips, #time-chips {
-      flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
-      margin-inline: calc(-1 * var(--px)); padding: 2px var(--px) 5px;
-    }
-    #type-chips::-webkit-scrollbar, #time-chips::-webkit-scrollbar { display: none; }
-    #type-chips .chip, #time-chips .chip, #time-chips .chip-label { flex: none; }
-    .t-head .pick-row { margin-top: 0; }
+
     .t-head .pick { padding: 13px 20px; }
     .t-head .pick { width: 100%; }
-    .deck-stack { height: 360px; }
-    .deck-card { padding: 20px; }
-    .deck-emo { width: 100px; height: 100px; font-size: 60px; }
-    .deck-actions .soft-btn, .deck-actions .pick { min-width: 0; flex: 1 1 0; padding: 13px 14px; }
-    .deck-actions { width: 100%; }
+
     .meal-emoji { width: 96px; height: 96px; font-size: 56px; }
     .tile { padding: 18px; }
   }
@@ -1072,6 +909,21 @@
   .person { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; border: 2px solid var(--line); border-radius: 16px; background: var(--row); font-weight: 700; }
   .people .note { grid-column: 1 / -1; margin: 0; }
   .day-chips .chip { min-width: 50px; justify-content: center; text-align: center; }
+  .people { grid-template-columns: minmax(0, 1fr); }
+  .chip.soon { opacity: 1; background: transparent; border-style: dashed; border-color: var(--line); color: var(--muted); cursor: default; transform: none; box-shadow: none; }
+  .chip.soon small { font-size: .72rem; font-weight: 700; }
+  .store-chips { margin-bottom: 6px; }
+  .signup-prefs { display: grid; gap: 4px; }
+  .signup-prefs .group-title { margin: 8px 0 6px; }
+  .signup-prefs .field { margin-top: 10px; }
+  .signup-prefs .note { margin-top: 4px; }
+  .city-tile { display: grid; gap: 8px; background: var(--lav); color: var(--on-color); }
+  .city-tile p { margin: 0; color: var(--on-color); font-weight: 600; }
+  .city-tile .label { color: var(--on-color); }
+  .city-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+  .city-row select { flex: 1 1 200px; min-width: 0; padding: 11px 14px; border: 2px solid var(--on-color); border-radius: 14px; background: var(--paper); color: var(--on-color); font: inherit; font-weight: 700; }
+  .city-tile .pick { padding: 11px 22px; border-color: var(--on-color); box-shadow: 3px 3px 0 var(--on-color); }
+  .meal-view .meal-bar { justify-content: flex-start; }
 
   .budget-tile { display: grid; gap: 8px; background: var(--mint); color: var(--on-color); }
   .budget-tile.over { background: var(--peach); }
@@ -1183,9 +1035,19 @@
         <label class="field" id="name-field"><span data-i18n="name"></span>
           <input id="f-name" type="text" autocomplete="given-name" maxlength="60">
         </label>
-        <label class="field" id="country-field"><span data-i18n="country"></span>
-          <select id="f-country"></select>
+        <label class="field" id="city-field"><span data-i18n="city"></span>
+          <select id="f-city" autocomplete="address-level2"></select>
         </label>
+        <div id="signup-prefs" class="signup-prefs">
+          <p class="group-title" data-i18n="whatYouEat"></p>
+          <div class="chips" id="su-diet" role="group" data-i18n-aria="myDiet"></div>
+          <p class="group-title" data-i18n="iAvoid"></p>
+          <div class="chips" id="su-avoid" role="group" data-i18n-aria="iAvoid"></div>
+          <label class="field"><span data-i18n="dislikes"></span>
+            <input id="f-other" type="text" maxlength="200" autocomplete="off" data-i18n-ph="otherPh">
+          </label>
+          <p class="note" data-i18n="changeLater"></p>
+        </div>
         <p id="auth-error" class="form-error" role="alert" hidden></p>
         <button id="auth-submit" class="pick" type="submit"></button>
       </form>
@@ -1195,7 +1057,6 @@
     <header id="topbar" class="topbar">
       <span class="brand">Forkcast<span class="dot" aria-hidden="true">.</span></span>
       <div class="brand-right">
-        <button id="open-plan" class="nav-pill" data-i18n-aria="ariaPlan" hidden><span aria-hidden="true">🗓️</span><span class="profile-word" data-i18n="planWord"></span></button>
         <button id="open-cookbook" class="nav-pill" hidden><span aria-hidden="true">📖</span><span class="profile-word" data-i18n="cookbookWord"></span><span id="cb-badge" class="badge" aria-hidden="true" hidden></span></button>
         <button id="theme-btn" class="nav-pill icon-pill" type="button"></button>
         <button id="open-profile" class="nav-pill" aria-haspopup="dialog" data-i18n-aria="profileWord" hidden><span aria-hidden="true">👤</span><span class="profile-word" data-i18n="profileWord"></span></button>
@@ -1206,38 +1067,11 @@
       </div>
     </header>
 
-    <div id="app" class="app">
-    <header class="tile t-head">
-      <div>
-        <h1 id="title"></h1>
-        <p class="sub" data-i18n="tagline"></p>
-      </div>
-      <div class="chips" id="type-chips" role="group" data-i18n-aria="ariaType"></div>
-      <div class="chips local-row" id="local-chips" role="group" data-i18n-aria="ariaLocal" hidden></div>
-      <div class="chips" id="time-chips" role="group" data-i18n-aria="ariaTime"></div>
-      <div class="prefs-line"><span id="prefs-summary"></span><button id="edit-prefs" class="link-btn" aria-haspopup="dialog" data-i18n="edit"></button></div>
-      <div class="pick-row">
-        <button id="pick" class="pick" data-i18n="pick"></button>
-        <span id="match-count" class="match-count" aria-live="polite"></span>
-      </div>
-      <div class="ticker" aria-hidden="true"><span id="ticker-text"></span></div>
-    </header>
+    <!-- A recipe from the plan: meal, time, steps, shopping list, ingredients, method -->
+    <div id="app" class="app meal-view" hidden>
     <div class="stage">
-    <div id="week-banner" class="tile week-banner" role="status" hidden>
-      <p id="week-text"></p>
-      <div class="banner-actions">
-        <button id="week-action" class="soft-btn" hidden></button>
-        <button id="week-dismiss" class="dismiss" data-i18n-aria="ariaHide">✕</button>
-      </div>
-    </div>
-    <div id="meal-bar" class="meal-bar" hidden><button class="soft-btn" id="back-deck" data-i18n="backDeck"></button></div>
-    <section id="result" class="grid" aria-live="polite">
-      <p class="hint"></p>
-    </section>
-    <footer id="menu-foot" class="tile menu-foot" hidden>
-      <span id="foot-text"></span>
-      <button id="swap-now" class="soft-btn" hidden>Swap used meals now</button>
-    </footer>
+    <div id="meal-bar" class="meal-bar"><button class="soft-btn back-btn" id="back-deck" data-i18n="backPlan"></button></div>
+    <section id="result" class="grid" aria-live="polite"></section>
     </div>
     <!-- Phone only: a bottom bar for the open recipe -->
     <div id="meal-dock" class="dock" hidden>
@@ -1283,22 +1117,22 @@
 
     <!-- 🗓️ Plan my week: budget + people + days → meals, one shopping list and the total -->
     <section id="plan-view" class="app plan-view" hidden>
-      <nav class="book-nav">
-        <button id="plan-back" class="soft-btn back-btn">‹ <span data-i18n="backPicking"></span></button>
-      </nav>
       <div class="plan-layout">
         <form id="plan-form" class="tile t-head plan-form" novalidate>
           <div>
             <h1 id="plan-title" tabindex="-1"></h1>
             <p class="sub" data-i18n="planSub"></p>
           </div>
-          <p class="store-line"><span class="store-sticker" data-i18n="store"></span><span id="price-date"></span></p>
+          <div>
+            <p class="group-title" data-i18n="storeTitle"></p>
+            <div class="chips store-chips" id="store-chips" role="group" data-i18n-aria="storeTitle"></div>
+            <p class="store-line" id="price-date"></p>
+          </div>
           <label class="field"><span data-i18n="budget"></span>
             <span class="money-input"><input id="plan-budget" type="number" inputmode="numeric" min="1" max="100000" step="50"><span aria-hidden="true">₴</span></span>
           </label>
           <div class="people">
-            <div class="person"><span data-i18n="adults"></span><span id="adults-step"></span></div>
-            <div class="person"><span data-i18n="kids"></span><span id="kids-step"></span></div>
+            <div class="person"><span data-i18n="people"></span><span id="people-step"></span></div>
             <p id="portions-line" class="note"></p>
           </div>
           <div>
@@ -1309,11 +1143,23 @@
             <p class="group-title" data-i18n="planMeals"></p>
             <div class="chips plan-types" id="plan-type-chips" role="group" data-i18n-aria="planMeals"></div>
           </div>
-          <div class="prefs-line"><span id="plan-prefs"></span><button type="button" id="plan-edit-prefs" class="link-btn" aria-haspopup="dialog" data-i18n="edit"></button></div>
+          <div>
+            <p class="group-title" data-i18n="thisWeek"></p>
+            <div class="chips week-chips" id="week-chips" role="group" data-i18n-aria="thisWeek"></div>
+          </div>
+          <div>
+            <p class="group-title" data-i18n="myPrefs"></p>
+            <div class="prefs-line"><span id="plan-prefs"></span><button type="button" id="plan-edit-prefs" class="link-btn" aria-haspopup="dialog" data-i18n="edit"></button></div>
+          </div>
           <p id="plan-error" class="form-error" role="alert" hidden></p>
           <button class="pick" type="submit" id="make-plan" data-i18n="makePlan"></button>
         </form>
         <div class="plan-main">
+          <div id="city-tile" class="tile city-tile" hidden>
+            <p class="label" data-i18n="cityAsk"></p>
+            <p data-i18n="cityWhy"></p>
+            <div class="city-row"><select id="c-city" data-i18n-aria="city"></select><button type="button" class="pick" id="save-city" data-i18n="save"></button></div>
+          </div>
           <div id="plan-budget-tile" class="tile budget-tile" role="status" hidden></div>
           <div id="plan-days" class="plan-days"><p class="hint" data-i18n="planHint"></p></div>
           <section id="plan-list" class="tile plan-list" aria-labelledby="plan-list-title" hidden></section>
@@ -1344,10 +1190,6 @@
     <div class="pad prefs-pad">
       <h3 id="prefs-title" data-i18n="prefsTitle"></h3>
       <p class="counter" data-i18n="prefsSub"></p>
-      <div class="phone-only">
-        <p class="group-title" data-i18n="time"></p>
-        <div class="chips" id="time-chips-2" role="group" data-i18n-aria="ariaTime"></div>
-      </div>
       <p class="group-title" data-i18n="myDiet"></p>
       <ul id="diet-opts"></ul>
       <p class="group-title" data-i18n="iAvoid"></p>
@@ -1387,8 +1229,8 @@
         <label class="field"><span data-i18n="name"></span>
           <input id="p-name" type="text" autocomplete="given-name" maxlength="60">
         </label>
-        <label class="field"><span data-i18n="country"></span>
-          <select id="p-country"></select>
+        <label class="field"><span data-i18n="city"></span>
+          <select id="p-city"></select>
         </label>
         <p id="profile-error" class="form-error" role="alert" hidden></p>
         <button class="pick" type="submit" data-i18n="save"></button>
@@ -2745,13 +2587,13 @@ const ukCount = (n, one, few, many) => {   // 1 страва, 2–4 страви
 };
 const I18N = {
   en: {
-    welcomeTitle: "Welcome to FORKCAST", welcomeSub: "Your food forecast: tell us who you are, then let a button pick your meal.", signUp: "Sign up", signIn: "Sign in",
+    welcomeTitle: "Welcome to FORKCAST", welcomeSub: "Your food forecast: plan the week’s meals and shopping within your budget.", signUp: "Sign up", signIn: "Sign in",
     email: "Email", name: "Your name", country: "Country", chooseCountry: "Choose your country…", practiceNote: "Practice version: no password, and everything stays on this computer.",
     profileWord: "Profile", profileTitle: "My profile", save: "Save", saved: "Saved ✓", saveFailed: "That couldn't be saved. Try again.", signOut: "Sign out", deleteProfile: "Delete my profile", deleteConfirm: "Tap again to delete it for good",
     err_bad_email: "That email doesn't look right.", err_bad_name: "Please enter your name.", err_bad_country: "Please choose your country.", err_email_taken: "That email already has a profile. Try Sign in.", err_no_profile: "No profile with that email yet. Try Sign up.", err_server: "Something went wrong. Please try again.",
     cookbookWord: "Cookbook", cookedQ: "🍳 Cooked it?", cookedBtn: "✓ Cooked", inCookbook: "✓ In your cookbook",
     timesCooked: n => `Cooked ${n}×`, rateBtn: "✎ Rate & note", cookedAgain: "Cooked again", removeCb: "Remove from cookbook", removeConfirm: "Tap again to remove",
-    rateTitle: "How was it?", noteLabel: "Private note", notePrivate: "🔒 Only you can see this note.", leavesPicker: "This meal won't come up in your picks again; you'll find it in 📖 My cookbook.",
+    rateTitle: "How was it?", noteLabel: "Private note", notePrivate: "🔒 Only you can see this note.", leavesPicker: "It's saved in 📖 My cookbook, with your stars and note.",
     starLabel: n => `${n} out of 5`,
     allCooked: type => `🎉 You've cooked every ${type} on the menu! New ones arrive with the weekly mix.`, cookedToast: "Saved to your cookbook 📖", removed: "Back in your picks",
     ariaStars: "Rating", ariaCloseRate: "Close rating", cookbookAria: n => `My cookbook, ${n} ${n === 1 ? "meal" : "meals"}`,
@@ -2760,11 +2602,11 @@ const I18N = {
     addPhoto: "📷 Add a photo of your dish", changePhoto: "Change the photo", removePhoto: "Remove the photo", photoOf: name => `My photo of ${name}`,
     photoFailed: "That photo couldn't be read. Try a JPEG or PNG.", photoSaved: "Photo added 📷", pagesOf: o => `pages ${o.a}–${o.b} of ${o.n}`, pageOf: o => `page ${o.a} of ${o.n}`,
     dragHint: "Drag a page, tap its corner, or use ← → to turn pages", cbKicker: o => `${o.name} · cooking since ${o.date}`, cbKickerNew: name => `${name}'s kitchen`,
-    backPicking: "Back to picking", backShelf: "Cookbook",
+    backPicking: "Back to the plan", backShelf: "Cookbook",
     statMeals: "meals cooked", statTimes: "times at the stove", statFav: "favourite", favNone: "Rate a meal to crown a favourite ★",
     allTypes: "📚 All", sortLabel: "Sort", sort_new: "Newest", sort_top: "Top rated", sort_most: "Most cooked",
     shelfNoType: type => `No ${type} in your cookbook yet.`,
-    cbEmptyTitle: "Your cookbook is waiting for its first recipe", cbEmptySub: "Pick a meal, cook it, then tap “✓ Cooked”. It lands here with your stars and notes.", goPick: "🍽️ Pick something to cook",
+    cbEmptyTitle: "Your cookbook is waiting for its first recipe", cbEmptySub: "Open a meal from your plan, cook it, then tap “✓ Cooked”. It lands here with your stars and notes.", goPick: "🍽️ Pick something to cook",
     favourite: "Favourite", serves2: "serves 2",
     cookedOnce: date => `Cooked on ${date}`, cookedMany: o => `Cooked ${o.n}× · first ${o.first} · last ${o.last}`,
     myNote: "✎ My note", notePh: "Tap to add a note: what worked, what you'd change next time…", cancel: "Cancel",
@@ -2777,16 +2619,21 @@ const I18N = {
     deckEndSub: "Shuffle the deck to see them again, or change the filters above.", shuffle: "🔀 Shuffle again", backDeck: "← Back to the deck",
     tabIng: "🧺 Ingredients", tabSteps: "📋 Steps", dockList: n => `🛒 List · ${n}`, ariaTabs: "Recipe parts",
     type_breakfast: "🥞 Breakfast", type_brunch: "🍳 Brunch", type_lunch: "🥗 Lunch", type_snack: "🍎 Snack & lunchbox", type_dinner: "🍝 Dinner", type_dessert: "🍰 Dessert", local: "Local dishes", ariaLocal: "Only dishes from your country", inspired: "Inspired by",
-    planWord: "Plan", ariaPlan: "Plan my week", planTitle: "Plan the <em>week</em>", planSub: "Set a budget and who’s eating. I’ll pick the meals and add up one shopping list.",
-    store: "ATB", priceDate: d => `prices are approximate (≈), as of ${d}`, budget: "Budget for the week", adults: "Adults", kids: "Kids",
-    portionsLine: p => `${p} portions per meal (a kid counts as ½)`, fewerOf: x => `${x}: fewer`, moreOf: x => `${x}: more`,
+    planTitle: name => name ? `Plan the week, <em>${esc(name)}</em>` : "Plan the <em>week</em>", planSub: "Set a budget and who’s eating. I’ll pick the meals and add up one shopping list.",
+    store: "ATB", priceDate: d => `prices are approximate (≈), as of ${d}`, budget: "Budget for the week", people: "People",
+    portionsLine: n => `${n} ${n === 1 ? "portion" : "portions"} of every meal`, storeTitle: "Store", soon: "soon",
+    store_atb: "ATB", store_silpo: "Silpo", store_fora: "Fora", store_novus: "Novus", store_varus: "Varus", store_auchan: "Auchan",
+    thisWeek: "This week", wk_light: "🥗 Light (≤ 500 kcal)", wk_nomeat: "🥦 No meat", wk_nofish: "🚫🐟 No fish", wk_quick: "⏱ Quick (≤ 30 min)", wk_cheap: "💸 As cheap as possible",
+    myPrefs: "My preferences", city: "City", chooseCity: "Choose your city…", err_bad_city: "Please choose your city.",
+    cityAsk: "📍 Which city are you in?", cityWhy: "Prices differ between cities. We'll use it for prices and nearby shops soon.",
+    whatYouEat: "What do you eat?", dislikes: "Strong dislikes (optional)", changeLater: "You can change all of this later.", backPlan: "← Back to the plan", fewerOf: x => `${x}: fewer`, moreOf: x => `${x}: more`,
     planDays: "Days", planMeals: "Meals each day", makePlan: "Make my plan", remix: "🎲 New mix", planHint: "Choose the days and meals, then tap “Make my plan”.",
     errDays: "Choose at least one day and one meal.", errBudget: "Enter your budget in hryvnias.", errNoMeals: "No meals fit your preferences for these meal times. Try other meals or change your preferences.",
     planCost: "This week’s shopping", ofBudget: b => `of your ${b}`, youKeep: x => `you keep ≈ ${x} 🎉`, planMeta: o => `${o.meals} meals · ${o.p} portions each`,
     overText: o => `With ${o.budget} we can cover ${o.fit} of ${o.all} meals. For all ${o.all}, you’d need ≈ ${o.need}.`,
     overNone: x => `That budget doesn’t cover even one meal. The cheapest needs ≈ ${x}.`, planFits: "Plan what fits", changeBudget: "Change budget",
     cutSlot: "Skipped to fit the budget", noMealSlot: "No meal fits here", addMeal: "+ Add", swapAria: "Swap for another meal", noSwap: "No other meal fits here.",
-    ready: "✓ Ready to cook", backPlan: "← Back to the plan",
+    ready: "✓ Ready to cook",
     listTitle: "🛒 Shopping list", toBuyTotal: x => `To buy ≈ ${x}`, inCartTotal: x => `in cart ≈ ${x}`, allInCart: "Everything is in the cart ✓",
     sec_veg: "Vegetables, fruit & herbs", sec_dairy: "Dairy & eggs", sec_meat: "Meat & fish", sec_bread: "Bread", sec_grains: "Pasta, rice & grains",
     sec_tins: "Tins, jars & sauces", sec_frozen: "Frozen", sec_dry: "Baking, sweets & nuts", sec_spice: "Spices, oil & vinegar",
@@ -2802,7 +2649,7 @@ const I18N = {
     empty: "🤔 Nothing fits all your filters — try more time, a different meal time, or fewer preferences.",
     anyDiet: "🍽️ Any diet", avoidPrefix: "no ", nothingAvoid: "nothing to avoid",
     diet_vegetarian: "🥕 Vegetarian", diet_vegan: "🌱 Vegan", diet_pescatarian: "🐟 Pescatarian", diet_light: "🪶 Light (under ~500 kcal)",
-    avoid_gluten: "🌾 Gluten", avoid_dairy: "🥛 Dairy (lactose)", avoid_nuts: "🥜 Nuts & peanuts", avoid_eggs: "🥚 Eggs",
+    avoid_gluten: "🌾 Gluten", avoid_dairy: "🥛 Dairy (lactose)", avoid_nuts: "🥜 Nuts & peanuts", avoid_eggs: "🥚 Eggs", avoid_fish: "🐟 Fish", avoid_shellfish: "🦐 Shellfish", avoid_soy: "🫘 Soy", avoid_sesame: "🌰 Sesame",
     a_gluten: "gluten", a_dairy: "dairy", a_nuts: "nuts", a_eggs: "eggs", a_fish: "fish", a_shellfish: "shellfish", a_soy: "soy", a_sesame: "sesame",
     glutenFree: "Gluten-free", kcal: "kcal", newBadge: "✨ New this week", pickLabel: type => `${type} pick`,
     readyIn: "⏱ Ready in", method: "👩‍🍳 Method", steps: n => "steps", shopping: "🛒 Shopping list", toBuy: "to buy", tap: "Tap to tick off what you already have",
@@ -2811,19 +2658,19 @@ const I18N = {
     needBuy: "Need to buy", alreadyHave: "Already have", copy: "📋 Copy what I need", haveAll: "Nothing — you have it all! 🎉", tickHint: "Tick what's already in your kitchen",
     allSet: "All set — time to cook! 👩‍🍳", thingsToBuy: n => `${n} ${n === 1 ? "thing" : "things"} to buy`,
     listFor: name => `Shopping list for ${name}:`, copied: "Copied! 📋 Paste it into Notes or a message",
-    prefsTitle: "My preferences", prefsSub: "Saved on this device. Every pick respects them.", myDiet: "My diet", iAvoid: "I avoid", other: "Anything else?",
+    prefsTitle: "My preferences", prefsSub: "Saved in your profile. Every plan respects them.", myDiet: "My diet", iAvoid: "I avoid", other: "Anything else?",
     otherPh: "e.g. sesame, mushrooms, shellfish",
     medical: "⚠️ A helper, not medical advice — always check the labels on what you buy.", done: "Done",
     ariaLang: "Language", ariaType: "Meal time", ariaTime: "Time limit", ariaHide: "Hide this message", ariaCloseList: "Close shopping list", ariaClosePrefs: "Close my preferences"
   },
   uk: {
-    welcomeTitle: "Вітаємо у FORKCAST", welcomeSub: "Твій прогноз їжі: розкажи, хто ти, а страву обере кнопка.", signUp: "Зареєструватися", signIn: "Увійти",
+    welcomeTitle: "Вітаємо у FORKCAST", welcomeSub: "Твій харчовий прогноз: страви й покупки на тиждень у межах бюджету.", signUp: "Зареєструватися", signIn: "Увійти",
     email: "Електронна пошта", name: "Твоє ім’я", country: "Країна", chooseCountry: "Обери свою країну…", practiceNote: "Тренувальна версія: без пароля, і все залишається на цьому комп’ютері.",
     profileWord: "Профіль", profileTitle: "Мій профіль", save: "Зберегти", saved: "Збережено ✓", saveFailed: "Не вдалося зберегти. Спробуй ще раз.", signOut: "Вийти", deleteProfile: "Видалити мій профіль", deleteConfirm: "Натисни ще раз, щоб видалити назавжди",
     err_bad_email: "Схоже, адреса пошти неправильна.", err_bad_name: "Будь ласка, введи своє ім’я.", err_bad_country: "Будь ласка, обери країну.", err_email_taken: "Ця пошта вже має профіль. Спробуй увійти.", err_no_profile: "Профілю з такою поштою ще немає. Спробуй зареєструватися.", err_server: "Щось пішло не так. Спробуй ще раз.",
     cookbookWord: "Кулінарна книга", cookedQ: "🍳 Уже приготовано?", cookedBtn: "✓ Приготовано", inCookbook: "✓ У твоїй кулінарній книзі",
     timesCooked: n => `Приготовано ${n}×`, rateBtn: "✎ Оцінка й нотатка", cookedAgain: "Приготовано ще раз", removeCb: "Прибрати з книги", removeConfirm: "Натисни ще раз, щоб прибрати",
-    rateTitle: "Як вийшло?", noteLabel: "Приватна нотатка", notePrivate: "🔒 Цю нотатку бачиш лише ти.", leavesPicker: "Ця страва більше не випадатиме у виборі — вона чекає в 📖 кулінарній книзі.",
+    rateTitle: "Як вийшло?", noteLabel: "Приватна нотатка", notePrivate: "🔒 Цю нотатку бачиш лише ти.", leavesPicker: "Страва збережеться в 📖 кулінарній книзі разом із зірками й нотаткою.",
     starLabel: n => `${n} з 5`,
     allCooked: type => `🎉 Усі страви на ${UK_MEAL[type]} з меню вже приготовано! Нові з’являться з тижневим міксом.`, cookedToast: "Збережено в кулінарну книгу 📖", removed: "Знову у виборі",
     ariaStars: "Оцінка", ariaCloseRate: "Закрити оцінку", cookbookAria: n => `Моя кулінарна книга, ${n} ${ukCount(n, "страва", "страви", "страв")}`,
@@ -2832,11 +2679,11 @@ const I18N = {
     addPhoto: "📷 Додай фото своєї страви", changePhoto: "Змінити фото", removePhoto: "Прибрати фото", photoOf: name => `Моє фото: ${name}`,
     photoFailed: "Не вдалося прочитати фото. Спробуй JPEG або PNG.", photoSaved: "Фото додано 📷", pagesOf: o => `сторінки ${o.a}–${o.b} з ${o.n}`, pageOf: o => `сторінка ${o.a} з ${o.n}`,
     dragHint: "Тягни сторінку, натисни на куточок або ← →, щоб гортати", cbKicker: o => `${o.name} · готує з ${o.date}`, cbKickerNew: name => `Кухня: ${name}`,
-    backPicking: "Назад до вибору", backShelf: "Книга",
+    backPicking: "Назад до плану", backShelf: "Книга",
     statMeals: "страв приготовано", statTimes: "разів біля плити", statFav: "улюблена", favNone: "Оціни страву, щоб обрати улюблену ★",
     allTypes: "📚 Усі", sortLabel: "Порядок", sort_new: "Нові", sort_top: "Найкращі", sort_most: "Найчастіші",
     shelfNoType: type => `У книзі ще немає страв на ${UK_MEAL[type]}.`,
-    cbEmptyTitle: "Твоя кулінарна книга чекає на перший рецепт", cbEmptySub: "Обери страву, приготуй і натисни «✓ Приготовано». Вона з’явиться тут із твоїми зірками й нотатками.", goPick: "🍽️ Обрати, що приготувати",
+    cbEmptyTitle: "Твоя кулінарна книга чекає на перший рецепт", cbEmptySub: "Відкрий страву з плану, приготуй і натисни «✓ Приготовано». Вона з’явиться тут із твоїми зірками й нотатками.", goPick: "🍽️ Обрати, що приготувати",
     favourite: "Улюблена", serves2: "2 порції",
     cookedOnce: date => `Приготовано ${date}`, cookedMany: o => `Приготовано ${o.n}× · уперше ${o.first} · востаннє ${o.last}`,
     myNote: "✎ Моя нотатка", notePh: "Натисни, щоб додати нотатку: що вдалося, що змінити наступного разу…", cancel: "Скасувати",
@@ -2849,16 +2696,21 @@ const I18N = {
     deckEndSub: "Перетасуй колоду, щоб побачити їх знову, або зміни фільтри вгорі.", shuffle: "🔀 Перетасувати", backDeck: "← Назад до колоди",
     tabIng: "🧺 Інгредієнти", tabSteps: "📋 Кроки", dockList: n => `🛒 Список · ${n}`, ariaTabs: "Частини рецепта",
     type_breakfast: "🥞 Сніданок", type_brunch: "🍳 Бранч", type_lunch: "🥗 Обід", type_snack: "🍎 Перекус і ланчбокс", type_dinner: "🍝 Вечеря", type_dessert: "🍰 Десерт", local: "Місцеві страви", ariaLocal: "Лише страви з твоєї країни", inspired: "За мотивами:",
-    planWord: "План", ariaPlan: "План на тиждень", planTitle: "Плануємо <em>тиждень</em>", planSub: "Вкажи бюджет і хто їстиме. Я доберу страви й складу один список покупок.",
-    store: "АТБ", priceDate: d => `ціни орієнтовні (≈), станом на ${d}`, budget: "Бюджет на тиждень", adults: "Дорослі", kids: "Діти",
-    portionsLine: p => `Порцій на страву: ${p} (дитина — це ½)`, fewerOf: x => `${x}: менше`, moreOf: x => `${x}: більше`,
+    planTitle: name => name ? `Плануємо тиждень, <em>${esc(name)}</em>` : "Плануємо <em>тиждень</em>", planSub: "Вкажи бюджет і хто їстиме. Я доберу страви й складу один список покупок.",
+    store: "АТБ", priceDate: d => `ціни орієнтовні (≈), станом на ${d}`, budget: "Бюджет на тиждень", people: "Скільки людей",
+    portionsLine: n => `${n} ${ukCount(n, "порція", "порції", "порцій")} кожної страви`, storeTitle: "Магазин", soon: "скоро",
+    store_atb: "АТБ", store_silpo: "Сільпо", store_fora: "Фора", store_novus: "Novus", store_varus: "Varus", store_auchan: "Ашан",
+    thisWeek: "Цього тижня", wk_light: "🥗 Легке (≤ 500 ккал)", wk_nomeat: "🥦 Без м’яса", wk_nofish: "🚫🐟 Без риби", wk_quick: "⏱ Швидко (≤ 30 хв)", wk_cheap: "💸 Якомога дешевше",
+    myPrefs: "Мої вподобання", city: "Місто", chooseCity: "Обери своє місто…", err_bad_city: "Будь ласка, обери місто.",
+    cityAsk: "📍 У якому ти місті?", cityWhy: "Ціни в різних містах різні. Скоро використаємо це для цін і найближчих магазинів.",
+    whatYouEat: "Що ти їси?", dislikes: "Що зовсім не любиш (необов’язково)", changeLater: "Усе це можна змінити пізніше.", backPlan: "← Назад до плану", fewerOf: x => `${x}: менше`, moreOf: x => `${x}: більше`,
     planDays: "Дні", planMeals: "Страви щодня", makePlan: "Скласти план", remix: "🎲 Інший варіант", planHint: "Обери дні та страви й натисни «Скласти план».",
     errDays: "Обери хоча б один день і одну страву.", errBudget: "Вкажи бюджет у гривнях.", errNoMeals: "Під твої вподобання немає страв на ці прийоми їжі. Обери інші або зміни вподобання.",
     planCost: "Покупки на тиждень", ofBudget: b => `із ${b} бюджету`, youKeep: x => `залишиться ≈ ${x} 🎉`, planMeta: o => `${o.meals} ${ukCount(o.meals, "страва", "страви", "страв")} · порцій на страву: ${o.p}`,
     overText: o => `За ${o.budget} вийде ${o.fit} з ${o.all} страв. На всі ${o.all} треба ≈ ${o.need}.`,
     overNone: x => `Цього бюджету не вистачить навіть на одну страву. Найдешевша — ≈ ${x}.`, planFits: "План у межах бюджету", changeBudget: "Змінити бюджет",
     cutSlot: "Пропущено, щоб вкластися в бюджет", noMealSlot: "Немає відповідної страви", addMeal: "+ Додати", swapAria: "Замінити на іншу страву", noSwap: "Іншої відповідної страви немає.",
-    ready: "✓ Можна готувати", backPlan: "← Назад до плану",
+    ready: "✓ Можна готувати",
     listTitle: "🛒 Список покупок", toBuyTotal: x => `Купити ≈ ${x}`, inCartTotal: x => `у кошику ≈ ${x}`, allInCart: "Усе в кошику ✓",
     sec_veg: "Овочі, фрукти й зелень", sec_dairy: "Молочне та яйця", sec_meat: "М’ясо та риба", sec_bread: "Хліб", sec_grains: "Макарони, рис і крупи",
     sec_tins: "Консерви, банки й соуси", sec_frozen: "Заморожене", sec_dry: "Випічка, солодке й горіхи", sec_spice: "Спеції, олія й оцет",
@@ -2874,7 +2726,7 @@ const I18N = {
     empty: "🤔 Жодна страва не підходить — додай часу, обери інший прийом їжі або зменш кількість уподобань.",
     anyDiet: "🍽️ Будь-який раціон", avoidPrefix: "уникаю: ", nothingAvoid: "нічого не уникаю",
     diet_vegetarian: "🥕 Вегетаріанське", diet_vegan: "🌱 Веганське", diet_pescatarian: "🐟 Пескатаріанське", diet_light: "🪶 Легке (до ~500 ккал)",
-    avoid_gluten: "🌾 Глютен", avoid_dairy: "🥛 Молочне (лактоза)", avoid_nuts: "🥜 Горіхи й арахіс", avoid_eggs: "🥚 Яйця",
+    avoid_gluten: "🌾 Глютен", avoid_dairy: "🥛 Молочне (лактоза)", avoid_nuts: "🥜 Горіхи й арахіс", avoid_eggs: "🥚 Яйця", avoid_fish: "🐟 Риба", avoid_shellfish: "🦐 Морепродукти", avoid_soy: "🫘 Соя", avoid_sesame: "🌰 Кунжут",
     a_gluten: "глютен", a_dairy: "молочне", a_nuts: "горіхи", a_eggs: "яйця", a_fish: "риба", a_shellfish: "морепродукти", a_soy: "соя", a_sesame: "кунжут",
     glutenFree: "Без глютену", kcal: "ккал", newBadge: "✨ Нове цього тижня", pickLabel: type => `Вибір на ${UK_MEAL[type]}`,
     readyIn: "⏱ Готово за", method: "👩‍🍳 Приготування", steps: n => ukCount(n, "крок", "кроки", "кроків"), shopping: "🛒 Список покупок", toBuy: "купити", tap: "Натисни, щоб позначити, що вже є",
@@ -2883,13 +2735,15 @@ const I18N = {
     needBuy: "Треба купити", alreadyHave: "Уже є", copy: "📋 Копіювати, що треба", haveAll: "Нічого — у тебе все є! 🎉", tickHint: "Познач те, що вже є на кухні",
     allSet: "Усе готово — час готувати! 👩‍🍳", thingsToBuy: n => `Купити: ${n}`,
     listFor: name => `Список покупок для ${name}:`, copied: "Скопійовано! 📋 Встав у Нотатки чи повідомлення",
-    prefsTitle: "Мої вподобання", prefsSub: "Зберігається на цьому пристрої. Кожен вибір їх враховує.", myDiet: "Мій раціон", iAvoid: "Я уникаю", other: "Ще щось?",
+    prefsTitle: "Мої вподобання", prefsSub: "Зберігається в профілі. Кожен план їх враховує.", myDiet: "Мій раціон", iAvoid: "Я уникаю", other: "Ще щось?",
     otherPh: "напр.: кунжут, гриби, морепродукти",
     medical: "⚠️ Це підказка, а не медична порада — завжди перевіряй етикетки на продуктах.", done: "Готово",
     ariaLang: "Мова", ariaType: "Прийом їжі", ariaTime: "Обмеження часу", ariaHide: "Сховати повідомлення", ariaCloseList: "Закрити список покупок", ariaClosePrefs: "Закрити вподобання"
   }
 };
-let me = null, authMode = "signup", COUNTRIES = [], cookbook = [];
+let me = null, authMode = "signup", cookbook = [];
+let CITIES = [];                       // from the brain (server.py): [{ id, uk, en }]
+let signup = { diet: [], avoid: [] };  // diet and allergy chips chosen while signing up
 // How the greeting addresses someone. Ukrainian calls people with a changed ending (Олена → Олено);
 // only the two endings that are safe to change are changed, other names stay as typed.
 function callName() {
@@ -2914,7 +2768,8 @@ function applyStatic() {
   document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
   document.querySelectorAll("[data-i18n-aria]").forEach(el => el.setAttribute("aria-label", t(el.dataset.i18nAria)));
   document.querySelectorAll("[data-i18n-ph]").forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
-  fillCountries("f-country"); fillCountries("p-country");
+  fillCities("f-city"); fillCities("p-city"); fillCities("c-city");
+  renderSignupPrefs();
   renderAuthMode();
   applyTheme();
   $("delete-profile").dataset.armed = "false";
@@ -2945,10 +2800,10 @@ function setLang(next) {
   applyStatic();
   renderHead();
   if (me) quietly(saveProfile({ lang }));
-  if (current && $("pick").getAttribute("aria-busy") !== "true") renderTiles(current);
+  if (current && view === "meal") renderTiles(current);
   if (view === "book") renderBook();
-  if (view === "plan") renderPlan();
-  if (planVisit) $("back-deck").textContent = t("backPlan");
+  if (view === "plan" && plan) renderPlan();
+  renderSignupPrefs(); fillCities("f-city"); fillCities("p-city"); fillCities("c-city");
 }
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-lang]");
@@ -2959,24 +2814,15 @@ const SMOOTH = "cubic-bezier(.32,.72,0,1)";
 const SPRING = "cubic-bezier(.34,1.45,.64,1)";
 // Wait for an animation, but never longer than its length (a hidden or background tab may never finish it)
 const settle = (p, ms) => Promise.race([Promise.resolve(p).catch(() => {}), new Promise(r => setTimeout(r, ms + 80))]);
-const REEL_ROW = 84; // height of one reel row — must match .reel > div in the CSS
 let current = null;
 let listMeal = null;
-let pickerMode = "deck";   // the picker shows the card deck, or one meal's recipe tiles
-let deck = [], deckPos = 0, deckKey = "", deckBusy = false;
-let view = "picker";   // which screen is showing: picker | book (the cookbook)
-let navDepth = 0;      // how many cookbook screens we've stepped into, so Back can use the browser's history   // the meal whose shopping list is open (the picker's or a cookbook page's)
+let view = "plan";     // which screen is showing: plan (home) | meal (a recipe) | book (the cookbook)
+let navDepth = 0;      // how many screens we've stepped into from home, so Back can use the browser's history
 
 let have = {};
 try { have = JSON.parse(localStorage.getItem("cook-tonight-have") || "{}"); } catch (e) {}
 function saveHave() {
   try { localStorage.setItem("cook-tonight-have", JSON.stringify(have)); } catch (e) {}
-}
-
-function randomMeal(list) {
-  let m;
-  do { m = list[Math.floor(Math.random() * list.length)]; } while (m === current && list.length > 1);
-  return m;
 }
 
 function toBuyCount(m) {
@@ -3086,10 +2932,8 @@ function needTileHTML(m) {
 }
 function tilesHTML(m) {
   const L = loc(m);
-  const isNew = m.isNewSince && m.isNewSince === menuWeekOf;
   return `
     <article class="tile t-meal">
-      ${isNew ? `<span class="new-badge">${t("newBadge")}</span>` : ""}
       <span class="meal-emoji" aria-hidden="true">${esc(m.e)}</span>
       <div>
         <p class="label">${esc(t("pickLabel", m.type || "dinner"))}</p>
@@ -3124,7 +2968,7 @@ function renderTiles(m) {
   $("result").innerHTML = tilesHTML(m);
   $("result").dataset.tab = "ingredients";
   renderDock();
-  $("open-list").addEventListener("click", () => { logUse("coupon"); openSheet(current); });
+  $("open-list").addEventListener("click", () => { openSheet(current); });
   $("toggle-steps").addEventListener("click", toggleSteps);
   bindCooked();
 }
@@ -3132,14 +2976,14 @@ function renderTiles(m) {
 // Phone bottom bar for the open recipe: shopping list, and Cooked (or rate it if already cooked)
 function renderDock() {
   const m = current;
-  $("meal-dock").hidden = !m || pickerMode !== "meal";
+  $("meal-dock").hidden = !m;
   if (!m) return;
   $("dock-list").textContent = t("dockList", toBuyCount(m));
   $("dock-cooked").hidden = !me;
   $("dock-cooked").disabled = false;
   if (me) $("dock-cooked").textContent = isCooked(m.id) ? t("rateBtn") : t("cookedBtn");
 }
-$("dock-list").addEventListener("click", () => { logUse("coupon"); openSheet(current); });
+$("dock-list").addEventListener("click", () => { openSheet(current); });
 $("dock-cooked").addEventListener("click", ev => { if (isCooked(current.id)) openRate(); else markCooked(ev); });
 $("result").addEventListener("click", e => {
   const b = e.target.closest("[data-tab]");
@@ -3150,8 +2994,6 @@ $("result").addEventListener("click", e => {
 
 function showMeal(m) {
   current = m;
-  pickerMode = "meal";
-  $("meal-bar").hidden = false;
   renderTiles(m);
   if (reduceMotion) return;
   // Tiles pop in one after another
@@ -3162,137 +3004,17 @@ function showMeal(m) {
 }
 
 
-// ---------- The card deck: swipe right to cook, left for the next card ----------
 function shuffled(list) {
   const a = [...list];
   for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
   return a;
 }
-function emptyText() {
-  const ofType = MEALS.filter(m => (m.type || "dinner") === FILTERS.type);
-  return ofType.length > 0 && ofType.every(m => isCooked(m.id)) ? t("allCooked", FILTERS.type) : t("empty");
-}
-// Reshuffles only when the matching meals change; otherwise just redraws (e.g. a language switch)
-function renderDeck(force) {
-  const list = pool();
-  const key = list.map(m => m.id).sort().join(",");
-  if (force || key !== deckKey) { deck = shuffled(list); deckPos = 0; deckKey = key; }
-  drawDeck(false);
-}
-function deckCardHTML(m, depth, k) {
-  const L = loc(m);
-  return `<article class="deck-card k-${k % 5}" data-depth="${depth}"${depth ? ' aria-hidden="true"' : ""}>
-    <span class="deck-stamp yes" aria-hidden="true">${esc(t("stampYes"))}</span>
-    <span class="deck-stamp no" aria-hidden="true">${esc(t("stampNo"))}</span>
-    <span class="deck-time">⏱ ${esc(m.t)} ${esc(t("min"))}</span>
-    <span class="deck-emo" aria-hidden="true">${esc(m.e)}</span>
-    <p class="label">${esc(t("pickLabel", m.type || "dinner"))}</p>
-    <h2 class="deck-name">${esc(L.name)}</h2>
-    <p class="deck-desc">${esc(L.d)}</p>
-    ${pillsHTML(m)}
-  </article>`;
-}
-function drawDeck(entering) {
-  const res = $("result");
-  if (!deck.length) { res.innerHTML = `<p class="hint">${esc(emptyText())}</p>`; return; }
-  if (deckPos >= deck.length) {
-    res.innerHTML = `<div class="tile deck-end"><span class="big-emoji" aria-hidden="true">🃏</span>
-      <h2>${esc(t("deckEnd"))}</h2><p>${esc(t("deckEndSub"))}</p>
-      <button class="pick" id="deck-shuffle">${esc(t("shuffle"))}</button></div>`;
-    $("deck-shuffle").addEventListener("click", () => { renderDeck(true); popDeck(); });
-    return;
-  }
-  const cards = deck.slice(deckPos, deckPos + 3).map((m, d) => deckCardHTML(m, d, deckPos + d)).reverse().join("");
-  res.innerHTML = `<section class="deck" aria-label="${esc(t("ariaDeck"))}">
-    <div class="deck-main">
-      <div class="deck-stack">${cards}</div>
-      <p class="deck-count">${esc(t("deckCount", { i: deckPos + 1, n: deck.length }))} · ${esc(t("swipeDeck"))}</p>
-      <div class="deck-actions">
-        <button class="soft-btn" id="deck-no">${esc(t("deckNope"))}</button>
-        <button class="deck-dice" id="deck-dice" aria-label="${esc(t("pick"))}">🎲</button>
-        <button class="pick" id="deck-yes">${esc(t("deckYes"))}</button>
-      </div>
-    </div>
-  </section>`;
-  $("deck-no").addEventListener("click", () => deckSwipe(-1));
-  $("deck-yes").addEventListener("click", () => deckSwipe(1));
-  $("deck-dice").addEventListener("click", () => $("pick").click());
-  bindDeckDrag(res.querySelector('.deck-card[data-depth="0"]'));
-  if (entering) popDeck();
-}
-function popDeck() {
-  if (reduceMotion) return;
-  [...$("result").querySelectorAll(".deck-card")].reverse().forEach((c, k) => c.animate([
-    { opacity: 0, translate: "0 40px", scale: ".9" }, { opacity: 1, translate: "0 0", scale: "1" }
-  ], { duration: 600, delay: k * 80, easing: SPRING, fill: "backwards" }));
-}
-function bindDeckDrag(card) {
-  if (!card) return;
-  let x0 = null, y0 = 0, dx = 0, dragging = false;
-  card.addEventListener("pointerdown", e => { if (!deckBusy) { x0 = e.clientX; y0 = e.clientY; dx = 0; dragging = false; } });
-  card.addEventListener("pointermove", e => {
-    if (x0 === null) return;
-    dx = e.clientX - x0;
-    if (!dragging && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(e.clientY - y0)) {
-      dragging = true; card.setPointerCapture(e.pointerId); card.style.transition = "none";
-    }
-    if (!dragging) return;
-    card.style.transform = `translateX(${dx}px) rotate(${dx / 18}deg)`;
-    card.style.setProperty("--yes", Math.min(1, Math.max(0, dx / 110)));
-    card.style.setProperty("--no", Math.min(1, Math.max(0, -dx / 110)));
-  });
-  const end = () => {
-    if (x0 === null) return;
-    const was = dragging;
-    x0 = null; dragging = false;
-    if (!was) return;
-    card.style.transition = "";
-    if (Math.abs(dx) > 100) deckSwipe(dx > 0 ? 1 : -1);
-    else { card.style.transform = ""; card.style.setProperty("--yes", 0); card.style.setProperty("--no", 0); }
-  };
-  card.addEventListener("pointerup", end);
-  card.addEventListener("pointercancel", end);
-}
-async function deckSwipe(dir) {
-  if (deckBusy || deckPos >= deck.length) return;
-  deckBusy = true;
-  const card = $("result").querySelector('.deck-card[data-depth="0"]');
-  const m = deck[deckPos];
-  if (card && !reduceMotion) {
-    card.style.setProperty(dir > 0 ? "--yes" : "--no", 1);
-    const from = card.style.transform || "none";
-    card.style.transition = "none";
-    await settle(card.animate([{ transform: from }, { transform: `translateX(${dir * 130}%) rotate(${dir * 22}deg)`, opacity: 0 }],
-      { duration: 360, easing: "cubic-bezier(.4,0,.7,1)", fill: "forwards" }).finished, 360);
-  }
-  deckPos++;
-  deckBusy = false;
-  if (dir > 0) { showMeal(m); $("meal-bar").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" }); return; }
-  drawDeck(false);
-  const top = $("result").querySelector('.deck-card[data-depth="0"]');
-  if (top && !reduceMotion) top.animate([{ transform: "translateY(12px) scale(.95) rotate(2.5deg)" }, { transform: "none" }], { duration: 450, easing: SPRING });
-}
-function backToDeck() {
-  if (planVisit) { if (navDepth > 0) history.back(); else openPlan(false); return; }
-  current = null;
-  pickerMode = "deck";
-  $("meal-bar").hidden = true;
-  $("meal-dock").hidden = true;
-  renderDeck();
-  popDeck();
-  renderHead();
-  $("result").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
-  const no = $("deck-yes") || $("deck-shuffle");
-  if (no) no.focus({ preventScroll: true });
-}
-
 function toggleSteps() {
   const ol = $("steps"), btn = $("toggle-steps");
   const from = ol.offsetHeight;
   const open = ol.classList.toggle("open");
   btn.setAttribute("aria-expanded", open);
   btn.textContent = open ? t("showLess") : t("showAll", current.steps.length);
-  if (open) logUse("flip");
   if (reduceMotion) return;
   const to = ol.offsetHeight;
   ol.animate([{ height: from + "px" }, { height: to + "px" }], { duration: 520, easing: SMOOTH });
@@ -3300,37 +3022,6 @@ function toggleSteps() {
     { opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }
   ], { duration: 420, delay: 80 + k * 60, easing: SMOOTH, fill: "backwards" }));
 }
-
-$("pick").addEventListener("click", () => {
-  const btn = $("pick");
-  if (btn.getAttribute("aria-busy") === "true") return;
-  const list = pool();
-  if (!list.length) { renderHead(); return; }
-  const final = randomMeal(list);
-  if (reduceMotion) { showMeal(final); return; }
-
-  // A quick spin that eases to a stop on the pick
-  btn.setAttribute("aria-busy", "true");
-  $("meal-bar").hidden = true;
-  $("meal-dock").hidden = true;
-  const rows = [];
-  for (let i = 0; i < 24; i++) rows.push(list[Math.floor(Math.random() * list.length)]);
-  rows.push(final);
-  $("result").innerHTML = `<div class="tile reel-window"><div class="reel">${
-    rows.map(m => `<div><span>${esc(m.e)}</span><span>${esc(loc(m).name)}</span></div>`).join("")}</div></div>`;
-  const reel = $("result").querySelector(".reel");
-  const anim = reel.animate(
-    [{ transform: "translateY(0)" }, { transform: `translateY(-${(rows.length - 1) * REEL_ROW}px)` }],
-    { duration: 1800, easing: "cubic-bezier(.12,.75,.15,1)", fill: "forwards" });
-  anim.onfinish = () => {
-    setTimeout(() => {
-      $("result").querySelector(".reel-window").animate(
-        [{ opacity: 1, transform: "scale(1)" }, { opacity: 0, transform: "scale(.96)" }],
-        { duration: 220, easing: "ease-in", fill: "forwards" }
-      ).onfinish = () => { showMeal(final); btn.setAttribute("aria-busy", "false"); renderHead(); };
-    }, 200);
-  };
-});
 
 // ---------- Shopping list ----------
 function renderList(entering) {
@@ -3376,7 +3067,6 @@ $("pad").addEventListener("change", e => {
   if (!label) return;
   const owned = new Set(have[listMeal.name] || []);
   e.target.checked ? owned.add(label.dataset.item) : owned.delete(label.dataset.item);
-  if (e.target.checked && listMeal === current) logUse("tick");
   have[listMeal.name] = [...owned];
   saveHave();
   // Let the tick draw first, then glide the item to its new list
@@ -3398,7 +3088,7 @@ function closePanels() {
     $(id).setAttribute("aria-hidden", "true");
   }
   $("backdrop").classList.remove("open");
-  const back = { sheet: view === "book" ? $("book").querySelector('[data-act="list"]') : $("open-list"), prefs: view === "plan" ? $("plan-edit-prefs") : $("edit-prefs"), profile: $("open-profile"), rate: document.querySelector(".t-cooked button") }[was];
+  const back = { sheet: view === "book" ? $("book").querySelector('[data-act="list"]') : $("open-list"), prefs: $("plan-edit-prefs"), profile: $("open-profile"), rate: document.querySelector(".t-cooked button") }[was];
   disarmDelete();
   if (back) back.focus({ preventScroll: true });
 }
@@ -3433,13 +3123,11 @@ $("copy").addEventListener("click", async () => {
     document.execCommand("copy"); ta.remove();
   }
   toast(t("copied"));
-  if (listMeal === current) logUse("copy");
 });
 
-// ---------- Filters: meal time, time limit, diet & allergies ----------
-const TIME_CHIPS = [15, 30, 45, 0];
-const DIET_OPTS = ["vegetarian", "vegan", "pescatarian", "light"];
-const AVOID_OPTS = ["gluten", "dairy", "nuts", "eggs"];
+// ---------- Preferences: diet, allergies and dislikes (saved in the profile) ----------
+const DIET_OPTS = ["vegetarian", "vegan", "pescatarian"];
+const AVOID_OPTS = ["gluten", "dairy", "nuts", "eggs", "fish", "shellfish", "soy", "sesame"];
 // Typed words that mean a whole group of ingredients ("seafood" hides shrimp, salmon, …)
 const AVOID_GROUPS = { shellfish: ["shellfish"], seafood: ["fish", "shellfish"], fish: ["fish"], soy: ["soy"], soya: ["soy"], sesame: ["sesame"],
   pork: ["pork"], meat: ["meat"], dairy: ["dairy"], lactose: ["dairy"], milk: ["dairy"], egg: ["eggs"], gluten: ["gluten"], wheat: ["gluten"],
@@ -3450,14 +3138,8 @@ const UK_AVOID_GROUPS = [["глютен", ["gluten"]], ["пшени", ["gluten"]
   ["кунжут", ["sesame"]], ["мед", ["honey"]], ["м’яс", ["meat"]], ["свинин", ["pork"]], ["риб", ["fish"]],
   ["морепродукт", ["fish", "shellfish"]], ["молюск", ["shellfish"]], ["ракоподібн", ["shellfish"]]];
 
-function defaultType(now = new Date()) {
-  const h = now.getHours() + now.getMinutes() / 60;
-  return h < 10.5 ? "breakfast" : h < 12 ? "brunch" : h < 15 ? "lunch" : h < 17 ? "snack" : "dinner";
-}
-// Meal time and time limit start fresh each visit; diet and allergies are remembered
-const FILTERS = { type: defaultType(), time: 0, diet: [], avoid: [], other: "", local: false };
-try { FILTERS.local = localStorage.getItem("forkcast-local") === "1"; } catch (e) {}
-// Local dishes: the 🇺🇦 Local chip appears only when the menu has dishes from the profile's country
+const FILTERS = { diet: [], avoid: [], other: "" };
+// Local dishes show their flag and the cook they're based on
 function flagOf(code) { return /^[A-Z]{2}$/.test(code || "") ? String.fromCodePoint(...[...code].map(c => 0x1F1A5 + c.charCodeAt(0))) : ""; }
 function countryName(code) { try { return new Intl.DisplayNames([lang], { type: "region" }).of(code); } catch (e) { return code; } }
 function srcHTML(m) {
@@ -3465,7 +3147,6 @@ function srcHTML(m) {
   const name = esc(m.src), ok = /^https:\/\/[^\s"'<>]+$/.test(m.url || "");
   return `${esc(t("inspired"))} ${ok ? `<a href="${esc(m.url)}" target="_blank" rel="noopener noreferrer">${name} ↗</a>` : name}`;
 }
-function localCode() { return me && MEALS.some(m => m.country === me.country) ? me.country : ""; }
 try {
   const s = JSON.parse(localStorage.getItem("cook-tonight-filters") || "{}");
   if (Array.isArray(s.diet)) FILTERS.diet = s.diet.filter(d => DIET_OPTS.includes(d));
@@ -3502,14 +3183,7 @@ function avoidHit(m, word) {
   if (cyrillic) { const st = ukStem(word), k = st.lastIndexOf("і"); return [st, ...(k > 0 ? ["о", "е"].map(v => st.slice(0, k) + v + st.slice(k + 1)) : [])].some(x => text.includes(x)); }
   return new RegExp("\\b" + stem(word).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).test(text);
 }
-function matches(m) {
-  if ((m.type || "dinner") !== FILTERS.type) return false;
-  if (isCooked(m.id)) return false;   // cooked meals live in the cookbook, not in the picker
-  if (FILTERS.local && localCode() && m.country !== localCode()) return false;
-  if (FILTERS.time && m.t > FILTERS.time) return false;
-  return fitsPrefs(m);
-}
-// Diet, allergies and "don't like" words (shared by the picker and 🗓️ Plan my week)
+// Diet, allergies and "don't like" words from the profile
 function fitsPrefs(m) {
   const words = otherWords();
   const labelled = Array.isArray(m.diet) && Array.isArray(m.contains);
@@ -3518,61 +3192,21 @@ function fitsPrefs(m) {
   for (const a of FILTERS.avoid) if (m.contains.includes(a)) return false;
   return !words.some(w => avoidHit(m, w));
 }
-function pool() { return MEALS.filter(matches); }
 
-function prefsSummary(withTime = true) {
+function prefsSummary() {
   const diet = FILTERS.diet.map(d => t("diet_" + d).replace(/ \(.*\)/, ""));
   const avoid = [...FILTERS.avoid.map(a => t("a_" + a)), ...otherWords()];
-  return (withTime && FILTERS.time ? `⏱ ${FILTERS.time} ${t("min")} · ` : "") + (diet.length ? diet.join(" · ") : t("anyDiet")) + " · " + (avoid.length ? t("avoidPrefix") + avoid.join(", ") : t("nothingAvoid"));
+  return (diet.length ? diet.join(" · ") : t("anyDiet")) + " · " + (avoid.length ? t("avoidPrefix") + avoid.join(", ") : t("nothingAvoid"));
 }
 
+// Bits of every screen that follow the language and the profile
 function renderHead() {
-  $("title").innerHTML = t("title", FILTERS.type);   // the name inside is escaped in t("title")
   document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
-  $("type-chips").innerHTML = TYPES.map(v =>
-    `<button class="chip" data-type="${v}" aria-pressed="${FILTERS.type === v}">${t("type_" + v)}</button>`).join("");
-  const timeChips = TIME_CHIPS.map(v =>
-    `<button class="chip" data-time="${v}" aria-pressed="${FILTERS.time === v}">${v ? `${v} ${t("min")}` : t("any")}</button>`).join("");
-  $("time-chips").innerHTML = `<span class="chip-label">${t("time")}</span>` + timeChips;
-  const here = localCode();
-  $("local-chips").hidden = !here;
-  $("local-chips").innerHTML = here ? `<button class="chip" id="local-chip" aria-pressed="${FILTERS.local}">${flagOf(here)} ${esc(t("local"))}</button>` : "";
-  $("time-chips-2").innerHTML = timeChips;
-  // On phones the chip rows slide sideways: keep the chosen chip in view
-  for (const id of ["type-chips", "time-chips"]) {
-    const row = $(id), on = row.querySelector('[aria-pressed="true"]');
-    if (on && row.scrollWidth > row.clientWidth) row.scrollLeft = on.offsetLeft - row.offsetLeft - (row.clientWidth - on.offsetWidth) / 2;
-  }
-  $("prefs-summary").textContent = prefsSummary();
-  const n = pool().length;
-  $("match-count").textContent = t("match", n);
-  if ($("pick").getAttribute("aria-busy") !== "true") $("pick").disabled = n === 0;
-  const ticker = MEALS.map(m => `${m.e} ${loc(m).name}`).join("   ✦   ") + "   ✦   ";
-  if ($("ticker-text").dataset.text !== ticker) { $("ticker-text").dataset.text = ticker; $("ticker-text").textContent = ticker + ticker; }
-  if (pickerMode === "deck" && $("pick").getAttribute("aria-busy") !== "true") renderDeck();
   $("cb-badge").textContent = cookbook.length;
   $("cb-badge").hidden = cookbook.length === 0;
   $("open-cookbook").setAttribute("aria-label", t("cookbookAria", cookbook.length));
-  if (view === "plan") $("plan-prefs").textContent = prefsSummary(false);
+  $("plan-prefs").textContent = prefsSummary();
 }
-$("type-chips").addEventListener("click", e => {
-  const b = e.target.closest("[data-type]");
-  if (b) { FILTERS.type = b.dataset.type; renderHead(); }
-});
-$("local-chips").addEventListener("click", e => {
-  if (!e.target.closest("#local-chip")) return;
-  FILTERS.local = !FILTERS.local;
-  try { localStorage.setItem("forkcast-local", FILTERS.local ? "1" : "0"); } catch (e) {}
-  renderHead();
-});
-$("time-chips-2").addEventListener("click", e => {
-  const b = e.target.closest("[data-time]");
-  if (b) { FILTERS.time = Number(b.dataset.time); renderHead(); }
-});
-$("time-chips").addEventListener("click", e => {
-  const b = e.target.closest("[data-time]");
-  if (b) { FILTERS.time = Number(b.dataset.time); renderHead(); }
-});
 
 function renderPrefs() {
   const opt = (kind, v, on) =>
@@ -3593,16 +3227,15 @@ $("avoid-other").addEventListener("input", e => {
   FILTERS.other = e.target.value.slice(0, 200);
   saveFilters(); renderHead();
 });
-$("edit-prefs").addEventListener("click", () => { renderPrefs(); openPanel("prefs", "close-prefs"); });
 $("prefs-done").addEventListener("click", closePanels);
-$("back-deck").addEventListener("click", backToDeck);
+$("back-deck").addEventListener("click", () => goBack());
 $("close-prefs").addEventListener("click", closePanels);
 applyStatic();
 renderHead();
 
 // ---------- Profile: the local "brain" (server.py). No brain (claude.ai, plain file) means no sign-up ----------
 const HAS_BRAIN_ADDRESS = ["localhost", "127.0.0.1"].includes(location.hostname);
-if (HAS_BRAIN_ADDRESS) { $("app").hidden = true; $("topbar").hidden = true; }
+if (HAS_BRAIN_ADDRESS) $("topbar").hidden = true;
 
 async function api(method, path, body) {
   const res = await fetch(path, { method, headers: body ? { "Content-Type": "application/json" } : {}, body: body ? JSON.stringify(body) : undefined, credentials: "same-origin" });
@@ -3610,19 +3243,30 @@ async function api(method, path, body) {
   if (!res.ok) throw { status: res.status, code: data.error || "server" };
   return data;
 }
-function fillCountries(id) {
+function fillCities(id) {
   const sel = $(id), keep = sel.value;
-  const names = new Intl.DisplayNames([lang], { type: "region" });
-  const rows = COUNTRIES.map(code => [code, names.of(code)]).sort((a, b) => a[1].localeCompare(b[1], lang));
-  sel.innerHTML = `<option value="">${esc(t("chooseCountry"))}</option>` + rows.map(([c, n]) => `<option value="${esc(c)}">${esc(n)}</option>`).join("");
+  sel.innerHTML = `<option value="">${esc(t("chooseCity"))}</option>` + CITIES.map(c => `<option value="${esc(c.id)}">${esc(lang === "uk" ? c.uk : c.en)}</option>`).join("");
   sel.value = keep;
 }
+// Sign-up preferences: diet and allergy chips (the same choices as ✎ My preferences)
+function renderSignupPrefs() {
+  $("su-diet").innerHTML = DIET_OPTS.map(v => `<button type="button" class="chip" data-su-diet="${v}" aria-pressed="${signup.diet.includes(v)}">${esc(t("diet_" + v))}</button>`).join("");
+  $("su-avoid").innerHTML = AVOID_OPTS.map(v => `<button type="button" class="chip" data-su-avoid="${v}" aria-pressed="${signup.avoid.includes(v)}">${esc(t("avoid_" + v))}</button>`).join("");
+}
+$("signup-prefs").addEventListener("click", e => {
+  const b = e.target.closest("[data-su-diet], [data-su-avoid]");
+  if (!b) return;
+  const kind = b.dataset.suDiet ? "diet" : "avoid", v = b.dataset.suDiet || b.dataset.suAvoid;
+  signup[kind] = signup[kind].includes(v) ? signup[kind].filter(x => x !== v) : [...signup[kind], v];
+  b.setAttribute("aria-pressed", signup[kind].includes(v));
+});
 function renderAuthMode() {
   const up = authMode === "signup";
   $("tab-signup").setAttribute("aria-pressed", up);
   $("tab-signin").setAttribute("aria-pressed", !up);
   $("name-field").hidden = !up;
-  $("country-field").hidden = !up;
+  $("city-field").hidden = !up;
+  $("signup-prefs").hidden = !up;
   $("auth-submit").textContent = t(up ? "signUp" : "signIn");
 }
 function setAuthMode(mode) {
@@ -3640,40 +3284,43 @@ function showError(id, e) {
 function showWelcome() {
   me = null;
   current = null;
-  FILTERS.type = defaultType(); FILTERS.time = 0; FILTERS.diet = []; FILTERS.avoid = []; FILTERS.other = "";
+  FILTERS.diet = []; FILTERS.avoid = []; FILTERS.other = "";
+  signup = { diet: [], avoid: [] };
+  renderSignupPrefs();
   $("result").innerHTML = "";
-  pickerMode = "deck"; deckKey = "";
-  $("meal-bar").hidden = true;
   $("meal-dock").hidden = true;
   cookbook = [];
   $("open-profile").hidden = true;
   $("open-cookbook").hidden = true;
-  $("open-plan").hidden = true;
   $("app").hidden = true;
   $("book-view").hidden = true;
   $("plan-view").hidden = true;
   planVisit = null; plan = null; editingPrice = null;
   $("topbar").hidden = true;
-  view = "picker";
+  view = "plan";
   navDepth = 0;
-  history.replaceState({ view: "picker", d: 0 }, "");
+  history.replaceState({ view: "plan", d: 0 }, "");
   $("welcome").hidden = false;
   renderHead();
 }
+// Signed in: home is 🗓️ Plan my week, filled in from the profile
 function applyProfile(user) {
   me = user;
-  FILTERS.diet = user.diet; FILTERS.avoid = user.avoid; FILTERS.other = user.other;
+  FILTERS.diet = user.diet.filter(d => DIET_OPTS.includes(d)); FILTERS.avoid = user.avoid.filter(a => AVOID_OPTS.includes(a)); FILTERS.other = user.other;
   lang = user.lang;
   try { localStorage.setItem("forkcast-lang", lang); } catch (e) {}
   $("open-profile").hidden = false;
   $("open-cookbook").hidden = false;
-  $("open-plan").hidden = false;
   loadPlan();   // this person's saved plan on this device
   $("welcome").hidden = true;
-  $("app").hidden = false;
   $("topbar").hidden = false;
+  $("app").hidden = true;
+  $("book-view").hidden = true;
+  $("plan-view").hidden = false;
+  view = "plan";
   applyStatic();
   renderHead();
+  renderPlan();
   loadCookbook();
 }
 async function saveProfile(changes) {
@@ -3694,9 +3341,11 @@ $("auth-form").addEventListener("submit", async e => {
   try {
     const email = $("f-email").value;
     applyProfile(authMode === "signup"
-      ? await api("POST", "/api/signup", { email, name: $("f-name").value, country: $("f-country").value, lang })
+      ? await api("POST", "/api/signup", { email, name: $("f-name").value, city: $("f-city").value, diet: signup.diet, avoid: signup.avoid, other: $("f-other").value.slice(0, 200), lang })
       : await api("POST", "/api/signin", { email }));
     $("auth-form").reset();
+    signup = { diet: [], avoid: [] };
+    renderSignupPrefs();
   } catch (err) {
     showError("auth-error", err);
   } finally {
@@ -3707,7 +3356,7 @@ $("auth-form").addEventListener("submit", async e => {
 $("open-profile").addEventListener("click", () => {
   $("profile-email").textContent = me.email;
   $("p-name").value = me.name;
-  $("p-country").value = me.country;
+  $("p-city").value = me.city || "";
   $("profile-error").hidden = true;
   openPanel("profile", "close-profile");
 });
@@ -3716,8 +3365,9 @@ $("profile-form").addEventListener("submit", async e => {
   e.preventDefault();
   $("profile-error").hidden = true;
   try {
-    me = await api("PUT", "/api/me", { name: $("p-name").value, country: $("p-country").value });
+    me = await api("PUT", "/api/me", { name: $("p-name").value, city: $("p-city").value });
     renderHead();
+    if (view === "plan") renderPlanForm();
     closePanels();
     toast(t("saved"));
   } catch (err) {
@@ -3741,16 +3391,22 @@ $("delete-profile").addEventListener("click", async () => {
   showWelcome();
 });
 
+// Without the brain (a plain file, or claude.ai) the planner still works, saved on this device only
+function startWithoutBrain() {
+  $("topbar").hidden = false;
+  loadPlan();
+  $("plan-view").hidden = false;
+  view = "plan";
+  renderPlan();
+}
 async function initBrain() {
-  if (!HAS_BRAIN_ADDRESS) return;
+  if (!HAS_BRAIN_ADDRESS) return startWithoutBrain();
   try {
-    COUNTRIES = (await api("GET", "/api/countries")).countries;
+    CITIES = (await api("GET", "/api/cities")).cities;
   } catch (e) {   // an older plain web server: carry on without profiles
-    $("app").hidden = false;
-    $("topbar").hidden = false;
-    return;
+    return startWithoutBrain();
   }
-  fillCountries("f-country"); fillCountries("p-country");
+  fillCities("f-city"); fillCities("p-city"); fillCities("c-city");
   try {
     applyProfile(await api("GET", "/api/me"));
   } catch (e) {
@@ -3769,7 +3425,7 @@ let rateValue = null;
 async function loadCookbook() {
   try { cookbook = (await api("GET", "/api/cookbook")).entries; } catch (e) { cookbook = []; }
   renderHead();
-  if (current && $("pick").getAttribute("aria-busy") !== "true") renderTiles(current);
+  if (current && view === "meal") renderTiles(current);
 }
 function cookbookFailed(e) {
   if (e && e.code === "signed_out") showWelcome(); else toast(t("saveFailed"));
@@ -4220,16 +3876,17 @@ $("photo-input").addEventListener("change", async () => {
   toast(t("photoSaved"));
 });
 
-// ---------- Switching between the picker and the book ----------
+// ---------- Switching screens: 🗓️ plan (home), a recipe, 📖 the book ----------
 function swapView(next, update, { back = false } = {}) {
   const apply = () => {
     update();
     view = next;
-    $("app").hidden = next !== "picker";
+    $("app").hidden = next !== "meal";
+    if (next !== "meal") $("meal-dock").hidden = true;
     $("book-view").hidden = next !== "book";
     $("plan-view").hidden = next !== "plan";
   };
-  if (next !== "picker") endPlanVisit();
+  if (next !== "meal") endPlanVisit();
   if (reduceMotion) { apply(); window.scrollTo(0, 0); return Promise.resolve(); }
   if (document.startViewTransition) {
     document.documentElement.classList.toggle("vt-back", back);
@@ -4250,17 +3907,18 @@ function openBook(push = true) {
   if (push) history.pushState({ view: "book", d: ++navDepth }, "");
   swapView("book", renderBook).then(() => $("cover-front").focus({ preventScroll: true }));
 }
-function backToPicker() {
-  swapView("picker", () => {}, { back: true }).then(() => $("open-cookbook").focus({ preventScroll: true }));
+function backHome() {
+  closePanels();
+  swapView("plan", renderPlan, { back: true }).then(() => $("plan-title").focus({ preventScroll: true }));
 }
-// Back uses the browser's history when we came here step by step; otherwise it goes straight there
-function goBack(to) {
+// Back uses the browser's history when we came here step by step; otherwise it goes straight home
+function goBack() {
   if (navDepth > 0) { history.back(); return; }
-  history.replaceState({ view: to, d: 0 }, "");
-  backToPicker();
+  history.replaceState({ view: "plan", d: 0 }, "");
+  backHome();
 }
 $("open-cookbook").addEventListener("click", () => openBook());
-$("book-back").addEventListener("click", () => goBack("picker"));
+$("book-back").addEventListener("click", () => goBack());
 $("book-prev").addEventListener("click", () => turnBy(-1));
 $("book-next").addEventListener("click", () => turnBy(1));
 $("book-contents").addEventListener("click", () => turnTo(1));
@@ -4269,30 +3927,28 @@ spreadMQ.addEventListener("change", () => { if (view === "book") renderBook(); }
 document.addEventListener("keydown", e => {
   if (e.altKey || e.ctrlKey || e.metaKey) return;
   if (document.querySelector(".sheet.open") || (e.target.closest && e.target.closest("textarea, input, select"))) return;
-  if (view === "picker" && pickerMode === "deck") {
-    if (e.key === "ArrowRight") deckSwipe(1);
-    if (e.key === "ArrowLeft") deckSwipe(-1);
-  } else if (view === "book") {
+  if (view === "book") {
     if (e.key === "ArrowRight") bookIsOpen ? turnBy(1) : openCover();
     if (e.key === "ArrowLeft") turnBy(-1);
   }
 });
-// The browser's (and phone's) back gesture moves between the picker and the book
-history.replaceState({ view: "picker", d: 0 }, "");
+// The browser's (and phone's) back gesture moves between home, a recipe and the book
+history.replaceState({ view: "plan", d: 0 }, "");
 window.addEventListener("popstate", ev => {
-  const want = (ev.state && ev.state.view) || "picker";
+  const want = (ev.state && ev.state.view) || "plan";
   navDepth = (ev.state && ev.state.d) || 0;
-  if (!me) return;
+  if (!me && HAS_BRAIN_ADDRESS) return;
   closePanels();
-  if (want === "picker" && view !== "picker") backToPicker();
+  if (want === "plan" && view !== "plan") backHome();
   else if (want === "book" && view !== "book") openBook(false);
-  else if (want === "plan" && view !== "plan") openPlan(false);
 });
 
 // ---------- 🗓️ Plan my week: budget + people + days → meals, one shopping list and the total ----------
 // All the money maths is plain code, so it gives the same answer every time. Prices come from the ≈ АТБ price book.
 // Saved on this device for now (per profile); it moves to the server when FORKCAST opens to phones.
-const PLAN_DEFAULT = { budget: 1500, adults: 2, kids: 0, days: [0, 1, 2, 3, 4], types: ["lunch", "dinner"] };
+const PLAN_DEFAULT = { budget: 1500, people: 2, days: [0, 1, 2, 3, 4], types: ["lunch", "dinner"] };
+const STORES = ["atb", "silpo", "fora", "novus", "varus", "auchan"];   // only АТБ has a price book so far
+const WEEK_OPTS = ["light", "nomeat", "nofish", "quick", "cheap"];       // this week only, not saved to the profile
 let plan = null;        // settings + slots [{ d, type, id, cut }] + cart / home / buy (item keys) + paid
 let planVisit = null;   // while a recipe from the plan is open in the picker: { saved: the picker's own portions }
 let editingPrice = null;
@@ -4306,7 +3962,9 @@ function loadPlan() {
   p = p && typeof p === "object" ? p : {};
   const keys = v => Array.isArray(v) ? v.filter(x => typeof x === "string") : [];
   plan = {
-    budget: whole(p.budget, 1, 100000, PLAN_DEFAULT.budget), adults: whole(p.adults, 1, 10, PLAN_DEFAULT.adults), kids: whole(p.kids, 0, 10, PLAN_DEFAULT.kids),
+    budget: whole(p.budget, 1, 100000, PLAN_DEFAULT.budget),
+    people: whole(p.people ?? (p.adults > 0 ? p.adults + (p.kids || 0) / 2 : null), 1, 10, PLAN_DEFAULT.people),
+    week: Array.isArray(p.week) ? p.week.filter(w => WEEK_OPTS.includes(w)) : [],
     days: Array.isArray(p.days) ? p.days.filter(d => Number.isInteger(d) && d >= 0 && d <= 6) : [...PLAN_DEFAULT.days],
     types: Array.isArray(p.types) ? p.types.filter(x => TYPES.includes(x)) : [...PLAN_DEFAULT.types],
     slots: Array.isArray(p.slots) ? p.slots.filter(s => s && Number.isInteger(s.d) && TYPES.includes(s.type)).map(s => ({ d: s.d, type: s.type, id: typeof s.id === "string" ? s.id : null, cut: !!s.cut })) : [],
@@ -4315,7 +3973,7 @@ function loadPlan() {
 }
 function savePlan() { try { localStorage.setItem(planKey(), JSON.stringify(plan)); } catch (e) {} }
 function savePrices() { try { localStorage.setItem("forkcast-prices", JSON.stringify(myPrices)); } catch (e) {} }
-const portionsOf = p => p.adults + p.kids / 2;
+const portionsOf = p => p.people;
 const planK = () => portionsOf(plan) / 2;   // recipes are written for 2
 const fmtMoney = v => new Intl.NumberFormat(lang === "uk" ? "uk-UA" : "en-GB", { maximumFractionDigits: 0 }).format(Math.round(v)) + " ₴";
 const itemName = item => lang === "uk" ? item.uk : item.en;
@@ -4369,14 +4027,24 @@ function extraCost(b, m, k) {
   }
   return extra;
 }
-// Pick one of the 3 cheapest fitting meals for a slot, so 🎲 still gives variety
+// This week's mood: light, no meat, no fish, quick (as cheap as possible is used when choosing)
+function fitsWeek(m) {
+  const w = plan.week, ing = m.ing.map(i => i.n);
+  if (w.includes("light") && !(m.kcal <= 500)) return false;
+  if (w.includes("nomeat") && !(m.diet || []).includes("pescatarian")) return false;
+  if (w.includes("nofish") && ((m.contains || []).some(a => a === "fish" || a === "shellfish") ||
+    ing.some(n => mentions(n, KEYWORDS.fish) || mentions(n, KEYWORDS.shellfish)))) return false;
+  if (w.includes("quick") && !(m.t <= 30)) return false;
+  return true;
+}
+// Pick one of the 3 cheapest fitting meals for a slot, so 🎲 still gives variety ("as cheap as possible": the cheapest)
 function chooseMeal(type, used, b, k, not) {
-  const fit = MEALS.filter(m => m.type === type && m.id !== not && fitsPrefs(m));
+  const fit = MEALS.filter(m => m.type === type && m.id !== not && fitsPrefs(m) && fitsWeek(m));
   const fresh = fit.filter(m => !used.has(m.id));
   const list = fresh.length ? fresh : fit;
   if (!list.length) return null;
   const ranked = shuffled(list).map(m => ({ m, c: extraCost(b, m, k) })).sort((x, y) => x.c - y.c);
-  return ranked[Math.floor(Math.random() * Math.min(3, ranked.length))].m;
+  return ranked[plan.week.includes("cheap") ? 0 : Math.floor(Math.random() * Math.min(3, ranked.length))].m;
 }
 function makePlan() {
   const k = planK(), b = new Map(), used = new Set();
@@ -4436,18 +4104,23 @@ function stepHTML(kind, v, min, max) {
     <button type="button" data-people="${kind}" data-d="1" aria-label="${esc(t("moreOf", t(kind)))}"${v >= max ? " disabled" : ""}>+</button></span>`;
 }
 function renderPlanForm() {
-  $("plan-title").innerHTML = t("planTitle");   // fixed text with an <em>, nothing typed by a person
+  $("plan-title").innerHTML = t("planTitle", me ? callName() : "");   // the name inside is escaped in t("planTitle")
   const date = new Intl.DateTimeFormat(lang === "uk" ? "uk-UA" : "en-GB", { month: "long", year: "numeric" }).format(new Date(PRICE_DATE + "-15"));
+  $("store-chips").innerHTML = STORES.map(st => st === "atb"
+    ? `<button type="button" class="chip" aria-pressed="true">${esc(t("store_" + st))}</button>`
+    : `<button type="button" class="chip soon" disabled aria-disabled="true">${esc(t("store_" + st))} <small>${esc(t("soon"))}</small></button>`).join("");
   $("price-date").textContent = t("priceDate", date);
   if (document.activeElement !== $("plan-budget")) $("plan-budget").value = plan.budget;
-  $("adults-step").innerHTML = stepHTML("adults", plan.adults, 1, 10);
-  $("kids-step").innerHTML = stepHTML("kids", plan.kids, 0, 10);
-  $("portions-line").textContent = t("portionsLine", decimal(portionsOf(plan)));
+  $("people-step").innerHTML = stepHTML("people", plan.people, 1, 10);
+  $("portions-line").textContent = t("portionsLine", plan.people);
+  $("week-chips").innerHTML = WEEK_OPTS.map(w =>
+    `<button type="button" class="chip" data-week="${w}" aria-pressed="${plan.week.includes(w)}">${esc(t("wk_" + w))}</button>`).join("");
+  $("city-tile").hidden = !me || !!me.city;
   $("day-chips").innerHTML = [0, 1, 2, 3, 4, 5, 6].map(d =>
     `<button type="button" class="chip" data-day="${d}" aria-pressed="${plan.days.includes(d)}" aria-label="${esc(dayName(d))}">${esc(dayShort(d))}</button>`).join("");
   $("plan-type-chips").innerHTML = TYPES.map(v =>
     `<button type="button" class="chip" data-ptype="${v}" aria-pressed="${plan.types.includes(v)}">${esc(t("type_" + v))}</button>`).join("");
-  $("plan-prefs").textContent = prefsSummary(false);
+  $("plan-prefs").textContent = prefsSummary();
 }
 function budgetHTML() {
   const filled = planMeals(), total = costOfMeals(filled), over = total > plan.budget;
@@ -4534,31 +4207,21 @@ function popPlan() {
     { opacity: 0, transform: "translateY(20px) scale(.96)" }, { opacity: 1, transform: "none" }
   ], { duration: 650, delay: k * 60, easing: SPRING, fill: "backwards" }));
 }
-function openPlan(push = true) {
-  closePanels();
-  if (!plan) loadPlan();
-  if (push) history.pushState({ view: "plan", d: ++navDepth }, "");
-  swapView("plan", renderPlan).then(() => $("plan-title").focus({ preventScroll: true }));
-}
-// A recipe from the plan opens in the picker, scaled to the plan's portions; "Back to the plan" returns
+// A recipe from the plan opens on its own screen, scaled to the plan's portions; "Back to the plan" returns
 function openPlanMeal(i) {
   const m = mealById(plan.slots[i].id);
   if (!m) return;
   planVisit = { saved: servings };
   servings = portionsOf(plan);
-  history.pushState({ view: "picker", d: ++navDepth }, "");
-  swapView("picker", () => { showMeal(m); $("back-deck").textContent = t("backPlan"); }).then(() => $("back-deck").focus({ preventScroll: true }));
+  history.pushState({ view: "meal", d: ++navDepth }, "");
+  swapView("meal", () => showMeal(m)).then(() => $("back-deck").focus({ preventScroll: true }));
 }
 function endPlanVisit() {
   if (!planVisit) return;
   servings = planVisit.saved;
   planVisit = null;
   current = null;
-  pickerMode = "deck";
-  $("meal-bar").hidden = true;
   $("meal-dock").hidden = true;
-  $("back-deck").textContent = t("backDeck");
-  renderDeck();
 }
 function planError(key) {
   $("plan-error").textContent = key ? t(key) : "";
@@ -4605,8 +4268,12 @@ async function copyPlanList() {
   toast(t("copied"));
 }
 const toggleKey = (list, k, on) => on ? (list.includes(k) ? list : [...list, k]) : list.filter(x => x !== k);
-$("open-plan").addEventListener("click", () => { if (view !== "plan") openPlan(); });
-$("plan-back").addEventListener("click", () => goBack("picker"));
+$("save-city").addEventListener("click", async () => {
+  if (!$("c-city").value) { $("c-city").focus(); return; }
+  try { await saveProfile({ city: $("c-city").value }); } catch (e) { return; }
+  renderPlanForm();
+  toast(t("saved"));
+});
 $("plan-form").addEventListener("submit", e => { e.preventDefault(); newPlan(); });
 $("plan-edit-prefs").addEventListener("click", () => { renderPrefs(); openPanel("prefs", "close-prefs"); });
 $("plan-budget").addEventListener("change", () => {
@@ -4620,13 +4287,16 @@ $("plan-view").addEventListener("click", e => {
   if (!el || el.disabled) return;
   const d = el.dataset;
   if (d.people) {
-    plan[d.people] = Math.min(10, Math.max(d.people === "adults" ? 1 : 0, plan[d.people] + Number(d.d)));
+    plan.people = Math.min(10, Math.max(1, plan.people + Number(d.d)));
     savePlan(); renderPlanForm(); renderPlanResult();
     const again = document.querySelector(`[data-people="${d.people}"][data-d="${d.d}"]`);
     if (again && !again.disabled) again.focus({ preventScroll: true });
   } else if (d.day) {
     plan.days = toggleKey(plan.days.map(String), d.day, !plan.days.includes(Number(d.day))).map(Number);
     savePlan(); el.setAttribute("aria-pressed", plan.days.includes(Number(d.day)));
+  } else if (d.week) {
+    plan.week = toggleKey(plan.week, d.week, !plan.week.includes(d.week));
+    savePlan(); el.setAttribute("aria-pressed", plan.week.includes(d.week));
   } else if (d.ptype) {
     plan.types = toggleKey(plan.types, d.ptype, !plan.types.includes(d.ptype));
     savePlan(); el.setAttribute("aria-pressed", plan.types.includes(d.ptype));
@@ -4667,241 +4337,4 @@ $("plan-view").addEventListener("focusout", e => {
 });
 
 
-// ---------- Weekly menu: notebook (db) + cooking diary + Sunday refresh ----------
-// menu/current     {weekOf, meals[20], updatedAt}
-// usage/<weekOf>   {weekOf, used: {<mealId>: ["flip","coupon","tick","copy"]}}
-// history/retired  {names: [...]}  meals removed before, so they don't come back
-const KYIV = "Europe/Kyiv";
-const TAB_ID = Math.random().toString(36).slice(2);
-let db = null, sample = null, perms = null, canWrite = false;
-let menuWeekOf = null;
-let usedThisWeek = {};
-let usageExists = false;
-let writeChain = Promise.resolve();
-
-// The most recent Sunday 21:00 in Kyiv, as the date of that Sunday ("YYYY-MM-DD")
-function weekStart(now = new Date()) {
-  const parts = {};
-  for (const p of new Intl.DateTimeFormat("en-CA", { timeZone: KYIV, year: "numeric", month: "2-digit",
-    day: "2-digit", weekday: "short", hour: "2-digit", hourCycle: "h23" }).formatToParts(now)) parts[p.type] = p.value;
-  const dow = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(parts.weekday);
-  const back = dow === 0 && Number(parts.hour) < 21 ? 7 : dow;
-  return new Date(Date.UTC(+parts.year, +parts.month - 1, +parts.day - back)).toISOString().slice(0, 10);
-}
-const prettyDate = ymd => new Date(ymd.slice(0, 10) + "T12:00:00Z")
-  .toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
-
-// One write at a time, in order
-const queue = job => (writeChain = writeChain.then(job).catch(e => {
-  if (e && e.code === "invalid_argument") canWrite = false;   // this viewer may only read
-  console.warn("notebook write failed", e);
-}));
-
-function logUse(action) {
-  if (!db || !canWrite || !current || !menuWeekOf) return;
-  const id = current.id;
-  const done = usedThisWeek[id] || [];
-  if (done.includes(action)) return;
-  usedThisWeek = { ...usedThisWeek, [id]: [...done, action] };
-  const entry = usedThisWeek[id];
-  queue(async () => {
-    const ref = db.doc("usage/" + menuWeekOf);
-    if (usageExists) await ref.update({ used: { [id]: entry } });
-    else { await ref.set({ weekOf: menuWeekOf, used: usedThisWeek }); usageExists = true; }
-  });
-  renderFoot();
-}
-
-// Same rules as the check-cook-tonight skill: complete, real amounts, clear steps
-function normalize(raw) {
-  if (!raw || typeof raw !== "object") return null;
-  const m = {
-    e: String(raw.e || "").trim(), name: String(raw.name || "").trim(), d: String(raw.d || "").trim(),
-    t: Math.round(Number(raw.t)),
-    ing: Array.isArray(raw.ing) ? raw.ing.map(i => ({ n: String(i?.n || "").trim(), q: String(i?.q || "").trim() })) : [],
-    steps: Array.isArray(raw.steps) ? raw.steps.map(x => String(x).trim()) : [],
-    type: String(raw.type || "").trim().toLowerCase(),
-    kcal: Math.round(Number(raw.kcal)),
-    diet: Array.isArray(raw.diet) ? raw.diet.map(x => String(x).trim().toLowerCase()) : null,
-    contains: Array.isArray(raw.contains) ? raw.contains.map(x => String(x).trim().toLowerCase()) : null
-  };
-  m.id = slug(m.name);
-  return m;
-}
-function validMeal(m) {
-  const realAmount = q => q && !/to serve|to taste|as needed|optional/i.test(q) &&
-    /\d|½|¼|¾|handful|pinch|few|piece|clove|slice|bunch|sprig|head|stalk/i.test(q);
-  return !!(m && m.e && m.name && m.id && m.d && m.t >= 5 && m.t <= 120 &&
-    m.ing.length >= 5 && m.ing.length <= 10 && m.ing.every(i => i.n && realAmount(i.q)) &&
-    m.steps.length >= 4 && m.steps.length <= 7 && m.steps.every(x => x.length >= 10 && x.length <= 300) &&
-    labelProblems(m).length === 0);
-}
-
-function applyMenu(data) {
-  const meals = (data.meals || []).filter(m => m && m.name && Array.isArray(m.ing) && Array.isArray(m.steps));
-  if (meals.length) MEALS = meals.map(m => ({ ...m, id: m.id || slug(m.name) }));
-  menuWeekOf = data.weekOf || weekStart();
-  renderHead();
-}
-
-function showBanner(text, actionLabel, onAction) {
-  $("week-text").textContent = text;
-  const btn = $("week-action");
-  btn.hidden = !actionLabel;
-  btn.disabled = false;
-  if (actionLabel) { btn.textContent = actionLabel; btn.onclick = onAction; }
-  $("week-banner").hidden = false;
-}
-$("week-dismiss").addEventListener("click", () => { $("week-banner").hidden = true; });
-
-function renderFoot() {
-  if (!db || !menuWeekOf) return;
-  const used = Object.keys(usedThisWeek).filter(id => MEALS.some(m => m.id === id)).length;
-  $("foot-text").textContent =
-    `Menu for the week of ${prettyDate(menuWeekOf)} · new meals every Sunday 21:00 · used so far: ${used}`;
-  $("swap-now").hidden = !canWrite;
-  $("swap-now").disabled = used === 0;
-  $("menu-foot").hidden = false;
-}
-
-const sampleProblem = code => ({
-  not_granted: "Claude wasn't allowed to write recipes, so your menu stays the same. You can allow it from this page's Permissions menu.",
-  sampling_disabled: "Claude isn't available on this account, so your menu stays the same.",
-  rate_limited: "Claude is busy or you've hit a usage limit. Your menu stays the same; try again later.",
-  invalid_json: "Claude's answer came back jumbled. Nothing was changed; try again.",
-  refused: "Claude couldn't write these recipes. Nothing was changed.",
-  session_expired: "Please sign in to Claude again, then try again."
-})[code] || "New recipes couldn't be fetched right now. Nothing was changed; try again later.";
-
-// What a replacement must match so the filters keep finding meals: same meal time, same diets, light stays light
-function specOf(m) {
-  return { type: TYPES.includes(m.type) ? m.type : "dinner", diet: Array.isArray(m.diet) ? m.diet : [], light: m.kcal <= 500 };
-}
-function fitsSpec(n, spec) {
-  return n.type === spec.type && spec.diet.every(d => n.diet.includes(d)) && (!spec.light || n.kcal <= 500);
-}
-function recipePrompt(specs, avoid) {
-  const want = specs.map((sp, k) => `${k + 1}. a ${sp.type} recipe` +
-    (sp.diet.includes("vegan") ? " that is vegan" : sp.diet.includes("vegetarian") ? " that is vegetarian"
-      : sp.diet.includes("pescatarian") ? " that is pescatarian (fish or seafood allowed, no meat)" : "") +
-    (sp.light ? ", under 500 kcal per portion" : "")).join("\n");
-  return `Write ${specs.length} new recipes for a home cooking app, in this order:
-${want}
-Each recipe serves 2.
-Rules:
-- Do NOT repeat any of these dishes or close variants: ${avoid.join("; ")}.
-- Make them varied: different cuisines and main ingredients. Breakfast and brunch dishes must be real morning food.
-- Realistic for a home cook, total time 5 to 60 minutes.
-- 6 to 9 ingredients. Every ingredient has a concrete amount for 2 people, like "200 g", "2 cloves", "1 can (400 g)", "2 tbsp", "1 small head". Never "to taste" or "to serve".
-- 4 to 6 steps. Each step is one clear action, with heat and time where it matters.
-- "e" is one fitting food emoji. "d" is one short, appetizing sentence. "t" is total minutes as a number.
-- "type" is exactly the meal time asked for: breakfast, brunch, lunch or dinner.
-- "kcal" is your honest estimate of calories per portion, as a number.
-- "diet" lists every diet the recipe suits, from: vegetarian, vegan, pescatarian. A vegan recipe lists all three; a vegetarian one lists vegetarian and pescatarian; a fish or seafood recipe lists only pescatarian; a meat recipe has an empty list.
-- "contains" lists every allergen in it, from: gluten, dairy, nuts, eggs, fish, shellfish, soy, sesame. Bread, pasta, noodles, flour, oats, couscous and soy sauce count as gluten; peanuts count as nuts.
-Reply with only a JSON array, shaped exactly like this example:
-[{"e":"🍲","name":"Red Lentil Soup","d":"Silky, warming and ready in half an hour.","t":30,"type":"lunch","kcal":420,"diet":["vegetarian","vegan","pescatarian"],"contains":[],"ing":[{"n":"Red lentils","q":"150 g"},{"n":"Onion","q":"1"}],"steps":["Chop the onion and soften it in 1 tbsp oil for 5 min.","Add the lentils and 800 ml stock and simmer 20 min.","Blend until smooth and season with salt and pepper.","Serve with a squeeze of lemon."]}]`;
-}
-
-// Swap the meals used this week for new ones written by Claude
-async function swapUsed(weekOf) {
-  const usedIds = Object.keys(usedThisWeek).filter(id => MEALS.some(m => m.id === id));
-  const ref = db.doc("menu/current");
-  try {
-    const lease = await ref.acquire({ holder: TAB_ID, ttlMs: 180000 });
-    if (!lease.acquired) { showBanner("Your menu is being refreshed in another window. Reload in a minute.", null); return; }
-  } catch (e) { /* no lease available: carry on, one tab is the normal case */ }
-
-  showBanner(`🧑‍🍳 Writing ${usedIds.length} new ${usedIds.length === 1 ? "recipe" : "recipes"} for you… this can take a minute.`, null);
-  $("swap-now").disabled = true;
-  let retired = [];
-  try { const h = await db.doc("history/retired").get(); if (h.exists) retired = h.data().names || []; } catch (e) {}
-  const avoid = [...new Set([...MEALS.map(m => m.name), ...retired])];
-
-  let answer;
-  try {
-    sample = sample || await claude.use("sample");
-    if (!sample) throw { code: "sampling_disabled" };
-    answer = await sample.json(recipePrompt(MEALS.filter(m => usedIds.includes(m.id)).map(specOf), avoid), { cache: false });
-  } catch (e) {
-    showBanner(sampleProblem(e && e.code), "Try again", () => swapUsed(weekOf));
-    renderFoot();
-    return;
-  }
-
-  // Check every new meal before it goes on the menu; failures are thrown away
-  const taken = new Set(avoid.map(n => slug(n)));
-  const fresh = [];
-  for (const raw of Array.isArray(answer) ? answer : (answer && answer.meals) || []) {
-    const m = normalize(raw);
-    if (validMeal(m) && !taken.has(m.id)) { taken.add(m.id); fresh.push(m); }
-  }
-  const replaced = [];
-  const next = MEALS.map(m => {
-    if (!usedIds.includes(m.id)) return m;
-    const k = fresh.findIndex(n => fitsSpec(n, specOf(m)));
-    if (k < 0) return m;   // no good match: the old meal stays one more week
-    const n = { ...fresh.splice(k, 1)[0], isNewSince: weekOf };
-    replaced.push([m, n]);
-    return n;
-  });
-
-  let saved = false;
-  await new Promise(done => queue(async () => {
-    try {
-      await ref.set({ weekOf, meals: next, updatedAt: new Date().toISOString() });
-      saved = true;
-      if (replaced.length) await db.doc("history/retired").set({ names: [...retired, ...replaced.map(([old]) => old.name)] });
-    } finally { done(); }
-  }));
-  if (!saved) { showBanner("The new menu couldn't be saved. Nothing was changed; try again.", "Try again", () => swapUsed(weekOf)); renderFoot(); return; }
-  applyMenu({ weekOf, meals: next });
-  usedThisWeek = {}; usageExists = false;
-  if (current && !MEALS.some(m => m.id === current.id)) { current = null; pickerMode = "deck"; deckKey = ""; $("meal-bar").hidden = true; renderHead(); }
-  const kept = usedIds.length - replaced.length;
-  showBanner(replaced.length
-    ? `🗓️ New week! ${replaced.length} new ${replaced.length === 1 ? "meal" : "meals"}: ${replaced.map(([, n]) => n.e + " " + n.name).join(", ")}.` +
-      (kept ? ` ${kept} used ${kept === 1 ? "meal stays" : "meals stay"} one more week.` : "")
-    : "Claude's new recipes didn't pass the checks, so your menu stays the same this week.", null);
-  renderFoot();
-}
-
-// Sunday 21:00 has passed since this menu started: begin the new week
-async function startNewWeek() {
-  const target = weekStart();
-  const used = Object.keys(usedThisWeek).filter(id => MEALS.some(m => m.id === id)).length;
-  if (!used) {   // nothing to replace, just turn the page
-    queue(() => db.doc("menu/current").update({ weekOf: target }));
-    menuWeekOf = target; usedThisWeek = {}; usageExists = false;
-    return;
-  }
-  const state = perms ? await perms.state("sample") : "prompt";
-  if (state === "granted") return swapUsed(target);
-  showBanner(`🗓️ New week! You cooked ${used} ${used === 1 ? "meal" : "meals"} from last week's menu. Get fresh recipes to replace ${used === 1 ? "it" : "them"}.`,
-    "Get my new menu", () => { $("week-action").disabled = true; swapUsed(target); });
-}
-
-$("swap-now").addEventListener("click", () => {
-  // Test button: same swap as Sunday's, starting a fresh week right now
-  swapUsed(weekStart() + "-t" + Date.now());
-});
-
-async function initNotebook() {
-  if (!window.claude || !window.claude.use) return;   // opened as a plain file: starter menu
-  let user;
-  [db, user, perms] = await Promise.all([claude.use("db"), claude.use("user"), claude.use("permissions")]);
-  if (!db) return;
-  canWrite = (user ? await user.can("data.write") : null) ?? true;
-  let snap;
-  try { snap = await db.doc("menu/current").get(); } catch (e) { db = null; return; }
-  if (!snap.exists) { db = null; return; }   // notebook not set up yet: starter menu
-  applyMenu(snap.data());
-  try {
-    const u = await db.doc("usage/" + menuWeekOf).get();
-    if (u.exists) { usedThisWeek = u.data().used || {}; usageExists = true; }
-  } catch (e) {}
-  if (canWrite && menuWeekOf < weekStart()) await startNewWeek();
-  renderFoot();
-}
-initNotebook();
 </script>

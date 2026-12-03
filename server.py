@@ -34,8 +34,31 @@ PHOTO_TYPES = {
 ALLOWED_HOSTS = {f"localhost:{PORT}", f"127.0.0.1:{PORT}"}
 ALLOWED_ORIGINS = {f"http://{h}" for h in ALLOWED_HOSTS}
 
-DIETS = {"vegetarian", "vegan", "pescatarian", "light"}
-AVOIDS = {"gluten", "dairy", "nuts", "eggs"}
+DIETS = {"vegetarian", "vegan", "pescatarian"}
+AVOIDS = {"gluten", "dairy", "nuts", "eggs", "fish", "shellfish", "soy", "sesame"}
+# Ukrainian cities where the big supermarket chains (АТБ, Сільпо, Фора, Novus…) have shops, plus "other".
+# Saved now so prices can differ by city later; they don't change prices yet. (id, Ukrainian, English)
+CITIES = [
+    ("kyiv", "Київ", "Kyiv"), ("lviv", "Львів", "Lviv"), ("dnipro", "Дніпро", "Dnipro"), ("odesa", "Одеса", "Odesa"),
+    ("kharkiv", "Харків", "Kharkiv"), ("zaporizhzhia", "Запоріжжя", "Zaporizhzhia"), ("vinnytsia", "Вінниця", "Vinnytsia"),
+    ("poltava", "Полтава", "Poltava"), ("chernihiv", "Чернігів", "Chernihiv"), ("sumy", "Суми", "Sumy"),
+    ("zhytomyr", "Житомир", "Zhytomyr"), ("cherkasy", "Черкаси", "Cherkasy"), ("khmelnytskyi", "Хмельницький", "Khmelnytskyi"),
+    ("rivne", "Рівне", "Rivne"), ("lutsk", "Луцьк", "Lutsk"), ("ternopil", "Тернопіль", "Ternopil"),
+    ("ivano-frankivsk", "Івано-Франківськ", "Ivano-Frankivsk"), ("uzhhorod", "Ужгород", "Uzhhorod"),
+    ("chernivtsi", "Чернівці", "Chernivtsi"), ("kropyvnytskyi", "Кропивницький", "Kropyvnytskyi"),
+    ("mykolaiv", "Миколаїв", "Mykolaiv"), ("kherson", "Херсон", "Kherson"), ("kryvyi-rih", "Кривий Ріг", "Kryvyi Rih"),
+    ("bila-tserkva", "Біла Церква", "Bila Tserkva"), ("kremenchuk", "Кременчук", "Kremenchuk"),
+    ("kamianske", "Кам’янське", "Kamianske"), ("brovary", "Бровари", "Brovary"), ("irpin", "Ірпінь", "Irpin"),
+    ("boryspil", "Бориспіль", "Boryspil"), ("bucha", "Буча", "Bucha"), ("uman", "Умань", "Uman"),
+    ("mukachevo", "Мукачево", "Mukachevo"), ("drohobych", "Дрогобич", "Drohobych"), ("kolomyia", "Коломия", "Kolomyia"),
+    ("kovel", "Ковель", "Kovel"), ("pavlohrad", "Павлоград", "Pavlohrad"), ("nikopol", "Нікополь", "Nikopol"),
+    ("oleksandriia", "Олександрія", "Oleksandriia"), ("kamianets-podilskyi", "Кам’янець-Подільський", "Kamianets-Podilskyi"),
+    ("berdychiv", "Бердичів", "Berdychiv"), ("izmail", "Ізмаїл", "Izmail"), ("chornomorsk", "Чорноморськ", "Chornomorsk"),
+    ("smila", "Сміла", "Smila"), ("konotop", "Конотоп", "Konotop"), ("shostka", "Шостка", "Shostka"), ("stryi", "Стрий", "Stryi"),
+    ("kramatorsk", "Краматорськ", "Kramatorsk"), ("sloviansk", "Слов’янськ", "Sloviansk"), ("fastiv", "Фастів", "Fastiv"),
+    ("vyshhorod", "Вишгород", "Vyshhorod"), ("other", "Інше місто", "Other city"),
+]
+CITY_IDS = {c[0] for c in CITIES}
 LANGS = {"en", "uk"}
 COUNTRIES = """AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT
 BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ
@@ -103,6 +126,9 @@ def connect():
     db.row_factory = sqlite3.Row
     db.execute("PRAGMA foreign_keys = ON")
     db.executescript(SCHEMA)   # on every connection, so an emptied or replaced file can't break sign-up
+    # Profiles made before cities existed get an empty city; they're asked for it on the planner
+    if "city" not in {row["name"] for row in db.execute("PRAGMA table_info(users)")}:
+        db.execute("ALTER TABLE users ADD COLUMN city TEXT NOT NULL DEFAULT ''")
     return db
 
 
@@ -123,6 +149,12 @@ def clean_name(value):
 def clean_country(value):
     if value not in COUNTRY_SET:
         raise ApiError(400, "bad_country")
+    return value
+
+
+def clean_city(value):
+    if value not in CITY_IDS:
+        raise ApiError(400, "bad_city")
     return value
 
 
@@ -197,8 +229,9 @@ def public_entry(row):
 
 def public(user):
     return {
-        "email": user["email"], "name": user["name"], "country": user["country"], "lang": user["lang"],
-        "diet": json.loads(user["diet"]), "avoid": json.loads(user["avoid"]), "other": user["other"],
+        "email": user["email"], "name": user["name"], "country": user["country"], "city": user["city"], "lang": user["lang"],
+        "diet": [d for d in json.loads(user["diet"]) if d in DIETS], "avoid": [a for a in json.loads(user["avoid"]) if a in AVOIDS],
+        "other": user["other"],
     }
 
 
@@ -238,6 +271,7 @@ class Handler(BaseHTTPRequestHandler):
                     key, arg = "/api/cookbook/*/photo", arg[:-len("/photo")]
             action = {
                 ("GET", "/api/countries"): self.countries,
+                ("GET", "/api/cities"): self.cities,
                 ("POST", "/api/signup"): self.signup,
                 ("POST", "/api/signin"): self.signin,
                 ("POST", "/api/signout"): self.signout,
@@ -357,16 +391,23 @@ class Handler(BaseHTTPRequestHandler):
     def countries(self, db):
         return {"countries": COUNTRIES}, 200
 
+    def cities(self, db):
+        return {"cities": [{"id": c[0], "uk": c[1], "en": c[2]} for c in CITIES]}, 200
+
     def signup(self, db):
         data = self.read_json()
         email = clean_email(data.get("email"))
         name = clean_name(data.get("name"))
-        country = clean_country(data.get("country"))
+        country = clean_country(data.get("country", "UA"))   # Ukraine for now; the column waits for other countries
+        city = clean_city(data.get("city"))
         lang = clean_lang(data.get("lang", "en"))
+        diet = clean_list(data.get("diet", []), DIETS)
+        avoid = clean_list(data.get("avoid", []), AVOIDS)
+        other = clean_other(data.get("other", ""))
         try:
             cursor = db.execute(
-                "INSERT INTO users (email, name, country, lang, created_at) VALUES (?, ?, ?, ?, ?)",
-                (email, name, country, lang, now()),
+                "INSERT INTO users (email, name, country, city, lang, diet, avoid, other, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                (email, name, country, city, lang, diet, avoid, other, now()),
             )
         except sqlite3.IntegrityError:
             raise ApiError(409, "email_taken")
@@ -391,7 +432,7 @@ class Handler(BaseHTTPRequestHandler):
         user = self.current_user(db)
         data = self.read_json()
         cleaners = {
-            "name": clean_name, "country": clean_country, "lang": clean_lang,
+            "name": clean_name, "country": clean_country, "city": clean_city, "lang": clean_lang,
             "diet": lambda v: clean_list(v, DIETS), "avoid": lambda v: clean_list(v, AVOIDS), "other": clean_other,
         }
         changes = {field: clean(data[field]) for field, clean in cleaners.items() if field in data}
