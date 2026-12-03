@@ -964,6 +964,11 @@
 
   /* Moving meals: ⠿ picks a meal up, a drag carries it, the place under it lights up */
   .slot-move { cursor: grab; touch-action: none; font-size: 1.15rem; }
+  .slot-btns { flex: none; display: grid; gap: 6px; justify-items: center; }
+  .slot-remove { width: 28px; height: 28px; display: grid; place-items: center; padding: 0; border: 1.5px solid var(--on-color); border-radius: 50%; background: var(--paper); color: var(--on-color); font-size: .8rem; font-weight: 800; cursor: pointer; transition: transform .15s ease, background .15s; }
+  .slot-remove:hover { background: var(--peach); transform: scale(1.08); }
+  /* While a meal is dragged, «Інші рецепти» shows it can take it back */
+  html.dragging #more-recipes.drop-over { outline: 3px dashed var(--accent); outline-offset: 4px; background: var(--row); }
   .slot-move:hover { transform: translate(-1px, -1px); box-shadow: 2px 2px 0 var(--on-color); }
   .slot-move[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
   .slot { transition: transform .25s var(--spring), background .2s, box-shadow .2s; }
@@ -3200,7 +3205,8 @@ const I18N = {
     moreTitle: "🍽️ Other recipes", moreHint: "Drag a recipe onto any meal in your plan, or tap ＋ to choose where it goes.",
     moreFor: x => `Choose a meal for ${x}:`, placeHere: "Put it here", addWhere: "Put it instead of…", addToPlan: x => `Add ${x} to the plan`, emptySlot: "empty",
     extraCost: x => `+≈ ${x}`, noMore: "No other recipes fit your preferences for this meal time yet.", moreShow: n => `Show more (${n})`, cancel: "Cancel",
-    moveAria: x => `Move ${x}`, moveHint: "Now tap the meal or place where it should go", listHint: "🏠 = you already have it: it's crossed out and not counted. In the store, tick the circle as things go into your cart.",
+    moveAria: x => `Move ${x}`, removeAria: x => `Take ${x} out of the plan`, removedToast: x => `${x} is back in Other recipes`,
+    removedSlot: "Empty. Drag a recipe here, or tap Add.", moveHint: "Now tap the meal or place where it should go", listHint: "🏠 = you already have it: it's crossed out and not counted. In the store, tick the circle as things go into your cart.",
     atHomeTag: "at home", inCartTag: "in cart", cartAria: x => `${x} is in my cart`, sumAll: "All the food for these meals", sumHome: "Already at home", sumBuy: "To buy",
     sumCartLine: o => `In the cart already ≈ ${o.got} · still to get ≈ ${o.left}`, sumUnder: o => `That's within your ${o.budget} budget, ≈ ${o.diff} to spare.`, sumOver: o => `That's ≈ ${o.diff} over your ${o.budget} budget.`,
     myKitchen: "My kitchen", kitchenNote: "Untick what you don't have, and recipes that need it won't be planned.",
@@ -3287,7 +3293,8 @@ const I18N = {
     moreTitle: "🍽️ Інші рецепти", moreHint: "Перетягни рецепт на будь-яку страву в плані або натисни ＋, щоб обрати, куди його поставити.",
     moreFor: x => `Обери страву на ${x}:`, placeHere: "Поставити сюди", addWhere: "Поставити замість…", addToPlan: x => `Додати «${x}» у план`, emptySlot: "порожньо",
     extraCost: x => `+≈ ${x}`, noMore: "Інших рецептів під твої вподобання на цей прийом їжі поки немає.", moreShow: n => `Показати ще (${n})`, cancel: "Скасувати",
-    moveAria: x => `Перемістити «${x}»`, moveHint: "Тепер натисни на страву чи місце, куди її поставити", listHint: "🏠 — це в тебе вже є: закреслюється й не рахується. У магазині відмічай кружечок, коли кладеш продукт у кошик.",
+    moveAria: x => `Перемістити «${x}»`, removeAria: x => `Прибрати «${x}» з плану`, removedToast: x => `«${x}» повернулася в Інші рецепти`,
+    removedSlot: "Порожньо. Перетягни сюди рецепт або натисни «Додати».", moveHint: "Тепер натисни на страву чи місце, куди її поставити", listHint: "🏠 — це в тебе вже є: закреслюється й не рахується. У магазині відмічай кружечок, коли кладеш продукт у кошик.",
     atHomeTag: "вдома", inCartTag: "у кошику", cartAria: x => `${x} — уже в кошику`, sumAll: "Усі продукти для страв", sumHome: "Уже є вдома", sumBuy: "Купити",
     sumCartLine: o => `У кошику вже ≈ ${o.got} · залишилось ≈ ${o.left}`, sumUnder: o => `Це в межах бюджету ${o.budget}, залишиться ≈ ${o.diff}.`, sumOver: o => `Це на ≈ ${o.diff} більше за бюджет ${o.budget}.`,
     myKitchen: "Моя кухня", kitchenNote: "Зніми позначку з того, чого немає, — рецептів, яким це потрібно, не буде в плані.",
@@ -4558,7 +4565,7 @@ function loadPlan() {
     week: Array.isArray(p.week) ? p.week.filter(w => WEEK_OPTS.includes(w)) : [],
     days: Array.isArray(p.days) ? p.days.filter(d => Number.isInteger(d) && d >= 0 && d <= 6) : [...PLAN_DEFAULT.days],
     types: Array.isArray(p.types) ? p.types.filter(x => TYPES.includes(x)) : [...PLAN_DEFAULT.types],
-    slots: Array.isArray(p.slots) ? p.slots.filter(s => s && Number.isInteger(s.d) && TYPES.includes(s.type)).map(s => ({ d: s.d, type: s.type, id: typeof s.id === "string" ? s.id : null, cut: !!s.cut })) : [],
+    slots: Array.isArray(p.slots) ? p.slots.filter(s => s && Number.isInteger(s.d) && TYPES.includes(s.type)).map(s => ({ d: s.d, type: s.type, id: typeof s.id === "string" ? s.id : null, cut: !!s.cut, removed: !!s.removed })) : [],
     cart: keys(p.cart), home: keys(p.home), buy: keys(p.buy), paid: p.paid > 0 ? whole(p.paid, 1, 1000000, null) : null
   };
 }
@@ -4650,7 +4657,7 @@ function makePlan() {
   for (const d of [...plan.days].sort()) for (const type of TYPES.filter(x => plan.types.includes(x))) {
     const m = chooseMeal(type, used, b, k);
     if (m) { used.add(m.id); addTo(b, m, k); }
-    plan.slots.push({ d, type, id: m ? m.id : null, cut: false });
+    plan.slots.push({ d, type, id: m ? m.id : null, cut: false, removed: false });
   }
   plan.cart = []; plan.paid = null;
   editingPrice = null; moveFrom = null; addFor = null; moreFor = null; moreCount = 8;
@@ -4673,11 +4680,24 @@ function swapSlots(i, j) {
   const a = plan.slots[i], b = plan.slots[j];
   [a.id, b.id] = [b.id, a.id];
   [a.cut, b.cut] = [b.cut, a.cut];
+  [a.removed, b.removed] = [b.removed, a.removed];
   afterMove([i, j]);
+}
+function removeMeal(i) {
+  const s = plan.slots[i];
+  if (!s || !s.id) return;
+  const name = loc(mealById(s.id) || { name: "" }).name;
+  s.id = null; s.cut = false; s.removed = true;
+  moveFrom = null; addFor = null;
+  savePlan();
+  renderPlanResult();
+  toast(t("removedToast", name));
+  const li = document.querySelector(`#plan-days [data-slot="${i}"]`);
+  if (li) { li.querySelector("button").focus({ preventScroll: true }); if (!reduceMotion) li.animate([{ opacity: .3, transform: "scale(.94)" }, { opacity: 1, transform: "none" }], { duration: 420, easing: SPRING }); }
 }
 function placeMeal(id, j) {
   if (!mealById(id)) return;
-  plan.slots[j].id = id; plan.slots[j].cut = false;
+  plan.slots[j].id = id; plan.slots[j].cut = false; plan.slots[j].removed = false;
   afterMove([j]);
 }
 function afterMove(changed) {
@@ -4754,7 +4774,7 @@ function slotHTML(s, i) {
   const m = s.id && mealById(s.id);
   const kind = `<small class="label">${esc(typeWord(s.type))}</small>`;
   const state = (moveFrom === i ? " moving" : "") + (moveFrom !== null && moveFrom !== i ? " can-drop" : "");
-  if (!m) return `<li class="slot empty${state}" data-slot="${i}"><span class="slot-text">${kind}<span>${esc(t(s.cut ? "cutSlot" : "noMealSlot"))}</span></span>
+  if (!m) return `<li class="slot empty${state}" data-slot="${i}"><span class="slot-text">${kind}<span>${esc(t(s.cut ? "cutSlot" : s.removed ? "removedSlot" : "noMealSlot"))}</span></span>
     <button type="button" class="soft-btn slot-add" data-fill="${i}">${esc(t("addMeal"))}</button></li>`;
   const L = loc(m);
   const uses = needsOf(m, planK()).reduce((sum, { item, amt }) => sum + (counts(item) ? amt / item.pack * priceOf(item) : 0), 0);
@@ -4762,7 +4782,8 @@ function slotHTML(s, i) {
     <button type="button" class="slot-open" data-open="${i}"><span class="slot-emo" aria-hidden="true">${esc(m.e)}</span>
       <span class="slot-text">${kind}<b>${esc(L.name)}</b><small>⏱ ${esc(m.t)} ${esc(t("min"))} · ≈&nbsp;${esc(fmtMoney(uses))}</small>
       ${isReady(m) ? `<span class="ready">${esc(t("ready"))}</span>` : ""}</span></button>
-    <button type="button" class="slot-move" data-move="${i}" aria-pressed="${moveFrom === i}" aria-label="${esc(t("moveAria", L.name))}" title="${esc(t("moveAria", L.name))}">⠿</button></li>`;
+    <span class="slot-btns"><button type="button" class="slot-move" data-move="${i}" aria-pressed="${moveFrom === i}" aria-label="${esc(t("moveAria", L.name))}" title="${esc(t("moveAria", L.name))}">⠿</button>
+    <button type="button" class="slot-remove" data-remove="${i}" aria-label="${esc(t("removeAria", L.name))}" title="${esc(t("removeAria", L.name))}">✕</button></span></li>`;
 }
 // 🍽️ Other recipes: everything else that fits, cheapest first; drag one onto a day, or ＋ to choose where it goes
 function moreHTML() {
@@ -4960,6 +4981,7 @@ $("plan-view").addEventListener("click", e => {
     savePlan(); renderPlanResult(); popPlan();
   } else if (d.act === "budget") { $("plan-budget").focus(); $("plan-budget").select(); }
   else if (d.act === "copy") copyPlanList();
+  else if (d.remove !== undefined) removeMeal(Number(d.remove));
   else if (d.move !== undefined) {
     const i = Number(d.move);
     if (moveFrom === null) { moveFrom = i; renderPlanResult(); toast(t("moveHint")); }
@@ -4997,7 +5019,7 @@ $("plan-view").addEventListener("change", e => {
 let drag = null, droppedAt = 0;
 function dropTargetAt(x, y) {
   const el = document.elementFromPoint(x, y);
-  return el && el.closest("#plan-days [data-slot]");
+  return el && (el.closest("#plan-days [data-slot]") || (drag && drag.src.startsWith("slot:") && el.closest("#more-recipes")));
 }
 function endDrag(drop) {
   if (!drag) return;
@@ -5011,7 +5033,8 @@ function endDrag(drop) {
     droppedAt = Date.now();
     const src = drag.src;
     drag = null;
-    if (target) {
+    if (target && target.id === "more-recipes") removeMeal(Number(src.slice(5)));
+    else if (target) {
       const j = Number(target.dataset.slot);
       if (src.startsWith("slot:")) swapSlots(Number(src.slice(5)), j); else placeMeal(src.slice(5), j);
     }
@@ -5044,7 +5067,7 @@ function moveGhost() {
 }
 $("plan-view").addEventListener("pointerdown", e => {
   const el = e.target.closest("[data-drag]");
-  if (!el || e.button !== 0 || e.target.closest("[data-add], [data-place], input")) return;
+  if (!el || e.button !== 0 || e.target.closest("[data-add], [data-place], [data-remove], input")) return;
   const handle = !!e.target.closest(".slot-move");
   drag = { el, src: el.dataset.drag, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, started: false, touch: e.pointerType !== "mouse", handle };
   if (drag.touch && !handle) drag.timer = setTimeout(() => { if (drag && !drag.started) beginDrag(); }, 320);
