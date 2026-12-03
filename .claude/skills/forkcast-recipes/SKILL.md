@@ -39,6 +39,8 @@ A local dish adds two fields after `type`:
 - Every ingredient must be easy to buy in that country's ordinary supermarkets and markets (for Ukraine: АТБ, Сільпо, Novus, a bazaar), in season most of the year. No hard-to-find imports.
 - The name and wording follow that country's own kitchen: for Ukraine, the Ukrainian name is the real one (Вареники з картоплею), and the English name explains it ("Varenyky (Potato Dumplings)").
 - Don't repeat a dish that's already in the menu (check the names first).
+- Everyday home meals that aren't based on one famous cook use `src: "Ukrainian home cooking"` with no `url`. Add `cuisine: "ukrainian"` (or the dish's cuisine) to every new recipe; a cuisine filter will use it later.
+- Meal times must feel right to a local: for Ukraine, porridge, eggs, сирники and sandwiches are breakfast; deruny are dinner.
 
 ## Prices (🗓️ Plan my week)
 Every ingredient's English `n` must appear in exactly one product's `aka` in the price book (`PRICES-START` … `PRICES-END`). For a new ingredient, add its name to the right product's `aka` or add a new product (typical АТБ pack and an approximate ₴ price, `piece` and `spoon` weights). Amounts the planner can't count (like "some") are rejected by the gate: give grams in brackets, e.g. "2 (250 g)".
