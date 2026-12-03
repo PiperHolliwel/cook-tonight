@@ -23,6 +23,13 @@ HERE = Path(__file__).resolve().parent
 PAGE = HERE / "cook-tonight.html"
 DB_PATH = HERE / "forkcast.db"
 COOKIE = "forkcast_session"
+# Small files beside the page for the phone edition (a fixed list: nothing else in the folder is ever served)
+STATIC_FILES = {
+    "/manifest.webmanifest": ("manifest.webmanifest", "application/manifest+json"),
+    "/icon-192.png": ("icon-192.png", "image/png"),
+    "/icon-512.png": ("icon-512.png", "image/png"),
+    "/apple-touch-icon.png": ("apple-touch-icon.png", "image/png"),
+}
 MAX_BODY = 16 * 1024
 MAX_PHOTO = 4 * 1024 * 1024   # the page shrinks photos first, so real ones are far smaller
 # A photo must really be the kind of picture it says it is (checked by its first bytes)
@@ -34,8 +41,21 @@ PHOTO_TYPES = {
 ALLOWED_HOSTS = {f"localhost:{PORT}", f"127.0.0.1:{PORT}"}
 ALLOWED_ORIGINS = {f"http://{h}" for h in ALLOWED_HOSTS}
 
-DIETS = {"vegetarian", "vegan", "pescatarian", "light"}
-AVOIDS = {"gluten", "dairy", "nuts", "eggs"}
+DIETS = {"vegetarian", "vegan", "pescatarian"}
+AVOIDS = {"gluten", "dairy", "nuts", "eggs", "fish", "shellfish", "soy", "sesame"}
+# My kitchen: what the person can cook with. Empty means "not told yet" (the planner then assumes everything).
+KITCHEN = {"gas", "electric", "oven", "blender", "mixer", "microwave"}
+# Cities live in the page (between CITIES-START and CITIES-END), so the phone edition has them too and there is one list.
+# Each row: [id, Ukrainian, English, country]. The city decides the country (and so the prices and currency).
+def read_cities():
+    text = PAGE.read_text(encoding="utf-8")
+    block = re.search(r"// CITIES-START.*?const CITY_LIST = (\[.*?\n\]);", text, re.S)
+    return json.loads(block.group(1))
+
+
+CITY_ROWS = read_cities()
+CITY_COUNTRY = {row[0]: row[3] for row in CITY_ROWS}
+CITY_IDS = set(CITY_COUNTRY)
 LANGS = {"en", "uk"}
 COUNTRIES = """AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT
 BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ
@@ -103,6 +123,12 @@ def connect():
     db.row_factory = sqlite3.Row
     db.execute("PRAGMA foreign_keys = ON")
     db.executescript(SCHEMA)   # on every connection, so an emptied or replaced file can't break sign-up
+    # Profiles made before cities existed get an empty city; they're asked for it on the planner
+    columns = {row["name"] for row in db.execute("PRAGMA table_info(users)")}
+    if "city" not in columns:
+        db.execute("ALTER TABLE users ADD COLUMN city TEXT NOT NULL DEFAULT ''")
+    if "kitchen" not in columns:   # older profiles: "not told yet"
+        db.execute("ALTER TABLE users ADD COLUMN kitchen TEXT NOT NULL DEFAULT ''")
     return db
 
 
@@ -123,6 +149,12 @@ def clean_name(value):
 def clean_country(value):
     if value not in COUNTRY_SET:
         raise ApiError(400, "bad_country")
+    return value
+
+
+def clean_city(value):
+    if value not in CITY_IDS:
+        raise ApiError(400, "bad_city")
     return value
 
 
@@ -197,8 +229,10 @@ def public_entry(row):
 
 def public(user):
     return {
-        "email": user["email"], "name": user["name"], "country": user["country"], "lang": user["lang"],
-        "diet": json.loads(user["diet"]), "avoid": json.loads(user["avoid"]), "other": user["other"],
+        "email": user["email"], "name": user["name"], "country": user["country"], "city": user["city"], "lang": user["lang"],
+        "diet": [d for d in json.loads(user["diet"]) if d in DIETS], "avoid": [a for a in json.loads(user["avoid"]) if a in AVOIDS],
+        "other": user["other"],
+        "kitchen": [k for k in json.loads(user["kitchen"]) if k in KITCHEN] if user["kitchen"] else None,
     }
 
 
@@ -226,6 +260,8 @@ class Handler(BaseHTTPRequestHandler):
                 raise ApiError(403, "forbidden")
             if method == "GET" and path in ("/", "/cook-tonight.html"):
                 return self.send_page()
+            if method == "GET" and path in STATIC_FILES:   # the phone-edition icon and manifest
+                return self.send_static(path)
             if not path.startswith("/api/"):
                 raise ApiError(404, "not_found")
             origin = self.headers.get("Origin")
@@ -238,6 +274,7 @@ class Handler(BaseHTTPRequestHandler):
                     key, arg = "/api/cookbook/*/photo", arg[:-len("/photo")]
             action = {
                 ("GET", "/api/countries"): self.countries,
+                ("GET", "/api/cities"): self.cities,
                 ("POST", "/api/signup"): self.signup,
                 ("POST", "/api/signin"): self.signin,
                 ("POST", "/api/signout"): self.signout,
@@ -268,6 +305,16 @@ class Handler(BaseHTTPRequestHandler):
         except sqlite3.Error as e:
             self.log_error("database error: %s", e)
             self.send_json({"error": "server"}, 500)
+
+    def send_static(self, path):
+        name, content_type = STATIC_FILES[path]
+        body = (HERE / name).read_bytes()
+        self.send_response(200)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.end_headers()
+        self.wfile.write(body)
 
     def send_page(self):
         body = PAGE.read_bytes()
@@ -357,16 +404,24 @@ class Handler(BaseHTTPRequestHandler):
     def countries(self, db):
         return {"countries": COUNTRIES}, 200
 
+    def cities(self, db):
+        return {"cities": [{"id": r[0], "uk": r[1], "en": r[2], "country": r[3]} for r in CITY_ROWS]}, 200
+
     def signup(self, db):
         data = self.read_json()
         email = clean_email(data.get("email"))
         name = clean_name(data.get("name"))
-        country = clean_country(data.get("country"))
+        city = clean_city(data.get("city"))
+        country = CITY_COUNTRY[city]   # the city decides the country (Ukraine or Czechia)
         lang = clean_lang(data.get("lang", "en"))
+        diet = clean_list(data.get("diet", []), DIETS)
+        avoid = clean_list(data.get("avoid", []), AVOIDS)
+        other = clean_other(data.get("other", ""))
+        kitchen = clean_list(data["kitchen"], KITCHEN) if "kitchen" in data else ""
         try:
             cursor = db.execute(
-                "INSERT INTO users (email, name, country, lang, created_at) VALUES (?, ?, ?, ?, ?)",
-                (email, name, country, lang, now()),
+                "INSERT INTO users (email, name, country, city, lang, diet, avoid, other, kitchen, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                (email, name, country, city, lang, diet, avoid, other, kitchen, now()),
             )
         except sqlite3.IntegrityError:
             raise ApiError(409, "email_taken")
@@ -391,10 +446,13 @@ class Handler(BaseHTTPRequestHandler):
         user = self.current_user(db)
         data = self.read_json()
         cleaners = {
-            "name": clean_name, "country": clean_country, "lang": clean_lang,
+            "name": clean_name, "country": clean_country, "city": clean_city, "lang": clean_lang,
             "diet": lambda v: clean_list(v, DIETS), "avoid": lambda v: clean_list(v, AVOIDS), "other": clean_other,
+            "kitchen": lambda v: clean_list(v, KITCHEN),
         }
         changes = {field: clean(data[field]) for field, clean in cleaners.items() if field in data}
+        if "city" in changes:   # moving to a city in another country changes the prices and currency too
+            changes["country"] = CITY_COUNTRY[changes["city"]]
         if changes:
             # Column names come from the fixed list above, never from the request
             columns = ", ".join(f"{field} = ?" for field in changes)

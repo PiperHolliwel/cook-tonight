@@ -1,0 +1,14 @@
+{
+  "name": "FORKCAST",
+  "short_name": "FORKCAST",
+  "description": "Plan the week's meals and shopping within your budget.",
+  "start_url": "cook-tonight.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8f2e6",
+  "theme_color": "#f8f2e6",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

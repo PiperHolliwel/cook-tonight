@@ -22,6 +22,7 @@ Every Forkcast recipe serves 2 and lives in `cook-tonight.html`, between the `//
   steps: ["Cut the cucumber …", …],              // 4–7 steps, one clear action each
   uk: { name: "Грецький салат з пітою", d: "…", ing: [{ n: "Фета", q: "150 г" }, …], steps: ["Наріж огірок …", …] } }
 ```
+- `tools` lists what the recipe needs, from hob, oven, blender, mixer, microwave (`[]` = no cooking). Write it right after `type`. The gate checks the steps against it; an optional tool ("mash or blend") isn't listed.
 - `t` is total minutes. `kcal` is an honest estimate per portion.
 - `type` is breakfast, brunch, lunch, snack, dinner or dessert. There are exactly 7 international ones of each.
 - An amount is concrete ("200 g", "2 cloves", "1 can (400 g)"). Never just "to taste" or "to serve".
@@ -39,6 +40,11 @@ A local dish adds two fields after `type`:
 - Every ingredient must be easy to buy in that country's ordinary supermarkets and markets (for Ukraine: АТБ, Сільпо, Novus, a bazaar), in season most of the year. No hard-to-find imports.
 - The name and wording follow that country's own kitchen: for Ukraine, the Ukrainian name is the real one (Вареники з картоплею), and the English name explains it ("Varenyky (Potato Dumplings)").
 - Don't repeat a dish that's already in the menu (check the names first).
+- Everyday home meals that aren't based on one famous cook use `src: "Ukrainian home cooking"` with no `url`. Add `cuisine: "ukrainian"` (or the dish's cuisine) to every new recipe; a cuisine filter will use it later.
+- Meal times must feel right to a local: for Ukraine, porridge, eggs, сирники and sandwiches are breakfast; deruny are dinner.
+
+## Prices (🗓️ Plan my week)
+Every ingredient's English `n` must appear in exactly one product's `aka` in the price book (`PRICES-START` … `PRICES-END`). For a new ingredient, add its name to the right product's `aka` or add a new product (typical АТБ pack and an approximate ₴ price, `piece` and `spoon` weights). Amounts the planner can't count (like "some") are rejected by the gate: give grams in brackets, e.g. "2 (250 g)".
 
 ## Writing or changing a recipe
 1. Write the English version following the shape above.
