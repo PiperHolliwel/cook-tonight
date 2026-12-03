@@ -36,7 +36,7 @@ function run() {
   try { new Function(read("page.js")); } catch (e) { out.push("The page script has a problem: " + e); }
   var M = [], check = null, got = {};
   try {
-    got = (0, eval)(read("meals.js") + "\n({ M: STARTER_MEALS, check: labelProblems, types: TYPES, P: PRICES, S: SECTIONS, free: FREE_INGREDIENTS, item: priceItemFor, amount: amountIn })");
+    got = (0, eval)(read("meals.js") + "\n({ M: STARTER_MEALS, check: labelProblems, types: TYPES, tools: typeof toolProblems === 'function' ? toolProblems : null, P: PRICES, S: SECTIONS, free: FREE_INGREDIENTS, item: priceItemFor, amount: amountIn })");
     M = got.M; check = got.check;
   } catch (e) { out.push("STARTER_MEALS or the label rules cannot be read: " + e); }
   var TYPES_ = got.types || [];
@@ -77,6 +77,7 @@ function run() {
     ing.forEach(function (i) { if (!real(i.q)) out.push(name + ": \"" + i.n + "\" has no real amount (\"" + (i.q || "") + "\")."); });
     if (steps.length < 4 || steps.length > 7) out.push(name + ": has " + steps.length + " steps (needs 4-7).");
     if (check && m) check(m).forEach(function (p) { out.push(name + ": " + p + "."); });
+    if (got.tools && m) got.tools(m).forEach(function (p) { out.push(name + ": " + p + "."); });
     // Every recipe needs a Ukrainian version with the same ingredients and steps, in the same order
     var uk = m && m.uk, cyr = /[\u0400-\u04FF]/;
     if (!uk) { out.push(name + ": has no Ukrainian version (uk)."); return; }

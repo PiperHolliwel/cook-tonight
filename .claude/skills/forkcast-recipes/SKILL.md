@@ -22,6 +22,7 @@ Every Forkcast recipe serves 2 and lives in `cook-tonight.html`, between the `//
   steps: ["Cut the cucumber …", …],              // 4–7 steps, one clear action each
   uk: { name: "Грецький салат з пітою", d: "…", ing: [{ n: "Фета", q: "150 г" }, …], steps: ["Наріж огірок …", …] } }
 ```
+- `tools` lists what the recipe needs, from hob, oven, blender, mixer, microwave (`[]` = no cooking). Write it right after `type`. The gate checks the steps against it; an optional tool ("mash or blend") isn't listed.
 - `t` is total minutes. `kcal` is an honest estimate per portion.
 - `type` is breakfast, brunch, lunch, snack, dinner or dessert. There are exactly 7 international ones of each.
 - An amount is concrete ("200 g", "2 cloves", "1 can (400 g)"). Never just "to taste" or "to serve".

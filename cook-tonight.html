@@ -943,7 +943,9 @@
   .day-chips .chip[aria-pressed="true"] { background: var(--lav); }
   .plan-types .chip[aria-pressed="true"], #su-diet .chip[aria-pressed="true"] { background: var(--mint); }
   .week-chips .chip[aria-pressed="true"], #su-avoid .chip[aria-pressed="true"] { background: var(--peach); }
-  .more-types .chip[aria-pressed="true"] { background: var(--butter); }
+  .more-types .chip[aria-pressed="true"], #su-kitchen .chip[aria-pressed="true"] { background: var(--butter); }
+  .week-note { margin: 8px 0 0; padding: 8px 12px; border-radius: 12px; background: var(--butter); color: var(--on-color); font-weight: 600; }
+  .kitchen-note { margin: -2px 0 8px; }
 
   /* Dropdowns: our own thin chevron instead of the browser's arrow */
   .select-wrap { position: relative; display: block; min-width: 0; }
@@ -1128,6 +1130,9 @@
           <label class="field"><span data-i18n="dislikes"></span>
             <input id="f-other" type="text" maxlength="200" autocomplete="off" data-i18n-ph="otherPh">
           </label>
+          <p class="group-title" data-i18n="myKitchen"></p>
+          <div class="chips" id="su-kitchen" role="group" data-i18n-aria="myKitchen"></div>
+          <p class="note" data-i18n="kitchenNote"></p>
           <p class="note" data-i18n="changeLater"></p>
         </div>
         <p id="auth-error" class="form-error" role="alert" hidden></p>
@@ -1228,6 +1233,7 @@
           <div>
             <p class="group-title" data-i18n="thisWeek"></p>
             <div class="chips week-chips" id="week-chips" role="group" data-i18n-aria="thisWeek"></div>
+            <p class="note week-note" id="week-note" hidden></p>
           </div>
           <div>
             <p class="group-title" data-i18n="myPrefs"></p>
@@ -1280,6 +1286,9 @@
       <label class="other" for="avoid-other"><span data-i18n="other"></span>
         <input id="avoid-other" type="text" data-i18n-ph="otherPh" autocomplete="off" maxlength="200">
       </label>
+      <p class="group-title" data-i18n="myKitchen"></p>
+      <p class="note kitchen-note" data-i18n="kitchenNote"></p>
+      <ul id="kitchen-opts"></ul>
       <p class="note" data-i18n="medical"></p>
       <button id="prefs-done" class="pick copy" data-i18n="done"></button>
     </div>
@@ -1374,6 +1383,21 @@ function labelProblems(m) {
   for (const a of ALLERGENS) if (found.has(a) && !contains.includes(a)) p.push(`has ${a} but doesn't list it`);
   return p;
 }
+// Kitchen tools a recipe needs (hob = any stove top). The planner skips recipes whose tools aren't in "My kitchen".
+const TOOLS = ["hob", "oven", "blender", "mixer", "microwave"];
+const TOOL_SIGNS = {
+  oven: /heat the oven|preheat|°C|\bbake (for|until)|\broast (for|until)|heat the grill/i,
+  hob: /\bboil|\bsimmer|\bfry\b|\bfrying pan|\bsaucepan|on (low|medium|high) heat|\bwok\b/i,
+  blender: /(?<!or )\bblend (the|them|it|until|for)|(?<!or a )\bblender\b/i,   // "mash or blend" doesn't need one
+  microwave: /\bmicrowave/i,
+  mixer: /\bmixer\b/i
+};
+function toolProblems(m) {
+  if (!Array.isArray(m.tools) || m.tools.some(x => !TOOLS.includes(x))) return [`tools must be a list from ${TOOLS.join("/")}`];
+  const steps = (m.steps || []).join(" ");
+  return Object.entries(TOOL_SIGNS).filter(([tool, sign]) => sign.test(steps) && !m.tools.includes(tool)
+    && !(tool === "hob" && m.tools.includes("microwave"))).map(([tool]) => `the steps need the ${tool} but tools doesn't list it`);
+}
 // LABEL-RULES-END
 
 // MEALS-START (the finish-line gate checks this block)
@@ -1385,7 +1409,7 @@ const VEGAN = ["vegetarian", "vegan", "pescatarian"], VEGGIE = ["vegetarian", "p
 const STARTER_MEALS = [
   // ---------- Breakfast ----------
   { e: "🥞", name: "Fluffy Pancakes", d: "Golden stacks with berries and maple syrup.", t: 20,
-    type: "breakfast", kcal: 610, diet: VEGGIE, contains: ["gluten", "dairy", "eggs"],
+    type: "breakfast", tools: ["hob"], kcal: 610, diet: VEGGIE, contains: ["gluten", "dairy", "eggs"],
     ing: [{ n: "Flour", q: "200 g" }, { n: "Eggs", q: "2" }, { n: "Milk", q: "250 ml" }, { n: "Baking powder", q: "2 tsp" },
       { n: "Butter", q: "20 g" }, { n: "Maple syrup", q: "4 tbsp" }, { n: "Berries", q: "a handful (100 g)" }],
     steps: ["Whisk the flour, baking powder and a pinch of salt.",
@@ -1401,7 +1425,7 @@ const STARTER_MEALS = [
       "Вилий тісто невеликими порціями. Переверни, коли з’являться бульбашки (приблизно 2 хв), і смаж ще 1 хв.",
       "Склади панкейки стосом і полий кленовим сиропом, зверху — ягоди."] } },
   { e: "🫐", name: "Overnight Oats with Berries", d: "Make it tonight, grab it tomorrow — creamy and no cooking.", t: 5,
-    type: "breakfast", kcal: 360, diet: VEGAN, contains: ["gluten"],
+    type: "breakfast", tools: [], kcal: 360, diet: VEGAN, contains: ["gluten"],
     ing: [{ n: "Rolled oats", q: "100 g" }, { n: "Oat milk", q: "250 ml" }, { n: "Chia seeds", q: "1 tbsp" }, { n: "Maple syrup", q: "1 tbsp" },
       { n: "Berries", q: "150 g" }, { n: "Cinnamon", q: "a pinch" }],
     steps: ["Mix the oats, oat milk, chia seeds, maple syrup and cinnamon in a bowl or 2 jars.",
@@ -1415,7 +1439,7 @@ const STARTER_MEALS = [
       "Зранку добре перемішай і, якщо надто густо, додай трохи вівсяного молока.",
       "Виклади зверху ягоди та їж холодною."] } },
   { e: "🥑", name: "Avocado Toast with Chili & Lime", d: "Creamy, zesty and ready before the kettle boils.", t: 10,
-    type: "breakfast", kcal: 380, diet: VEGAN, contains: ["gluten"],
+    type: "breakfast", tools: ["hob"], kcal: 380, diet: VEGAN, contains: ["gluten"],
     ing: [{ n: "Sourdough bread", q: "2 large slices" }, { n: "Avocado", q: "1 ripe" }, { n: "Lime", q: "½" }, { n: "Cherry tomatoes", q: "6" },
       { n: "Chili flakes", q: "a pinch" }, { n: "Olive oil", q: "1 tsp" }],
     steps: ["Toast the bread until golden and crisp.",
@@ -1429,7 +1453,7 @@ const STARTER_MEALS = [
       "Розріж томати чері навпіл.",
       "Намаж авокадо на тости, виклади зверху томати, посип пластівцями чилі й скропи оливковою олією."] } },
   { e: "🥣", name: "Honey Yogurt Parfait", d: "Layers of creamy yogurt, crunchy granola and fruit.", t: 5,
-    type: "breakfast", kcal: 420, diet: VEGGIE, contains: ["dairy", "gluten", "nuts"],
+    type: "breakfast", tools: [], kcal: 420, diet: VEGGIE, contains: ["dairy", "gluten", "nuts"],
     ing: [{ n: "Greek yogurt", q: "300 g" }, { n: "Granola", q: "60 g" }, { n: "Honey", q: "2 tbsp" }, { n: "Strawberries", q: "150 g" },
       { n: "Banana", q: "1" }, { n: "Flaked almonds", q: "1 tbsp" }],
     steps: ["Hull and slice the strawberries and slice the banana.",
@@ -1443,7 +1467,7 @@ const STARTER_MEALS = [
       "Додай шар граноли та фруктів, потім повтори шари.",
       "Полий медом і посип мигдальними пластівцями."] } },
   { e: "🍅", name: "Herby Scrambled Eggs with Tomatoes", d: "Soft, buttery eggs with juicy pan-fried tomatoes.", t: 10,
-    type: "breakfast", kcal: 380, diet: VEGGIE, contains: ["eggs", "dairy"],
+    type: "breakfast", tools: ["hob"], kcal: 380, diet: VEGGIE, contains: ["eggs", "dairy"],
     ing: [{ n: "Eggs", q: "5" }, { n: "Butter", q: "15 g" }, { n: "Milk", q: "2 tbsp" }, { n: "Cherry tomatoes", q: "150 g" },
       { n: "Baby spinach", q: "a handful (40 g)" }, { n: "Chives", q: "a few stalks" }],
     steps: ["Halve the tomatoes and fry them cut-side down in half the butter for 3 min, then move to plates.",
@@ -1459,7 +1483,7 @@ const STARTER_MEALS = [
       "Розтопи решту масла на слабкому вогні, влий яйця й повільно помішуй 2–3 хв, доки вони ледь схопляться й стануть кремовими.",
       "Виклади яйця поруч із томатами й посип нарізаною зеленою цибулею."] } },
   { e: "🥯", name: "Smoked Salmon Bagels", d: "Cream cheese, salmon and a squeeze of lemon — a classic.", t: 10,
-    type: "breakfast", kcal: 470, diet: FISHY, contains: ["gluten", "dairy", "fish"],
+    type: "breakfast", tools: ["hob"], kcal: 470, diet: FISHY, contains: ["gluten", "dairy", "fish"],
     ing: [{ n: "Bagels", q: "2" }, { n: "Cream cheese", q: "60 g" }, { n: "Smoked salmon", q: "100 g" }, { n: "Red onion", q: "¼" },
       { n: "Capers", q: "1 tsp" }, { n: "Lemon", q: "½" }, { n: "Dill", q: "a few sprigs" }],
     steps: ["Slice the bagels in half and toast them.",
@@ -1473,7 +1497,7 @@ const STARTER_MEALS = [
       "Намаж вершковий сир на половинки бейглів.",
       "Виклади зверху копчений лосось, червону цибулю, каперси й кріп, а потім скропи лимонним соком."] } },
   { e: "🍌", name: "Peanut Butter Smoothie Bowl", d: "Thick, frosty and topped with crunchy seeds.", t: 10,
-    type: "breakfast", kcal: 420, diet: VEGAN, contains: ["nuts", "soy"],
+    type: "breakfast", tools: ["blender"], kcal: 420, diet: VEGAN, contains: ["nuts", "soy"],
     ing: [{ n: "Frozen banana", q: "2" }, { n: "Frozen berries", q: "150 g" }, { n: "Peanut butter", q: "2 tbsp" }, { n: "Soy milk", q: "150 ml" },
       { n: "Kiwi", q: "1" }, { n: "Chia seeds", q: "1 tbsp" }, { n: "Pumpkin seeds", q: "1 tbsp" }],
     steps: ["Blend the frozen banana, berries, peanut butter and soy milk until thick and smooth, adding a splash more milk if needed.",
@@ -1489,7 +1513,7 @@ const STARTER_MEALS = [
 
   // ---------- Brunch ----------
   { e: "🫕", name: "Shakshuka with Feta", d: "Eggs poached in a spiced tomato and pepper sauce, perfect for mopping up with bread.", t: 35,
-    type: "brunch", kcal: 420, diet: VEGGIE, contains: ["eggs", "dairy"],
+    type: "brunch", tools: ["hob"], kcal: 420, diet: VEGGIE, contains: ["eggs", "dairy"],
     ing: [{ n: "Olive oil", q: "2 tbsp" }, { n: "Onion", q: "1 medium" }, { n: "Red bell pepper", q: "1" }, { n: "Garlic", q: "2 cloves" },
       { n: "Ground cumin", q: "1 tsp" }, { n: "Smoked paprika", q: "1 tsp" }, { n: "Canned chopped tomatoes", q: "1 can (400 g)" },
       { n: "Eggs", q: "4" }, { n: "Feta cheese", q: "80 g" }],
@@ -1508,7 +1532,7 @@ const STARTER_MEALS = [
       "Зроби в соусі 4 заглибини, розбий у них яйця, накрий кришкою й готуй на слабкому вогні 6–8 хв, доки білки схопляться.",
       "Покриши зверху фету й подавай просто у сковорідці."] } },
   { e: "🍳", name: "Cheesy Omelette", d: "Fluffy eggs, melty cheese, done in a flash.", t: 10,
-    type: "brunch", kcal: 480, diet: VEGGIE, contains: ["eggs", "dairy"],
+    type: "brunch", tools: ["hob"], kcal: 480, diet: VEGGIE, contains: ["eggs", "dairy"],
     ing: [{ n: "Eggs", q: "6" }, { n: "Cheese", q: "60 g" }, { n: "Butter", q: "20 g" }, { n: "Chives", q: "a few stalks" },
       { n: "Mushrooms", q: "100 g" }, { n: "Salt & pepper", q: "a pinch" }],
     steps: ["Slice the mushrooms and fry them in a little butter until golden. Set aside.",
@@ -1526,7 +1550,7 @@ const STARTER_MEALS = [
       "Коли омлет майже готовий, посип половину сиру, грибів і нарізаної зеленої цибулі на одну його половину.",
       "Склади омлет навпіл і перекинь на тарілку. Так само приготуй другий."] } },
   { e: "🥚", name: "Salmon & Spinach Frittata", d: "Fluffy oven-finished eggs with flaky salmon and greens.", t: 25,
-    type: "brunch", kcal: 430, diet: FISHY, contains: ["eggs", "fish", "dairy"],
+    type: "brunch", tools: ["hob", "oven"], kcal: 430, diet: FISHY, contains: ["eggs", "fish", "dairy"],
     ing: [{ n: "Eggs", q: "6" }, { n: "Hot-smoked salmon", q: "120 g" }, { n: "Baby spinach", q: "80 g" }, { n: "Spring onions", q: "2" },
       { n: "Milk", q: "3 tbsp" }, { n: "Butter", q: "15 g" }, { n: "Lemon", q: "½" }],
     steps: ["Heat the grill (broiler) to high.",
@@ -1544,7 +1568,7 @@ const STARTER_MEALS = [
       "Постав сковорідку під гриль на 3–4 хв, доки фритата підніметься й підрум’яниться зверху.",
       "Наріж на трикутники й подавай із часточками лимона."] } },
   { e: "🍞", name: "French Toast with Berries", d: "Crisp, cinnamon-sweet slices with juicy berries.", t: 20,
-    type: "brunch", kcal: 560, diet: VEGGIE, contains: ["gluten", "eggs", "dairy"],
+    type: "brunch", tools: ["hob"], kcal: 560, diet: VEGGIE, contains: ["gluten", "eggs", "dairy"],
     ing: [{ n: "Thick bread slices", q: "4" }, { n: "Eggs", q: "2" }, { n: "Milk", q: "120 ml" }, { n: "Cinnamon", q: "½ tsp" },
       { n: "Butter", q: "20 g" }, { n: "Berries", q: "150 g" }, { n: "Maple syrup", q: "2 tbsp" }],
     steps: ["Whisk the eggs, milk and cinnamon in a shallow dish.",
@@ -1558,7 +1582,7 @@ const STARTER_MEALS = [
       "Розтопи трохи масла на сковорідці на середньому вогні й смаж скибки по 2–3 хв з кожного боку до золотистого кольору.",
       "Подавай з ягодами й полий кленовим сиропом."] } },
   { e: "🌯", name: "Tofu Scramble Breakfast Burritos", d: "Turmeric-golden tofu, beans and salsa in a warm wrap.", t: 20,
-    type: "brunch", kcal: 590, diet: VEGAN, contains: ["gluten", "soy"],
+    type: "brunch", tools: ["hob"], kcal: 590, diet: VEGAN, contains: ["gluten", "soy"],
     ing: [{ n: "Firm tofu", q: "200 g" }, { n: "Black beans", q: "½ can (200 g)" }, { n: "Large tortillas", q: "2" }, { n: "Turmeric", q: "½ tsp" },
       { n: "Baby spinach", q: "a handful (40 g)" }, { n: "Salsa", q: "4 tbsp" }, { n: "Avocado", q: "1" }, { n: "Olive oil", q: "1 tbsp" }],
     steps: ["Drain the tofu, pat it dry and crumble it into small pieces.",
@@ -1574,7 +1598,7 @@ const STARTER_MEALS = [
       "Прогрій тортильї на сухій сковорідці по кілька секунд з кожного боку.",
       "Виклади начинку з тофу, скибочки авокадо й сальсу, загорни боки й скрути буріто."] } },
   { e: "🍠", name: "Sweet Potato & Black Bean Hash", d: "Crispy cubes of sweet potato with smoky beans and lime.", t: 30,
-    type: "brunch", kcal: 460, diet: VEGAN, contains: [],
+    type: "brunch", tools: ["hob"], kcal: 460, diet: VEGAN, contains: [],
     ing: [{ n: "Sweet potatoes", q: "2 medium (500 g)" }, { n: "Black beans", q: "½ can (200 g)" }, { n: "Red onion", q: "1" }, { n: "Bell pepper", q: "1" },
       { n: "Smoked paprika", q: "1 tsp" }, { n: "Olive oil", q: "2 tbsp" }, { n: "Lime", q: "1" }, { n: "Fresh coriander", q: "small handful" }],
     steps: ["Peel the sweet potatoes and cut them into 1.5 cm cubes. Dice the onion and pepper.",
@@ -1590,7 +1614,7 @@ const STARTER_MEALS = [
       "Додай квасолю без рідини, прогрій 2 хв і посоли.",
       "Скропи соком лайма й посип нарізаною кінзою."] } },
   { e: "🧀", name: "Halloumi & Avocado Brunch Plate", d: "Golden, squeaky halloumi with avocado and juicy tomatoes.", t: 15,
-    type: "brunch", kcal: 560, diet: VEGGIE, contains: ["dairy"],
+    type: "brunch", tools: ["hob"], kcal: 560, diet: VEGGIE, contains: ["dairy"],
     ing: [{ n: "Halloumi", q: "1 block (225 g)" }, { n: "Avocado", q: "1" }, { n: "Cherry tomatoes", q: "150 g" }, { n: "Rocket", q: "40 g" },
       { n: "Lemon", q: "½" }, { n: "Olive oil", q: "1 tbsp" }, { n: "Chili flakes", q: "a pinch" }],
     steps: ["Cut the halloumi into 8 slices and halve the tomatoes.",
@@ -1608,7 +1632,7 @@ const STARTER_MEALS = [
 
   // ---------- Lunch ----------
   { e: "🥗", name: "Greek Salad & Pita", d: "Fresh, salty and bright.", t: 15,
-    type: "lunch", kcal: 480, diet: VEGGIE, contains: ["gluten", "dairy"],
+    type: "lunch", tools: ["hob"], kcal: 480, diet: VEGGIE, contains: ["gluten", "dairy"],
     ing: [{ n: "Cucumber", q: "½" }, { n: "Tomatoes", q: "3" }, { n: "Red onion", q: "½" }, { n: "Feta", q: "150 g" },
       { n: "Olives", q: "a handful (60 g)" }, { n: "Olive oil", q: "3 tbsp" }, { n: "Oregano", q: "1 tsp dried" }, { n: "Pita bread", q: "2" }],
     steps: ["Cut the cucumber and tomatoes into chunks and thinly slice the red onion.",
@@ -1624,7 +1648,7 @@ const STARTER_MEALS = [
       "Прогрій піту на сухій сковорідці або в духовці 1–2 хв.",
       "Подавай разом і вмочай піту в соус від салату."] } },
   { e: "🍜", name: "Chicken Noodle Soup", d: "A warm hug in a bowl.", t: 35,
-    type: "lunch", kcal: 420, diet: [], contains: ["gluten", "eggs"],
+    type: "lunch", tools: ["hob"], kcal: 420, diet: [], contains: ["gluten", "eggs"],
     ing: [{ n: "Chicken breast", q: "1 large (about 250 g)" }, { n: "Egg noodles", q: "100 g" }, { n: "Carrot", q: "2" }, { n: "Celery", q: "2 sticks" },
       { n: "Onion", q: "1" }, { n: "Chicken stock", q: "1 litre" }, { n: "Parsley", q: "small handful" }],
     steps: ["Chop the onion, carrot and celery and soften them in 1 tbsp oil for 5 min.",
@@ -1640,7 +1664,7 @@ const STARTER_MEALS = [
       "Додай у каструлю локшину й вари, як написано на упаковці.",
       "Поверни курку, посоли до смаку й посип нарізаною петрушкою."] } },
   { e: "🥘", name: "Chickpea & Spinach Stew", d: "Smoky, filling and meat-free.", t: 30,
-    type: "lunch", kcal: 460, diet: VEGAN, contains: ["gluten"],
+    type: "lunch", tools: ["hob"], kcal: 460, diet: VEGAN, contains: ["gluten"],
     ing: [{ n: "Chickpeas", q: "1 can (400 g)" }, { n: "Spinach", q: "150 g" }, { n: "Canned tomatoes", q: "1 can (400 g)" }, { n: "Onion", q: "1" },
       { n: "Garlic", q: "2 cloves" }, { n: "Smoked paprika", q: "1 tsp" }, { n: "Crusty bread", q: "½ loaf" }],
     steps: ["Soften the chopped onion and garlic in 1 tbsp oil for 5 min.",
@@ -1656,7 +1680,7 @@ const STARTER_MEALS = [
       "Вмішай шпинат, доки він прив’яне, потім посоли й поперчи.",
       "Подавай у мисках із хрустким хлібом, щоб вмочати."] } },
   { e: "🥙", name: "Chicken Shawarma Rice Bowls", d: "Spiced, golden chicken over fluffy rice with cool yogurt sauce.", t: 35,
-    type: "lunch", kcal: 640, diet: [], contains: ["dairy"],
+    type: "lunch", tools: ["hob"], kcal: 640, diet: [], contains: ["dairy"],
     ing: [{ n: "Boneless chicken thighs", q: "350 g" }, { n: "Shawarma or mixed Middle Eastern spice blend", q: "2 tsp" }, { n: "Olive oil", q: "2 tbsp" },
       { n: "Basmati rice", q: "150 g" }, { n: "Plain yogurt", q: "120 g" }, { n: "Lemon", q: "1" }, { n: "Tomatoes", q: "2 medium" }, { n: "Cucumber", q: "1 small" }],
     steps: ["Cut the chicken into bite-sized pieces and toss with the spice blend, 1 tbsp oil and the juice of half the lemon.",
@@ -1674,7 +1698,7 @@ const STARTER_MEALS = [
       "Наріж кубиками помідори й огірок.",
       "Розпуш рис, розклади у 2 миски й виклади зверху курку, овочі та йогуртовий соус."] } },
   { e: "🫘", name: "Smoky Chorizo & White Bean Skillet", d: "A hearty one-pan lunch with paprika-spiced sausage and tender beans.", t: 25,
-    type: "lunch", kcal: 610, diet: [], contains: ["gluten"],
+    type: "lunch", tools: ["hob"], kcal: 610, diet: [], contains: ["gluten"],
     ing: [{ n: "Cooking chorizo", q: "150 g" }, { n: "Onion", q: "1" }, { n: "Garlic", q: "2 cloves" }, { n: "Canned cannellini beans", q: "1 can (400 g)" },
       { n: "Canned chopped tomatoes", q: "1 can (400 g)" }, { n: "Smoked paprika", q: "1 tsp" }, { n: "Baby spinach", q: "100 g" }, { n: "Crusty bread", q: "4 slices" }],
     steps: ["Slice the chorizo and dice the onion; mince the garlic.",
@@ -1692,7 +1716,7 @@ const STARTER_MEALS = [
       "Вмішай шпинат на 1–2 хв, доки він прив’яне.",
       "Подавай у мисках із хрустким хлібом."] } },
   { e: "🥪", name: "Chickpea Avocado Sandwiches", d: "Creamy smashed chickpeas and avocado with lemon and crunch.", t: 10,
-    type: "lunch", kcal: 450, diet: VEGAN, contains: ["gluten"],
+    type: "lunch", tools: [], kcal: 450, diet: VEGAN, contains: ["gluten"],
     ing: [{ n: "Chickpeas", q: "1 can (400 g)" }, { n: "Avocado", q: "1 ripe" }, { n: "Lemon", q: "½" }, { n: "Wholemeal bread", q: "4 slices" },
       { n: "Cucumber", q: "¼" }, { n: "Spring onion", q: "1" }],
     steps: ["Drain and rinse the chickpeas, then mash them roughly in a bowl with a fork.",
@@ -1708,7 +1732,7 @@ const STARTER_MEALS = [
       "За бажанням підсмаж хліб і тонко наріж огірок.",
       "Намаж начинку на 2 скибки, виклади огірок, накрий рештою хліба й розріж навпіл."] } },
   { e: "🐟", name: "Tuna Niçoise Salad", d: "Tuna, eggs, potatoes and beans with a mustardy dressing.", t: 20,
-    type: "lunch", kcal: 480, diet: FISHY, contains: ["eggs", "fish"],
+    type: "lunch", tools: ["hob"], kcal: 480, diet: FISHY, contains: ["eggs", "fish"],
     ing: [{ n: "Baby potatoes", q: "250 g" }, { n: "Green beans", q: "120 g" }, { n: "Eggs", q: "2" }, { n: "Canned tuna", q: "1 can (145 g)" },
       { n: "Cherry tomatoes", q: "150 g" }, { n: "Black olives", q: "a handful (40 g)" }, { n: "Olive oil", q: "3 tbsp" },
       { n: "Dijon mustard", q: "1 tsp" }, { n: "Red wine vinegar", q: "1 tbsp" }],
@@ -1727,7 +1751,7 @@ const STARTER_MEALS = [
 
   // ---------- Dinner ----------
   { e: "🍝", name: "Spaghetti Bolognese", d: "Rich tomato and beef sauce over pasta.", t: 40,
-    type: "dinner", kcal: 720, diet: [], contains: ["gluten", "dairy"],
+    type: "dinner", tools: ["hob"], kcal: 720, diet: [], contains: ["gluten", "dairy"],
     ing: [{ n: "Spaghetti", q: "200 g" }, { n: "Minced beef", q: "250 g" }, { n: "Onion", q: "1" }, { n: "Garlic", q: "2 cloves" },
       { n: "Carrot", q: "1" }, { n: "Canned tomatoes", q: "1 can (400 g)" }, { n: "Tomato paste", q: "1 tbsp" }, { n: "Parmesan", q: "30 g" }],
     steps: ["Finely chop the onion, carrot and garlic.",
@@ -1745,7 +1769,7 @@ const STARTER_MEALS = [
       "Тим часом звари спагеті в підсоленому окропі до готовності (дивись час на упаковці) і злий воду.",
       "Перемішай пасту із соусом і посип тертим пармезаном."] } },
   { e: "🍛", name: "Chicken Curry", d: "Creamy, gently spiced and great with rice.", t: 35,
-    type: "dinner", kcal: 780, diet: [], contains: [],
+    type: "dinner", tools: ["hob"], kcal: 780, diet: [], contains: [],
     ing: [{ n: "Chicken thighs", q: "4 (about 400 g)" }, { n: "Onion", q: "1" }, { n: "Garlic", q: "2 cloves" }, { n: "Ginger", q: "thumb-size piece" },
       { n: "Tikka masala curry paste", q: "2 tbsp" }, { n: "Coconut milk", q: "1 can (400 ml)" }, { n: "Rice", q: "150 g" }, { n: "Fresh coriander", q: "small handful" }],
     steps: ["Cut the chicken into bite-size pieces. Chop the onion, garlic and ginger.",
@@ -1763,7 +1787,7 @@ const STARTER_MEALS = [
       "Влий кокосове молоко й туши 15 хв, доки курка повністю приготується.",
       "Подавай на рисі, посипавши кінзою."] } },
   { e: "🍲", name: "Coconut Sweet Potato Dal", d: "Creamy coconut and tender sweet potato in a gently spiced lentil bowl.", t: 35,
-    type: "dinner", kcal: 560, diet: VEGAN, contains: [],
+    type: "dinner", tools: ["hob"], kcal: 560, diet: VEGAN, contains: [],
     ing: [{ n: "Red lentils", q: "120 g" }, { n: "Sweet potato", q: "1 medium (250 g)" }, { n: "Onion", q: "1 small" }, { n: "Garlic", q: "2 cloves" },
       { n: "Curry powder", q: "1 tbsp" }, { n: "Coconut milk", q: "1 can (400 ml)" }, { n: "Vegetable stock", q: "300 ml" },
       { n: "Fresh spinach", q: "60 g" }, { n: "Vegetable oil", q: "1 tbsp" }],
@@ -1782,7 +1806,7 @@ const STARTER_MEALS = [
       "Зменш вогонь і вари 20 хв, час від часу помішуючи, доки сочевиця й батат стануть м’якими.",
       "Вмішай шпинат на 2 хв, доки він прив’яне, і подавай у мисках."] } },
   { e: "🍄", name: "Mushroom Risotto", d: "Slow-stirred, creamy and comforting.", t: 40,
-    type: "dinner", kcal: 620, diet: VEGGIE, contains: ["dairy"],
+    type: "dinner", tools: ["hob"], kcal: 620, diet: VEGGIE, contains: ["dairy"],
     ing: [{ n: "Arborio rice", q: "150 g" }, { n: "Mushrooms", q: "200 g" }, { n: "Onion", q: "1" }, { n: "Garlic", q: "1 clove" },
       { n: "Vegetable stock", q: "750 ml" }, { n: "White wine", q: "100 ml" }, { n: "Parmesan or vegetarian hard cheese", q: "40 g" }, { n: "Butter", q: "30 g" }],
     steps: ["Keep the stock warm in a small pot.",
@@ -1800,7 +1824,7 @@ const STARTER_MEALS = [
       "Додавай бульйон по одному черпаку, помішуючи й чекаючи, доки кожна порція вбереться, — приблизно 18–20 хв, доки рис стане кремовим і м’яким.",
       "Вмішай гриби, тертий сир і решту масла. Дай постояти 2 хв і подавай."] } },
   { e: "🍤", name: "Garlic Butter Shrimp Pasta", d: "Fancy-tasting but super quick.", t: 20,
-    type: "dinner", kcal: 650, diet: FISHY, contains: ["gluten", "dairy", "shellfish"],
+    type: "dinner", tools: ["hob"], kcal: 650, diet: FISHY, contains: ["gluten", "dairy", "shellfish"],
     ing: [{ n: "Linguine", q: "200 g" }, { n: "Shrimp", q: "250 g raw, peeled" }, { n: "Garlic", q: "3 cloves" }, { n: "Butter", q: "40 g" },
       { n: "Lemon", q: "1" }, { n: "Chili flakes", q: "½ tsp" }, { n: "Parsley", q: "small handful" }],
     steps: ["Cook the linguine and save a cup of the pasta water before draining.",
@@ -1816,7 +1840,7 @@ const STARTER_MEALS = [
       "Додай пасту, сік лимона й трохи води з-під пасти. Перемішуй, доки все заблищить.",
       "Посип нарізаною петрушкою й трохи лимонною цедрою."] } },
   { e: "🥦", name: "Veggie Stir-Fry", d: "Crunchy vegetables and rice noodles in a sticky soy glaze.", t: 15,
-    type: "dinner", kcal: 450, diet: VEGAN, contains: ["gluten", "soy"],
+    type: "dinner", tools: ["hob"], kcal: 450, diet: VEGAN, contains: ["gluten", "soy"],
     ing: [{ n: "Broccoli", q: "1 small head" }, { n: "Bell pepper", q: "1" }, { n: "Carrot", q: "1" }, { n: "Snap peas", q: "100 g" },
       { n: "Soy sauce", q: "3 tbsp" }, { n: "Garlic", q: "2 cloves" }, { n: "Ginger", q: "thumb-size piece" }, { n: "Rice noodles", q: "150 g" }],
     steps: ["Soak or cook the rice noodles following the pack, then drain.",
@@ -1832,7 +1856,7 @@ const STARTER_MEALS = [
       "Додай перець, цукровий горошок, часник та імбир і готуй ще 2 хв.",
       "Додай локшину й соєвий соус. Перемішуй 1–2 хв, доки все заблищить, і подавай гарячим."] } },
   { e: "🥟", name: "Pan-Fried Dumplings", d: "Crispy bottoms with a dipping sauce.", t: 15,
-    type: "dinner", kcal: 470, diet: VEGGIE, contains: ["gluten", "soy", "sesame"],
+    type: "dinner", tools: ["hob"], kcal: 470, diet: VEGGIE, contains: ["gluten", "soy", "sesame"],
     ing: [{ n: "Frozen vegetable dumplings", q: "16–20" }, { n: "Soy sauce", q: "3 tbsp" }, { n: "Rice vinegar", q: "1 tbsp" }, { n: "Spring onion", q: "1" },
       { n: "Sesame oil", q: "1 tsp" }, { n: "Chili oil", q: "1 tsp, to taste" }],
     steps: ["Mix the soy sauce, rice vinegar, sesame oil and chili oil for the dip.",
@@ -1849,7 +1873,7 @@ const STARTER_MEALS = [
       "Посип нарізаною зеленою цибулею й подавай із соусом."] } },
   // ---------- Snack & lunchbox (kid-friendly) ----------
   { e: "🍎", name: "Apple & Peanut Butter Slices", d: "Crunchy, sweet and ready in five minutes.", t: 5,
-    type: "snack", kcal: 290, diet: VEGAN, contains: ["nuts"],
+    type: "snack", tools: [], kcal: 290, diet: VEGAN, contains: ["nuts"],
     ing: [{ n: "Apples", q: "2" }, { n: "Peanut butter", q: "3 tbsp" }, { n: "Lemon juice", q: "1 tsp" }, { n: "Sunflower seeds", q: "20 g" },
       { n: "Raisins", q: "20 g" }, { n: "Ground cinnamon", q: "a pinch" }],
     steps: ["Core the apples and cut them into 1 cm rings or slices.",
@@ -1866,7 +1890,7 @@ const STARTER_MEALS = [
         "Посип соняшниковим насінням, родзинками й дрібкою кориці.",
         "Склади в ланчбокс або їж одразу."] } },
   { e: "🌯", name: "Hummus Veggie Pinwheels", d: "Rolled-up wraps cut into bite-size swirls.", t: 10,
-    type: "snack", kcal: 380, diet: VEGAN, contains: ["gluten", "sesame"],
+    type: "snack", tools: [], kcal: 380, diet: VEGAN, contains: ["gluten", "sesame"],
     ing: [{ n: "Large flour tortillas", q: "2" }, { n: "Hummus", q: "120 g" }, { n: "Carrot", q: "1" }, { n: "Cucumber", q: "½" },
       { n: "Red pepper", q: "½" }, { n: "Baby spinach", q: "a handful (30 g)" }],
     steps: ["Grate the carrot and cut the cucumber and pepper into thin strips.",
@@ -1883,7 +1907,7 @@ const STARTER_MEALS = [
         "Щільно згорни рулетом, починаючи з боку начинки.",
         "Наріж кожен рулет шматочками по 3 см і склади зрізом догори."] } },
   { e: "🧀", name: "Ham & Cheese Cracker Box", d: "A build-your-own lunchbox kids love.", t: 10,
-    type: "snack", kcal: 460, diet: [], contains: ["gluten", "dairy"],
+    type: "snack", tools: [], kcal: 460, diet: [], contains: ["gluten", "dairy"],
     ing: [{ n: "Wholegrain crackers", q: "12" }, { n: "Cheddar", q: "80 g" }, { n: "Ham", q: "4 slices (80 g)" }, { n: "Cherry tomatoes", q: "8" },
       { n: "Cucumber", q: "½" }, { n: "Grapes", q: "150 g" }],
     steps: ["Cut the cheddar into squares about the size of the crackers.",
@@ -1900,7 +1924,7 @@ const STARTER_MEALS = [
         "Розклади все по відділеннях двох ланчбоксів.",
         "Тримай у холодильнику, доки не час виходити."] } },
   { e: "🧁", name: "Mini Egg & Veggie Muffins", d: "Fluffy, savoury and easy to pack.", t: 25,
-    type: "snack", kcal: 250, diet: VEGGIE, contains: ["eggs", "dairy"],
+    type: "snack", tools: ["oven"], kcal: 250, diet: VEGGIE, contains: ["eggs", "dairy"],
     ing: [{ n: "Eggs", q: "4" }, { n: "Milk", q: "3 tbsp" }, { n: "Grated cheddar", q: "40 g" }, { n: "Red pepper", q: "½" },
       { n: "Baby spinach", q: "a handful (30 g)" }, { n: "Spring onion", q: "1" }, { n: "Sunflower oil", q: "1 tsp" }, { n: "Salt", q: "a pinch" }],
     steps: ["Heat the oven to 190 °C and brush a 6-hole muffin tin with the oil.",
@@ -1919,7 +1943,7 @@ const STARTER_MEALS = [
         "Випікай 15–18 хв, доки яйця схопляться й ледь зарум’яняться.",
         "Остуди 5 хв, а тоді обережно відокрем кожен мафін ножем."] } },
   { e: "🍪", name: "Banana Oat Cookies", d: "Soft and naturally sweet, with no sugar added.", t: 25,
-    type: "snack", kcal: 300, diet: VEGAN, contains: ["gluten"],
+    type: "snack", tools: ["oven"], kcal: 300, diet: VEGAN, contains: ["gluten"],
     ing: [{ n: "Ripe bananas", q: "2" }, { n: "Rolled oats", q: "100 g" }, { n: "Raisins", q: "30 g" }, { n: "Ground cinnamon", q: "½ tsp" },
       { n: "Salt", q: "a pinch" }],
     steps: ["Heat the oven to 180 °C and line a baking tray with baking paper.",
@@ -1938,7 +1962,7 @@ const STARTER_MEALS = [
         "Випікай 15 хв, доки краї стануть золотистими.",
         "Залиш на деку на 5 хв, щоб печиво застигло."] } },
   { e: "🥕", name: "Veggie Sticks with Tzatziki", d: "Cool, garlicky dip with crunchy vegetables.", t: 10,
-    type: "snack", kcal: 190, diet: VEGGIE, contains: ["dairy"],
+    type: "snack", tools: [], kcal: 190, diet: VEGGIE, contains: ["dairy"],
     ing: [{ n: "Greek yogurt", q: "150 g" }, { n: "Cucumber", q: "1" }, { n: "Carrots", q: "2" }, { n: "Red pepper", q: "1" },
       { n: "Garlic", q: "1 small clove" }, { n: "Dill", q: "a few sprigs" }, { n: "Lemon juice", q: "1 tsp" }, { n: "Salt", q: "a pinch" }],
     steps: ["Grate a third of the cucumber and squeeze out the water.",
@@ -1953,7 +1977,7 @@ const STARTER_MEALS = [
         "Решту огірка, моркву й перець наріж паличками.",
         "Розклади соус у маленькі баночки й додай до них палички."] } },
   { e: "🫘", name: "Crunchy Roasted Chickpeas", d: "A salty, crunchy snack straight from the oven.", t: 35,
-    type: "snack", kcal: 280, diet: VEGAN, contains: [],
+    type: "snack", tools: ["oven"], kcal: 280, diet: VEGAN, contains: [],
     ing: [{ n: "Chickpeas", q: "1 can (400 g)" }, { n: "Olive oil", q: "1 tbsp" }, { n: "Smoked paprika", q: "1 tsp" }, { n: "Ground cumin", q: "½ tsp" },
       { n: "Salt", q: "½ tsp" }],
     steps: ["Heat the oven to 200 °C.",
@@ -1971,7 +1995,7 @@ const STARTER_MEALS = [
         "Дай охолонути на деку — так нут стане ще хрусткішим."] } },
   // ---------- Dessert ----------
   { e: "🍫", name: "Chocolate Mug Cakes", d: "Warm, gooey chocolate cake in two minutes.", t: 10,
-    type: "dessert", kcal: 460, diet: VEGGIE, contains: ["gluten", "dairy", "eggs", "soy"],
+    type: "dessert", tools: ["microwave"], kcal: 460, diet: VEGGIE, contains: ["gluten", "dairy", "eggs", "soy"],
     ing: [{ n: "Plain flour", q: "50 g" }, { n: "Cocoa powder", q: "2 tbsp" }, { n: "Sugar", q: "3 tbsp" }, { n: "Baking powder", q: "½ tsp" },
       { n: "Egg", q: "1" }, { n: "Milk", q: "4 tbsp" }, { n: "Butter, melted", q: "30 g" }, { n: "Dark chocolate chips", q: "20 g" }],
     steps: ["Mix the flour, cocoa, sugar and baking powder and divide between 2 large mugs.",
@@ -1988,7 +2012,7 @@ const STARTER_MEALS = [
         "Готуй кожну чашку окремо в мікрохвильовці 70–90 с на 800 Вт, доки кекс підніметься, але всередині залишиться трохи тягучим.",
         "Дай постояти 1 хв перед тим, як їсти, — кекси дуже гарячі."] } },
   { e: "🍏", name: "Apple Crumble", d: "Soft cinnamon apples under a buttery crunch.", t: 45,
-    type: "dessert", kcal: 520, diet: VEGGIE, contains: ["gluten", "dairy"],
+    type: "dessert", tools: ["oven"], kcal: 520, diet: VEGGIE, contains: ["gluten", "dairy"],
     ing: [{ n: "Apples", q: "3" }, { n: "Sugar", q: "1 tbsp" }, { n: "Ground cinnamon", q: "1 tsp" }, { n: "Lemon juice", q: "1 tsp" },
       { n: "Plain flour", q: "80 g" }, { n: "Cold butter", q: "50 g" }, { n: "Rolled oats", q: "30 g" }, { n: "Brown sugar", q: "40 g" }],
     steps: ["Heat the oven to 190 °C.",
@@ -2007,7 +2031,7 @@ const STARTER_MEALS = [
         "Випікай 30–35 хв, доки верх зарум’яниться, а сік почне булькати.",
         "Дай постояти 5 хв перед подаванням."] } },
   { e: "🥮", name: "Syrnyky with Sour Cream", d: "Golden Ukrainian cottage cheese pancakes.", t: 25,
-    type: "dessert", kcal: 480, diet: VEGGIE, contains: ["dairy", "eggs", "gluten"],
+    type: "dessert", tools: ["hob"], kcal: 480, diet: VEGGIE, contains: ["dairy", "eggs", "gluten"],
     ing: [{ n: "Cottage cheese", q: "300 g" }, { n: "Egg", q: "1" }, { n: "Sugar", q: "2 tbsp" }, { n: "Vanilla sugar", q: "1 tsp" },
       { n: "Plain flour", q: "5 tbsp (40 g)" }, { n: "Salt", q: "a pinch" }, { n: "Sunflower oil", q: "2 tbsp" }, { n: "Sour cream", q: "4 tbsp" }],
     steps: ["Mash the cottage cheese with a fork until there are no big lumps.",
@@ -2024,7 +2048,7 @@ const STARTER_MEALS = [
         "Смаж на олії на середньому вогні по 3–4 хв з кожного боку до золотистого кольору.",
         "Подавай теплими зі сметаною."] } },
   { e: "🍓", name: "Strawberry Eton Mess", d: "Strawberries, cream and crunchy meringue — a British classic.", t: 10,
-    type: "dessert", kcal: 420, diet: VEGGIE, contains: ["dairy", "eggs"],
+    type: "dessert", tools: [], kcal: 420, diet: VEGGIE, contains: ["dairy", "eggs"],
     ing: [{ n: "Strawberries", q: "250 g" }, { n: "Double cream", q: "150 ml" }, { n: "Meringue nests", q: "2 (30 g)" }, { n: "Icing sugar", q: "1 tbsp" },
       { n: "Vanilla extract", q: "½ tsp" }, { n: "Fresh mint", q: "a few sprigs" }],
     steps: ["Hull and quarter the strawberries, then mash a third of them with the icing sugar.",
@@ -2041,7 +2065,7 @@ const STARTER_MEALS = [
         "Обережно перемішай вершки, безе, розім’яту й цілу полуницю.",
         "Розклади по склянках, прикрась листочками м’яти й подавай одразу."] } },
   { e: "🍌", name: "Chocolate Banana Nice Cream", d: "Creamy “ice cream” made from frozen bananas.", t: 10,
-    type: "dessert", kcal: 280, diet: VEGAN, contains: ["nuts"],
+    type: "dessert", tools: ["blender"], kcal: 280, diet: VEGAN, contains: ["nuts"],
     ing: [{ n: "Frozen sliced ripe bananas", q: "3" }, { n: "Cocoa powder", q: "1 tbsp" }, { n: "Peanut butter", q: "1 tbsp" }, { n: "Coconut milk", q: "3 tbsp" },
       { n: "Raspberries", q: "50 g" }],
     steps: ["Let the frozen banana slices sit for 2 min to soften slightly.",
@@ -2058,7 +2082,7 @@ const STARTER_MEALS = [
         "Подавай одразу або заморозь на 30 хв, щоб було щільніше.",
         "Прикрась малиною."] } },
   { e: "🍚", name: "Creamy Rice Pudding", d: "Slow-simmered, vanilla-scented and cosy.", t: 40,
-    type: "dessert", kcal: 430, diet: VEGGIE, contains: ["dairy"],
+    type: "dessert", tools: ["hob"], kcal: 430, diet: VEGGIE, contains: ["dairy"],
     ing: [{ n: "Pudding rice", q: "80 g" }, { n: "Whole milk", q: "600 ml" }, { n: "Sugar", q: "2 tbsp" }, { n: "Butter", q: "10 g" },
       { n: "Vanilla extract", q: "1 tsp" }, { n: "Raisins", q: "30 g" }, { n: "Ground cinnamon", q: "a pinch" }],
     steps: ["Rinse the rice in a sieve.",
@@ -2075,7 +2099,7 @@ const STARTER_MEALS = [
         "За 5 хв до готовності додай ваніль і родзинки.",
         "Подавай теплим, посипавши дрібкою кориці."] } },
   { e: "🍐", name: "Baked Pears with Honey & Walnuts", d: "Soft, warm pears with a crunchy, sticky top.", t: 30,
-    type: "dessert", kcal: 330, diet: VEGGIE, contains: ["nuts", "dairy"],
+    type: "dessert", tools: ["oven"], kcal: 330, diet: VEGGIE, contains: ["nuts", "dairy"],
     ing: [{ n: "Pears", q: "2" }, { n: "Walnuts", q: "30 g" }, { n: "Honey", q: "2 tbsp" }, { n: "Ground cinnamon", q: "½ tsp" },
       { n: "Butter", q: "10 g" }, { n: "Greek yogurt", q: "4 tbsp" }],
     steps: ["Heat the oven to 190 °C.",
@@ -2095,7 +2119,7 @@ const STARTER_MEALS = [
   // ===== Local dishes: Ukraine (country "UA") — famous dishes + everyday meals from Ukrainian shops =====
   // ---------- Ukraine: breakfast ----------
   { e: "🥣", name: "Kasha Zozulia (Millet Porridge with Poppy Seeds)", d: "Creamy millet cooked in milk with poppy seeds, egg and butter — an old village breakfast.", t: 60,
-    type: "breakfast", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/samobutnya-ukrayinska-strava-avtentychna-kasha-zozulya/", kcal: 750, diet: VEGGIE, contains: ["dairy", "eggs"],
+    type: "breakfast", tools: ["hob"], country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/samobutnya-ukrayinska-strava-avtentychna-kasha-zozulya/", kcal: 750, diet: VEGGIE, contains: ["dairy", "eggs"],
     ing: [{ n: "Millet", q: "150 g" }, { n: "Milk", q: "500 ml" }, { n: "Poppy seeds", q: "40 g" }, { n: "Eggs", q: "1" },
       { n: "Sugar", q: "3 tbsp" }, { n: "Butter", q: "40 g" }, { n: "Salt", q: "1 pinch" }],
     steps: ["Pour boiling water over the poppy seeds and leave them for 30 min.",
@@ -2114,7 +2138,7 @@ const STARTER_MEALS = [
         "Збий яйце з цукром і вмішай у кашу разом із половиною масла. Накрий кришкою й томи на найменшому вогні 15 хв, час від часу помішуючи.",
         "Вмішай решту масла й подавай теплою."] } },
   { e: "🥔", name: "Deruny (Potato Pancakes)", d: "Crispy grated-potato pancakes with cool sour cream.", t: 35,
-    type: "dinner", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/kartoplyani-deruny-u-blenderi-reczept-vid-yevgena-klopotenka/", kcal: 540, diet: VEGGIE, contains: ["gluten", "dairy", "eggs"],
+    type: "dinner", tools: ["hob"], country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/kartoplyani-deruny-u-blenderi-reczept-vid-yevgena-klopotenka/", kcal: 540, diet: VEGGIE, contains: ["gluten", "dairy", "eggs"],
     ing: [{ n: "Potatoes", q: "600 g" }, { n: "Onion", q: "1" }, { n: "Eggs", q: "1" }, { n: "Wheat flour", q: "2 tbsp" },
       { n: "Salt", q: "1 tsp" }, { n: "Black pepper", q: "1 pinch" }, { n: "Sunflower oil", q: "4 tbsp" }, { n: "Sour cream", q: "100 g" }],
     steps: ["Peel the potatoes and the onion and grate both on the fine side of a grater.",
@@ -2133,7 +2157,7 @@ const STARTER_MEALS = [
         "Викладай ложкою невеликі пласкі деруни й смаж по 3–4 хв з кожного боку до насиченого золотистого кольору. Для другої партії долий решту олії.",
         "Виклади на паперовий рушник і подавай гарячими зі сметаною."] } },
   { e: "🫓", name: "Nalysnyky (Crepes with Sweet Cottage Cheese)", d: "Thin crepes rolled around sweet tvorog and baked until golden.", t: 50,
-    type: "breakfast", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/ukrayinska-lyubov-nalysnyky-z-syrom-vid-yevgena-klopotenka/", kcal: 800, diet: VEGGIE, contains: ["gluten", "dairy", "eggs"],
+    type: "breakfast", tools: ["hob", "oven"], country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/ukrayinska-lyubov-nalysnyky-z-syrom-vid-yevgena-klopotenka/", kcal: 800, diet: VEGGIE, contains: ["gluten", "dairy", "eggs"],
     ing: [{ n: "Milk", q: "300 ml" }, { n: "Eggs", q: "2" }, { n: "Wheat flour", q: "120 g" }, { n: "Sugar", q: "2 tbsp" },
       { n: "Sunflower oil", q: "2 tbsp" }, { n: "Salt", q: "1 pinch" }, { n: "Cottage cheese (tvorog)", q: "300 g" }, { n: "Butter", q: "20 g" },
       { n: "Sour cream", q: "80 g" }],
@@ -2155,7 +2179,7 @@ const STARTER_MEALS = [
         "Подавай теплими зі сметаною."] } },
   // ---------- Ukraine: brunch ----------
   { e: "🥒", name: "Kabachkovi Oladky (Zucchini Fritters)", d: "Soft, garlicky zucchini fritters with dill and sour cream.", t: 35,
-    type: "brunch", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/oladky-z-kabachkiv-iz-jogurtovym-sousom/", kcal: 540, diet: VEGGIE, contains: ["gluten", "dairy", "eggs"],
+    type: "brunch", tools: ["hob"], country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/oladky-z-kabachkiv-iz-jogurtovym-sousom/", kcal: 540, diet: VEGGIE, contains: ["gluten", "dairy", "eggs"],
     ing: [{ n: "Zucchini", q: "500 g" }, { n: "Eggs", q: "2" }, { n: "Wheat flour", q: "80 g" }, { n: "Garlic", q: "2 cloves" },
       { n: "Dill", q: "15 g" }, { n: "Salt", q: "1 tsp" }, { n: "Sunflower oil", q: "4 tbsp" }, { n: "Sour cream", q: "100 g" }],
     steps: ["Grate the zucchini coarsely, mix with the salt and leave for 10 min.",
@@ -2174,7 +2198,7 @@ const STARTER_MEALS = [
         "Викладай ложкою невеликі оладки й смаж по 3 хв з кожного боку до золотистого кольору. Для другої партії долий решту олії.",
         "Подавай теплими зі сметаною."] } },
   { e: "🌽", name: "Banosh (Hutsul Cornmeal with Brynza and Mushrooms)", d: "Creamy Carpathian cornmeal topped with salty brynza and fried mushrooms.", t: 35,
-    type: "brunch", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/avtentychnyj-karpatskyj-banosh-na-smetani/", kcal: 740, diet: VEGGIE, contains: ["dairy"],
+    type: "brunch", tools: ["hob"], country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/avtentychnyj-karpatskyj-banosh-na-smetani/", kcal: 740, diet: VEGGIE, contains: ["dairy"],
     ing: [{ n: "Sour cream", q: "200 g" }, { n: "Milk", q: "300 ml" }, { n: "Cornmeal", q: "120 g" }, { n: "Salt", q: "½ tsp" },
       { n: "Mushrooms (champignons)", q: "200 g" }, { n: "Onion", q: "1" }, { n: "Butter", q: "20 g" }, { n: "Brynza (sheep cheese)", q: "100 g" }],
     steps: ["Bring the sour cream, milk and salt to a gentle boil in a heavy pan over medium heat.",
@@ -2191,7 +2215,7 @@ const STARTER_MEALS = [
         "Тим часом наріж печериці й цибулю. Обсмаж їх на маслі на вогні вище середнього 8–10 хв до золотистого кольору.",
         "Виклади банош на тарілки, покриши зверху бринзу й додай гриби."] } },
   { e: "🐟", name: "Kanapky (Rye Toasts with Herring, Egg and Green Onion)", d: "Little open sandwiches with buttery rye, salty herring and egg.", t: 20,
-    type: "brunch", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/kanapky-z-oseledczem-ta-girchyczeyu-za-reczeptom-yevgena-klopotenka/", kcal: 550, diet: FISHY, contains: ["gluten", "dairy", "eggs", "fish"],
+    type: "brunch", tools: ["hob"], country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/kanapky-z-oseledczem-ta-girchyczeyu-za-reczeptom-yevgena-klopotenka/", kcal: 550, diet: FISHY, contains: ["gluten", "dairy", "eggs", "fish"],
     ing: [{ n: "Rye bread", q: "4 slices (160 g)" }, { n: "Butter", q: "30 g" }, { n: "Herring fillet (salted fish)", q: "150 g" }, { n: "Eggs", q: "2" },
       { n: "Green onions", q: "3 stalks" }, { n: "Black pepper", q: "1 pinch" }],
     steps: ["Boil the eggs for 10 min, cool them in cold water, peel and slice into rounds.",
@@ -2209,7 +2233,7 @@ const STARTER_MEALS = [
         "Виклади на кожну грінку яйце, потім оселедець, посип зеленою цибулею й дрібкою перцю та подавай."] } },
   // ---------- Ukraine: lunch ----------
   { e: "🍲", name: "Red Borscht (Beet Soup)", d: "Ukraine's famous ruby soup — slow, deep and even better the next day.", t: 120,
-    type: "lunch", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/ukrainskij-borshh-na-svinaychuh-rebrah/", kcal: 560, diet: [], contains: ["dairy"],
+    type: "lunch", tools: ["hob"], country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/ukrainskij-borshh-na-svinaychuh-rebrah/", kcal: 560, diet: [], contains: ["dairy"],
     ing: [{ n: "Pork ribs", q: "400 g" }, { n: "Beetroot", q: "1 (250 g)" }, { n: "Potatoes", q: "2 (250 g)" }, { n: "White cabbage", q: "200 g" },
       { n: "Carrot", q: "1" }, { n: "Onion", q: "1" }, { n: "Tomato paste", q: "1 tbsp" }, { n: "Garlic", q: "2 cloves" },
       { n: "Sunflower oil", q: "2 tbsp" }, { n: "Sour cream", q: "4 tbsp" }],
@@ -2230,7 +2254,7 @@ const STARTER_MEALS = [
         "Додай засмажку з буряком, розчавлений часник і близько 1 ч. л. солі, тоді скуштуй. Повари 5 хв, вимкни вогонь і дай борщу настоятися 15 хв.",
         "Подавай гарячим із ложкою сметани."] } },
   { e: "🥬", name: "Green Borscht (Sorrel Soup)", d: "A tangy spring soup with sorrel, dill and boiled egg.", t: 40,
-    type: "lunch", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/zelenyj-borshh-klasychnyj-reczept-vid-yevgena-klopotenka/", kcal: 380, diet: VEGGIE, contains: ["eggs", "dairy"],
+    type: "lunch", tools: ["hob"], country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/zelenyj-borshh-klasychnyj-reczept-vid-yevgena-klopotenka/", kcal: 380, diet: VEGGIE, contains: ["eggs", "dairy"],
     ing: [{ n: "Sorrel (fresh, frozen or jarred)", q: "150 g" }, { n: "Potatoes", q: "3 (350 g)" }, { n: "Carrot", q: "1" }, { n: "Onion", q: "1" },
       { n: "Eggs", q: "3" }, { n: "Dill", q: "20 g" }, { n: "Sunflower oil", q: "1 tbsp" }, { n: "Salt", q: "1 tsp" }, { n: "Sour cream", q: "3 tbsp" }],
     steps: ["Boil the eggs for 10 min, cool them in cold water and peel.",
@@ -2249,7 +2273,7 @@ const STARTER_MEALS = [
         "Поріж 2 яйця, вмішай у борщ, посоли й скуштуй.",
         "Подавай із половинками третього яйця та ложкою сметани."] } },
   { e: "🥗", name: "Vinegret (Beet & Pickle Salad)", d: "A bright, tangy winter salad of beets, pickles and sauerkraut.", t: 90,
-    type: "lunch", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/klasychnyj-reczept-vinegretu-gotuyemo-z-kvasoleyu-ta-zapravkoyu-z-vynnogo-ocztu/", kcal: 450, diet: VEGAN, contains: [],
+    type: "lunch", tools: ["hob"], country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/klasychnyj-reczept-vinegretu-gotuyemo-z-kvasoleyu-ta-zapravkoyu-z-vynnogo-ocztu/", kcal: 450, diet: VEGAN, contains: [],
     ing: [{ n: "Beetroot", q: "1 (300 g)" }, { n: "Potatoes", q: "2 (250 g)" }, { n: "Carrot", q: "1" }, { n: "Pickled cucumbers", q: "2 (150 g)" },
       { n: "Sauerkraut", q: "150 g" }, { n: "Canned green peas", q: "150 g" }, { n: "Red onion", q: "½" }, { n: "Unrefined sunflower oil", q: "3 tbsp" },
       { n: "Salt", q: "1 pinch" }],
@@ -2269,7 +2293,7 @@ const STARTER_MEALS = [
         "Змішай усе з рештою олії та сіллю. Дай постояти 10 хв перед подачею."] } },
   // ---------- Ukraine: snack & lunchbox ----------
   { e: "🥕", name: "Morkvyani Oladky (Carrot Fritters)", d: "Fluffy kefir pancakes made with sweet carrot purée — just as good cold in a lunchbox.", t: 65,
-    type: "snack", country: "UA", src: "Slava Johnson (klopotenko.com)", url: "https://klopotenko.com/z-ameryky-z-lyubovyu-pyshni-morkvyani-oladky-za-reczeptom-slavy-dzhonson/", kcal: 560, diet: VEGGIE, contains: ["gluten", "eggs", "dairy"],
+    type: "snack", tools: ["hob"], country: "UA", src: "Slava Johnson (klopotenko.com)", url: "https://klopotenko.com/z-ameryky-z-lyubovyu-pyshni-morkvyani-oladky-za-reczeptom-slavy-dzhonson/", kcal: 560, diet: VEGGIE, contains: ["gluten", "eggs", "dairy"],
     ing: [{ n: "Carrots", q: "2 (250 g)" }, { n: "Kefir", q: "100 ml" }, { n: "Eggs", q: "1" }, { n: "Wheat flour", q: "100 g" },
       { n: "Sugar", q: "1 tbsp" }, { n: "Baking soda", q: "¼ tsp" }, { n: "Ground cinnamon", q: "½ tsp" }, { n: "Salt", q: "1 pinch" },
       { n: "Sunflower oil", q: "4 tbsp" }, { n: "Sour cream", q: "4 tbsp" }],
@@ -2290,7 +2314,7 @@ const STARTER_MEALS = [
         "Розігрій 2 ст. л. олії на сковорідці на середньому вогні. Викладай ложкою невеликі оладки й смаж приблизно по 2 хв з кожного боку: перевертай, коли з’являться бульбашки, і смаж до золотистого кольору. Для другої партії долий решту олії.",
         "Виклади на паперовий рушник і подавай теплими чи холодними зі сметаною."] } },
   { e: "🫑", name: "Roasted Peppers with Brynza (and Rye Bread)", d: "Soft, smoky roasted peppers with salty sheep cheese and herbs — bread packed on the side.", t: 50,
-    type: "snack", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/bilshe-nizh-salat-zakuska-z-perczyu-i-brynzy-vid-yevgena-klopotenka/", kcal: 530, diet: VEGGIE, contains: ["gluten", "dairy"],
+    type: "snack", tools: ["oven"], country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/bilshe-nizh-salat-zakuska-z-perczyu-i-brynzy-vid-yevgena-klopotenka/", kcal: 530, diet: VEGGIE, contains: ["gluten", "dairy"],
     ing: [{ n: "Sweet peppers", q: "3 (450 g)" }, { n: "Brynza (sheep cheese)", q: "120 g" }, { n: "Dill", q: "10 g" }, { n: "Parsley", q: "10 g" },
       { n: "Sunflower oil", q: "2 tbsp" }, { n: "Black pepper", q: "1 pinch" }, { n: "Rye bread", q: "4 slices (160 g)" }],
     steps: ["Heat the oven to 200°C. Put the whole peppers on a lined tray and roast for 30 min, turning once, until soft and charred in places.",
@@ -2307,7 +2331,7 @@ const STARTER_MEALS = [
         "Дрібно поріж кріп і петрушку. Виклади перець у ланчбокс, покриши зверху бринзу й посип зеленню.",
         "Полий олією й поперчи. Хліб поклади окремо, щоб він лишився хрустким."] } },
   { e: "🍎", name: "Baked Apples with Cottage Cheese", d: "Soft, warm apples filled with sweet tvorog and raisins.", t: 35,
-    type: "snack", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/zapecheni-yabluka-z-sirom-zgushhenim-molokom-i-gorihami/", kcal: 370, diet: VEGGIE, contains: ["dairy", "eggs"],
+    type: "snack", tools: ["oven"], country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/zapecheni-yabluka-z-sirom-zgushhenim-molokom-i-gorihami/", kcal: 370, diet: VEGGIE, contains: ["dairy", "eggs"],
     ing: [{ n: "Apples", q: "4" }, { n: "Cottage cheese (tvorog)", q: "150 g" }, { n: "Eggs", q: "1 yolk" }, { n: "Sugar", q: "1 tbsp" },
       { n: "Raisins", q: "30 g" }, { n: "Cinnamon", q: "1 pinch" }],
     steps: ["Heat the oven to 180°C.",
@@ -2325,7 +2349,7 @@ const STARTER_MEALS = [
         "Запікай 20–25 хв, доки яблука не стануть м’якими. Їж теплими або остуди й поклади в ланчбокс."] } },
   // ---------- Ukraine: dinner ----------
   { e: "🥬", name: "Holubtsi (Cabbage Rolls with Pork & Rice)", d: "Soft cabbage leaves wrapped round pork and rice, slowly stewed in tomato.", t: 100,
-    type: "dinner", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/zi-svynynoyu-ta-paprykoyu-golubczi-po-zakarpatsky-vid-yevgena-klopotenka/", kcal: 760, diet: [], contains: ["dairy"],
+    type: "dinner", tools: ["hob"], country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/zi-svynynoyu-ta-paprykoyu-golubczi-po-zakarpatsky-vid-yevgena-klopotenka/", kcal: 760, diet: [], contains: ["dairy"],
     ing: [{ n: "White cabbage", q: "1 head (1 kg)" }, { n: "Pork mince", q: "300 g" }, { n: "Rice", q: "80 g" }, { n: "Onion", q: "1" },
       { n: "Carrot", q: "1" }, { n: "Tomato paste", q: "2 tbsp" }, { n: "Sunflower oil", q: "2 tbsp" }, { n: "Water", q: "400 ml" },
       { n: "Bay leaves", q: "2" }, { n: "Sour cream", q: "4 tbsp" }],
@@ -2346,7 +2370,7 @@ const STARTER_MEALS = [
       "Склади голубці в каструлю швом донизу. Розведи томатну пасту у воді з рештою засмажки, залий, додай лавровий лист і туши під кришкою на малому вогні 50 хв.",
       "Подавай гарячими з ложкою сметани."] } },
   { e: "🍖", name: "Kotlety with Mashed Potatoes (Homestyle Meat Patties)", d: "Juicy pan-fried patties with buttery mash, just like at home.", t: 50,
-    type: "dinner", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/myasni-kotlety-v-aerogryli-prostyj-reczept-vid-yevgena-klopotenka/", kcal: 880, diet: [], contains: ["gluten", "dairy", "eggs"],
+    type: "dinner", tools: ["hob"], country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/myasni-kotlety-v-aerogryli-prostyj-reczept-vid-yevgena-klopotenka/", kcal: 880, diet: [], contains: ["gluten", "dairy", "eggs"],
     ing: [{ n: "Pork and beef mince", q: "300 g" }, { n: "White bread", q: "1 slice (40 g)" }, { n: "Milk", q: "150 ml" }, { n: "Onion", q: "1" },
       { n: "Garlic", q: "1 clove" }, { n: "Eggs", q: "1" }, { n: "Wheat flour", q: "2 tbsp" }, { n: "Potatoes", q: "600 g" },
       { n: "Butter", q: "20 g" }, { n: "Sunflower oil", q: "3 tbsp" }],
@@ -2365,7 +2389,7 @@ const STARTER_MEALS = [
       "Накрий сковорідку кришкою, зменш вогонь до малого й готуй ще 5 хв, доки котлети не просмажаться.",
       "Злий воду з картоплі, додай масло й решту теплого молока та розтовчи в пюре. Подавай із котлетами."] } },
   { e: "🥟", name: "Varenyky with Potatoes & Fried Onion (Dumplings)", d: "Soft boiled dumplings with potato filling, golden onions and sour cream.", t: 75,
-    type: "dinner", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/klasychni-varenyky-z-kartopleyu-za-reczeptom-yevgena-klopotenka/", kcal: 840, diet: VEGGIE, contains: ["gluten", "dairy"],
+    type: "dinner", tools: ["hob"], country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/klasychni-varenyky-z-kartopleyu-za-reczeptom-yevgena-klopotenka/", kcal: 840, diet: VEGGIE, contains: ["gluten", "dairy"],
     ing: [{ n: "Wheat flour", q: "200 g" }, { n: "Water", q: "100 ml" }, { n: "Sunflower oil", q: "3 tbsp" }, { n: "Potatoes", q: "400 g" },
       { n: "Onions", q: "2" }, { n: "Butter", q: "20 g" }, { n: "Salt", q: "1 tsp" }, { n: "Sour cream", q: "4 tbsp" }],
     steps: ["Mix the flour with a pinch of the salt, the water and 1 tbsp of the oil. Knead for 5 min into a smooth, soft dough, cover and rest for 30 min.",
@@ -2384,7 +2408,7 @@ const STARTER_MEALS = [
       "Вийми шумівкою, полий рештою засмажки й подавай зі сметаною."] } },
   // ---------- Ukraine: dessert ----------
   { e: "🍒", name: "Varenyky with Cherries (Sweet Dumplings)", d: "Tender dumplings bursting with sweet-sour cherries, with sour cream.", t: 70,
-    type: "dessert", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/en/sour-cherry-dumplings/", kcal: 630, diet: VEGGIE, contains: ["gluten", "eggs", "dairy"],
+    type: "dessert", tools: ["hob"], country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/en/sour-cherry-dumplings/", kcal: 630, diet: VEGGIE, contains: ["gluten", "eggs", "dairy"],
     ing: [{ n: "Wheat flour", q: "200 g" }, { n: "Water", q: "90 ml" }, { n: "Eggs", q: "1" }, { n: "Pitted cherries (frozen)", q: "300 g" },
       { n: "Sugar", q: "4 tbsp" }, { n: "Potato starch", q: "1 tbsp" }, { n: "Salt", q: "1 pinch" }, { n: "Sour cream", q: "4 tbsp" }],
     steps: ["Thaw the cherries in a sieve over a bowl for 20 min, so the juice drains off. Keep the juice.",
@@ -2402,7 +2426,7 @@ const STARTER_MEALS = [
       "Вари партіями у великій кількості води. Коли спливуть, вари ще 3 хв і вийми шумівкою.",
       "Прогрій вишневий сік з останньою 1 ст. л. цукру 2 хв. Полий ним вареники й подавай зі сметаною."] } },
   { e: "🥧", name: "Sharlotka (Fluffy Apple Sponge Cake)", d: "A light, airy sponge packed with juicy apples and a hint of cinnamon.", t: 60,
-    type: "dessert", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/sharlotka-prostuj-retsept/", kcal: 490, diet: VEGGIE, contains: ["gluten", "eggs", "dairy"],
+    type: "dessert", tools: ["oven"], country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/sharlotka-prostuj-retsept/", kcal: 490, diet: VEGGIE, contains: ["gluten", "eggs", "dairy"],
     ing: [{ n: "Eggs", q: "2" }, { n: "Sugar", q: "80 g" }, { n: "Wheat flour", q: "80 g" }, { n: "Baking powder", q: "½ tsp" },
       { n: "Apples", q: "2 (300 g)" }, { n: "Cinnamon", q: "½ tsp" }, { n: "Butter", q: "10 g" }],
     steps: ["Heat the oven to 180°C. Grease a small round tin (18 cm) with the butter.",
@@ -2420,7 +2444,7 @@ const STARTER_MEALS = [
       "Вилий тісто на яблука й випікай 30–35 хв, доки шарлотка зарум’яниться, а шпажка виходитиме сухою.",
       "Дай охолонути у формі 10 хв, тоді вийми й наріж."] } },
   { e: "🍰", name: "Syrna Zapikanka (Baked Cottage Cheese Pudding)", d: "A soft, creamy tvorog bake with raisins — a childhood favourite.", t: 75,
-    type: "dessert", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/syrna-zapikanka-v-duhov/", kcal: 600, diet: VEGGIE, contains: ["dairy", "eggs", "gluten"],
+    type: "dessert", tools: ["hob", "oven", "blender"], country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/syrna-zapikanka-v-duhov/", kcal: 600, diet: VEGGIE, contains: ["dairy", "eggs", "gluten"],
     ing: [{ n: "Cottage cheese (tvorog)", q: "400 g" }, { n: "Eggs", q: "2" }, { n: "Sugar", q: "3 tbsp" }, { n: "Semolina (wheat)", q: "2 tbsp" },
       { n: "Sour cream", q: "3 tbsp" }, { n: "Raisins", q: "40 g" }, { n: "Vanilla sugar", q: "1 tsp" }, { n: "Butter", q: "10 g" }],
     steps: ["Pour boiling water over the raisins and leave for 10 min, then drain. Heat the oven to 180°C.",
@@ -2440,7 +2464,7 @@ const STARTER_MEALS = [
 
   // ===== Everyday Ukrainian home meals (country "UA"): cheap, simple, from АТБ shelves (Olena, 2026-12-03) =====
   { e: "🥣", name: "Hrechka (Buckwheat Porridge with Hot Milk)", d: "Fluffy buckwheat with butter and hot milk — the breakfast every Ukrainian grew up on.", t: 25,
-    type: "breakfast", country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 380, diet: VEGGIE, contains: ["dairy"],
+    type: "breakfast", tools: ["hob"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 380, diet: VEGGIE, contains: ["dairy"],
     ing: [{ n: "Buckwheat", q: "120 g" }, { n: "Water", q: "300 ml" }, { n: "Milk", q: "300 ml" }, { n: "Butter", q: "20 g" },
       { n: "Sugar", q: "1 tbsp" }, { n: "Salt", q: "1 pinch" }],
     steps: ["Rinse the buckwheat in a sieve under cold water until the water runs clear.",
@@ -2458,7 +2482,7 @@ const STARTER_MEALS = [
         "Розклади гречку по тарілках, додай масло, залий гарячим молоком і посип цукром."] } },
 
   { e: "🥛", name: "Manna Kasha (Semolina Porridge)", d: "Smooth, sweet semolina cooked in milk — ready in ten minutes, no lumps.", t: 10,
-    type: "breakfast", country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 340, diet: VEGGIE, contains: ["gluten", "dairy"],
+    type: "breakfast", tools: ["hob"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 340, diet: VEGGIE, contains: ["gluten", "dairy"],
     ing: [{ n: "Milk", q: "500 ml" }, { n: "Semolina (wheat)", q: "60 g" }, { n: "Sugar", q: "1 tbsp" }, { n: "Butter", q: "20 g" },
       { n: "Salt", q: "1 pinch" }],
     steps: ["Pour the milk into a pan, add the sugar and the salt and heat on medium heat for 3–4 min, until it almost boils.",
@@ -2474,7 +2498,7 @@ const STARTER_MEALS = [
         "Зніми з вогню, додай масло, накрий кришкою на 2 хв, тоді перемішай і подавай."] } },
 
   { e: "🍎", name: "Vivsianka (Oat Porridge with Apple & Cinnamon)", d: "Warm oats with soft apple, cinnamon and a little butter.", t: 15,
-    type: "breakfast", country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 360, diet: VEGGIE, contains: ["gluten", "dairy"],
+    type: "breakfast", tools: ["hob"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 360, diet: VEGGIE, contains: ["gluten", "dairy"],
     ing: [{ n: "Rolled oats", q: "100 g" }, { n: "Water", q: "250 ml" }, { n: "Milk", q: "250 ml" }, { n: "Apples", q: "1 (180 g)" },
       { n: "Sugar", q: "1 tbsp" }, { n: "Cinnamon", q: "½ tsp" }, { n: "Butter", q: "10 g" }, { n: "Salt", q: "1 pinch" }],
     steps: ["Core the apple and cut it into small cubes.",
@@ -2492,7 +2516,7 @@ const STARTER_MEALS = [
         "Зніми з вогню, поклади масло й подавай."] } },
 
   { e: "🧀", name: "Hot Cheese & Tomato Sandwiches (Pan-Toasted)", d: "Buttered white bread with melted cheese and tomato, made in a pan under a lid.", t: 15,
-    type: "breakfast", country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 370, diet: VEGGIE, contains: ["gluten", "dairy"],
+    type: "breakfast", tools: ["hob"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 370, diet: VEGGIE, contains: ["gluten", "dairy"],
     ing: [{ n: "White bread", q: "4 slices (120 g)" }, { n: "Butter", q: "20 g" }, { n: "Cheese", q: "60 g" }, { n: "Tomatoes", q: "1 (120 g)" },
       { n: "Black pepper", q: "1 pinch" }],
     steps: ["Spread the bread thinly with the butter.",
@@ -2510,7 +2534,7 @@ const STARTER_MEALS = [
         "Подавай гарячими."] } },
 
   { e: "🥄", name: "Syr zi Smetanoiu (Cottage Cheese with Sour Cream & Raisins)", d: "Sweet cottage cheese with sour cream and raisins — no cooking, ten minutes.", t: 10,
-    type: "breakfast", country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 380, diet: VEGGIE, contains: ["dairy"],
+    type: "breakfast", tools: ["hob"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 380, diet: VEGGIE, contains: ["dairy"],
     ing: [{ n: "Raisins", q: "30 g" }, { n: "Cottage cheese (tvorog)", q: "300 g" }, { n: "Sugar", q: "2 tbsp" }, { n: "Vanilla sugar", q: "1 tsp" },
       { n: "Sour cream", q: "100 g" }],
     steps: ["Cover the raisins with boiling water for 5 min, then drain them.",
@@ -2526,7 +2550,7 @@ const STARTER_MEALS = [
         "Вмішай родзинки й подавай."] } },
 
   { e: "🍳", name: "Yaiechnia (Fried Eggs with Onion & Tomato on Rye)", d: "Eggs fried over soft onion and tomato, with rye bread and dill.", t: 15,
-    type: "brunch", country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 385, diet: VEGGIE, contains: ["eggs", "gluten"],
+    type: "brunch", tools: ["hob"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 385, diet: VEGGIE, contains: ["eggs", "gluten"],
     ing: [{ n: "Onion", q: "1 (100 g)" }, { n: "Tomatoes", q: "2 (240 g)" }, { n: "Sunflower oil", q: "1 tbsp" }, { n: "Eggs", q: "4" },
       { n: "Salt", q: "1 pinch" }, { n: "Black pepper", q: "1 pinch" }, { n: "Dill", q: "5 g" }, { n: "Rye bread", q: "4 slices (120 g)" }],
     steps: ["Cut the onion into half rings and the tomatoes into slices.",
@@ -2544,7 +2568,7 @@ const STARTER_MEALS = [
         "Посічи кріп, посип зверху й подавай із житнім хлібом."] } },
 
   { e: "🥔", name: "Kartopliani Zrazy (Potato Patties Filled with Egg & Green Onion)", d: "Golden mashed-potato patties with a boiled egg and green onion filling, served with sour cream.", t: 60,
-    type: "brunch", country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 690, diet: VEGGIE, contains: ["eggs", "gluten", "dairy"],
+    type: "brunch", tools: ["hob"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 690, diet: VEGGIE, contains: ["eggs", "gluten", "dairy"],
     ing: [{ n: "Potatoes", q: "600 g" }, { n: "Salt", q: "1 tsp" }, { n: "Eggs", q: "3" }, { n: "Green onions", q: "30 g" },
       { n: "Black pepper", q: "1 pinch" }, { n: "Wheat flour", q: "60 g" }, { n: "Sunflower oil", q: "4 tbsp" }, { n: "Sour cream", q: "80 g" }],
     steps: ["Peel the potatoes, cut them into chunks and boil them in salted water for 20 min, until soft. Drain and mash, then let cool for 10 min.",
@@ -2564,7 +2588,7 @@ const STARTER_MEALS = [
         "Подавай гарячими зі сметаною."] } },
 
   { e: "🍳", name: "Pyshnyi Omlet (Fluffy Milk Omelette with Green Onion)", d: "A tall, soft omelette of eggs and milk cooked slowly under a lid, with green onion and bread.", t: 15,
-    type: "brunch", country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 320, diet: VEGGIE, contains: ["eggs", "dairy", "gluten"],
+    type: "brunch", tools: ["hob"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 320, diet: VEGGIE, contains: ["eggs", "dairy", "gluten"],
     ing: [{ n: "Eggs", q: "4" }, { n: "Milk", q: "120 ml" }, { n: "Salt", q: "1 pinch" }, { n: "Black pepper", q: "1 pinch" },
       { n: "Butter", q: "15 g" }, { n: "Green onions", q: "20 g" }, { n: "White bread", q: "2 slices (60 g)" }],
     steps: ["Whisk the eggs with the milk, the salt and the black pepper for 1 min, just until smooth.",
@@ -2580,7 +2604,7 @@ const STARTER_MEALS = [
         "Посічи зелену цибулю, посип зверху й одразу подавай із хлібом."] } },
 
   { e: "🥔", name: "Smazhena Kartoplia (Pan-Fried Potatoes with Onion)", d: "Golden fried potatoes with onion and dill, with a pickle on the side.", t: 35,
-    type: "brunch", country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 560, diet: VEGAN, contains: [],
+    type: "brunch", tools: ["hob"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 560, diet: VEGAN, contains: [],
     ing: [{ n: "Potatoes", q: "800 g" }, { n: "Onion", q: "1 (100 g)" }, { n: "Sunflower oil", q: "4 tbsp" }, { n: "Salt", q: "½ tsp" },
       { n: "Black pepper", q: "1 pinch" }, { n: "Dill", q: "10 g" }, { n: "Pickled cucumbers", q: "2 (150 g)" }],
     steps: ["Peel the potatoes, cut them into thin sticks and pat them dry with a towel.",
@@ -2598,7 +2622,7 @@ const STARTER_MEALS = [
         "Посоли, поперчи, посип посіченим кропом і подавай із квашеними огірками."] } },
 
   { e: "🥕", name: "Morkvianyi Salat (Carrot, Cheese & Garlic Salad)", d: "Grated carrot with cheese, garlic and sour cream — a quick, bright salad that travels well.", t: 10,
-    type: "snack", country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 180, diet: VEGGIE, contains: ["dairy"],
+    type: "snack", tools: [], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 180, diet: VEGGIE, contains: ["dairy"],
     ing: [{ n: "Carrot", q: "3 (300 g)" }, { n: "Cheese", q: "40 g" }, { n: "Garlic", q: "1 clove" }, { n: "Sour cream", q: "60 g" },
       { n: "Salt", q: "1 pinch" }],
     steps: ["Peel the carrots and grate them finely.",
@@ -2614,7 +2638,7 @@ const STARTER_MEALS = [
         "Дай постояти 5 хв, щоб смаки поєдналися, і подавай або поклади в ланчбокс."] } },
 
   { e: "🍞", name: "Hrinky (Rye Bread Fried with Garlic)", d: "Crunchy fried rye bread sticks rubbed with garlic — a cheap, salty snack.", t: 15,
-    type: "snack", country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 450, diet: VEGAN, contains: ["gluten"],
+    type: "snack", tools: ["hob"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 450, diet: VEGAN, contains: ["gluten"],
     ing: [{ n: "Rye bread", q: "250 g" }, { n: "Sunflower oil", q: "4 tbsp" }, { n: "Garlic", q: "3 cloves" }, { n: "Salt", q: "½ tsp" },
       { n: "Dill", q: "10 g" }],
     steps: ["Cut the bread into sticks about 1.5 cm thick.",
@@ -2632,7 +2656,7 @@ const STARTER_MEALS = [
         "Їж теплими або остуди й візьми з собою."] } },
 
   { e: "🥗", name: "Vitaminnyi Salat (Cabbage & Carrot Slaw)", d: "Crunchy fresh cabbage and carrot with a splash of vinegar and sunflower oil — keeps well in a lunchbox.", t: 15,
-    type: "snack", country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 200, diet: VEGAN, contains: [],
+    type: "snack", tools: [], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 200, diet: VEGAN, contains: [],
     ing: [{ n: "White cabbage", q: "400 g" }, { n: "Salt", q: "½ tsp" }, { n: "Carrot", q: "1 (100 g)" }, { n: "Sugar", q: "1 tsp" },
       { n: "Table vinegar", q: "1 tsp" }, { n: "Unrefined sunflower oil", q: "2 tbsp" }, { n: "Dill", q: "10 g" }],
     steps: ["Shred the cabbage very thinly, sprinkle with the salt and squeeze it with your hands for 1 min, until it gives juice.",
@@ -2648,7 +2672,7 @@ const STARTER_MEALS = [
         "Полий олією, додай посічений кріп, перемішай і дай постояти 5 хв перед подачею."] } },
 
   { e: "🥔", name: "Kartoplia v Mundyrakh (Jacket Potatoes with Sunflower Oil & Sauerkraut)", d: "Potatoes boiled in their skins with fragrant sunflower oil, onion and sauerkraut.", t: 35,
-    type: "snack", country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 300, diet: VEGAN, contains: [],
+    type: "snack", tools: ["hob"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 300, diet: VEGAN, contains: [],
     ing: [{ n: "Potatoes", q: "500 g" }, { n: "Salt", q: "1 tsp" }, { n: "Onion", q: "1 (100 g)" }, { n: "Garlic", q: "1 clove" },
       { n: "Unrefined sunflower oil", q: "2 tbsp" }, { n: "Dill", q: "10 g" }, { n: "Sauerkraut", q: "200 g" }],
     steps: ["Scrub the potatoes well, cover them with cold water in a pan, add the salt and bring to the boil.",
@@ -2666,7 +2690,7 @@ const STARTER_MEALS = [
         "Посип цибулею, часником і кропом та подавай із квашеною капустою."] } },
 
   { e: "🫛", name: "Pea Soup with Croutons", d: "Thick, warming and very cheap, with crunchy bread on top.", t: 80,
-    type: "lunch", country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 600, diet: VEGAN, contains: ["gluten"],
+    type: "lunch", tools: ["hob"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 600, diet: VEGAN, contains: ["gluten"],
     ing: [{ n: "Split peas", q: "150 g" }, { n: "Water", q: "1500 ml" }, { n: "Potatoes", q: "300 g" }, { n: "Onion", q: "1" },
       { n: "Carrot", q: "1" }, { n: "Sunflower oil", q: "2 tbsp" }, { n: "Bay leaves", q: "2" }, { n: "Salt", q: "1 tsp" },
       { n: "Black pepper", q: "1 pinch" }, { n: "Rye bread", q: "2 slices (60 g)" }],
@@ -2688,7 +2712,7 @@ const STARTER_MEALS = [
         "Наріж хліб кубиками й підсуш на сухій сковорідці на середньому вогні 4–5 хв, а тоді посип ними суп."] } },
 
   { e: "🥬", name: "Kapusniak (Sauerkraut & Millet Soup)", d: "Tangy, hearty village soup with a spoon of sour cream.", t: 55,
-    type: "lunch", country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 430, diet: VEGGIE, contains: ["dairy"],
+    type: "lunch", tools: ["hob"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 430, diet: VEGGIE, contains: ["dairy"],
     ing: [{ n: "Water", q: "1200 ml" }, { n: "Potatoes", q: "300 g" }, { n: "Millet", q: "40 g" }, { n: "Sauerkraut", q: "300 g" },
       { n: "Onion", q: "1" }, { n: "Carrot", q: "1" }, { n: "Sunflower oil", q: "2 tbsp" }, { n: "Tomato paste", q: "1 tbsp" },
       { n: "Salt", q: "½ tsp" }, { n: "Sour cream", q: "60 g" }],
@@ -2710,7 +2734,7 @@ const STARTER_MEALS = [
         "Вимкни вогонь, дай настоятися 5 хв і подавай зі сметаною в кожній тарілці."] } },
 
   { e: "🍲", name: "Meatball Soup (Sup z Frykadelkamy)", d: "Light, clear soup with little pork meatballs, potatoes and dill.", t: 45,
-    type: "lunch", country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 560, diet: [], contains: [],
+    type: "lunch", tools: ["hob"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 560, diet: [], contains: [],
     ing: [{ n: "Pork mince", q: "250 g" }, { n: "Onion", q: "2" }, { n: "Salt", q: "1 tsp" }, { n: "Black pepper", q: "1 pinch" },
       { n: "Water", q: "1200 ml" }, { n: "Potatoes", q: "300 g" }, { n: "Carrot", q: "1" }, { n: "Sunflower oil", q: "1 tbsp" },
       { n: "Bay leaves", q: "1" }, { n: "Dill", q: "10 g" }],
@@ -2732,7 +2756,7 @@ const STARTER_MEALS = [
         "Посічи кріп, додай у суп, вимкни вогонь і подавай."] } },
 
   { e: "🥕", name: "Buckwheat with Fried Onion & Carrot", d: "Fluffy buckwheat with sweet golden onion, a true everyday lunch.", t: 30,
-    type: "lunch", country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 580, diet: VEGAN, contains: [],
+    type: "lunch", tools: ["hob"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 580, diet: VEGAN, contains: [],
     ing: [{ n: "Buckwheat", q: "200 g" }, { n: "Water", q: "400 ml" }, { n: "Salt", q: "1 tsp" }, { n: "Onion", q: "1" },
       { n: "Carrot", q: "1" }, { n: "Sunflower oil", q: "3 tbsp" }, { n: "Black pepper", q: "1 pinch" }, { n: "Pickled cucumbers", q: "2 (160 g)" }],
     steps: ["Rinse the buckwheat, put it in a pot with the water and half the salt and bring to the boil.",
@@ -2750,7 +2774,7 @@ const STARTER_MEALS = [
         "Подавай із квашеними огірками, нарізаними четвертинками."] } },
 
   { e: "🍝", name: "Pasta with Fried Onion & Butter", d: "The budget classic: pasta, sweet golden onion, butter and pepper.", t: 20,
-    type: "dinner", country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 690, diet: VEGGIE, contains: ["gluten", "dairy"],
+    type: "dinner", tools: ["hob"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 690, diet: VEGGIE, contains: ["gluten", "dairy"],
     ing: [{ n: "Water", q: "2000 ml" }, { n: "Salt", q: "2 tsp" }, { n: "Pasta", q: "250 g" }, { n: "Onion", q: "2" },
       { n: "Sunflower oil", q: "1 tbsp" }, { n: "Butter", q: "40 g" }, { n: "Black pepper", q: "½ tsp" }],
     steps: ["Bring the water to the boil with 1½ tsp of the salt.",
@@ -2768,7 +2792,7 @@ const STARTER_MEALS = [
         "Переклади макарони на сковорідку до цибулі, додай решту масла, решту солі, перець і відвар та перемішуй 1 хв. Подавай гарячими."] } },
 
   { e: "🥔", name: "Braised Cabbage with Potatoes", d: "Soft, tangy stewed cabbage with tomato and potatoes, all in one pot.", t: 55,
-    type: "dinner", country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 470, diet: VEGAN, contains: [],
+    type: "dinner", tools: ["hob"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 470, diet: VEGAN, contains: [],
     ing: [{ n: "Onion", q: "1" }, { n: "Carrot", q: "1" }, { n: "Sunflower oil", q: "3 tbsp" }, { n: "White cabbage", q: "600 g" },
       { n: "Potatoes", q: "400 g" }, { n: "Tomato paste", q: "2 tbsp" }, { n: "Water", q: "200 ml" }, { n: "Bay leaves", q: "2" },
       { n: "Salt", q: "1 tsp" }, { n: "Black pepper", q: "1 pinch" }],
@@ -2788,7 +2812,7 @@ const STARTER_MEALS = [
         "Накрий кришкою й туши на малому вогні 25–30 хв, час від часу помішуючи, доки картопля не стане м’якою. Вийми лавровий лист і подавай."] } },
 
   { e: "🍗", name: "Oven-Baked Chicken Thighs with Potatoes", d: "Crispy garlicky chicken and golden potatoes from one tray.", t: 65,
-    type: "dinner", country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 880, diet: [], contains: [],
+    type: "dinner", tools: ["oven"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 880, diet: [], contains: [],
     ing: [{ n: "Chicken thighs", q: "4 (600 g)" }, { n: "Garlic", q: "3 cloves" }, { n: "Salt", q: "1½ tsp" }, { n: "Black pepper", q: "½ tsp" },
       { n: "Sunflower oil", q: "2 tbsp" }, { n: "Potatoes", q: "600 g" }, { n: "Onion", q: "1" }, { n: "Dill", q: "10 g" }],
     steps: ["Heat the oven to 200 °C. Crush the garlic and rub the chicken with it, half the salt, the pepper and 1 tbsp of the oil.",
@@ -2806,7 +2830,7 @@ const STARTER_MEALS = [
         "Посічи кріп, посип ним страву й подавай."] } },
 
   { e: "🥞", name: "Kefir Oladky (Fluffy Little Pancakes)", d: "Thick, puffy pancakes on kefir, with a spoon of sour cream.", t: 30,
-    type: "dessert", country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 750, diet: VEGGIE, contains: ["gluten", "dairy", "eggs"],
+    type: "dessert", tools: ["hob"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 750, diet: VEGGIE, contains: ["gluten", "dairy", "eggs"],
     ing: [{ n: "Kefir", q: "300 ml" }, { n: "Eggs", q: "1" }, { n: "Sugar", q: "2 tbsp" }, { n: "Salt", q: "1 pinch" },
       { n: "Baking soda", q: "½ tsp" }, { n: "Wheat flour", q: "200 g" }, { n: "Sunflower oil", q: "4 tbsp" }, { n: "Sour cream", q: "80 g" }],
     steps: ["Warm the kefir in a small pan on low heat for 1–2 min until just warm, not hot.",
@@ -2824,7 +2848,7 @@ const STARTER_MEALS = [
         "Смаж по 2–3 хв з кожного боку до золотистого кольору, доливаючи олію за потреби. Подавай теплими зі сметаною."] } },
 
   { e: "🍰", name: "Mannyk (Semolina Kefir Cake)", d: "Soft, moist little cake made from semolina and kefir.", t: 80,
-    type: "dessert", country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 720, diet: VEGGIE, contains: ["gluten", "dairy", "eggs"],
+    type: "dessert", tools: ["oven"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 720, diet: VEGGIE, contains: ["gluten", "dairy", "eggs"],
     ing: [{ n: "Semolina (wheat)", q: "120 g" }, { n: "Kefir", q: "200 ml" }, { n: "Eggs", q: "1" }, { n: "Sugar", q: "80 g" },
       { n: "Vanilla sugar", q: "1 sachet (10 g)" }, { n: "Sunflower oil", q: "3 tbsp" }, { n: "Wheat flour", q: "30 g" }, { n: "Baking soda", q: "¼ tsp" },
       { n: "Butter", q: "10 g" }],
@@ -2844,7 +2868,7 @@ const STARTER_MEALS = [
         "Вилий тісто у форму й випікай 30–35 хв, доки манник не зарум’яниться, а зубочистка не виходитиме сухою. Дай охолонути 10 хв, перш ніж різати."] } },
 
   { e: "🥟", name: "Lazy Varenyky (Sweet Cottage Cheese Dumplings)", d: "Quick little cottage cheese dumplings with butter and sour cream.", t: 30,
-    type: "dessert", country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 690, diet: VEGGIE, contains: ["gluten", "dairy", "eggs"],
+    type: "dessert", tools: ["hob"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 690, diet: VEGGIE, contains: ["gluten", "dairy", "eggs"],
     ing: [{ n: "Cottage cheese (tvorog)", q: "400 g" }, { n: "Eggs", q: "1" }, { n: "Sugar", q: "2 tbsp" }, { n: "Salt", q: "1 pinch" },
       { n: "Wheat flour", q: "120 g" }, { n: "Water", q: "2000 ml" }, { n: "Butter", q: "20 g" }, { n: "Sour cream", q: "80 g" }],
     steps: ["Mash the cottage cheese with a fork until there are no big lumps, then mix in the egg, sugar and salt.",
@@ -2862,7 +2886,7 @@ const STARTER_MEALS = [
         "Вийми їх шумівкою, перемішай із маслом і подавай зі сметаною."] } },
 
   { e: "🍪", name: "Oatmeal Cookies with Raisins", d: "Crisp-edged, chewy homemade cookies from a bag of oats.", t: 35,
-    type: "dessert", country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 650, diet: VEGGIE, contains: ["gluten", "dairy", "eggs"],
+    type: "dessert", tools: ["hob", "oven"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 650, diet: VEGGIE, contains: ["gluten", "dairy", "eggs"],
     ing: [{ n: "Butter", q: "50 g" }, { n: "Sugar", q: "50 g" }, { n: "Eggs", q: "1" }, { n: "Rolled oats", q: "100 g" },
       { n: "Wheat flour", q: "50 g" }, { n: "Baking soda", q: "¼ tsp" }, { n: "Cinnamon", q: "½ tsp" }, { n: "Salt", q: "1 pinch" },
       { n: "Raisins", q: "30 g" }],
@@ -3179,6 +3203,10 @@ const I18N = {
     moveAria: x => `Move ${x}`, moveHint: "Now tap the meal or place where it should go", listHint: "🏠 = you already have it: it's crossed out and not counted. In the store, tick the circle as things go into your cart.",
     atHomeTag: "at home", inCartTag: "in cart", cartAria: x => `${x} is in my cart`, sumAll: "All the food for these meals", sumHome: "Already at home", sumBuy: "To buy",
     sumCartLine: o => `In the cart already ≈ ${o.got} · still to get ≈ ${o.left}`, sumUnder: o => `That's within your ${o.budget} budget, ≈ ${o.diff} to spare.`, sumOver: o => `That's ≈ ${o.diff} over your ${o.budget} budget.`,
+    myKitchen: "My kitchen", kitchenNote: "Untick what you don't have, and recipes that need it won't be planned.",
+    kitchen_gas: "🔥 Gas hob", kitchen_electric: "⚡ Electric hob", kitchen_oven: "♨️ Oven", kitchen_blender: "🌀 Blender", kitchen_mixer: "🥣 Mixer", kitchen_microwave: "📡 Microwave",
+    kn_hob: "hob", kn_oven: "oven", kn_blender: "blender", kn_mixer: "mixer", kn_microwave: "microwave", kitchenLacks: x => `no ${x}`,
+    wk_nopower: "💡 No power", nopowerGas: "Blackout week: only meals for a gas hob, or no cooking at all.", nopowerNoGas: "Blackout week without gas: only meals with no cooking at all.",
     pcs: n => `${n} pcs`, unit_g: "g", unit_ml: "ml", unit_kg: "kg", unit_l: "l",
     time: "⏱ Time", min: "min", any: "Any",
     match: n => n ? `${n} ${n === 1 ? "meal matches" : "meals match"}` : "No meals match",
@@ -3262,6 +3290,10 @@ const I18N = {
     moveAria: x => `Перемістити «${x}»`, moveHint: "Тепер натисни на страву чи місце, куди її поставити", listHint: "🏠 — це в тебе вже є: закреслюється й не рахується. У магазині відмічай кружечок, коли кладеш продукт у кошик.",
     atHomeTag: "вдома", inCartTag: "у кошику", cartAria: x => `${x} — уже в кошику`, sumAll: "Усі продукти для страв", sumHome: "Уже є вдома", sumBuy: "Купити",
     sumCartLine: o => `У кошику вже ≈ ${o.got} · залишилось ≈ ${o.left}`, sumUnder: o => `Це в межах бюджету ${o.budget}, залишиться ≈ ${o.diff}.`, sumOver: o => `Це на ≈ ${o.diff} більше за бюджет ${o.budget}.`,
+    myKitchen: "Моя кухня", kitchenNote: "Зніми позначку з того, чого немає, — рецептів, яким це потрібно, не буде в плані.",
+    kitchen_gas: "🔥 Газова плита", kitchen_electric: "⚡ Електроплита", kitchen_oven: "♨️ Духовка", kitchen_blender: "🌀 Блендер", kitchen_mixer: "🥣 Міксер", kitchen_microwave: "📡 Мікрохвильовка",
+    kn_hob: "плита", kn_oven: "духовка", kn_blender: "блендер", kn_mixer: "міксер", kn_microwave: "мікрохвильовка", kitchenLacks: x => `немає: ${x}`,
+    wk_nopower: "💡 Без світла", nopowerGas: "Тиждень без світла: лише страви на газовій плиті або зовсім без готування.", nopowerNoGas: "Тиждень без світла й без газу: лише страви без готування.",
     pcs: n => `${n} шт.`, unit_g: "г", unit_ml: "мл", unit_kg: "кг", unit_l: "л",
     time: "⏱ Час", min: "хв", any: "Будь-який",
     match: n => n ? `${n} ${ukCount(n, "страва підходить", "страви підходять", "страв підходять")}` : "Немає страв",
@@ -3285,8 +3317,9 @@ const I18N = {
   }
 };
 let me = null, authMode = "signup", cookbook = [];
+const KITCHEN_OPTS = ["gas", "electric", "oven", "blender", "mixer", "microwave"];   // "My kitchen"; null = not told (everything)
 let CITIES = [];                       // from the brain (server.py): [{ id, uk, en }]
-let signup = { diet: [], avoid: [] };  // diet and allergy chips chosen while signing up
+let signup = { diet: [], avoid: [], kitchen: [...KITCHEN_OPTS] };  // chips chosen while signing up
 // How the greeting addresses someone. Ukrainian calls people with a changed ending (Олена → Олено);
 // only the two endings that are safe to change are changed, other names stay as typed.
 function callName() {
@@ -3681,7 +3714,13 @@ const UK_AVOID_GROUPS = [["глютен", ["gluten"]], ["пшени", ["gluten"]
   ["кунжут", ["sesame"]], ["мед", ["honey"]], ["м’яс", ["meat"]], ["свинин", ["pork"]], ["риб", ["fish"]],
   ["морепродукт", ["fish", "shellfish"]], ["молюск", ["shellfish"]], ["ракоподібн", ["shellfish"]]];
 
-const FILTERS = { diet: [], avoid: [], other: "" };
+const FILTERS = { diet: [], avoid: [], other: "", kitchen: null };
+// Can this kitchen do it? A hob means a gas or an electric stove
+function hasTool(tool) {
+  const k = FILTERS.kitchen || KITCHEN_OPTS;
+  return tool === "hob" ? k.includes("gas") || k.includes("electric") : k.includes(tool);
+}
+const fitsKitchen = m => (m.tools || []).every(hasTool);
 // Local dishes show their flag and the cook they're based on
 function flagOf(code) { return /^[A-Z]{2}$/.test(code || "") ? String.fromCodePoint(...[...code].map(c => 0x1F1A5 + c.charCodeAt(0))) : ""; }
 function countryName(code) { try { return new Intl.DisplayNames([lang], { type: "region" }).of(code); } catch (e) { return code; } }
@@ -3697,7 +3736,7 @@ try {
   if (typeof s.other === "string") FILTERS.other = s.other.slice(0, 200);
 } catch (e) {}
 function saveFilters() {
-  if (me) { clearTimeout(saveFilters.timer); saveFilters.timer = setTimeout(() => quietly(saveProfile({ diet: FILTERS.diet, avoid: FILTERS.avoid, other: FILTERS.other })), 400); return; }
+  if (me) { clearTimeout(saveFilters.timer); saveFilters.timer = setTimeout(() => quietly(saveProfile({ diet: FILTERS.diet, avoid: FILTERS.avoid, other: FILTERS.other, ...(FILTERS.kitchen ? { kitchen: FILTERS.kitchen } : {}) })), 400); return; }
   try { localStorage.setItem("cook-tonight-filters", JSON.stringify({ diet: FILTERS.diet, avoid: FILTERS.avoid, other: FILTERS.other })); } catch (e) {}
 }
 
@@ -3739,7 +3778,9 @@ function fitsPrefs(m) {
 function prefsSummary() {
   const diet = FILTERS.diet.map(d => t("diet_" + d).replace(/ \(.*\)/, ""));
   const avoid = [...FILTERS.avoid.map(a => t("a_" + a)), ...otherWords()];
-  return (diet.length ? diet.join(" · ") : t("anyDiet")) + " · " + (avoid.length ? t("avoidPrefix") + avoid.join(", ") : t("nothingAvoid"));
+  // One kind of hob is enough; only say so when there's none
+  const lacks = [...(hasTool("hob") ? [] : ["hob"]), ...["oven", "blender", "mixer", "microwave"].filter(k => !hasTool(k))].map(k => t("kn_" + k));
+  return (lacks.length ? t("kitchenLacks", lacks.join(", ")) + " · " : "") + (diet.length ? diet.join(" · ") : t("anyDiet")) + " · " + (avoid.length ? t("avoidPrefix") + avoid.join(", ") : t("nothingAvoid"));
 }
 
 // Bits of every screen that follow the language and the profile
@@ -3756,6 +3797,7 @@ function renderPrefs() {
     `<li><label><input type="checkbox" data-${kind}="${v}" ${on ? "checked" : ""}><span class="text">${t(kind + "_" + v)}</span></label></li>`;
   $("diet-opts").innerHTML = DIET_OPTS.map(v => opt("diet", v, FILTERS.diet.includes(v))).join("");
   $("avoid-opts").innerHTML = AVOID_OPTS.map(v => opt("avoid", v, FILTERS.avoid.includes(v))).join("");
+  $("kitchen-opts").innerHTML = KITCHEN_OPTS.map(v => opt("kitchen", v, (FILTERS.kitchen || KITCHEN_OPTS).includes(v))).join("");
   $("avoid-other").value = FILTERS.other;
 }
 $("prefs").addEventListener("change", e => {
@@ -3763,6 +3805,7 @@ $("prefs").addEventListener("change", e => {
   const toggle = (list, v) => t.checked ? (list.includes(v) ? list : [...list, v]) : list.filter(x => x !== v);
   if (t.dataset.diet) FILTERS.diet = toggle(FILTERS.diet, t.dataset.diet);
   else if (t.dataset.avoid) FILTERS.avoid = toggle(FILTERS.avoid, t.dataset.avoid);
+  else if (t.dataset.kitchen) { FILTERS.kitchen = toggle(FILTERS.kitchen || KITCHEN_OPTS, t.dataset.kitchen); if (view === "plan" && plan) renderPlanResult(); }
   else return;
   saveFilters(); renderHead();
 });
@@ -3794,12 +3837,13 @@ function fillCities(id) {
 // Sign-up preferences: diet and allergy chips (the same choices as ✎ My preferences)
 function renderSignupPrefs() {
   $("su-diet").innerHTML = DIET_OPTS.map(v => `<button type="button" class="chip" data-su-diet="${v}" aria-pressed="${signup.diet.includes(v)}">${esc(t("diet_" + v))}</button>`).join("");
+  $("su-kitchen").innerHTML = KITCHEN_OPTS.map(v => `<button type="button" class="chip" data-su-kitchen="${v}" aria-pressed="${signup.kitchen.includes(v)}">${esc(t("kitchen_" + v))}</button>`).join("");
   $("su-avoid").innerHTML = AVOID_OPTS.map(v => `<button type="button" class="chip" data-su-avoid="${v}" aria-pressed="${signup.avoid.includes(v)}">${esc(t("avoid_" + v))}</button>`).join("");
 }
 $("signup-prefs").addEventListener("click", e => {
-  const b = e.target.closest("[data-su-diet], [data-su-avoid]");
+  const b = e.target.closest("[data-su-diet], [data-su-avoid], [data-su-kitchen]");
   if (!b) return;
-  const kind = b.dataset.suDiet ? "diet" : "avoid", v = b.dataset.suDiet || b.dataset.suAvoid;
+  const kind = b.dataset.suDiet ? "diet" : b.dataset.suAvoid ? "avoid" : "kitchen", v = b.dataset.suDiet || b.dataset.suAvoid || b.dataset.suKitchen;
   signup[kind] = signup[kind].includes(v) ? signup[kind].filter(x => x !== v) : [...signup[kind], v];
   b.setAttribute("aria-pressed", signup[kind].includes(v));
 });
@@ -3827,8 +3871,8 @@ function showError(id, e) {
 function showWelcome() {
   me = null;
   current = null;
-  FILTERS.diet = []; FILTERS.avoid = []; FILTERS.other = "";
-  signup = { diet: [], avoid: [] };
+  FILTERS.diet = []; FILTERS.avoid = []; FILTERS.other = ""; FILTERS.kitchen = null;
+  signup = { diet: [], avoid: [], kitchen: [...KITCHEN_OPTS] };
   renderSignupPrefs();
   $("result").innerHTML = "";
   $("meal-dock").hidden = true;
@@ -3850,6 +3894,7 @@ function showWelcome() {
 function applyProfile(user) {
   me = user;
   FILTERS.diet = user.diet.filter(d => DIET_OPTS.includes(d)); FILTERS.avoid = user.avoid.filter(a => AVOID_OPTS.includes(a)); FILTERS.other = user.other;
+  FILTERS.kitchen = Array.isArray(user.kitchen) ? user.kitchen.filter(k => KITCHEN_OPTS.includes(k)) : null;
   lang = user.lang;
   try { localStorage.setItem("forkcast-lang", lang); } catch (e) {}
   $("open-profile").hidden = false;
@@ -3884,10 +3929,10 @@ $("auth-form").addEventListener("submit", async e => {
   try {
     const email = $("f-email").value;
     applyProfile(authMode === "signup"
-      ? await api("POST", "/api/signup", { email, name: $("f-name").value, city: $("f-city").value, diet: signup.diet, avoid: signup.avoid, other: $("f-other").value.slice(0, 200), lang })
+      ? await api("POST", "/api/signup", { email, name: $("f-name").value, city: $("f-city").value, diet: signup.diet, avoid: signup.avoid, kitchen: signup.kitchen, other: $("f-other").value.slice(0, 200), lang })
       : await api("POST", "/api/signin", { email }));
     $("auth-form").reset();
-    signup = { diet: [], avoid: [] };
+    signup = { diet: [], avoid: [], kitchen: [...KITCHEN_OPTS] };
     renderSignupPrefs();
   } catch (err) {
     showError("auth-error", err);
@@ -4492,7 +4537,7 @@ window.addEventListener("popstate", ev => {
 // Saved on this device for now (per profile); it moves to the server when FORKCAST opens to phones.
 const PLAN_DEFAULT = { budget: 1500, people: 2, days: [0, 1, 2, 3, 4], types: ["lunch", "dinner"] };
 const STORES = ["atb", "silpo", "fora", "novus", "varus", "auchan"];   // only АТБ has a price book so far
-const WEEK_OPTS = ["light", "nomeat", "nofish", "quick", "cheap"];       // this week only, not saved to the profile
+const WEEK_OPTS = ["light", "nomeat", "nofish", "quick", "cheap", "nopower"];       // this week only, not saved to the profile
 let plan = null;        // settings + slots [{ d, type, id, cut }] + cart / home / buy (item keys) + paid
 let planVisit = null;   // while a recipe from the plan is open in the picker: { saved: the picker's own portions }
 let editingPrice = null;
@@ -4576,6 +4621,9 @@ function extraCost(b, m, k) {
 // This week's mood: light, no meat, no fish, quick (as cheap as possible is used when choosing)
 function fitsWeek(m) {
   const w = plan.week, ing = m.ing.map(i => i.n);
+  if (!fitsKitchen(m)) return false;
+  // 💡 No power (a blackout week): only no-cook meals, or meals for a gas hob if this kitchen has one
+  if (w.includes("nopower") && !(m.tools || []).every(x => x === "hob" && (FILTERS.kitchen || KITCHEN_OPTS).includes("gas"))) return false;
   if (w.includes("light") && !(m.kcal <= 500)) return false;
   if (w.includes("nomeat") && !(m.diet || []).includes("pescatarian")) return false;
   if (w.includes("nofish") && ((m.contains || []).some(a => a === "fish" || a === "shellfish") ||
@@ -4673,12 +4721,18 @@ function renderPlanForm() {
   $("portions-line").textContent = t("portionsLine", plan.people);
   $("week-chips").innerHTML = WEEK_OPTS.map(w =>
     `<button type="button" class="chip" data-week="${w}" aria-pressed="${plan.week.includes(w)}">${esc(t("wk_" + w))}</button>`).join("");
+  renderWeekNote();
   $("city-tile").hidden = !me || !!me.city;
   $("day-chips").innerHTML = [0, 1, 2, 3, 4, 5, 6].map(d =>
     `<button type="button" class="chip" data-day="${d}" aria-pressed="${plan.days.includes(d)}" aria-label="${esc(dayName(d))}">${esc(dayShort(d))}</button>`).join("");
   $("plan-type-chips").innerHTML = TYPES.map(v =>
     `<button type="button" class="chip" data-ptype="${v}" aria-pressed="${plan.types.includes(v)}">${esc(t("type_" + v))}</button>`).join("");
   $("plan-prefs").textContent = prefsSummary();
+}
+function renderWeekNote() {
+  const on = plan.week.includes("nopower");
+  $("week-note").hidden = !on;
+  if (on) $("week-note").textContent = t((FILTERS.kitchen || KITCHEN_OPTS).includes("gas") ? "nopowerGas" : "nopowerNoGas");
 }
 function budgetHTML() {
   const filled = planMeals(), total = costOfMeals(filled), over = total > plan.budget;
@@ -4895,7 +4949,7 @@ $("plan-view").addEventListener("click", e => {
     savePlan(); el.setAttribute("aria-pressed", plan.days.includes(Number(d.day)));
   } else if (d.week) {
     plan.week = toggleKey(plan.week, d.week, !plan.week.includes(d.week));
-    savePlan(); el.setAttribute("aria-pressed", plan.week.includes(d.week));
+    savePlan(); el.setAttribute("aria-pressed", plan.week.includes(d.week)); renderWeekNote();
   } else if (d.ptype) {
     plan.types = toggleKey(plan.types, d.ptype, !plan.types.includes(d.ptype));
     savePlan(); el.setAttribute("aria-pressed", plan.types.includes(d.ptype));

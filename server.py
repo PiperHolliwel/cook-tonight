@@ -36,6 +36,8 @@ ALLOWED_ORIGINS = {f"http://{h}" for h in ALLOWED_HOSTS}
 
 DIETS = {"vegetarian", "vegan", "pescatarian"}
 AVOIDS = {"gluten", "dairy", "nuts", "eggs", "fish", "shellfish", "soy", "sesame"}
+# My kitchen: what the person can cook with. Empty means "not told yet" (the planner then assumes everything).
+KITCHEN = {"gas", "electric", "oven", "blender", "mixer", "microwave"}
 # Ukrainian cities where the big supermarket chains (АТБ, Сільпо, Фора, Novus…) have shops, plus "other".
 # Saved now so prices can differ by city later; they don't change prices yet. (id, Ukrainian, English)
 CITIES = [
@@ -127,8 +129,11 @@ def connect():
     db.execute("PRAGMA foreign_keys = ON")
     db.executescript(SCHEMA)   # on every connection, so an emptied or replaced file can't break sign-up
     # Profiles made before cities existed get an empty city; they're asked for it on the planner
-    if "city" not in {row["name"] for row in db.execute("PRAGMA table_info(users)")}:
+    columns = {row["name"] for row in db.execute("PRAGMA table_info(users)")}
+    if "city" not in columns:
         db.execute("ALTER TABLE users ADD COLUMN city TEXT NOT NULL DEFAULT ''")
+    if "kitchen" not in columns:   # older profiles: "not told yet"
+        db.execute("ALTER TABLE users ADD COLUMN kitchen TEXT NOT NULL DEFAULT ''")
     return db
 
 
@@ -232,6 +237,7 @@ def public(user):
         "email": user["email"], "name": user["name"], "country": user["country"], "city": user["city"], "lang": user["lang"],
         "diet": [d for d in json.loads(user["diet"]) if d in DIETS], "avoid": [a for a in json.loads(user["avoid"]) if a in AVOIDS],
         "other": user["other"],
+        "kitchen": [k for k in json.loads(user["kitchen"]) if k in KITCHEN] if user["kitchen"] else None,
     }
 
 
@@ -404,10 +410,11 @@ class Handler(BaseHTTPRequestHandler):
         diet = clean_list(data.get("diet", []), DIETS)
         avoid = clean_list(data.get("avoid", []), AVOIDS)
         other = clean_other(data.get("other", ""))
+        kitchen = clean_list(data["kitchen"], KITCHEN) if "kitchen" in data else ""
         try:
             cursor = db.execute(
-                "INSERT INTO users (email, name, country, city, lang, diet, avoid, other, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
-                (email, name, country, city, lang, diet, avoid, other, now()),
+                "INSERT INTO users (email, name, country, city, lang, diet, avoid, other, kitchen, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                (email, name, country, city, lang, diet, avoid, other, kitchen, now()),
             )
         except sqlite3.IntegrityError:
             raise ApiError(409, "email_taken")
@@ -434,6 +441,7 @@ class Handler(BaseHTTPRequestHandler):
         cleaners = {
             "name": clean_name, "country": clean_country, "city": clean_city, "lang": clean_lang,
             "diet": lambda v: clean_list(v, DIETS), "avoid": lambda v: clean_list(v, AVOIDS), "other": clean_other,
+            "kitchen": lambda v: clean_list(v, KITCHEN),
         }
         changes = {field: clean(data[field]) for field, clean in cleaners.items() if field in data}
         if changes:
