@@ -36,7 +36,7 @@ function run() {
   try { new Function(read("page.js")); } catch (e) { out.push("The page script has a problem: " + e); }
   var M = [], check = null, got = {};
   try {
-    got = (0, eval)(read("meals.js") + "\n({ M: STARTER_MEALS, check: labelProblems, types: TYPES, tools: typeof toolProblems === 'function' ? toolProblems : null, P: PRICES, S: SECTIONS, free: FREE_INGREDIENTS, item: priceItemFor, amount: amountIn })");
+    got = (0, eval)(read("meals.js") + "\n({ M: STARTER_MEALS, check: labelProblems, types: TYPES, tools: typeof toolProblems === 'function' ? toolProblems : null, P: PRICES, CZ: typeof PRICES_CZ === 'object' ? PRICES_CZ : null, S: SECTIONS, free: FREE_INGREDIENTS, item: priceItemFor, amount: amountIn })");
     M = got.M; check = got.check;
   } catch (e) { out.push("STARTER_MEALS or the label rules cannot be read: " + e); }
   var TYPES_ = got.types || [];
@@ -99,6 +99,16 @@ function run() {
     if (!(p.pack > 0) || !(p.price > 0)) out.push("Price book: " + who + " needs a pack size and a price above 0.");
     (p.aka || []).forEach(function (a) { if (names[a.toLowerCase()]) out.push("Price book: \"" + a + "\" is in two products."); names[a.toLowerCase()] = 1; });
   });
+  // Czechia: every product needs a Czech pack, price and shelf name, and nothing extra
+  if (!got.CZ) out.push("The Czech price book (PRICES_CZ) is missing.");
+  else {
+    P.forEach(function (p) {
+      var c = got.CZ[p.k];
+      if (!c) { out.push("Czech price book: no entry for " + p.k + "."); return; }
+      if (!(c.pack > 0) || !(c.price > 0) || !c.cs) out.push("Czech price book: " + p.k + " needs cs, a pack and a price above 0.");
+    });
+    Object.keys(got.CZ).forEach(function (k) { if (!keys[k]) out.push("Czech price book: " + k + " isn't a product in PRICES."); });
+  }
   if (got.item && got.amount) M.forEach(function (m) {
     ((m && m.ing) || []).forEach(function (i) {
       if ((got.free || []).indexOf(String(i.n).toLowerCase()) >= 0) return;

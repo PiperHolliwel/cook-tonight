@@ -38,8 +38,8 @@ DIETS = {"vegetarian", "vegan", "pescatarian"}
 AVOIDS = {"gluten", "dairy", "nuts", "eggs", "fish", "shellfish", "soy", "sesame"}
 # My kitchen: what the person can cook with. Empty means "not told yet" (the planner then assumes everything).
 KITCHEN = {"gas", "electric", "oven", "blender", "mixer", "microwave"}
-# Ukrainian cities where the big supermarket chains (АТБ, Сільпо, Фора, Novus…) have shops, plus "other".
-# Saved now so prices can differ by city later; they don't change prices yet. (id, Ukrainian, English)
+# Cities where FORKCAST has a price book: Ukraine (АТБ, Сільпо, Фора, Novus…) and Czechia (Lidl, Albert, Penny…),
+# each with "other". The city decides the country (and so the prices and currency). (id, Ukrainian, English)
 CITIES = [
     ("kyiv", "Київ", "Kyiv"), ("lviv", "Львів", "Lviv"), ("dnipro", "Дніпро", "Dnipro"), ("odesa", "Одеса", "Odesa"),
     ("kharkiv", "Харків", "Kharkiv"), ("zaporizhzhia", "Запоріжжя", "Zaporizhzhia"), ("vinnytsia", "Вінниця", "Vinnytsia"),
@@ -58,9 +58,23 @@ CITIES = [
     ("berdychiv", "Бердичів", "Berdychiv"), ("izmail", "Ізмаїл", "Izmail"), ("chornomorsk", "Чорноморськ", "Chornomorsk"),
     ("smila", "Сміла", "Smila"), ("konotop", "Конотоп", "Konotop"), ("shostka", "Шостка", "Shostka"), ("stryi", "Стрий", "Stryi"),
     ("kramatorsk", "Краматорськ", "Kramatorsk"), ("sloviansk", "Слов’янськ", "Sloviansk"), ("fastiv", "Фастів", "Fastiv"),
-    ("vyshhorod", "Вишгород", "Vyshhorod"), ("other", "Інше місто", "Other city"),
+    ("vyshhorod", "Вишгород", "Vyshhorod"), ("other", "Інше місто в Україні", "Other city in Ukraine"),
 ]
-CITY_IDS = {c[0] for c in CITIES}
+CZ_CITIES = [
+    ("praha", "Прага", "Prague"), ("brno", "Брно", "Brno"), ("ostrava", "Острава", "Ostrava"), ("plzen", "Пльзень", "Plzeň"),
+    ("liberec", "Ліберець", "Liberec"), ("olomouc", "Оломоуць", "Olomouc"), ("ceske-budejovice", "Чеські Будейовиці", "České Budějovice"),
+    ("hradec-kralove", "Градець-Кралове", "Hradec Králové"), ("usti-nad-labem", "Усті-над-Лабем", "Ústí nad Labem"),
+    ("pardubice", "Пардубіце", "Pardubice"), ("zlin", "Злін", "Zlín"), ("kladno", "Кладно", "Kladno"), ("most", "Мост", "Most"),
+    ("opava", "Опава", "Opava"), ("karvina", "Карвіна", "Karviná"), ("frydek-mistek", "Фрідек-Містек", "Frýdek-Místek"),
+    ("jihlava", "Їглава", "Jihlava"), ("teplice", "Тепліце", "Teplice"), ("karlovy-vary", "Карлові Вари", "Karlovy Vary"),
+    ("chomutov", "Хомутов", "Chomutov"), ("decin", "Дечин", "Děčín"), ("mlada-boleslav", "Млада-Болеслав", "Mladá Boleslav"),
+    ("jablonec", "Яблонець-над-Нисою", "Jablonec nad Nisou"), ("prostejov", "Простейов", "Prostějov"), ("prerov", "Пршеров", "Přerov"),
+    ("tabor", "Табор", "Tábor"), ("znojmo", "Зноймо", "Znojmo"), ("kolin", "Колін", "Kolín"), ("pribram", "Пршибрам", "Příbram"),
+    ("cheb", "Хеб", "Cheb"), ("trutnov", "Трутнов", "Trutnov"), ("pisek", "Пісек", "Písek"), ("kromeriz", "Кромержиж", "Kroměříž"),
+    ("other-cz", "Інше місто в Чехії", "Other city in Czechia"),
+]
+CITY_COUNTRY = {c[0]: "UA" for c in CITIES} | {c[0]: "CZ" for c in CZ_CITIES}
+CITY_IDS = set(CITY_COUNTRY)
 LANGS = {"en", "uk"}
 COUNTRIES = """AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT
 BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ
@@ -398,14 +412,15 @@ class Handler(BaseHTTPRequestHandler):
         return {"countries": COUNTRIES}, 200
 
     def cities(self, db):
-        return {"cities": [{"id": c[0], "uk": c[1], "en": c[2]} for c in CITIES]}, 200
+        rows = [(c, "UA") for c in CITIES] + [(c, "CZ") for c in CZ_CITIES]
+        return {"cities": [{"id": c[0], "uk": c[1], "en": c[2], "country": country} for c, country in rows]}, 200
 
     def signup(self, db):
         data = self.read_json()
         email = clean_email(data.get("email"))
         name = clean_name(data.get("name"))
-        country = clean_country(data.get("country", "UA"))   # Ukraine for now; the column waits for other countries
         city = clean_city(data.get("city"))
+        country = CITY_COUNTRY[city]   # the city decides the country (Ukraine or Czechia)
         lang = clean_lang(data.get("lang", "en"))
         diet = clean_list(data.get("diet", []), DIETS)
         avoid = clean_list(data.get("avoid", []), AVOIDS)
@@ -444,6 +459,8 @@ class Handler(BaseHTTPRequestHandler):
             "kitchen": lambda v: clean_list(v, KITCHEN),
         }
         changes = {field: clean(data[field]) for field, clean in cleaners.items() if field in data}
+        if "city" in changes:   # moving to a city in another country changes the prices and currency too
+            changes["country"] = CITY_COUNTRY[changes["city"]]
         if changes:
             # Column names come from the fixed list above, never from the request
             columns = ", ".join(f"{field} = ?" for field in changes)

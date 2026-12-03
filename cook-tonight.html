@@ -1001,6 +1001,8 @@
   .cart-tag { flex: none; padding: 3px 10px; border-radius: 999px; background: var(--paper); border: 1.5px solid var(--on-color); color: var(--on-color); font-size: .74rem; font-weight: 800; }
   .buy-row.in-cart .price-btn { color: var(--on-color); }
   .list-sum .sum-cart { display: block; margin-top: 2px; padding: 8px 12px; border-radius: 12px; background: var(--mint); color: var(--on-color); font-weight: 700; }
+  .cs-name { font-style: italic; font-weight: 600; color: var(--muted); }
+  .buy-row.in-cart .cs-name { color: var(--on-color); }
   .home-tag { flex: none; padding: 3px 10px; border-radius: 999px; background: var(--mint); color: var(--on-color); font-size: .78rem; font-weight: 800; }
   .icon-btn[aria-pressed="true"] { background: var(--mint); color: var(--on-color); }
   .buy-row input[type="checkbox"]:disabled { opacity: .35; cursor: default; }
@@ -1221,7 +1223,7 @@
             <p class="store-line" id="price-date"></p>
           </div>
           <label class="field"><span data-i18n="budget"></span>
-            <span class="money-input"><input id="plan-budget" type="number" inputmode="numeric" min="1" max="100000" step="50"><span aria-hidden="true">₴</span></span>
+            <span class="money-input"><input id="plan-budget" type="number" inputmode="numeric" min="1" max="100000" step="50"><span aria-hidden="true" id="budget-cur">₴</span></span>
           </label>
           <div class="people">
             <div class="person"><span data-i18n="people"></span><span id="people-step"></span></div>
@@ -3093,6 +3095,170 @@ const PRICES = [
   { k: "split_peas", en: "Split peas", uk: "Горох колотий", sec: "grains", unit: "g", pack: 1000, price: 35, piece: 0, spoon: 15, pantry: false, rare: false, aka: ["Split peas"] },
   { k: "pasta", en: "Pasta shapes (horns)", uk: "Макарони ріжки", sec: "grains", unit: "g", pack: 400, price: 28, piece: 0, spoon: 0, pantry: false, rare: false, aka: ["Pasta"] },
 ];
+// The same products in Czechia (Lidl & co.), in Kč: k → { cs: Czech shelf name, pack, price, rare }. Same units as above.
+const PRICES_CZ = {
+  "apples": { cs: "Jablka", pack: 1000, price: 39, rare: false },
+  "avocado": { cs: "Avokádo", pack: 1, price: 25, rare: false },
+  "baby_potatoes": { cs: "Brambory baby", pack: 1000, price: 45, rare: false },
+  "bananas": { cs: "Banány", pack: 1000, price: 35, rare: false },
+  "beetroot": { cs: "Červená řepa", pack: 1000, price: 29, rare: false },
+  "broccoli": { cs: "Brokolice", pack: 400, price: 35, rare: false },
+  "carrots": { cs: "Mrkev", pack: 1000, price: 25, rare: false },
+  "celery": { cs: "Řapíkatý celer", pack: 500, price: 39, rare: false },
+  "mushrooms": { cs: "Žampiony bílé", pack: 400, price: 45, rare: false },
+  "cherry_tomatoes": { cs: "Cherry rajčata", pack: 250, price: 35, rare: false },
+  "coriander": { cs: "Koriandr čerstvý", pack: 30, price: 29, rare: false },
+  "cucumbers": { cs: "Okurka hadovka", pack: 400, price: 25, rare: false },
+  "dill": { cs: "Kopr čerstvý", pack: 30, price: 25, rare: false },
+  "mint": { cs: "Máta čerstvá", pack: 20, price: 29, rare: false },
+  "spinach": { cs: "Baby špenát", pack: 125, price: 39, rare: false },
+  "garlic": { cs: "Česnek", pack: 100, price: 19, rare: false },
+  "ginger": { cs: "Zázvor", pack: 100, price: 15, rare: false },
+  "grapes": { cs: "Hroznové víno bílé", pack: 500, price: 55, rare: false },
+  "green_onion": { cs: "Jarní cibulka (svazek)", pack: 100, price: 19, rare: false },
+  "kiwi": { cs: "Kiwi", pack: 500, price: 35, rare: false },
+  "lemons": { cs: "Citrony", pack: 500, price: 35, rare: false },
+  "lime": { cs: "Limetka", pack: 1, price: 8, rare: false },
+  "onions": { cs: "Cibule žlutá", pack: 1000, price: 25, rare: false },
+  "parsley": { cs: "Petržel naťová", pack: 30, price: 25, rare: false },
+  "pears": { cs: "Hrušky", pack: 1000, price: 49, rare: false },
+  "potatoes": { cs: "Brambory konzumní", pack: 2000, price: 45, rare: false },
+  "raspberries": { cs: "Maliny", pack: 125, price: 59, rare: false },
+  "red_onion": { cs: "Cibule červená", pack: 500, price: 22, rare: false },
+  "rocket": { cs: "Rukola", pack: 125, price: 35, rare: false },
+  "strawberries": { cs: "Jahody", pack: 250, price: 69, rare: true },
+  "snap_peas": { cs: "Cukrový hrášek (lusky)", pack: 150, price: 49, rare: true },
+  "bell_pepper": { cs: "Paprika červená", pack: 500, price: 55, rare: false },
+  "sweet_potato": { cs: "Batáty", pack: 1000, price: 49, rare: false },
+  "tomatoes": { cs: "Rajčata keříková", pack: 500, price: 39, rare: false },
+  "cabbage": { cs: "Zelí bílé", pack: 1000, price: 19, rare: false },
+  "zucchini": { cs: "Cuketa", pack: 500, price: 35, rare: false },
+  "brynza": { cs: "Balkánský sýr (jako brynza)", pack: 250, price: 45, rare: false },
+  "butter": { cs: "Máslo 82 %", pack: 250, price: 55, rare: false },
+  "cheddar": { cs: "Čedar", pack: 200, price: 49, rare: false },
+  "cottage_cheese": { cs: "Tvaroh polotučný", pack: 250, price: 29, rare: false },
+  "cream_33": { cs: "Smetana ke šlehání 33 %", pack: 250, price: 35, rare: false },
+  "cream_cheese": { cs: "Smetanový sýr (Lučina)", pack: 150, price: 35, rare: false },
+  "eggs": { cs: "Vejce M", pack: 10, price: 55, rare: false },
+  "feta": { cs: "Sýr feta", pack: 200, price: 49, rare: false },
+  "tofu": { cs: "Tofu natural", pack: 200, price: 39, rare: false },
+  "greek_yogurt": { cs: "Řecký jogurt", pack: 400, price: 45, rare: false },
+  "halloumi": { cs: "Halloumi", pack: 225, price: 69, rare: false },
+  "hard_cheese": { cs: "Gouda (blok)", pack: 250, price: 49, rare: false },
+  "kefir": { cs: "Kefír", pack: 500, price: 25, rare: false },
+  "milk": { cs: "Mléko polotučné 1,5 %", pack: 1000, price: 22, rare: false },
+  "oat_milk": { cs: "Ovesný nápoj", pack: 1000, price: 35, rare: false },
+  "parmesan": { cs: "Grana Padano", pack: 150, price: 55, rare: false },
+  "plain_yogurt": { cs: "Bílý jogurt", pack: 400, price: 25, rare: false },
+  "sour_cream": { cs: "Zakysaná smetana 15 %", pack: 200, price: 22, rare: false },
+  "soy_milk": { cs: "Sójový nápoj", pack: 1000, price: 39, rare: false },
+  "minced_beef": { cs: "Mleté hovězí maso", pack: 500, price: 139, rare: false },
+  "chicken_breast": { cs: "Kuřecí prsní řízky", pack: 500, price: 99, rare: false },
+  "chicken_thigh_fillet": { cs: "Kuřecí stehenní řízky bez kosti", pack: 500, price: 95, rare: false },
+  "chicken_thighs": { cs: "Kuřecí stehna", pack: 1000, price: 89, rare: false },
+  "chorizo": { cs: "Chorizo", pack: 200, price: 59, rare: false },
+  "herring": { cs: "Sleďové filety v oleji", pack: 200, price: 45, rare: false },
+  "hot_smoked_salmon": { cs: "Losos uzený za tepla", pack: 150, price: 89, rare: false },
+  "smoked_salmon": { cs: "Uzený losos plátky", pack: 100, price: 69, rare: false },
+  "mince_pork_beef": { cs: "Mleté maso vepřovo-hovězí", pack: 500, price: 99, rare: false },
+  "mince_pork": { cs: "Mleté vepřové maso", pack: 500, price: 89, rare: false },
+  "pork_ribs": { cs: "Vepřová žebra", pack: 1000, price: 129, rare: false },
+  "ham": { cs: "Šunka nejvyšší jakosti, plátky", pack: 100, price: 35, rare: false },
+  "bagels": { cs: "Bagely", pack: 4, price: 49, rare: false },
+  "baguette": { cs: "Bageta", pack: 250, price: 22, rare: false },
+  "pita": { cs: "Pita chléb", pack: 4, price: 32, rare: false },
+  "rye_bread": { cs: "Žitný chléb", pack: 500, price: 39, rare: false },
+  "white_loaf": { cs: "Toustový chléb", pack: 500, price: 29, rare: false },
+  "sourdough": { cs: "Kváskový chléb", pack: 500, price: 49, rare: false },
+  "tortillas": { cs: "Tortilly pšeničné", pack: 6, price: 39, rare: false },
+  "wholemeal_bread": { cs: "Celozrnný chléb", pack: 500, price: 45, rare: false },
+  "crackers": { cs: "Celozrnné krekry", pack: 150, price: 35, rare: false },
+  "arborio": { cs: "Rýže na rizoto Arborio", pack: 500, price: 49, rare: false },
+  "basmati": { cs: "Rýže basmati", pack: 500, price: 45, rare: false },
+  "cornmeal": { cs: "Kukuřičná krupice (polenta)", pack: 500, price: 29, rare: false },
+  "egg_noodles": { cs: "Vaječné nudle", pack: 250, price: 35, rare: false },
+  "granola": { cs: "Granola (křupavé müsli)", pack: 500, price: 59, rare: false },
+  "linguine": { cs: "Linguine", pack: 500, price: 39, rare: false },
+  "rice": { cs: "Rýže dlouhozrnná", pack: 1000, price: 45, rare: false },
+  "millet": { cs: "Jáhly", pack: 500, price: 29, rare: false },
+  "red_lentils": { cs: "Červená čočka", pack: 500, price: 39, rare: false },
+  "rice_noodles": { cs: "Rýžové nudle", pack: 200, price: 39, rare: false },
+  "oats": { cs: "Ovesné vločky", pack: 500, price: 25, rare: false },
+  "round_rice": { cs: "Rýže kulatozrnná", pack: 1000, price: 45, rare: false },
+  "semolina": { cs: "Krupice dětská", pack: 500, price: 22, rare: false },
+  "spaghetti": { cs: "Špagety", pack: 500, price: 29, rare: false },
+  "flour": { cs: "Mouka pšeničná hladká", pack: 1000, price: 19, rare: false },
+  "black_beans": { cs: "Černé fazole v plechovce", pack: 400, price: 29, rare: false },
+  "capers": { cs: "Kapary", pack: 100, price: 45, rare: false },
+  "chicken_stock": { cs: "Kuřecí bujón, kostky (8 = 4 l)", pack: 4000, price: 29, rare: false },
+  "chickpeas": { cs: "Cizrna v plechovce", pack: 400, price: 25, rare: false },
+  "canned_tomatoes": { cs: "Krájená rajčata v plechovce", pack: 400, price: 25, rare: false },
+  "coconut_milk": { cs: "Kokosové mléko", pack: 400, price: 39, rare: false },
+  "dijon": { cs: "Dijonská hořčice", pack: 200, price: 39, rare: false },
+  "white_wine": { cs: "Bílé víno suché", pack: 750, price: 99, rare: false },
+  "green_peas": { cs: "Hrášek sterilovaný", pack: 400, price: 25, rare: false },
+  "hummus": { cs: "Hummus", pack: 200, price: 39, rare: false },
+  "peanut_butter": { cs: "Arašídové máslo", pack: 350, price: 55, rare: false },
+  "pickles": { cs: "Kyselé okurky (sklenice)", pack: 670, price: 39, rare: false },
+  "black_olives": { cs: "Černé olivy bez pecky", pack: 300, price: 35, rare: false },
+  "green_olives": { cs: "Zelené olivy bez pecky", pack: 300, price: 35, rare: false },
+  "salsa": { cs: "Salsa omáčka", pack: 230, price: 49, rare: false },
+  "sauerkraut": { cs: "Kysané zelí", pack: 500, price: 25, rare: false },
+  "sorrel": { cs: "Šťovík sterilovaný", pack: 340, price: 79, rare: true },
+  "soy_sauce": { cs: "Sójová omáčka", pack: 150, price: 35, rare: false },
+  "tikka_paste": { cs: "Pasta tikka masala", pack: 165, price: 89, rare: true },
+  "tomato_paste": { cs: "Rajčatový protlak", pack: 70, price: 12, rare: false },
+  "tuna": { cs: "Tuňák ve vlastní šťávě", pack: 160, price: 39, rare: false },
+  "veg_stock": { cs: "Zeleninový bujón, kostky (8 = 4 l)", pack: 4000, price: 29, rare: false },
+  "white_beans": { cs: "Bílé fazole v plechovce", pack: 400, price: 25, rare: false },
+  "green_beans": { cs: "Zelené fazolky mražené", pack: 400, price: 35, rare: false },
+  "frozen_berries": { cs: "Lesní ovoce mražené", pack: 400, price: 59, rare: false },
+  "shrimp": { cs: "Krevety loupané mražené", pack: 250, price: 109, rare: false },
+  "frozen_cherries": { cs: "Višně mražené bez pecek", pack: 300, price: 49, rare: false },
+  "veg_dumplings": { cs: "Zeleninové gyozy mražené", pack: 400, price: 99, rare: true },
+  "baking_powder": { cs: "Prášek do pečiva", pack: 12, price: 6, rare: false },
+  "baking_soda": { cs: "Jedlá soda", pack: 50, price: 10, rare: false },
+  "brown_sugar": { cs: "Třtinový cukr", pack: 500, price: 39, rare: false },
+  "chia": { cs: "Chia semínka", pack: 200, price: 45, rare: false },
+  "cocoa": { cs: "Kakao holandské", pack: 100, price: 39, rare: false },
+  "dark_chocolate": { cs: "Hořká čokoláda 70 %", pack: 100, price: 35, rare: false },
+  "flaked_almonds": { cs: "Mandlové plátky", pack: 100, price: 39, rare: false },
+  "honey": { cs: "Med květový", pack: 250, price: 69, rare: false },
+  "icing_sugar": { cs: "Cukr moučka", pack: 500, price: 22, rare: false },
+  "maple_syrup": { cs: "Javorový sirup", pack: 250, price: 129, rare: false },
+  "meringue": { cs: "Sněhové pusinky", pack: 100, price: 35, rare: false },
+  "poppy_seeds": { cs: "Mák modrý", pack: 200, price: 39, rare: false },
+  "potato_starch": { cs: "Bramborový škrob (Solamyl)", pack: 400, price: 39, rare: false },
+  "pumpkin_seeds": { cs: "Dýňová semínka loupaná", pack: 200, price: 49, rare: false },
+  "raisins": { cs: "Rozinky", pack: 200, price: 35, rare: false },
+  "sunflower_seeds": { cs: "Slunečnicová semínka loupaná", pack: 200, price: 25, rare: false },
+  "vanilla_extract": { cs: "Vanilkový extrakt", pack: 50, price: 99, rare: true },
+  "vanilla_sugar": { cs: "Vanilinový cukr", pack: 20, price: 5, rare: false },
+  "walnuts": { cs: "Vlašské ořechy loupané", pack: 200, price: 69, rare: false },
+  "sugar": { cs: "Cukr krystal", pack: 1000, price: 25, rare: false },
+  "bay_leaves": { cs: "Bobkový list", pack: 10, price: 25, rare: false },
+  "chili_flakes": { cs: "Chilli drcené", pack: 20, price: 25, rare: false },
+  "chili_oil": { cs: "Chilli olej", pack: 100, price: 79, rare: true },
+  "curry": { cs: "Kari koření", pack: 20, price: 25, rare: false },
+  "oregano": { cs: "Oregano sušené", pack: 10, price: 22, rare: false },
+  "olive_oil": { cs: "Olivový olej extra panenský", pack: 500, price: 179, rare: false },
+  "black_pepper": { cs: "Pepř černý mletý", pack: 20, price: 25, rare: false },
+  "cinnamon": { cs: "Skořice mletá", pack: 20, price: 20, rare: false },
+  "cumin": { cs: "Římský kmín (kumín) mletý", pack: 20, price: 29, rare: false },
+  "turmeric": { cs: "Kurkuma mletá", pack: 20, price: 22, rare: false },
+  "red_wine_vinegar": { cs: "Vinný ocet červený", pack: 500, price: 45, rare: false },
+  "sunflower_oil": { cs: "Slunečnicový olej", pack: 1000, price: 45, rare: false },
+  "rice_vinegar": { cs: "Rýžový ocet", pack: 250, price: 59, rare: true },
+  "salt": { cs: "Sůl jedlá", pack: 1000, price: 12, rare: false },
+  "sesame_oil": { cs: "Sezamový olej", pack: 150, price: 69, rare: false },
+  "shawarma_spice": { cs: "Koření na gyros / šaurmu", pack: 30, price: 22, rare: false },
+  "smoked_paprika": { cs: "Uzená paprika mletá", pack: 20, price: 35, rare: false },
+  "sunflower_oil_unref": { cs: "Slunečnicový olej panenský (nerafinovaný)", pack: 500, price: 89, rare: true },
+  "buckwheat": { cs: "Pohanka loupaná", pack: 500, price: 45, rare: false },
+  "table_vinegar": { cs: "Ocet kvasný lihový 8 %", pack: 1000, price: 15, rare: false },
+  "split_peas": { cs: "Hrách žlutý půlený", pack: 500, price: 29, rare: false },
+  "pasta": { cs: "Těstoviny kolínka", pack: 500, price: 25, rare: false },
+};
 const PRICE_BY_NAME = {};
 PRICES.forEach(p => p.aka.forEach(a => { PRICE_BY_NAME[a.toLowerCase()] = p; }));
 function priceItemFor(name) { return PRICE_BY_NAME[String(name).toLowerCase()] || null; }
@@ -3183,12 +3349,14 @@ const I18N = {
     store: "ATB", priceDate: d => `prices are approximate (≈), as of ${d}`, budget: "Budget for the week", people: "People",
     portionsLine: n => `${n} ${n === 1 ? "portion" : "portions"} of every meal`, storeTitle: "Store", soon: "soon",
     store_atb: "ATB", store_silpo: "Silpo", store_fora: "Fora", store_novus: "Novus", store_varus: "Varus", store_auchan: "Auchan",
+    store_lidl: "Lidl", store_albert: "Albert", store_kaufland: "Kaufland", store_penny: "Penny", store_billa: "Billa", store_tesco: "Tesco",
+    country_UA: "🇺🇦 Ukraine", country_CZ: "🇨🇿 Czechia",
     thisWeek: "This week", wk_light: "🥗 Light (≤ 500 kcal)", wk_nomeat: "🥦 No meat", wk_nofish: "🚫🐟 No fish", wk_quick: "⏱ Quick (≤ 30 min)", wk_cheap: "💸 As cheap as possible",
     myPrefs: "My preferences", city: "City", chooseCity: "Choose your city…", err_bad_city: "Please choose your city.",
     cityAsk: "📍 Which city are you in?", cityWhy: "Prices differ between cities. We'll use it for prices and nearby shops soon.",
     whatYouEat: "What do you eat?", dislikes: "Strong dislikes (optional)", changeLater: "You can change all of this later.", backPlan: "← Back to the plan", fewerOf: x => `${x}: fewer`, moreOf: x => `${x}: more`,
     planDays: "Days", planMeals: "Meals each day", makePlan: "Make my plan", remix: "🎲 New mix", planHint: "Choose the days and meals, then tap “Make my plan”.",
-    errDays: "Choose at least one day and one meal.", errBudget: "Enter your budget in hryvnias.", errNoMeals: "No meals fit your preferences for these meal times. Try other meals or change your preferences.",
+    errDays: "Choose at least one day and one meal.", errBudget: c => `Enter your budget in ${c}.`, errNoMeals: "No meals fit your preferences for these meal times. Try other meals or change your preferences.",
     planCost: "This week’s shopping", ofBudget: b => `of your ${b}`, youKeep: x => `you keep ≈ ${x} 🎉`, planMeta: o => `${o.meals} meals · ${o.p} portions each`,
     overText: o => `With ${o.budget} we can cover ${o.fit} of ${o.all} meals. For all ${o.all}, you’d need ≈ ${o.need}.`,
     overNone: x => `That budget doesn’t cover even one meal. The cheapest needs ≈ ${x}.`, planFits: "Plan what fits", changeBudget: "Change budget",
@@ -3199,7 +3367,7 @@ const I18N = {
     sec_tins: "Tins, jars & sauces", sec_frozen: "Frozen", sec_dry: "Baking, sweets & nuts", sec_spice: "Spices, oil & vinegar",
     pantryTitle: "Probably at home", pantryNote: "Basics like salt and oil aren’t counted. Tap ＋ if you need to buy one.", homeTitle: "🏠 At home",
     homeAria: "I have this at home", unhomeAria: "Put back on the list", buyAria: "Add to the list", needLine: o => `need ${o.need} · buy ${o.packs}`,
-    rareNote: "not always at ATB", priceAria: x => `Price per pack ${x}. Tap to change`, priceEditAria: "Price per pack, ₴",
+    rareNote: x => `not always at ${x}`, priceAria: x => `Price per pack ${x}. Tap to change`, priceEditAria: c => `Price per pack, ${c}`,
     priceHint: "Different price in the store? Tap it and fix it, and the sums change straight away. Your prices stay on this device.", copyList: "📋 Copy list", listHeader: "FORKCAST shopping list",
     paidLabel: "Receipt total (optional)", paidLine: o => `Plan ≈ ${o.plan} · receipt ${o.paid}${o.less ? " 🎉" : ""}`,
     moreTitle: "🍽️ Other recipes", moreHint: "Drag a recipe onto any meal in your plan, or tap ＋ to choose where it goes.",
@@ -3271,12 +3439,14 @@ const I18N = {
     store: "АТБ", priceDate: d => `ціни орієнтовні (≈), станом на ${d}`, budget: "Бюджет на тиждень", people: "Скільки людей",
     portionsLine: n => `${n} ${ukCount(n, "порція", "порції", "порцій")} кожної страви`, storeTitle: "Магазин", soon: "скоро",
     store_atb: "АТБ", store_silpo: "Сільпо", store_fora: "Фора", store_novus: "Novus", store_varus: "Varus", store_auchan: "Ашан",
+    store_lidl: "Lidl", store_albert: "Albert", store_kaufland: "Kaufland", store_penny: "Penny", store_billa: "Billa", store_tesco: "Tesco",
+    country_UA: "🇺🇦 Україна", country_CZ: "🇨🇿 Чехія",
     thisWeek: "Цього тижня", wk_light: "🥗 Легке (≤ 500 ккал)", wk_nomeat: "🥦 Без м’яса", wk_nofish: "🚫🐟 Без риби", wk_quick: "⏱ Швидко (≤ 30 хв)", wk_cheap: "💸 Якомога дешевше",
     myPrefs: "Мої вподобання", city: "Місто", chooseCity: "Обери своє місто…", err_bad_city: "Будь ласка, обери місто.",
     cityAsk: "📍 У якому ти місті?", cityWhy: "Ціни в різних містах різні. Скоро використаємо це для цін і найближчих магазинів.",
     whatYouEat: "Що ти їси?", dislikes: "Що зовсім не любиш (необов’язково)", changeLater: "Усе це можна змінити пізніше.", backPlan: "← Назад до плану", fewerOf: x => `${x}: менше`, moreOf: x => `${x}: більше`,
     planDays: "Дні", planMeals: "Страви щодня", makePlan: "Скласти план", remix: "🎲 Інший варіант", planHint: "Обери дні та страви й натисни «Скласти план».",
-    errDays: "Обери хоча б один день і одну страву.", errBudget: "Вкажи бюджет у гривнях.", errNoMeals: "Під твої вподобання немає страв на ці прийоми їжі. Обери інші або зміни вподобання.",
+    errDays: "Обери хоча б один день і одну страву.", errBudget: c => `Вкажи бюджет (${c}).`, errNoMeals: "Під твої вподобання немає страв на ці прийоми їжі. Обери інші або зміни вподобання.",
     planCost: "Покупки на тиждень", ofBudget: b => `із ${b} бюджету`, youKeep: x => `залишиться ≈ ${x} 🎉`, planMeta: o => `${o.meals} ${ukCount(o.meals, "страва", "страви", "страв")} · порцій на страву: ${o.p}`,
     overText: o => `За ${o.budget} вийде ${o.fit} з ${o.all} страв. На всі ${o.all} треба ≈ ${o.need}.`,
     overNone: x => `Цього бюджету не вистачить навіть на одну страву. Найдешевша — ≈ ${x}.`, planFits: "План у межах бюджету", changeBudget: "Змінити бюджет",
@@ -3287,7 +3457,7 @@ const I18N = {
     sec_tins: "Консерви, банки й соуси", sec_frozen: "Заморожене", sec_dry: "Випічка, солодке й горіхи", sec_spice: "Спеції, олія й оцет",
     pantryTitle: "Мабуть, уже є вдома", pantryNote: "Базове, як-от сіль і олію, не рахуємо. Натисни ＋, якщо треба купити.", homeTitle: "🏠 Є вдома",
     homeAria: "Це вже є вдома", unhomeAria: "Повернути до списку", buyAria: "Додати до списку", needLine: o => `треба ${o.need} · купити ${o.packs}`,
-    rareNote: "не завжди є в АТБ", priceAria: x => `Ціна за упаковку ${x}. Натисни, щоб змінити`, priceEditAria: "Ціна за упаковку, ₴",
+    rareNote: x => `не завжди є в ${x}`, priceAria: x => `Ціна за упаковку ${x}. Натисни, щоб змінити`, priceEditAria: c => `Ціна за упаковку, ${c}`,
     priceHint: "У магазині інша ціна? Натисни на неї й виправ — суми одразу зміняться. Твої ціни зберігаються на цьому пристрої.", copyList: "📋 Скопіювати список", listHeader: "Список покупок FORKCAST",
     paidLabel: "Сума в чеку (необов’язково)", paidLine: o => `План ≈ ${o.plan} · чек ${o.paid}${o.less ? " 🎉" : ""}`,
     moreTitle: "🍽️ Інші рецепти", moreHint: "Перетягни рецепт на будь-яку страву в плані або натисни ＋, щоб обрати, куди його поставити.",
@@ -3838,7 +4008,9 @@ async function api(method, path, body) {
 }
 function fillCities(id) {
   const sel = $(id), keep = sel.value;
-  sel.innerHTML = `<option value="">${esc(t("chooseCity"))}</option>` + CITIES.map(c => `<option value="${esc(c.id)}">${esc(lang === "uk" ? c.uk : c.en)}</option>`).join("");
+  const group = c => CITIES.filter(x => (x.country || "UA") === c).map(x => `<option value="${esc(x.id)}">${esc(lang === "uk" ? x.uk : x.en)}</option>`).join("");
+  sel.innerHTML = `<option value="">${esc(t("chooseCity"))}</option>` +
+    ["UA", "CZ"].map(c => `<optgroup label="${esc(t("country_" + c))}">${group(c)}</optgroup>`).join("");
   sel.value = keep;
 }
 // Sign-up preferences: diet and allergy chips (the same choices as ✎ My preferences)
@@ -3962,7 +4134,7 @@ $("profile-form").addEventListener("submit", async e => {
   try {
     me = await api("PUT", "/api/me", { name: $("p-name").value, city: $("p-city").value });
     renderHead();
-    if (view === "plan") renderPlanForm();
+    if (view === "plan") renderPlan();
     closePanels();
     toast(t("saved"));
   } catch (err) {
@@ -4543,7 +4715,21 @@ window.addEventListener("popstate", ev => {
 // All the money maths is plain code, so it gives the same answer every time. Prices come from the ≈ АТБ price book.
 // Saved on this device for now (per profile); it moves to the server when FORKCAST opens to phones.
 const PLAN_DEFAULT = { budget: 1500, people: 2, days: [0, 1, 2, 3, 4], types: ["lunch", "dinner"] };
-const STORES = ["atb", "silpo", "fora", "novus", "varus", "auchan"];   // only АТБ has a price book so far
+// Each country has its own price book, money and stores; only the first store has prices so far
+const COUNTRY_BOOKS = {
+  UA: { currency: "₴", stores: ["atb", "silpo", "fora", "novus", "varus", "auchan"], budget: 1500 },
+  CZ: { currency: "Kč", stores: ["lidl", "albert", "kaufland", "penny", "billa", "tesco"], budget: 1000 }
+};
+const countryCode = () => me && COUNTRY_BOOKS[me.country] ? me.country : "UA";
+const book = () => COUNTRY_BOOKS[countryCode()];
+const storeName = () => t("store_" + book().stores[0]);
+// A product as this country's shelf has it: pack size, price, "not always there", Czech name
+function shelf(item) {
+  const cz = countryCode() === "CZ" && PRICES_CZ[item.k];
+  return cz ? { pack: cz.pack, price: cz.price, rare: !!cz.rare, cs: cz.cs } : { pack: item.pack, price: item.price, rare: !!item.rare, cs: "" };
+}
+const packOf = item => shelf(item).pack;
+const priceKey = item => countryCode() === "UA" ? item.k : countryCode() + ":" + item.k;   // hand-fixed prices, per country
 const WEEK_OPTS = ["light", "nomeat", "nofish", "quick", "cheap", "nopower"];       // this week only, not saved to the profile
 let plan = null;        // settings + slots [{ d, type, id, cut }] + cart / home / buy (item keys) + paid
 let planVisit = null;   // while a recipe from the plan is open in the picker: { saved: the picker's own portions }
@@ -4560,7 +4746,7 @@ function loadPlan() {
   p = p && typeof p === "object" ? p : {};
   const keys = v => Array.isArray(v) ? v.filter(x => typeof x === "string") : [];
   plan = {
-    budget: whole(p.budget, 1, 100000, PLAN_DEFAULT.budget),
+    budget: whole(p.budget, 1, 100000, book().budget),
     people: whole(p.people ?? (p.adults > 0 ? p.adults + (p.kids || 0) / 2 : null), 1, 10, PLAN_DEFAULT.people),
     week: Array.isArray(p.week) ? p.week.filter(w => WEEK_OPTS.includes(w)) : [],
     days: Array.isArray(p.days) ? p.days.filter(d => Number.isInteger(d) && d >= 0 && d <= 6) : [...PLAN_DEFAULT.days],
@@ -4573,10 +4759,10 @@ function savePlan() { try { localStorage.setItem(planKey(), JSON.stringify(plan)
 function savePrices() { try { localStorage.setItem("forkcast-prices", JSON.stringify(myPrices)); } catch (e) {} }
 const portionsOf = p => p.people;
 const planK = () => portionsOf(plan) / 2;   // recipes are written for 2
-const fmtMoney = v => new Intl.NumberFormat(lang === "uk" ? "uk-UA" : "en-GB", { maximumFractionDigits: 0 }).format(Math.round(v)) + "\u00a0₴";   // a no-break space: "₴" never lands on its own line
+const fmtMoney = v => new Intl.NumberFormat(lang === "uk" ? "uk-UA" : "en-GB", { maximumFractionDigits: 0 }).format(Math.round(v)) + "\u00a0" + book().currency;   // a no-break space: "₴" never lands on its own line
 const itemName = item => lang === "uk" ? item.uk : item.en;
 const mealById = id => MEALS.find(m => m.id === id);
-function priceOf(item) { const v = Number(myPrices[item.k]); return v > 0 ? v : item.price; }
+function priceOf(item) { const v = Number(myPrices[priceKey(item)]); return v > 0 ? v : shelf(item).price; }
 function fmtAmount(v, unit) {
   if (unit === "pc") return t("pcs", Math.max(1, Math.round(v)));
   if (v >= 1000) return `${decimal(v / 1000)} ${t(unit === "g" ? "unit_kg" : "unit_l")}`;
@@ -4604,7 +4790,7 @@ function addTo(b, m, k) {
 function basketOf(meals, k) {
   const b = new Map();
   meals.forEach(m => addTo(b, m, k));
-  for (const row of b.values()) { row.packs = Math.max(1, Math.ceil(row.need / row.item.pack - 1e-9)); row.cost = row.packs * priceOf(row.item); }
+  for (const row of b.values()) { row.packs = Math.max(1, Math.ceil(row.need / packOf(row.item) - 1e-9)); row.cost = row.packs * priceOf(row.item); }
   return b;
 }
 // Counted in the total: not at home, and not a pantry basic (unless you said you need to buy it)
@@ -4620,7 +4806,7 @@ function extraCost(b, m, k) {
   for (const [item, amt] of add) {
     if (!counts(item)) continue;
     const before = b.has(item.k) ? b.get(item.k).need : 0;
-    const packs = v => v > 0 ? Math.ceil(v / item.pack - 1e-9) : 0;
+    const packs = v => v > 0 ? Math.ceil(v / packOf(item) - 1e-9) : 0;
     extra += (packs(before + amt) - packs(before)) * priceOf(item);
   }
   return extra;
@@ -4732,10 +4918,11 @@ function stepHTML(kind, v, min, max) {
 function renderPlanForm() {
   $("plan-title").innerHTML = t("planTitle", me ? callName() : "");   // the name inside is escaped in t("planTitle")
   const date = new Intl.DateTimeFormat(lang === "uk" ? "uk-UA" : "en-GB", { month: "long", year: "numeric" }).format(new Date(PRICE_DATE + "-15"));
-  $("store-chips").innerHTML = STORES.map(st => st === "atb"
+  $("store-chips").innerHTML = book().stores.map((st, n) => n === 0
     ? `<button type="button" class="chip" aria-pressed="true">${esc(t("store_" + st))}</button>`
     : `<button type="button" class="chip soon" disabled aria-disabled="true">${esc(t("store_" + st))} <small>${esc(t("soon"))}</small></button>`).join("");
-  $("price-date").textContent = t("priceDate", date.replace(/ /g, "\u00a0"));   // "грудень 2026 р." stays on one line
+  $("price-date").textContent = t("priceDate", date.replace(/ /g, "\u00a0"));
+  $("budget-cur").textContent = book().currency;   // "грудень 2026 р." stays on one line
   if (document.activeElement !== $("plan-budget")) $("plan-budget").value = plan.budget;
   $("people-step").innerHTML = stepHTML("people", plan.people, 1, 10);
   $("portions-line").textContent = t("portionsLine", plan.people);
@@ -4777,7 +4964,7 @@ function slotHTML(s, i) {
   if (!m) return `<li class="slot empty${state}" data-slot="${i}"><span class="slot-text">${kind}<span>${esc(t(s.cut ? "cutSlot" : s.removed ? "removedSlot" : "noMealSlot"))}</span></span>
     <button type="button" class="soft-btn slot-add" data-fill="${i}">${esc(t("addMeal"))}</button></li>`;
   const L = loc(m);
-  const uses = needsOf(m, planK()).reduce((sum, { item, amt }) => sum + (counts(item) ? amt / item.pack * priceOf(item) : 0), 0);
+  const uses = needsOf(m, planK()).reduce((sum, { item, amt }) => sum + (counts(item) ? amt / packOf(item) * priceOf(item) : 0), 0);
   return `<li class="slot${state}" data-slot="${i}" data-drag="slot:${i}">
     <button type="button" class="slot-open" data-open="${i}"><span class="slot-emo" aria-hidden="true">${esc(m.e)}</span>
       <span class="slot-text">${kind}<b>${esc(L.name)}</b><small>⏱ ${esc(m.t)} ${esc(t("min"))} · ≈&nbsp;${esc(fmtMoney(uses))}</small>
@@ -4821,11 +5008,12 @@ function listHTML(b) {
   const buying = rows.filter(r => counts(r.item));
   const sum = list => list.reduce((s, r) => s + r.cost, 0);
   const inCart = buying.filter(r => plan.cart.includes(r.item.k));
-  const packs = r => `${r.packs} × ${fmtAmount(r.item.pack, r.item.unit)}`;
-  const name = r => `<span class="buy-name"><span>${esc(itemName(r.item))}</span><small>${esc(t("needLine", { need: fmtAmount(r.need, r.item.unit), packs: packs(r) }))}${r.item.rare ? " · " + esc(t("rareNote")) : ""}</small></span>`;
+  const packs = r => `${r.packs} × ${fmtAmount(packOf(r.item), r.item.unit)}`;
+  const name = r => { const sh = shelf(r.item);
+    return `<span class="buy-name"><span>${esc(itemName(r.item))}</span>${sh.cs ? `<small class="cs-name" lang="cs">${esc(sh.cs)}</small>` : ""}<small>${esc(t("needLine", { need: fmtAmount(r.need, r.item.unit), packs: packs(r) }))}${sh.rare ? " · " + esc(t("rareNote", storeName())) : ""}</small></span>`; };
   const price = r => editingPrice === r.item.k
-    ? `<input class="price-edit" type="number" inputmode="numeric" min="1" max="100000" data-price-edit="${esc(r.item.k)}" value="${priceOf(r.item)}" aria-label="${esc(t("priceEditAria"))}">`
-    : `<button type="button" class="price-btn${myPrices[r.item.k] > 0 ? " mine" : ""}" data-price="${esc(r.item.k)}" aria-label="${esc(t("priceAria", fmtMoney(priceOf(r.item))))}">≈&nbsp;${esc(fmtMoney(r.cost))}</button>`;
+    ? `<input class="price-edit" type="number" inputmode="numeric" min="1" max="100000" data-price-edit="${esc(r.item.k)}" value="${priceOf(r.item)}" aria-label="${esc(t("priceEditAria", book().currency))}">`
+    : `<button type="button" class="price-btn${myPrices[priceKey(r.item)] > 0 ? " mine" : ""}" data-price="${esc(r.item.k)}" aria-label="${esc(t("priceAria", fmtMoney(priceOf(r.item))))}">≈&nbsp;${esc(fmtMoney(r.cost))}</button>`;
   const buyRow = r => {
     const home = plan.home.includes(r.item.k), cart = !home && plan.cart.includes(r.item.k);
     return `<li class="buy-row${cart ? " in-cart" : ""}${home ? " at-home" : ""}"><label><input type="checkbox" data-cart="${esc(r.item.k)}"${cart ? " checked" : ""}${home ? " disabled" : ""} aria-label="${esc(t("cartAria", itemName(r.item)))}">${name(r)}</label>
@@ -4898,7 +5086,7 @@ function endPlanVisit() {
   $("meal-dock").hidden = true;
 }
 function planError(key) {
-  $("plan-error").textContent = key ? t(key) : "";
+  $("plan-error").textContent = key ? t(key, book().currency) : "";
   $("plan-error").hidden = !key;
 }
 function newPlan() {
@@ -4918,7 +5106,8 @@ function commitPrice(input, keep) {
   editingPrice = null;
   if (keep && item) {
     const v = whole(input.value, 1, 100000, null);
-    if (v && v !== item.price) myPrices[k] = v; else if (v === item.price || input.value === "") delete myPrices[k];
+    const key = priceKey(item), base = shelf(item).price;
+    if (v && v !== base) myPrices[key] = v; else if (v === base || input.value === "") delete myPrices[key];
     savePrices();
   }
   renderPlanResult();
@@ -4928,12 +5117,12 @@ function commitPrice(input, keep) {
 async function copyPlanList() {
   const b = basketOf(planMeals(), planK());
   const rows = [...b.values()].filter(r => counts(r.item));
-  const lines = [t("listHeader") + " (" + t("store") + ")"];
+  const lines = [t("listHeader") + " (" + storeName() + ")"];
   for (const sec of SECTIONS) {
     const list = rows.filter(r => r.item.sec === sec);
     if (!list.length) continue;
     lines.push("", t("sec_" + sec) + ":");
-    list.forEach(r => lines.push(`${plan.cart.includes(r.item.k) ? "☑" : "☐"} ${itemName(r.item)} — ${r.packs} × ${fmtAmount(r.item.pack, r.item.unit)} (≈ ${fmtMoney(r.cost)})`));
+    list.forEach(r => lines.push(`${plan.cart.includes(r.item.k) ? "☑" : "☐"} ${itemName(r.item)}${shelf(r.item).cs ? ` (${shelf(r.item).cs})` : ""} — ${r.packs} × ${fmtAmount(packOf(r.item), r.item.unit)} (≈ ${fmtMoney(r.cost)})`));
   }
   lines.push("", t("toBuyTotal", fmtMoney(totalOf(b))));
   const text = lines.join("\n");
@@ -4945,7 +5134,7 @@ const toggleKey = (list, k, on) => on ? (list.includes(k) ? list : [...list, k])
 $("save-city").addEventListener("click", async () => {
   if (!$("c-city").value) { $("c-city").focus(); return; }
   try { await saveProfile({ city: $("c-city").value }); } catch (e) { return; }
-  renderPlanForm();
+  renderPlan();
   toast(t("saved"));
 });
 $("plan-form").addEventListener("submit", e => { e.preventDefault(); newPlan(); });
