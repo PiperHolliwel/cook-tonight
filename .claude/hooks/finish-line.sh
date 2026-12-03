@@ -20,7 +20,7 @@ s = open(sys.argv[1]).read()
 block = lambda start, end: (re.search(start + r"(.*?)" + end, s, re.S) or [None, ""])[1]
 m = re.search(r"<script>(.*)</script>", s, re.S)
 open(sys.argv[2] + "/page.js", "w").write(m.group(1) if m else "")
-open(sys.argv[2] + "/meals.js", "w").write(block(r"// LABEL-RULES-START[^\n]*\n", r"// LABEL-RULES-END") + "\n" + block(r"// MEALS-START[^\n]*\n", r"// MEALS-END"))
+open(sys.argv[2] + "/meals.js", "w").write(block(r"// LABEL-RULES-START[^\n]*\n", r"// LABEL-RULES-END") + "\n" + block(r"// MEALS-START[^\n]*\n", r"// MEALS-END") + "\n" + block(r"// PRICES-START[^\n]*\n", r"// PRICES-END"))
 PY
 
 problems=$(CHECK_DIR="$tmp" osascript -l JavaScript - <<'JS'
@@ -36,7 +36,7 @@ function run() {
   try { new Function(read("page.js")); } catch (e) { out.push("The page script has a problem: " + e); }
   var M = [], check = null, got = {};
   try {
-    got = (0, eval)(read("meals.js") + "\n({ M: STARTER_MEALS, check: labelProblems, types: TYPES })");
+    got = (0, eval)(read("meals.js") + "\n({ M: STARTER_MEALS, check: labelProblems, types: TYPES, P: PRICES, S: SECTIONS, free: FREE_INGREDIENTS, item: priceItemFor, amount: amountIn })");
     M = got.M; check = got.check;
   } catch (e) { out.push("STARTER_MEALS or the label rules cannot be read: " + e); }
   var TYPES_ = got.types || [];
@@ -85,6 +85,27 @@ function run() {
     else uk.ing.forEach(function (i, k) { if (!i.n || !i.q) out.push(name + ": Ukrainian ingredient " + (k + 1) + " is empty."); });
     if (!Array.isArray(uk.steps) || uk.steps.length !== steps.length) out.push(name + ": Ukrainian version has " + (uk.steps || []).length + " steps, English has " + steps.length + ".");
     else uk.steps.forEach(function (x, k) { if (!x || !cyr.test(x)) out.push(name + ": Ukrainian step " + (k + 1) + " is empty or not Ukrainian."); });
+  });
+  // 🗓️ Plan my week: every product in the price book is complete, and every recipe amount can be priced
+  var P = got.P || [], keys = {}, names = {};
+  if (!got.P || !got.item || !got.amount) out.push("The price book (PRICES-START … PRICES-END) cannot be read.");
+  P.forEach(function (p) {
+    var who = (p && (p.en || p.k)) || "?";
+    if (!p.k || keys[p.k]) out.push("Price book: \"" + who + "\" needs a unique k."); keys[p.k] = 1;
+    if (!p.en || !p.uk || !/[\u0400-\u04FF]/.test(p.uk)) out.push("Price book: " + who + " needs an English and a Ukrainian name.");
+    if ((got.S || []).indexOf(p.sec) < 0) out.push("Price book: " + who + " has an unknown section \"" + p.sec + "\".");
+    if (["g", "ml", "pc"].indexOf(p.unit) < 0) out.push("Price book: " + who + " unit must be g, ml or pc.");
+    if (!(p.pack > 0) || !(p.price > 0)) out.push("Price book: " + who + " needs a pack size and a price above 0.");
+    (p.aka || []).forEach(function (a) { if (names[a.toLowerCase()]) out.push("Price book: \"" + a + "\" is in two products."); names[a.toLowerCase()] = 1; });
+  });
+  if (got.item && got.amount) M.forEach(function (m) {
+    ((m && m.ing) || []).forEach(function (i) {
+      if ((got.free || []).indexOf(String(i.n).toLowerCase()) >= 0) return;
+      var it = got.item(i.n);
+      if (!it) { out.push((m.name || "?") + ": \"" + i.n + "\" isn't in the price book (add it to a product's aka, or add a product)."); return; }
+      var a = got.amount(it, i.q, 1);
+      if (!(a > 0)) out.push((m.name || "?") + ": the planner can't count \"" + i.q + "\" of " + i.n + " (give grams in brackets, or the product a piece/spoon weight).");
+    });
   });
   return out.join("\n");
 }

@@ -1057,6 +1057,103 @@
     .tile { padding: 18px; }
   }
 
+  /* ---------- 🗓️ Plan my week ---------- */
+  .plan-view { gap: 14px; }
+  .plan-layout, .plan-main { display: grid; gap: 14px; min-width: 0; align-content: start; }
+  .plan-form { gap: 16px; }
+  .plan-form .group-title { margin: 0 0 8px; }
+  .plan-form .pick { width: 100%; }
+  .store-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 0; color: var(--muted); font-weight: 600; font-size: .9rem; }
+  .store-sticker { padding: 4px 12px; border: 2px solid var(--on-color); border-radius: 999px; background: var(--butter); color: var(--on-color); font-weight: 900; letter-spacing: .04em; }
+  .money-input { position: relative; display: block; }
+  .field .money-input input { padding-right: 42px; font-weight: 800; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+  .money-input > span { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-weight: 800; color: var(--muted); pointer-events: none; }
+  .people { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .person { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; border: 2px solid var(--line); border-radius: 16px; background: var(--row); font-weight: 700; }
+  .people .note { grid-column: 1 / -1; margin: 0; }
+  .day-chips .chip { min-width: 50px; justify-content: center; text-align: center; }
+
+  .budget-tile { display: grid; gap: 8px; background: var(--mint); color: var(--on-color); }
+  .budget-tile.over { background: var(--peach); }
+  .budget-tile .label, .budget-tile p { margin: 0; color: var(--on-color); }
+  .budget-tile p { font-weight: 700; }
+  .budget-tile .big { font-size: clamp(2.2rem, 5vw, 3rem); font-variant-numeric: tabular-nums; }
+  .budget-tile .budget-meta { font-weight: 600; font-size: .9rem; }
+  .budget-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .budget-tile .soft-btn { background: var(--paper); color: var(--on-color); border-color: var(--on-color); }
+  .budget-tile .pick { padding: 10px 18px; font-size: .95rem; border-color: var(--on-color); box-shadow: 3px 3px 0 var(--on-color); }
+
+  .plan-days { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+  .day-tile { display: grid; gap: 10px; align-content: start; padding: 18px; color: var(--on-color); }
+  .day-tile.c-0 { background: var(--peach); } .day-tile.c-1 { background: var(--mint); } .day-tile.c-2 { background: var(--lav); }
+  .day-tile.c-3 { background: var(--butter); } .day-tile.c-4 { background: var(--sky); }
+  .day-tile h3 { margin: 0; font-size: 1.15rem; font-weight: 900; letter-spacing: -0.02em; }
+  .slots { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .slot { display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 10px; border: 2px solid var(--on-color); border-radius: 16px; background: var(--paper); color: var(--on-color); }
+  .slot.empty { border-style: dashed; background: transparent; justify-content: space-between; }
+  .slot-open { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .slot-open:hover b { text-decoration: underline; text-underline-offset: 3px; }
+  .slot-emo { flex: none; font-size: 1.9rem; line-height: 1; }
+  .slot-text { display: grid; gap: 1px; min-width: 0; }
+  .slot-text .label { margin: 0; font-size: .68rem; color: var(--on-color); }
+  .slot-text b { font-weight: 800; line-height: 1.2; overflow-wrap: anywhere; }
+  .slot-text small { font-size: .8rem; font-weight: 600; }
+  .ready { justify-self: start; margin-top: 3px; padding: 1px 8px; border: 1.5px solid var(--on-color); border-radius: 999px; background: var(--mint); font-size: .74rem; font-weight: 800; }
+  .slot-swap { flex: none; width: 36px; height: 36px; display: grid; place-items: center; padding: 0; border: 2px solid var(--on-color); border-radius: 50%; background: var(--butter); color: var(--on-color); font-size: 1.05rem; font-weight: 800; cursor: pointer; transition: transform .35s var(--spring); }
+  .slot-swap:hover { transform: rotate(90deg); }
+  .slot-swap:active { transform: rotate(180deg) scale(.9); }
+  .slot-add { flex: none; padding: 7px 12px; background: var(--paper); color: var(--on-color); border-color: var(--on-color); }
+
+  .plan-list { display: grid; gap: 4px; }
+  .list-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+  .list-head h2 { margin: 0; font-size: 1.45rem; font-weight: 900; letter-spacing: -0.02em; }
+  .list-totals { margin: 6px 0 0; color: var(--muted); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .list-totals b { color: var(--ink); font-weight: 900; }
+  .list-note { margin: 2px 0 4px; font-size: .84rem; }
+  .plan-list .group-title { margin: 14px 0 8px; }
+  .buy-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .buy-row { display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 12px; border: 1.5px solid var(--line); border-radius: 16px; background: var(--row); transition: opacity .25s; }
+  .buy-row label { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; cursor: pointer; }
+  .buy-row.side { padding-left: 14px; }
+  .buy-row.side .buy-name { flex: 1; }
+  .buy-row input[type="checkbox"] {
+    appearance: none; -webkit-appearance: none; flex: none; width: 26px; height: 26px; margin: 0;
+    display: grid; place-items: center; border: 2px solid var(--muted); border-radius: 50%; cursor: pointer;
+    transition: background .25s, border-color .25s, transform .35s var(--spring);
+  }
+  .buy-row input[type="checkbox"]:checked { background: var(--check); border-color: var(--check); transform: scale(1.08); }
+  .buy-row input[type="checkbox"]:checked::after { content: "✓"; color: var(--surface); font-size: 15px; font-weight: 800; line-height: 1; }
+  .buy-name { display: grid; min-width: 0; font-weight: 700; }
+  .buy-name small { color: var(--muted); font-weight: 600; font-size: .8rem; }
+  .buy-row.in-cart .buy-name > span { text-decoration: line-through; color: var(--muted); }
+  .price-btn { flex: none; padding: 6px 4px; border: 0; background: none; color: var(--ink); font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; cursor: pointer; text-decoration: underline dotted; text-underline-offset: 4px; }
+  .price-btn.mine::after { content: " ✎"; color: var(--accent-ink); }
+  .price-edit { flex: none; width: 86px; padding: 6px 8px; border: 2px solid var(--edge); border-radius: 10px; background: var(--surface); color: var(--ink); font: inherit; font-weight: 800; }
+  .icon-btn { flex: none; width: 38px; height: 38px; display: grid; place-items: center; padding: 0; border: 2px solid var(--edge); border-radius: 12px; background: var(--surface); color: var(--ink); font-size: 1rem; font-weight: 800; cursor: pointer; transition: transform .15s ease, box-shadow .15s ease; }
+  .icon-btn:hover { transform: translate(-1px, -1px); box-shadow: 2px 2px 0 var(--edge); }
+  .icon-btn:active { transform: translate(1px, 1px); box-shadow: none; }
+  .paid-field { margin-top: 16px; }
+  .paid-line { margin: 4px 0 0; font-weight: 800; }
+  .paid-line:empty { display: none; }
+
+  @media (min-width: 1024px) {
+    .plan-layout { grid-template-columns: 380px minmax(0, 1fr); align-items: start; gap: 24px; }
+    .plan-form {
+      position: sticky; top: calc(var(--topbar) + 18px);
+      max-height: calc(100vh - var(--topbar) - 36px); overflow-y: auto; scrollbar-width: thin;
+    }
+    .plan-form h1 { font-size: 2.3rem; }
+    .plan-types { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .plan-types .chip { justify-content: center; padding: 9px 2px; font-size: .85rem; white-space: nowrap; text-align: center; }
+  }
+  @media (max-width: 640px) {
+    .people { grid-template-columns: minmax(0, 1fr); }
+    .plan-days { grid-template-columns: minmax(0, 1fr); }
+    .day-chips { flex-wrap: nowrap; justify-content: space-between; gap: 4px; }
+    .day-chips .chip { min-width: 0; flex: 1 1 0; padding: 9px 0; }
+    .buy-row { padding-left: 10px; gap: 6px; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   }
@@ -1098,6 +1195,7 @@
     <header id="topbar" class="topbar">
       <span class="brand">Forkcast<span class="dot" aria-hidden="true">.</span></span>
       <div class="brand-right">
+        <button id="open-plan" class="nav-pill" data-i18n-aria="ariaPlan" hidden><span aria-hidden="true">🗓️</span><span class="profile-word" data-i18n="planWord"></span></button>
         <button id="open-cookbook" class="nav-pill" hidden><span aria-hidden="true">📖</span><span class="profile-word" data-i18n="cookbookWord"></span><span id="cb-badge" class="badge" aria-hidden="true" hidden></span></button>
         <button id="theme-btn" class="nav-pill icon-pill" type="button"></button>
         <button id="open-profile" class="nav-pill" aria-haspopup="dialog" data-i18n-aria="profileWord" hidden><span aria-hidden="true">👤</span><span class="profile-word" data-i18n="profileWord"></span></button>
@@ -1181,6 +1279,46 @@
       </div>
       <p class="note book-hint" data-i18n="dragHint"></p>
       <input type="file" id="photo-input" accept="image/*" hidden>
+    </section>
+
+    <!-- 🗓️ Plan my week: budget + people + days → meals, one shopping list and the total -->
+    <section id="plan-view" class="app plan-view" hidden>
+      <nav class="book-nav">
+        <button id="plan-back" class="soft-btn back-btn">‹ <span data-i18n="backPicking"></span></button>
+      </nav>
+      <div class="plan-layout">
+        <form id="plan-form" class="tile t-head plan-form" novalidate>
+          <div>
+            <h1 id="plan-title" tabindex="-1"></h1>
+            <p class="sub" data-i18n="planSub"></p>
+          </div>
+          <p class="store-line"><span class="store-sticker" data-i18n="store"></span><span id="price-date"></span></p>
+          <label class="field"><span data-i18n="budget"></span>
+            <span class="money-input"><input id="plan-budget" type="number" inputmode="numeric" min="1" max="100000" step="50"><span aria-hidden="true">₴</span></span>
+          </label>
+          <div class="people">
+            <div class="person"><span data-i18n="adults"></span><span id="adults-step"></span></div>
+            <div class="person"><span data-i18n="kids"></span><span id="kids-step"></span></div>
+            <p id="portions-line" class="note"></p>
+          </div>
+          <div>
+            <p class="group-title" data-i18n="planDays"></p>
+            <div class="chips day-chips" id="day-chips" role="group" data-i18n-aria="planDays"></div>
+          </div>
+          <div>
+            <p class="group-title" data-i18n="planMeals"></p>
+            <div class="chips plan-types" id="plan-type-chips" role="group" data-i18n-aria="planMeals"></div>
+          </div>
+          <div class="prefs-line"><span id="plan-prefs"></span><button type="button" id="plan-edit-prefs" class="link-btn" aria-haspopup="dialog" data-i18n="edit"></button></div>
+          <p id="plan-error" class="form-error" role="alert" hidden></p>
+          <button class="pick" type="submit" id="make-plan" data-i18n="makePlan"></button>
+        </form>
+        <div class="plan-main">
+          <div id="plan-budget-tile" class="tile budget-tile" role="status" hidden></div>
+          <div id="plan-days" class="plan-days"><p class="hint" data-i18n="planHint"></p></div>
+          <section id="plan-list" class="tile plan-list" aria-labelledby="plan-list-title" hidden></section>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -2376,7 +2514,224 @@ const STARTER_MEALS = [
       "Дай охолонути 10 хв, тоді наріж і подавай з останньою 1 ст. л. сметани."] } }
 ];
 // MEALS-END
-const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+// PRICES-START (the finish-line gate checks that every recipe ingredient has a price and an amount it can count)
+// 🗓️ Plan my week: an approximate АТБ price book. Prices are estimates (shown with ≈ and the date), never live data.
+// k = id, en/uk = shelf name, sec = store section, unit = g | ml | pc, pack = usual smallest pack, price = ₴ per pack,
+// piece = grams per counted thing (1 onion, 1 clove…), spoon = grams per tablespoon, pantry = most kitchens have it,
+// rare = АТБ usually doesn't stock it, aka = every English recipe name that means this product.
+const PRICE_DATE = "2026-12";
+const SECTIONS = ["veg", "dairy", "meat", "bread", "grains", "tins", "frozen", "dry", "spice"];
+const FREE_INGREDIENTS = ["water"];
+const PRICES = [
+  // veg
+  { k: "apples", en: "Apples", uk: "Яблука", sec: "veg", unit: "g", pack: 1000, price: 35, piece: 180, spoon: 0, pantry: false, rare: false, aka: ["Apples"] },
+  { k: "avocado", en: "Avocado", uk: "Авокадо", sec: "veg", unit: "pc", pack: 1, price: 45, piece: 170, spoon: 0, pantry: false, rare: false, aka: ["Avocado"] },
+  { k: "baby_potatoes", en: "Baby potatoes", uk: "Картопля молода", sec: "veg", unit: "g", pack: 1000, price: 55, piece: 40, spoon: 0, pantry: false, rare: false, aka: ["Baby potatoes"] },
+  { k: "bananas", en: "Bananas", uk: "Банани", sec: "veg", unit: "g", pack: 1000, price: 65, piece: 120, spoon: 0, pantry: false, rare: false, aka: ["Banana", "Ripe bananas", "Frozen banana", "Frozen sliced ripe bananas"] },
+  { k: "beetroot", en: "Beetroot", uk: "Буряк", sec: "veg", unit: "g", pack: 1000, price: 18, piece: 250, spoon: 0, pantry: false, rare: false, aka: ["Beetroot"] },
+  { k: "broccoli", en: "Broccoli", uk: "Броколі", sec: "veg", unit: "g", pack: 400, price: 60, piece: 400, spoon: 0, pantry: false, rare: false, aka: ["Broccoli"] },
+  { k: "carrots", en: "Carrots", uk: "Морква", sec: "veg", unit: "g", pack: 1000, price: 22, piece: 100, spoon: 0, pantry: false, rare: false, aka: ["Carrot", "Carrots"] },
+  { k: "celery", en: "Celery sticks", uk: "Селера черешкова", sec: "veg", unit: "g", pack: 500, price: 70, piece: 40, spoon: 0, pantry: false, rare: false, aka: ["Celery"] },
+  { k: "mushrooms", en: "Champignons", uk: "Печериці", sec: "veg", unit: "g", pack: 400, price: 55, piece: 20, spoon: 0, pantry: false, rare: false, aka: ["Mushrooms", "Mushrooms (champignons)"] },
+  { k: "cherry_tomatoes", en: "Cherry tomatoes", uk: "Томати чері", sec: "veg", unit: "g", pack: 250, price: 65, piece: 15, spoon: 0, pantry: false, rare: false, aka: ["Cherry tomatoes"] },
+  { k: "coriander", en: "Coriander (cilantro)", uk: "Кінза", sec: "veg", unit: "g", pack: 30, price: 25, piece: 2, spoon: 0, pantry: false, rare: false, aka: ["Fresh coriander"] },
+  { k: "cucumbers", en: "Cucumbers", uk: "Огірки", sec: "veg", unit: "g", pack: 500, price: 70, piece: 200, spoon: 0, pantry: false, rare: false, aka: ["Cucumber"] },
+  { k: "dill", en: "Dill", uk: "Кріп", sec: "veg", unit: "g", pack: 30, price: 20, piece: 2, spoon: 0, pantry: false, rare: false, aka: ["Dill"] },
+  { k: "mint", en: "Fresh mint", uk: "М’ята свіжа", sec: "veg", unit: "g", pack: 20, price: 30, piece: 1, spoon: 0, pantry: false, rare: false, aka: ["Fresh mint"] },
+  { k: "spinach", en: "Fresh spinach", uk: "Шпинат свіжий", sec: "veg", unit: "g", pack: 125, price: 65, piece: 0, spoon: 0, pantry: false, rare: true, aka: ["Baby spinach", "Fresh spinach", "Spinach"] },
+  { k: "garlic", en: "Garlic", uk: "Часник", sec: "veg", unit: "g", pack: 100, price: 18, piece: 5, spoon: 0, pantry: false, rare: false, aka: ["Garlic"] },
+  { k: "ginger", en: "Ginger root", uk: "Імбир", sec: "veg", unit: "g", pack: 100, price: 25, piece: 20, spoon: 0, pantry: false, rare: false, aka: ["Ginger"] },
+  { k: "grapes", en: "Grapes", uk: "Виноград", sec: "veg", unit: "g", pack: 500, price: 75, piece: 0, spoon: 0, pantry: false, rare: false, aka: ["Grapes"] },
+  { k: "green_onion", en: "Green onion", uk: "Цибуля зелена", sec: "veg", unit: "g", pack: 50, price: 22, piece: 15, spoon: 0, pantry: false, rare: false, aka: ["Chives", "Green onions", "Spring onion", "Spring onions"] },
+  { k: "kiwi", en: "Kiwi", uk: "Ківі", sec: "veg", unit: "g", pack: 500, price: 50, piece: 80, spoon: 0, pantry: false, rare: false, aka: ["Kiwi"] },
+  { k: "lemons", en: "Lemons", uk: "Лимони", sec: "veg", unit: "g", pack: 500, price: 45, piece: 120, spoon: 45, pantry: false, rare: false, aka: ["Lemon", "Lemon juice"] },
+  { k: "lime", en: "Lime", uk: "Лайм", sec: "veg", unit: "pc", pack: 1, price: 20, piece: 70, spoon: 0, pantry: false, rare: false, aka: ["Lime"] },
+  { k: "onions", en: "Onions", uk: "Цибуля ріпчаста", sec: "veg", unit: "g", pack: 1000, price: 22, piece: 150, spoon: 0, pantry: false, rare: false, aka: ["Onion", "Onions"] },
+  { k: "parsley", en: "Parsley", uk: "Петрушка", sec: "veg", unit: "g", pack: 30, price: 20, piece: 2, spoon: 0, pantry: false, rare: false, aka: ["Parsley"] },
+  { k: "pears", en: "Pears", uk: "Груші", sec: "veg", unit: "g", pack: 1000, price: 65, piece: 180, spoon: 0, pantry: false, rare: false, aka: ["Pears"] },
+  { k: "potatoes", en: "Potatoes", uk: "Картопля", sec: "veg", unit: "g", pack: 1000, price: 22, piece: 150, spoon: 0, pantry: false, rare: false, aka: ["Potatoes"] },
+  { k: "raspberries", en: "Raspberries", uk: "Малина", sec: "veg", unit: "g", pack: 125, price: 95, piece: 0, spoon: 0, pantry: false, rare: true, aka: ["Raspberries"] },
+  { k: "red_onion", en: "Red onion", uk: "Цибуля червона", sec: "veg", unit: "g", pack: 500, price: 22, piece: 150, spoon: 0, pantry: false, rare: false, aka: ["Red onion"] },
+  { k: "rocket", en: "Rocket (arugula)", uk: "Рукола", sec: "veg", unit: "g", pack: 125, price: 75, piece: 0, spoon: 0, pantry: false, rare: true, aka: ["Rocket"] },
+  { k: "strawberries", en: "Strawberries", uk: "Полуниця", sec: "veg", unit: "g", pack: 250, price: 120, piece: 15, spoon: 0, pantry: false, rare: true, aka: ["Strawberries"] },
+  { k: "snap_peas", en: "Sugar snap peas", uk: "Цукровий горошок", sec: "veg", unit: "g", pack: 150, price: 85, piece: 0, spoon: 0, pantry: false, rare: true, aka: ["Snap peas"] },
+  { k: "bell_pepper", en: "Sweet bell pepper", uk: "Перець солодкий", sec: "veg", unit: "g", pack: 500, price: 85, piece: 150, spoon: 0, pantry: false, rare: false, aka: ["Bell pepper", "Red bell pepper", "Red pepper", "Sweet peppers"] },
+  { k: "sweet_potato", en: "Sweet potato", uk: "Батат", sec: "veg", unit: "g", pack: 1000, price: 95, piece: 250, spoon: 0, pantry: false, rare: false, aka: ["Sweet potato", "Sweet potatoes"] },
+  { k: "tomatoes", en: "Tomatoes", uk: "Помідори", sec: "veg", unit: "g", pack: 500, price: 55, piece: 130, spoon: 0, pantry: false, rare: false, aka: ["Tomatoes"] },
+  { k: "cabbage", en: "White cabbage", uk: "Капуста білокачанна", sec: "veg", unit: "g", pack: 1000, price: 18, piece: 1000, spoon: 0, pantry: false, rare: false, aka: ["White cabbage"] },
+  { k: "zucchini", en: "Zucchini", uk: "Кабачки", sec: "veg", unit: "g", pack: 500, price: 45, piece: 300, spoon: 0, pantry: false, rare: false, aka: ["Zucchini"] },
+  // dairy
+  { k: "brynza", en: "Brynza", uk: "Бринза", sec: "dairy", unit: "g", pack: 250, price: 75, piece: 0, spoon: 0, pantry: false, rare: false, aka: ["Brynza (sheep cheese)"] },
+  { k: "butter", en: "Butter 82%", uk: "Масло вершкове 82%", sec: "dairy", unit: "g", pack: 180, price: 89, piece: 0, spoon: 15, pantry: false, rare: false, aka: ["Butter", "Butter, melted", "Cold butter"] },
+  { k: "cheddar", en: "Cheddar cheese", uk: "Сир твердий Чедер", sec: "dairy", unit: "g", pack: 150, price: 85, piece: 0, spoon: 0, pantry: false, rare: false, aka: ["Cheddar", "Grated cheddar"] },
+  { k: "cottage_cheese", en: "Cottage cheese 5%", uk: "Сир кисломолочний 5%", sec: "dairy", unit: "g", pack: 300, price: 58, piece: 0, spoon: 20, pantry: false, rare: false, aka: ["Cottage cheese", "Cottage cheese (tvorog)"] },
+  { k: "cream_33", en: "Cream 33%", uk: "Вершки 33%", sec: "dairy", unit: "ml", pack: 200, price: 65, piece: 0, spoon: 15, pantry: false, rare: false, aka: ["Double cream"] },
+  { k: "cream_cheese", en: "Cream cheese", uk: "Сир вершковий", sec: "dairy", unit: "g", pack: 180, price: 75, piece: 0, spoon: 20, pantry: false, rare: false, aka: ["Cream cheese"] },
+  { k: "eggs", en: "Eggs C1", uk: "Яйця курячі С1", sec: "dairy", unit: "pc", pack: 10, price: 65, piece: 55, spoon: 0, pantry: false, rare: false, aka: ["Egg", "Eggs"] },
+  { k: "feta", en: "Feta-style cheese", uk: "Сир фета", sec: "dairy", unit: "g", pack: 200, price: 72, piece: 0, spoon: 0, pantry: false, rare: false, aka: ["Feta", "Feta cheese"] },
+  { k: "tofu", en: "Firm tofu", uk: "Тофу твердий", sec: "dairy", unit: "g", pack: 300, price: 95, piece: 0, spoon: 0, pantry: false, rare: true, aka: ["Firm tofu"] },
+  { k: "greek_yogurt", en: "Greek yogurt", uk: "Йогурт грецький", sec: "dairy", unit: "g", pack: 280, price: 55, piece: 0, spoon: 20, pantry: false, rare: false, aka: ["Greek yogurt"] },
+  { k: "halloumi", en: "Halloumi", uk: "Сир халумі", sec: "dairy", unit: "g", pack: 225, price: 185, piece: 0, spoon: 0, pantry: false, rare: true, aka: ["Halloumi"] },
+  { k: "hard_cheese", en: "Hard cheese (Gouda type)", uk: "Сир твердий Гауда", sec: "dairy", unit: "g", pack: 200, price: 90, piece: 0, spoon: 0, pantry: false, rare: false, aka: ["Cheese"] },
+  { k: "kefir", en: "Kefir 2.5%", uk: "Кефір 2,5%", sec: "dairy", unit: "ml", pack: 900, price: 48, piece: 0, spoon: 15, pantry: false, rare: false, aka: ["Kefir"] },
+  { k: "milk", en: "Milk 2.5%", uk: "Молоко 2,5%", sec: "dairy", unit: "ml", pack: 900, price: 42, piece: 0, spoon: 15, pantry: false, rare: false, aka: ["Milk", "Whole milk"] },
+  { k: "oat_milk", en: "Oat drink", uk: "Напій вівсяний", sec: "dairy", unit: "ml", pack: 1000, price: 85, piece: 0, spoon: 15, pantry: false, rare: false, aka: ["Oat milk"] },
+  { k: "parmesan", en: "Parmesan-style hard cheese", uk: "Сир твердий Пармезан", sec: "dairy", unit: "g", pack: 100, price: 95, piece: 0, spoon: 0, pantry: false, rare: false, aka: ["Parmesan", "Parmesan or vegetarian hard cheese"] },
+  { k: "plain_yogurt", en: "Plain yogurt", uk: "Йогурт натуральний", sec: "dairy", unit: "g", pack: 250, price: 40, piece: 0, spoon: 20, pantry: false, rare: false, aka: ["Plain yogurt"] },
+  { k: "sour_cream", en: "Sour cream 15%", uk: "Сметана 15%", sec: "dairy", unit: "g", pack: 350, price: 45, piece: 0, spoon: 20, pantry: false, rare: false, aka: ["Sour cream"] },
+  { k: "soy_milk", en: "Soy drink", uk: "Напій соєвий", sec: "dairy", unit: "ml", pack: 1000, price: 90, piece: 0, spoon: 15, pantry: false, rare: true, aka: ["Soy milk"] },
+  // meat
+  { k: "minced_beef", en: "Beef mince", uk: "Фарш яловичий", sec: "meat", unit: "g", pack: 500, price: 155, piece: 0, spoon: 0, pantry: false, rare: false, aka: ["Minced beef"] },
+  { k: "chicken_breast", en: "Chicken breast fillet", uk: "Філе куряче", sec: "meat", unit: "g", pack: 600, price: 150, piece: 250, spoon: 0, pantry: false, rare: false, aka: ["Chicken breast"] },
+  { k: "chicken_thigh_fillet", en: "Chicken thigh fillet", uk: "Філе стегна курячого", sec: "meat", unit: "g", pack: 600, price: 140, piece: 100, spoon: 0, pantry: false, rare: false, aka: ["Boneless chicken thighs"] },
+  { k: "chicken_thighs", en: "Chicken thighs", uk: "Стегно куряче", sec: "meat", unit: "g", pack: 900, price: 135, piece: 100, spoon: 0, pantry: false, rare: false, aka: ["Chicken thighs"] },
+  { k: "chorizo", en: "Chorizo sausages for cooking", uk: "Ковбаски чорізо", sec: "meat", unit: "g", pack: 200, price: 170, piece: 0, spoon: 0, pantry: false, rare: true, aka: ["Cooking chorizo"] },
+  { k: "herring", en: "Herring fillet in oil", uk: "Філе оселедця в олії", sec: "meat", unit: "g", pack: 300, price: 75, piece: 0, spoon: 0, pantry: false, rare: false, aka: ["Herring fillet (salted fish)"] },
+  { k: "hot_smoked_salmon", en: "Hot-smoked salmon", uk: "Лосось гарячого копчення", sec: "meat", unit: "g", pack: 150, price: 220, piece: 0, spoon: 0, pantry: false, rare: true, aka: ["Hot-smoked salmon"] },
+  { k: "smoked_salmon", en: "Lightly salted salmon, sliced", uk: "Сьомга слабосолена, нарізка", sec: "meat", unit: "g", pack: 120, price: 170, piece: 0, spoon: 0, pantry: false, rare: false, aka: ["Smoked salmon"] },
+  { k: "mince_pork_beef", en: "Pork and beef mince", uk: "Фарш свинячо-яловичий", sec: "meat", unit: "g", pack: 500, price: 130, piece: 0, spoon: 0, pantry: false, rare: false, aka: ["Pork and beef mince"] },
+  { k: "mince_pork", en: "Pork mince", uk: "Фарш свинячий", sec: "meat", unit: "g", pack: 500, price: 120, piece: 0, spoon: 0, pantry: false, rare: false, aka: ["Pork mince"] },
+  { k: "pork_ribs", en: "Pork ribs", uk: "Ребра свинячі", sec: "meat", unit: "g", pack: 800, price: 160, piece: 0, spoon: 0, pantry: false, rare: false, aka: ["Pork ribs"] },
+  { k: "ham", en: "Sliced cooked ham", uk: "Шинка варена, нарізка", sec: "meat", unit: "g", pack: 120, price: 55, piece: 20, spoon: 0, pantry: false, rare: false, aka: ["Ham"] },
+  // bread
+  { k: "bagels", en: "Bagels", uk: "Бейгли", sec: "bread", unit: "pc", pack: 4, price: 75, piece: 85, spoon: 0, pantry: false, rare: true, aka: ["Bagels"] },
+  { k: "baguette", en: "Baguette", uk: "Багет", sec: "bread", unit: "g", pack: 250, price: 25, piece: 35, spoon: 0, pantry: false, rare: false, aka: ["Crusty bread"] },
+  { k: "pita", en: "Pita bread", uk: "Піта", sec: "bread", unit: "pc", pack: 4, price: 40, piece: 70, spoon: 0, pantry: false, rare: false, aka: ["Pita bread"] },
+  { k: "rye_bread", en: "Rye bread", uk: "Хліб житній", sec: "bread", unit: "g", pack: 400, price: 35, piece: 40, spoon: 0, pantry: false, rare: false, aka: ["Rye bread"] },
+  { k: "white_loaf", en: "Sliced white loaf", uk: "Батон нарізний", sec: "bread", unit: "g", pack: 400, price: 26, piece: 40, spoon: 0, pantry: false, rare: false, aka: ["White bread", "Thick bread slices"] },
+  { k: "sourdough", en: "Sourdough bread", uk: "Хліб на заквасці", sec: "bread", unit: "g", pack: 400, price: 60, piece: 45, spoon: 0, pantry: false, rare: false, aka: ["Sourdough bread"] },
+  { k: "tortillas", en: "Wheat tortillas", uk: "Тортильї пшеничні", sec: "bread", unit: "pc", pack: 4, price: 75, piece: 60, spoon: 0, pantry: false, rare: false, aka: ["Large flour tortillas", "Large tortillas"] },
+  { k: "wholemeal_bread", en: "Wholegrain bread", uk: "Хліб цільнозерновий", sec: "bread", unit: "g", pack: 300, price: 45, piece: 35, spoon: 0, pantry: false, rare: false, aka: ["Wholemeal bread"] },
+  { k: "crackers", en: "Wholegrain crackers", uk: "Крекери цільнозернові", sec: "bread", unit: "g", pack: 180, price: 50, piece: 8, spoon: 0, pantry: false, rare: false, aka: ["Wholegrain crackers"] },
+  // grains
+  { k: "arborio", en: "Arborio risotto rice", uk: "Рис для різото Арборіо", sec: "grains", unit: "g", pack: 500, price: 95, piece: 0, spoon: 15, pantry: false, rare: true, aka: ["Arborio rice"] },
+  { k: "basmati", en: "Basmati rice", uk: "Рис басматі", sec: "grains", unit: "g", pack: 500, price: 75, piece: 0, spoon: 15, pantry: false, rare: false, aka: ["Basmati rice"] },
+  { k: "cornmeal", en: "Cornmeal (corn grits)", uk: "Крупа кукурудзяна", sec: "grains", unit: "g", pack: 1000, price: 32, piece: 0, spoon: 12, pantry: false, rare: false, aka: ["Cornmeal"] },
+  { k: "egg_noodles", en: "Egg noodles", uk: "Локшина яєчна", sec: "grains", unit: "g", pack: 250, price: 45, piece: 0, spoon: 0, pantry: false, rare: false, aka: ["Egg noodles"] },
+  { k: "granola", en: "Granola", uk: "Гранола", sec: "grains", unit: "g", pack: 350, price: 90, piece: 0, spoon: 8, pantry: false, rare: false, aka: ["Granola"] },
+  { k: "linguine", en: "Linguine", uk: "Лінгвіні", sec: "grains", unit: "g", pack: 500, price: 60, piece: 0, spoon: 0, pantry: false, rare: false, aka: ["Linguine"] },
+  { k: "rice", en: "Long-grain rice", uk: "Рис довгозернистий", sec: "grains", unit: "g", pack: 1000, price: 65, piece: 0, spoon: 15, pantry: false, rare: false, aka: ["Rice"] },
+  { k: "millet", en: "Millet", uk: "Пшоно", sec: "grains", unit: "g", pack: 1000, price: 35, piece: 0, spoon: 15, pantry: false, rare: false, aka: ["Millet"] },
+  { k: "red_lentils", en: "Red lentils", uk: "Сочевиця червона", sec: "grains", unit: "g", pack: 500, price: 60, piece: 0, spoon: 15, pantry: false, rare: false, aka: ["Red lentils"] },
+  { k: "rice_noodles", en: "Rice noodles", uk: "Локшина рисова", sec: "grains", unit: "g", pack: 200, price: 55, piece: 0, spoon: 0, pantry: false, rare: false, aka: ["Rice noodles"] },
+  { k: "oats", en: "Rolled oats", uk: "Пластівці вівсяні", sec: "grains", unit: "g", pack: 500, price: 35, piece: 0, spoon: 8, pantry: false, rare: false, aka: ["Rolled oats"] },
+  { k: "round_rice", en: "Round-grain rice", uk: "Рис круглозернистий", sec: "grains", unit: "g", pack: 1000, price: 55, piece: 0, spoon: 15, pantry: false, rare: false, aka: ["Pudding rice"] },
+  { k: "semolina", en: "Semolina", uk: "Крупа манна", sec: "grains", unit: "g", pack: 1000, price: 32, piece: 0, spoon: 12, pantry: false, rare: false, aka: ["Semolina (wheat)"] },
+  { k: "spaghetti", en: "Spaghetti", uk: "Спагеті", sec: "grains", unit: "g", pack: 500, price: 42, piece: 0, spoon: 0, pantry: false, rare: false, aka: ["Spaghetti"] },
+  { k: "flour", en: "Wheat flour, top grade", uk: "Борошно пшеничне в/г", sec: "grains", unit: "g", pack: 1000, price: 30, piece: 0, spoon: 10, pantry: false, rare: false, aka: ["Flour", "Plain flour", "Wheat flour"] },
+  // tins
+  { k: "black_beans", en: "Black beans, canned", uk: "Квасоля чорна консервована", sec: "tins", unit: "g", pack: 400, price: 65, piece: 400, spoon: 0, pantry: false, rare: true, aka: ["Black beans"] },
+  { k: "capers", en: "Capers", uk: "Каперси", sec: "tins", unit: "g", pack: 100, price: 85, piece: 0, spoon: 10, pantry: false, rare: true, aka: ["Capers"] },
+  { k: "chicken_stock", en: "Chicken stock cubes (8 = 4 l)", uk: "Бульйонні кубики курячі (8 шт = 4 л)", sec: "tins", unit: "ml", pack: 4000, price: 30, piece: 0, spoon: 0, pantry: false, rare: false, aka: ["Chicken stock"] },
+  { k: "chickpeas", en: "Chickpeas, canned", uk: "Нут консервований", sec: "tins", unit: "g", pack: 400, price: 50, piece: 400, spoon: 0, pantry: false, rare: false, aka: ["Chickpeas"] },
+  { k: "canned_tomatoes", en: "Chopped tomatoes in juice", uk: "Томати різані у власному соку", sec: "tins", unit: "g", pack: 400, price: 55, piece: 400, spoon: 0, pantry: false, rare: false, aka: ["Canned chopped tomatoes", "Canned tomatoes"] },
+  { k: "coconut_milk", en: "Coconut milk", uk: "Молоко кокосове", sec: "tins", unit: "ml", pack: 400, price: 85, piece: 400, spoon: 15, pantry: false, rare: true, aka: ["Coconut milk"] },
+  { k: "dijon", en: "Dijon mustard", uk: "Гірчиця Діжонська", sec: "tins", unit: "g", pack: 130, price: 45, piece: 0, spoon: 15, pantry: false, rare: false, aka: ["Dijon mustard"] },
+  { k: "white_wine", en: "Dry white wine", uk: "Вино біле сухе", sec: "tins", unit: "ml", pack: 750, price: 140, piece: 0, spoon: 15, pantry: false, rare: false, aka: ["White wine"] },
+  { k: "green_peas", en: "Green peas, canned", uk: "Горошок зелений консервований", sec: "tins", unit: "g", pack: 400, price: 35, piece: 400, spoon: 15, pantry: false, rare: false, aka: ["Canned green peas"] },
+  { k: "hummus", en: "Hummus", uk: "Хумус", sec: "tins", unit: "g", pack: 200, price: 65, piece: 0, spoon: 20, pantry: false, rare: false, aka: ["Hummus"] },
+  { k: "peanut_butter", en: "Peanut butter", uk: "Паста арахісова", sec: "tins", unit: "g", pack: 250, price: 85, piece: 0, spoon: 16, pantry: false, rare: false, aka: ["Peanut butter"] },
+  { k: "pickles", en: "Pickled cucumbers", uk: "Огірки квашені", sec: "tins", unit: "g", pack: 900, price: 65, piece: 75, spoon: 0, pantry: false, rare: false, aka: ["Pickled cucumbers"] },
+  { k: "black_olives", en: "Pitted black olives", uk: "Маслини без кісточки", sec: "tins", unit: "g", pack: 280, price: 70, piece: 4, spoon: 0, pantry: false, rare: false, aka: ["Black olives"] },
+  { k: "green_olives", en: "Pitted green olives", uk: "Оливки без кісточки", sec: "tins", unit: "g", pack: 280, price: 70, piece: 4, spoon: 0, pantry: false, rare: false, aka: ["Olives"] },
+  { k: "salsa", en: "Salsa sauce", uk: "Соус сальса", sec: "tins", unit: "g", pack: 200, price: 75, piece: 0, spoon: 15, pantry: false, rare: true, aka: ["Salsa"] },
+  { k: "sauerkraut", en: "Sauerkraut", uk: "Капуста квашена", sec: "tins", unit: "g", pack: 500, price: 35, piece: 0, spoon: 0, pantry: false, rare: false, aka: ["Sauerkraut"] },
+  { k: "sorrel", en: "Sorrel, jarred", uk: "Щавель консервований", sec: "tins", unit: "g", pack: 340, price: 45, piece: 0, spoon: 0, pantry: false, rare: false, aka: ["Sorrel (fresh, frozen or jarred)"] },
+  { k: "soy_sauce", en: "Soy sauce", uk: "Соус соєвий", sec: "tins", unit: "ml", pack: 150, price: 40, piece: 0, spoon: 15, pantry: true, rare: false, aka: ["Soy sauce"] },
+  { k: "tikka_paste", en: "Tikka masala curry paste", uk: "Паста карі тікка масала", sec: "tins", unit: "g", pack: 165, price: 160, piece: 0, spoon: 15, pantry: false, rare: true, aka: ["Tikka masala curry paste"] },
+  { k: "tomato_paste", en: "Tomato paste 25%", uk: "Томатна паста 25%", sec: "tins", unit: "g", pack: 70, price: 15, piece: 0, spoon: 17, pantry: false, rare: false, aka: ["Tomato paste"] },
+  { k: "tuna", en: "Tuna in own juice", uk: "Тунець у власному соку", sec: "tins", unit: "g", pack: 160, price: 70, piece: 160, spoon: 0, pantry: false, rare: false, aka: ["Canned tuna"] },
+  { k: "veg_stock", en: "Vegetable stock cubes (8 = 4 l)", uk: "Бульйонні кубики овочеві (8 шт = 4 л)", sec: "tins", unit: "ml", pack: 4000, price: 30, piece: 0, spoon: 0, pantry: false, rare: false, aka: ["Vegetable stock"] },
+  { k: "white_beans", en: "White beans, canned", uk: "Квасоля біла консервована", sec: "tins", unit: "g", pack: 400, price: 45, piece: 400, spoon: 0, pantry: false, rare: false, aka: ["Canned cannellini beans"] },
+  // frozen
+  { k: "green_beans", en: "Frozen green beans", uk: "Квасоля стручкова заморожена", sec: "frozen", unit: "g", pack: 400, price: 55, piece: 0, spoon: 0, pantry: false, rare: false, aka: ["Green beans"] },
+  { k: "frozen_berries", en: "Frozen mixed berries", uk: "Ягідна суміш заморожена", sec: "frozen", unit: "g", pack: 400, price: 95, piece: 0, spoon: 0, pantry: false, rare: false, aka: ["Berries", "Frozen berries"] },
+  { k: "shrimp", en: "Frozen peeled shrimp", uk: "Креветки очищені заморожені", sec: "frozen", unit: "g", pack: 400, price: 260, piece: 0, spoon: 0, pantry: false, rare: false, aka: ["Shrimp"] },
+  { k: "frozen_cherries", en: "Frozen pitted cherries", uk: "Вишня без кісточки заморожена", sec: "frozen", unit: "g", pack: 400, price: 85, piece: 0, spoon: 0, pantry: false, rare: false, aka: ["Pitted cherries (frozen)"] },
+  { k: "veg_dumplings", en: "Frozen vegetable dumplings", uk: "Дамплінги з овочами заморожені", sec: "frozen", unit: "g", pack: 400, price: 140, piece: 20, spoon: 0, pantry: false, rare: true, aka: ["Frozen vegetable dumplings"] },
+  // dry
+  { k: "baking_powder", en: "Baking powder", uk: "Розпушувач тіста", sec: "dry", unit: "g", pack: 10, price: 7, piece: 0, spoon: 10, pantry: true, rare: false, aka: ["Baking powder"] },
+  { k: "baking_soda", en: "Baking soda", uk: "Сода харчова", sec: "dry", unit: "g", pack: 500, price: 25, piece: 0, spoon: 12, pantry: true, rare: false, aka: ["Baking soda"] },
+  { k: "brown_sugar", en: "Cane (brown) sugar", uk: "Цукор тростинний", sec: "dry", unit: "g", pack: 500, price: 65, piece: 0, spoon: 15, pantry: false, rare: false, aka: ["Brown sugar"] },
+  { k: "chia", en: "Chia seeds", uk: "Насіння чіа", sec: "dry", unit: "g", pack: 150, price: 60, piece: 0, spoon: 12, pantry: false, rare: false, aka: ["Chia seeds"] },
+  { k: "cocoa", en: "Cocoa powder", uk: "Какао-порошок", sec: "dry", unit: "g", pack: 100, price: 55, piece: 0, spoon: 7, pantry: false, rare: false, aka: ["Cocoa powder"] },
+  { k: "dark_chocolate", en: "Dark chocolate", uk: "Шоколад чорний", sec: "dry", unit: "g", pack: 85, price: 55, piece: 0, spoon: 0, pantry: false, rare: false, aka: ["Dark chocolate chips"] },
+  { k: "flaked_almonds", en: "Flaked almonds", uk: "Мигдальні пелюстки", sec: "dry", unit: "g", pack: 100, price: 85, piece: 0, spoon: 6, pantry: false, rare: true, aka: ["Flaked almonds"] },
+  { k: "honey", en: "Honey", uk: "Мед", sec: "dry", unit: "g", pack: 250, price: 90, piece: 0, spoon: 20, pantry: false, rare: false, aka: ["Honey"] },
+  { k: "icing_sugar", en: "Icing sugar", uk: "Цукрова пудра", sec: "dry", unit: "g", pack: 200, price: 25, piece: 0, spoon: 8, pantry: false, rare: false, aka: ["Icing sugar"] },
+  { k: "maple_syrup", en: "Maple syrup", uk: "Сироп кленовий", sec: "dry", unit: "ml", pack: 250, price: 260, piece: 0, spoon: 20, pantry: false, rare: true, aka: ["Maple syrup"] },
+  { k: "meringue", en: "Meringues", uk: "Безе", sec: "dry", unit: "g", pack: 100, price: 40, piece: 15, spoon: 0, pantry: false, rare: false, aka: ["Meringue nests"] },
+  { k: "poppy_seeds", en: "Poppy seeds", uk: "Мак харчовий", sec: "dry", unit: "g", pack: 100, price: 30, piece: 0, spoon: 10, pantry: false, rare: false, aka: ["Poppy seeds"] },
+  { k: "potato_starch", en: "Potato starch", uk: "Крохмаль картопляний", sec: "dry", unit: "g", pack: 200, price: 25, piece: 0, spoon: 10, pantry: false, rare: false, aka: ["Potato starch"] },
+  { k: "pumpkin_seeds", en: "Pumpkin seeds, shelled", uk: "Насіння гарбузове очищене", sec: "dry", unit: "g", pack: 100, price: 45, piece: 0, spoon: 9, pantry: false, rare: false, aka: ["Pumpkin seeds"] },
+  { k: "raisins", en: "Raisins", uk: "Родзинки", sec: "dry", unit: "g", pack: 200, price: 45, piece: 0, spoon: 10, pantry: false, rare: false, aka: ["Raisins"] },
+  { k: "sunflower_seeds", en: "Sunflower seeds, shelled", uk: "Насіння соняшнику очищене", sec: "dry", unit: "g", pack: 100, price: 20, piece: 0, spoon: 9, pantry: false, rare: false, aka: ["Sunflower seeds"] },
+  { k: "vanilla_extract", en: "Vanilla extract", uk: "Екстракт ванілі", sec: "dry", unit: "ml", pack: 30, price: 120, piece: 0, spoon: 13, pantry: true, rare: true, aka: ["Vanilla extract"] },
+  { k: "vanilla_sugar", en: "Vanilla sugar", uk: "Ванільний цукор", sec: "dry", unit: "g", pack: 10, price: 8, piece: 0, spoon: 12, pantry: true, rare: false, aka: ["Vanilla sugar"] },
+  { k: "walnuts", en: "Walnut kernels", uk: "Горіхи волоські очищені", sec: "dry", unit: "g", pack: 200, price: 110, piece: 0, spoon: 7, pantry: false, rare: false, aka: ["Walnuts"] },
+  { k: "sugar", en: "White sugar", uk: "Цукор білий", sec: "dry", unit: "g", pack: 1000, price: 32, piece: 0, spoon: 15, pantry: true, rare: false, aka: ["Sugar"] },
+  // spice
+  { k: "bay_leaves", en: "Bay leaves", uk: "Лавровий лист", sec: "spice", unit: "g", pack: 10, price: 10, piece: 0.2, spoon: 0, pantry: true, rare: false, aka: ["Bay leaves"] },
+  { k: "chili_flakes", en: "Chili flakes", uk: "Перець чилі пластівці", sec: "spice", unit: "g", pack: 10, price: 18, piece: 0, spoon: 5, pantry: true, rare: false, aka: ["Chili flakes"] },
+  { k: "chili_oil", en: "Chili oil", uk: "Олія чилі", sec: "spice", unit: "ml", pack: 100, price: 120, piece: 0, spoon: 13, pantry: false, rare: true, aka: ["Chili oil"] },
+  { k: "curry", en: "Curry powder", uk: "Приправа карі", sec: "spice", unit: "g", pack: 20, price: 18, piece: 0, spoon: 7, pantry: true, rare: false, aka: ["Curry powder"] },
+  { k: "oregano", en: "Dried oregano", uk: "Орегано сушений", sec: "spice", unit: "g", pack: 10, price: 14, piece: 0, spoon: 3, pantry: true, rare: false, aka: ["Oregano"] },
+  { k: "olive_oil", en: "Extra virgin olive oil", uk: "Олія оливкова Extra Virgin", sec: "spice", unit: "ml", pack: 500, price: 280, piece: 0, spoon: 15, pantry: true, rare: false, aka: ["Olive oil"] },
+  { k: "black_pepper", en: "Ground black pepper", uk: "Перець чорний мелений", sec: "spice", unit: "g", pack: 20, price: 15, piece: 0, spoon: 7, pantry: true, rare: false, aka: ["Black pepper"] },
+  { k: "cinnamon", en: "Ground cinnamon", uk: "Кориця мелена", sec: "spice", unit: "g", pack: 15, price: 15, piece: 0, spoon: 8, pantry: true, rare: false, aka: ["Cinnamon", "Ground cinnamon"] },
+  { k: "cumin", en: "Ground cumin", uk: "Зіра мелена", sec: "spice", unit: "g", pack: 15, price: 20, piece: 0, spoon: 7, pantry: true, rare: false, aka: ["Ground cumin"] },
+  { k: "turmeric", en: "Ground turmeric", uk: "Куркума мелена", sec: "spice", unit: "g", pack: 20, price: 15, piece: 0, spoon: 7, pantry: true, rare: false, aka: ["Turmeric"] },
+  { k: "red_wine_vinegar", en: "Red wine vinegar", uk: "Оцет винний червоний", sec: "spice", unit: "ml", pack: 500, price: 40, piece: 0, spoon: 15, pantry: true, rare: false, aka: ["Red wine vinegar"] },
+  { k: "sunflower_oil", en: "Refined sunflower oil", uk: "Олія соняшникова рафінована", sec: "spice", unit: "ml", pack: 850, price: 65, piece: 0, spoon: 15, pantry: true, rare: false, aka: ["Sunflower oil", "Vegetable oil"] },
+  { k: "rice_vinegar", en: "Rice vinegar", uk: "Оцет рисовий", sec: "spice", unit: "ml", pack: 250, price: 110, piece: 0, spoon: 15, pantry: false, rare: true, aka: ["Rice vinegar"] },
+  { k: "salt", en: "Salt", uk: "Сіль кухонна", sec: "spice", unit: "g", pack: 1000, price: 12, piece: 0, spoon: 18, pantry: true, rare: false, aka: ["Salt", "Salt & pepper"] },
+  { k: "sesame_oil", en: "Sesame oil", uk: "Олія кунжутна", sec: "spice", unit: "ml", pack: 250, price: 140, piece: 0, spoon: 15, pantry: false, rare: true, aka: ["Sesame oil"] },
+  { k: "shawarma_spice", en: "Shawarma seasoning", uk: "Приправа до шаурми", sec: "spice", unit: "g", pack: 30, price: 15, piece: 0, spoon: 7, pantry: true, rare: false, aka: ["Shawarma or mixed Middle Eastern spice blend"] },
+  { k: "smoked_paprika", en: "Smoked paprika", uk: "Паприка копчена мелена", sec: "spice", unit: "g", pack: 20, price: 25, piece: 0, spoon: 7, pantry: true, rare: false, aka: ["Smoked paprika"] },
+  { k: "sunflower_oil_unref", en: "Unrefined sunflower oil", uk: "Олія соняшникова нерафінована", sec: "spice", unit: "ml", pack: 500, price: 55, piece: 0, spoon: 15, pantry: true, rare: false, aka: ["Unrefined sunflower oil"] },
+];
+const PRICE_BY_NAME = {};
+PRICES.forEach(p => p.aka.forEach(a => { PRICE_BY_NAME[a.toLowerCase()] = p; }));
+function priceItemFor(name) { return PRICE_BY_NAME[String(name).toLowerCase()] || null; }
+// How much of a price-book item a recipe amount means, in the item's unit (g, ml or pieces), for k times the recipe.
+// "2 (250 g)" and "1 can (400 g)" use the grams; "2 tbsp" uses the spoon; "1 medium" uses the piece weight. NaN = can't tell.
+function amountIn(item, q, k = 1) {
+  const s = String(q).toLowerCase().replace(/,/g, ".").trim();
+  const num = text => {
+    const m = String(text).match(/(\d+(?:\.\d+)?)?\s?([½¼¾⅓⅔])?(?:\s?[–-]\s?(\d+(?:\.\d+)?))?/);
+    if (!m || (!m[1] && !m[2])) return NaN;
+    const a = (m[1] ? parseFloat(m[1]) : 0) + (m[2] ? { "½": .5, "¼": .25, "¾": .75, "⅓": 1 / 3, "⅔": 2 / 3 }[m[2]] : 0);
+    return m[3] ? (a + parseFloat(m[3])) / 2 : a;
+  };
+  const inUnit = grams => (item.unit === "pc" ? grams / (item.piece || NaN) : grams) * k;
+  const WT = "(\\d+(?:\\.\\d+)?)\\s?(kg|g|ml|l|litres?)(?![a-z])";
+  const weighed = (m) => parseFloat(m[1]) * (/^(kg|l|litre)/.test(m[2]) ? 1000 : 1);
+  const bracket = s.match(new RegExp("\\([^)]*?" + WT));
+  if (bracket) {
+    const lead = num(s.split("(")[0]);
+    // "2 cans (400 g)" means 400 g each; "2 (250 g)" means 250 g in all
+    return inUnit(weighed(bracket) * (/\b(cans?|tins?|blocks?|heads?)\b/.test(s) && lead > 1 ? lead : 1));
+  }
+  const lead = s.match(new RegExp("^" + WT));
+  if (lead) return inUnit(weighed(lead));
+  const n = /^an?\s/.test(s) ? 1 : num(s);
+  const count = isNaN(n) ? 1 : n;
+  if (/\btbsp\b/.test(s)) return inUnit(count * (item.spoon || 10));
+  if (/\btsp\b/.test(s)) return inUnit(count * (item.spoon || 10) / 3);
+  if (/\bpinch/.test(s)) return inUnit(count * .5);
+  if (/handful/.test(s)) return inUnit(/small/.test(s) ? 20 : 30);
+  if (/thumb/.test(s)) return inUnit(15);
+  if (/\b(cans?|tins?|loaf|loaves|packs?)\b/.test(s)) return inUnit(count * item.pack * (item.unit === "pc" ? item.piece || 1 : 1));
+  if (/^to taste|^for /.test(s)) return inUnit(2);
+  if (/^a few\b/.test(s)) return inUnit(Math.min(3 * (item.piece || 3), 10));   // a few sprigs or stalks of herbs
+  if (isNaN(n)) return NaN;
+  const size = /\bsmall\b/.test(s) ? .7 : /\blarge\b/.test(s) ? 1.4 : 1;
+  if (item.unit === "pc") return count * size * k;
+  return item.piece ? count * size * item.piece * k : NaN;
+}
+// PRICES-END
+const slug =s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 let MEALS = STARTER_MEALS.map(m => ({ ...m, id: slug(m.name) }));
 const $ = id => document.getElementById(id);
@@ -2422,6 +2777,25 @@ const I18N = {
     deckEndSub: "Shuffle the deck to see them again, or change the filters above.", shuffle: "🔀 Shuffle again", backDeck: "← Back to the deck",
     tabIng: "🧺 Ingredients", tabSteps: "📋 Steps", dockList: n => `🛒 List · ${n}`, ariaTabs: "Recipe parts",
     type_breakfast: "🥞 Breakfast", type_brunch: "🍳 Brunch", type_lunch: "🥗 Lunch", type_snack: "🍎 Snack & lunchbox", type_dinner: "🍝 Dinner", type_dessert: "🍰 Dessert", local: "Local dishes", ariaLocal: "Only dishes from your country", inspired: "Inspired by",
+    planWord: "Plan", ariaPlan: "Plan my week", planTitle: "Plan the <em>week</em>", planSub: "Set a budget and who’s eating. I’ll pick the meals and add up one shopping list.",
+    store: "ATB", priceDate: d => `prices are approximate (≈), as of ${d}`, budget: "Budget for the week", adults: "Adults", kids: "Kids",
+    portionsLine: p => `${p} portions per meal (a kid counts as ½)`, fewerOf: x => `${x}: fewer`, moreOf: x => `${x}: more`,
+    planDays: "Days", planMeals: "Meals each day", makePlan: "Make my plan", remix: "🎲 New mix", planHint: "Choose the days and meals, then tap “Make my plan”.",
+    errDays: "Choose at least one day and one meal.", errBudget: "Enter your budget in hryvnias.", errNoMeals: "No meals fit your preferences for these meal times. Try other meals or change your preferences.",
+    planCost: "This week’s shopping", ofBudget: b => `of your ${b}`, youKeep: x => `you keep ≈ ${x} 🎉`, planMeta: o => `${o.meals} meals · ${o.p} portions each`,
+    overText: o => `With ${o.budget} we can cover ${o.fit} of ${o.all} meals. For all ${o.all}, you’d need ≈ ${o.need}.`,
+    overNone: x => `That budget doesn’t cover even one meal. The cheapest needs ≈ ${x}.`, planFits: "Plan what fits", changeBudget: "Change budget",
+    cutSlot: "Skipped to fit the budget", noMealSlot: "No meal fits here", addMeal: "+ Add", swapAria: "Swap for another meal", noSwap: "No other meal fits here.",
+    ready: "✓ Ready to cook", backPlan: "← Back to the plan",
+    listTitle: "🛒 Shopping list", toBuyTotal: x => `To buy ≈ ${x}`, inCartTotal: x => `in cart ≈ ${x}`, allInCart: "Everything is in the cart ✓",
+    sec_veg: "Vegetables, fruit & herbs", sec_dairy: "Dairy & eggs", sec_meat: "Meat & fish", sec_bread: "Bread", sec_grains: "Pasta, rice & grains",
+    sec_tins: "Tins, jars & sauces", sec_frozen: "Frozen", sec_dry: "Baking, sweets & nuts", sec_spice: "Spices, oil & vinegar",
+    pantryTitle: "Probably at home", pantryNote: "Basics like salt and oil aren’t counted. Tap ＋ if you need to buy one.", homeTitle: "🏠 At home",
+    homeAria: "I have this at home", unhomeAria: "Put back on the list", buyAria: "Add to the list", needLine: o => `need ${o.need} · buy ${o.packs}`,
+    rareNote: "not always at ATB", priceAria: x => `Price per pack ${x}. Tap to change`, priceEditAria: "Price per pack, ₴",
+    priceHint: "Tap a price to fix it. Your prices stay on this device.", copyList: "📋 Copy list", listHeader: "FORKCAST shopping list",
+    paidLabel: "Receipt total (optional)", paidLine: o => `Plan ≈ ${o.plan} · receipt ${o.paid}${o.less ? " 🎉" : ""}`,
+    pcs: n => `${n} pcs`, unit_g: "g", unit_ml: "ml", unit_kg: "kg", unit_l: "l",
     time: "⏱ Time", min: "min", any: "Any",
     match: n => n ? `${n} ${n === 1 ? "meal matches" : "meals match"}` : "No meals match",
     hint: type => `Press the button for your ${type} ✨`,
@@ -2475,6 +2849,25 @@ const I18N = {
     deckEndSub: "Перетасуй колоду, щоб побачити їх знову, або зміни фільтри вгорі.", shuffle: "🔀 Перетасувати", backDeck: "← Назад до колоди",
     tabIng: "🧺 Інгредієнти", tabSteps: "📋 Кроки", dockList: n => `🛒 Список · ${n}`, ariaTabs: "Частини рецепта",
     type_breakfast: "🥞 Сніданок", type_brunch: "🍳 Бранч", type_lunch: "🥗 Обід", type_snack: "🍎 Перекус і ланчбокс", type_dinner: "🍝 Вечеря", type_dessert: "🍰 Десерт", local: "Місцеві страви", ariaLocal: "Лише страви з твоєї країни", inspired: "За мотивами:",
+    planWord: "План", ariaPlan: "План на тиждень", planTitle: "Плануємо <em>тиждень</em>", planSub: "Вкажи бюджет і хто їстиме. Я доберу страви й складу один список покупок.",
+    store: "АТБ", priceDate: d => `ціни орієнтовні (≈), станом на ${d}`, budget: "Бюджет на тиждень", adults: "Дорослі", kids: "Діти",
+    portionsLine: p => `Порцій на страву: ${p} (дитина — це ½)`, fewerOf: x => `${x}: менше`, moreOf: x => `${x}: більше`,
+    planDays: "Дні", planMeals: "Страви щодня", makePlan: "Скласти план", remix: "🎲 Інший варіант", planHint: "Обери дні та страви й натисни «Скласти план».",
+    errDays: "Обери хоча б один день і одну страву.", errBudget: "Вкажи бюджет у гривнях.", errNoMeals: "Під твої вподобання немає страв на ці прийоми їжі. Обери інші або зміни вподобання.",
+    planCost: "Покупки на тиждень", ofBudget: b => `із ${b} бюджету`, youKeep: x => `залишиться ≈ ${x} 🎉`, planMeta: o => `${o.meals} ${ukCount(o.meals, "страва", "страви", "страв")} · порцій на страву: ${o.p}`,
+    overText: o => `За ${o.budget} вийде ${o.fit} з ${o.all} страв. На всі ${o.all} треба ≈ ${o.need}.`,
+    overNone: x => `Цього бюджету не вистачить навіть на одну страву. Найдешевша — ≈ ${x}.`, planFits: "План у межах бюджету", changeBudget: "Змінити бюджет",
+    cutSlot: "Пропущено, щоб вкластися в бюджет", noMealSlot: "Немає відповідної страви", addMeal: "+ Додати", swapAria: "Замінити на іншу страву", noSwap: "Іншої відповідної страви немає.",
+    ready: "✓ Можна готувати", backPlan: "← Назад до плану",
+    listTitle: "🛒 Список покупок", toBuyTotal: x => `Купити ≈ ${x}`, inCartTotal: x => `у кошику ≈ ${x}`, allInCart: "Усе в кошику ✓",
+    sec_veg: "Овочі, фрукти й зелень", sec_dairy: "Молочне та яйця", sec_meat: "М’ясо та риба", sec_bread: "Хліб", sec_grains: "Макарони, рис і крупи",
+    sec_tins: "Консерви, банки й соуси", sec_frozen: "Заморожене", sec_dry: "Випічка, солодке й горіхи", sec_spice: "Спеції, олія й оцет",
+    pantryTitle: "Мабуть, уже є вдома", pantryNote: "Базове, як-от сіль і олію, не рахуємо. Натисни ＋, якщо треба купити.", homeTitle: "🏠 Є вдома",
+    homeAria: "Це вже є вдома", unhomeAria: "Повернути до списку", buyAria: "Додати до списку", needLine: o => `треба ${o.need} · купити ${o.packs}`,
+    rareNote: "не завжди є в АТБ", priceAria: x => `Ціна за упаковку ${x}. Натисни, щоб змінити`, priceEditAria: "Ціна за упаковку, ₴",
+    priceHint: "Натисни на ціну, щоб виправити. Твої ціни зберігаються на цьому пристрої.", copyList: "📋 Скопіювати список", listHeader: "Список покупок FORKCAST",
+    paidLabel: "Сума в чеку (необов’язково)", paidLine: o => `План ≈ ${o.plan} · чек ${o.paid}${o.less ? " 🎉" : ""}`,
+    pcs: n => `${n} шт.`, unit_g: "г", unit_ml: "мл", unit_kg: "кг", unit_l: "л",
     time: "⏱ Час", min: "хв", any: "Будь-який",
     match: n => n ? `${n} ${ukCount(n, "страва підходить", "страви підходять", "страв підходять")}` : "Немає страв",
     hint: type => `Натисни кнопку, щоб обрати ${UK_MEAL[type]} ✨`,
@@ -2554,6 +2947,8 @@ function setLang(next) {
   if (me) quietly(saveProfile({ lang }));
   if (current && $("pick").getAttribute("aria-busy") !== "true") renderTiles(current);
   if (view === "book") renderBook();
+  if (view === "plan") renderPlan();
+  if (planVisit) $("back-deck").textContent = t("backPlan");
 }
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-lang]");
@@ -2649,14 +3044,14 @@ function scaleQty(q, n = servings) {
 function servingsHTML() {
   return `<span class="servings" role="group" aria-label="${esc(t("ariaServings"))}">
     <button type="button" data-serv="-1" aria-label="${esc(t("fewerServings"))}"${servings <= 1 ? " disabled" : ""}>−</button>
-    <output aria-live="polite">${servings}</output>
+    <output aria-live="polite">${decimal(servings)}</output>
     <button type="button" data-serv="1" aria-label="${esc(t("moreServings"))}"${servings >= 8 ? " disabled" : ""}>+</button></span>`;
 }
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-serv]");
   if (!b || b.disabled) return;
   servings = Math.min(8, Math.max(1, servings + Number(b.dataset.serv)));
-  try { localStorage.setItem("forkcast-servings", servings); } catch (err) {}
+  if (!planVisit) try { localStorage.setItem("forkcast-servings", servings); } catch (err) {}
   const where = b.closest("#book") ? "book" : b.closest("#pad") ? "list" : "tiles";
   if (current && $("result").querySelector(".t-need")) {
     const keepTab = $("result").dataset.tab;
@@ -2878,6 +3273,7 @@ async function deckSwipe(dir) {
   if (top && !reduceMotion) top.animate([{ transform: "translateY(12px) scale(.95) rotate(2.5deg)" }, { transform: "none" }], { duration: 450, easing: SPRING });
 }
 function backToDeck() {
+  if (planVisit) { if (navDepth > 0) history.back(); else openPlan(false); return; }
   current = null;
   pickerMode = "deck";
   $("meal-bar").hidden = true;
@@ -3002,7 +3398,7 @@ function closePanels() {
     $(id).setAttribute("aria-hidden", "true");
   }
   $("backdrop").classList.remove("open");
-  const back = { sheet: view === "book" ? $("book").querySelector('[data-act="list"]') : $("open-list"), prefs: $("edit-prefs"), profile: $("open-profile"), rate: document.querySelector(".t-cooked button") }[was];
+  const back = { sheet: view === "book" ? $("book").querySelector('[data-act="list"]') : $("open-list"), prefs: view === "plan" ? $("plan-edit-prefs") : $("edit-prefs"), profile: $("open-profile"), rate: document.querySelector(".t-cooked button") }[was];
   disarmDelete();
   if (back) back.focus({ preventScroll: true });
 }
@@ -3111,6 +3507,10 @@ function matches(m) {
   if (isCooked(m.id)) return false;   // cooked meals live in the cookbook, not in the picker
   if (FILTERS.local && localCode() && m.country !== localCode()) return false;
   if (FILTERS.time && m.t > FILTERS.time) return false;
+  return fitsPrefs(m);
+}
+// Diet, allergies and "don't like" words (shared by the picker and 🗓️ Plan my week)
+function fitsPrefs(m) {
   const words = otherWords();
   const labelled = Array.isArray(m.diet) && Array.isArray(m.contains);
   if (!labelled) return !(FILTERS.diet.length || FILTERS.avoid.length || words.length);   // unknown labels: only shown without preferences
@@ -3120,10 +3520,10 @@ function matches(m) {
 }
 function pool() { return MEALS.filter(matches); }
 
-function prefsSummary() {
+function prefsSummary(withTime = true) {
   const diet = FILTERS.diet.map(d => t("diet_" + d).replace(/ \(.*\)/, ""));
   const avoid = [...FILTERS.avoid.map(a => t("a_" + a)), ...otherWords()];
-  return (FILTERS.time ? `⏱ ${FILTERS.time} ${t("min")} · ` : "") + (diet.length ? diet.join(" · ") : t("anyDiet")) + " · " + (avoid.length ? t("avoidPrefix") + avoid.join(", ") : t("nothingAvoid"));
+  return (withTime && FILTERS.time ? `⏱ ${FILTERS.time} ${t("min")} · ` : "") + (diet.length ? diet.join(" · ") : t("anyDiet")) + " · " + (avoid.length ? t("avoidPrefix") + avoid.join(", ") : t("nothingAvoid"));
 }
 
 function renderHead() {
@@ -3153,6 +3553,7 @@ function renderHead() {
   $("cb-badge").textContent = cookbook.length;
   $("cb-badge").hidden = cookbook.length === 0;
   $("open-cookbook").setAttribute("aria-label", t("cookbookAria", cookbook.length));
+  if (view === "plan") $("plan-prefs").textContent = prefsSummary(false);
 }
 $("type-chips").addEventListener("click", e => {
   const b = e.target.closest("[data-type]");
@@ -3247,8 +3648,11 @@ function showWelcome() {
   cookbook = [];
   $("open-profile").hidden = true;
   $("open-cookbook").hidden = true;
+  $("open-plan").hidden = true;
   $("app").hidden = true;
   $("book-view").hidden = true;
+  $("plan-view").hidden = true;
+  planVisit = null; plan = null; editingPrice = null;
   $("topbar").hidden = true;
   view = "picker";
   navDepth = 0;
@@ -3263,6 +3667,8 @@ function applyProfile(user) {
   try { localStorage.setItem("forkcast-lang", lang); } catch (e) {}
   $("open-profile").hidden = false;
   $("open-cookbook").hidden = false;
+  $("open-plan").hidden = false;
+  loadPlan();   // this person's saved plan on this device
   $("welcome").hidden = true;
   $("app").hidden = false;
   $("topbar").hidden = false;
@@ -3821,7 +4227,9 @@ function swapView(next, update, { back = false } = {}) {
     view = next;
     $("app").hidden = next !== "picker";
     $("book-view").hidden = next !== "book";
+    $("plan-view").hidden = next !== "plan";
   };
+  if (next !== "picker") endPlanVisit();
   if (reduceMotion) { apply(); window.scrollTo(0, 0); return Promise.resolve(); }
   if (document.startViewTransition) {
     document.documentElement.classList.toggle("vt-back", back);
@@ -3831,7 +4239,7 @@ function swapView(next, update, { back = false } = {}) {
   }
   apply();
   window.scrollTo(0, 0);
-  const shown = next === "book" ? $("book-view") : $("app");
+  const shown = { book: $("book-view"), plan: $("plan-view") }[next] || $("app");
   shown.animate([{ opacity: 0, transform: `translateX(${back ? -24 : 24}px)` }, { opacity: 1, transform: "none" }], { duration: 450, easing: SMOOTH });
   return Promise.resolve();
 }
@@ -3878,6 +4286,384 @@ window.addEventListener("popstate", ev => {
   closePanels();
   if (want === "picker" && view !== "picker") backToPicker();
   else if (want === "book" && view !== "book") openBook(false);
+  else if (want === "plan" && view !== "plan") openPlan(false);
+});
+
+// ---------- 🗓️ Plan my week: budget + people + days → meals, one shopping list and the total ----------
+// All the money maths is plain code, so it gives the same answer every time. Prices come from the ≈ АТБ price book.
+// Saved on this device for now (per profile); it moves to the server when FORKCAST opens to phones.
+const PLAN_DEFAULT = { budget: 1500, adults: 2, kids: 0, days: [0, 1, 2, 3, 4], types: ["lunch", "dinner"] };
+let plan = null;        // settings + slots [{ d, type, id, cut }] + cart / home / buy (item keys) + paid
+let planVisit = null;   // while a recipe from the plan is open in the picker: { saved: the picker's own portions }
+let editingPrice = null;
+let myPrices = {};      // prices fixed by hand on this device: { itemKey: ₴ per pack }
+try { const v = JSON.parse(localStorage.getItem("forkcast-prices") || "{}"); if (v && typeof v === "object") myPrices = v; } catch (e) {}
+const planKey = () => "forkcast-plan-" + (me ? me.email : "");
+const whole = (v, min, max, fallback) => { const n = Math.round(Number(v)); return Number.isFinite(n) && n >= min && n <= max ? n : fallback; };
+function loadPlan() {
+  let p = null;
+  try { p = JSON.parse(localStorage.getItem(planKey()) || "null"); } catch (e) {}
+  p = p && typeof p === "object" ? p : {};
+  const keys = v => Array.isArray(v) ? v.filter(x => typeof x === "string") : [];
+  plan = {
+    budget: whole(p.budget, 1, 100000, PLAN_DEFAULT.budget), adults: whole(p.adults, 1, 10, PLAN_DEFAULT.adults), kids: whole(p.kids, 0, 10, PLAN_DEFAULT.kids),
+    days: Array.isArray(p.days) ? p.days.filter(d => Number.isInteger(d) && d >= 0 && d <= 6) : [...PLAN_DEFAULT.days],
+    types: Array.isArray(p.types) ? p.types.filter(x => TYPES.includes(x)) : [...PLAN_DEFAULT.types],
+    slots: Array.isArray(p.slots) ? p.slots.filter(s => s && Number.isInteger(s.d) && TYPES.includes(s.type)).map(s => ({ d: s.d, type: s.type, id: typeof s.id === "string" ? s.id : null, cut: !!s.cut })) : [],
+    cart: keys(p.cart), home: keys(p.home), buy: keys(p.buy), paid: p.paid > 0 ? whole(p.paid, 1, 1000000, null) : null
+  };
+}
+function savePlan() { try { localStorage.setItem(planKey(), JSON.stringify(plan)); } catch (e) {} }
+function savePrices() { try { localStorage.setItem("forkcast-prices", JSON.stringify(myPrices)); } catch (e) {} }
+const portionsOf = p => p.adults + p.kids / 2;
+const planK = () => portionsOf(plan) / 2;   // recipes are written for 2
+const fmtMoney = v => new Intl.NumberFormat(lang === "uk" ? "uk-UA" : "en-GB", { maximumFractionDigits: 0 }).format(Math.round(v)) + " ₴";
+const itemName = item => lang === "uk" ? item.uk : item.en;
+const mealById = id => MEALS.find(m => m.id === id);
+function priceOf(item) { const v = Number(myPrices[item.k]); return v > 0 ? v : item.price; }
+function fmtAmount(v, unit) {
+  if (unit === "pc") return t("pcs", Math.max(1, Math.round(v)));
+  if (v >= 1000) return `${decimal(v / 1000)} ${t(unit === "g" ? "unit_kg" : "unit_l")}`;
+  return `${Math.max(1, v < 20 ? Math.round(v) : v < 100 ? Math.round(v / 5) * 5 : Math.round(v / 10) * 10)} ${t("unit_" + unit)}`;
+}
+// What one meal needs from the store, for k times the recipe
+function needsOf(m, k) {
+  const out = [];
+  for (const i of m.ing) {
+    if (FREE_INGREDIENTS.includes(i.n.toLowerCase())) continue;
+    const item = priceItemFor(i.n);   // the finish-line gate makes sure every ingredient has one
+    const amt = item ? amountIn(item, i.q, k) : NaN;
+    if (amt > 0) out.push({ item, amt });
+  }
+  return out;
+}
+function addTo(b, m, k) {
+  for (const { item, amt } of needsOf(m, k)) {
+    const row = b.get(item.k) || { item, need: 0, meals: new Set() };
+    row.need += amt; row.meals.add(m.id); b.set(item.k, row);
+  }
+  return b;
+}
+// Everything the meals need, added up per product: how much, how many packs, what it costs. Shared packs count once.
+function basketOf(meals, k) {
+  const b = new Map();
+  meals.forEach(m => addTo(b, m, k));
+  for (const row of b.values()) { row.packs = Math.max(1, Math.ceil(row.need / row.item.pack - 1e-9)); row.cost = row.packs * priceOf(row.item); }
+  return b;
+}
+// Counted in the total: not at home, and not a pantry basic (unless you said you need to buy it)
+const counts = item => !plan.home.includes(item.k) && (!item.pantry || plan.buy.includes(item.k));
+const planMeals = (slots = plan.slots) => slots.map(s => s.id && mealById(s.id)).filter(Boolean);
+const totalOf = b => [...b.values()].reduce((sum, r) => sum + (counts(r.item) ? r.cost : 0), 0);
+const costOfMeals = meals => totalOf(basketOf(meals, planK()));
+// How much more a meal adds to the basket: only the extra packs it needs (sour cream already bought is free)
+function extraCost(b, m, k) {
+  let extra = 0;
+  const add = new Map();
+  for (const { item, amt } of needsOf(m, k)) add.set(item, (add.get(item) || 0) + amt);
+  for (const [item, amt] of add) {
+    if (!counts(item)) continue;
+    const before = b.has(item.k) ? b.get(item.k).need : 0;
+    const packs = v => v > 0 ? Math.ceil(v / item.pack - 1e-9) : 0;
+    extra += (packs(before + amt) - packs(before)) * priceOf(item);
+  }
+  return extra;
+}
+// Pick one of the 3 cheapest fitting meals for a slot, so 🎲 still gives variety
+function chooseMeal(type, used, b, k, not) {
+  const fit = MEALS.filter(m => m.type === type && m.id !== not && fitsPrefs(m));
+  const fresh = fit.filter(m => !used.has(m.id));
+  const list = fresh.length ? fresh : fit;
+  if (!list.length) return null;
+  const ranked = shuffled(list).map(m => ({ m, c: extraCost(b, m, k) })).sort((x, y) => x.c - y.c);
+  return ranked[Math.floor(Math.random() * Math.min(3, ranked.length))].m;
+}
+function makePlan() {
+  const k = planK(), b = new Map(), used = new Set();
+  plan.slots = [];
+  for (const d of [...plan.days].sort()) for (const type of TYPES.filter(x => plan.types.includes(x))) {
+    const m = chooseMeal(type, used, b, k);
+    if (m) { used.add(m.id); addTo(b, m, k); }
+    plan.slots.push({ d, type, id: m ? m.id : null, cut: false });
+  }
+  plan.cart = []; plan.paid = null;
+  editingPrice = null;
+  savePlan();
+}
+// Over budget: drop the meal that saves the most, again and again, until the rest fits. Returns the slots kept.
+function fitToBudget() {
+  let keep = plan.slots.map((s, i) => i).filter(i => plan.slots[i].id && mealById(plan.slots[i].id));
+  const cost = list => costOfMeals(list.map(i => mealById(plan.slots[i].id)));
+  while (keep.length && cost(keep) > plan.budget) {
+    let best = keep[0], bestCost = Infinity;
+    for (const i of keep) { const c = cost(keep.filter(x => x !== i)); if (c < bestCost) { bestCost = c; best = i; } }
+    keep = keep.filter(x => x !== best);
+  }
+  return keep;
+}
+function swapSlot(i) {
+  const s = plan.slots[i], k = planK();
+  const others = planMeals(plan.slots.filter((x, j) => j !== i));
+  const b = new Map();
+  others.forEach(m => addTo(b, m, k));
+  const m = chooseMeal(s.type, new Set(others.map(x => x.id)), b, k, s.id);
+  if (!m) { toast(t("noSwap")); return; }
+  s.id = m.id; s.cut = false;
+  savePlan();
+  renderPlanResult();
+  const li = document.querySelector(`#plan-days [data-slot="${i}"]`);
+  if (li && !reduceMotion) li.animate([{ opacity: 0, transform: "scale(.92)" }, { opacity: 1, transform: "none" }], { duration: 500, easing: SPRING });
+}
+// A meal is ready when everything it needs is in the cart or at home
+function isReady(m) {
+  return needsOf(m, planK()).every(({ item }) => !counts(item) || plan.cart.includes(item.k));
+}
+function dayName(d) {
+  const s = new Intl.DateTimeFormat(lang === "uk" ? "uk-UA" : "en-GB", { weekday: "long" }).format(new Date(2024, 0, 1 + d));   // 1 Jan 2024 was a Monday
+  return s[0].toUpperCase() + s.slice(1);
+}
+function dayShort(d) {
+  const s = new Intl.DateTimeFormat(lang === "uk" ? "uk-UA" : "en-GB", { weekday: "short" }).format(new Date(2024, 0, 1 + d));
+  return s[0].toUpperCase() + s.slice(1);
+}
+const typeWord = type => t("type_" + type).replace(/^\S+\s/, "");   // "🥗 Lunch" → "Lunch"
+
+function stepHTML(kind, v, min, max) {
+  const name = esc(t(kind));
+  return `<span class="servings" role="group" aria-label="${name}">
+    <button type="button" data-people="${kind}" data-d="-1" aria-label="${esc(t("fewerOf", t(kind)))}"${v <= min ? " disabled" : ""}>−</button>
+    <output aria-live="polite">${v}</output>
+    <button type="button" data-people="${kind}" data-d="1" aria-label="${esc(t("moreOf", t(kind)))}"${v >= max ? " disabled" : ""}>+</button></span>`;
+}
+function renderPlanForm() {
+  $("plan-title").innerHTML = t("planTitle");   // fixed text with an <em>, nothing typed by a person
+  const date = new Intl.DateTimeFormat(lang === "uk" ? "uk-UA" : "en-GB", { month: "long", year: "numeric" }).format(new Date(PRICE_DATE + "-15"));
+  $("price-date").textContent = t("priceDate", date);
+  if (document.activeElement !== $("plan-budget")) $("plan-budget").value = plan.budget;
+  $("adults-step").innerHTML = stepHTML("adults", plan.adults, 1, 10);
+  $("kids-step").innerHTML = stepHTML("kids", plan.kids, 0, 10);
+  $("portions-line").textContent = t("portionsLine", decimal(portionsOf(plan)));
+  $("day-chips").innerHTML = [0, 1, 2, 3, 4, 5, 6].map(d =>
+    `<button type="button" class="chip" data-day="${d}" aria-pressed="${plan.days.includes(d)}" aria-label="${esc(dayName(d))}">${esc(dayShort(d))}</button>`).join("");
+  $("plan-type-chips").innerHTML = TYPES.map(v =>
+    `<button type="button" class="chip" data-ptype="${v}" aria-pressed="${plan.types.includes(v)}">${esc(t("type_" + v))}</button>`).join("");
+  $("plan-prefs").textContent = prefsSummary(false);
+}
+function budgetHTML() {
+  const filled = planMeals(), total = costOfMeals(filled), over = total > plan.budget;
+  const meta = t("planMeta", { meals: filled.length, p: decimal(portionsOf(plan)) });
+  const remix = `<button type="button" class="soft-btn" data-act="remix">${esc(t("remix"))}</button>`;
+  if (!over) return { over, html: `<p class="label">${esc(t("planCost"))}</p><span class="big">≈ ${esc(fmtMoney(total))}</span>
+    <p>${esc(t("ofBudget", fmtMoney(plan.budget)))} · ${esc(t("youKeep", fmtMoney(plan.budget - total)))}</p>
+    <p class="budget-meta">${esc(meta)}</p><div class="budget-actions">${remix}</div>` };
+  const fit = fitToBudget().length;
+  const text = fit ? t("overText", { budget: fmtMoney(plan.budget), fit, all: filled.length, need: fmtMoney(total) })
+    : t("overNone", fmtMoney(Math.min(...filled.map(m => costOfMeals([m])))));
+  return { over, html: `<p class="label">${esc(t("planCost"))}</p><span class="big">≈ ${esc(fmtMoney(total))}</span>
+    <p>${esc(text)}</p><p class="budget-meta">${esc(meta)}</p>
+    <div class="budget-actions">${fit ? `<button type="button" class="pick" data-act="fit">${esc(t("planFits"))}</button>` : ""}
+    <button type="button" class="soft-btn" data-act="budget">${esc(t("changeBudget"))}</button>${remix}</div>` };
+}
+function slotHTML(s, i) {
+  const m = s.id && mealById(s.id);
+  const kind = `<small class="label">${esc(typeWord(s.type))}</small>`;
+  if (!m) return `<li class="slot empty" data-slot="${i}"><span class="slot-text">${kind}<span>${esc(t(s.cut ? "cutSlot" : "noMealSlot"))}</span></span>
+    <button type="button" class="soft-btn slot-add" data-swap="${i}">${esc(t("addMeal"))}</button></li>`;
+  const L = loc(m);
+  const uses = needsOf(m, planK()).reduce((sum, { item, amt }) => sum + (counts(item) ? amt / item.pack * priceOf(item) : 0), 0);
+  return `<li class="slot" data-slot="${i}">
+    <button type="button" class="slot-open" data-open="${i}"><span class="slot-emo" aria-hidden="true">${esc(m.e)}</span>
+      <span class="slot-text">${kind}<b>${esc(L.name)}</b><small>⏱ ${esc(m.t)} ${esc(t("min"))} · ≈ ${esc(fmtMoney(uses))}</small>
+      ${isReady(m) ? `<span class="ready">${esc(t("ready"))}</span>` : ""}</span></button>
+    <button type="button" class="slot-swap" data-swap="${i}" aria-label="${esc(t("swapAria"))}" title="${esc(t("swapAria"))}">⟳</button></li>`;
+}
+function listHTML(b) {
+  const rows = [...b.values()].sort((x, y) => SECTIONS.indexOf(x.item.sec) - SECTIONS.indexOf(y.item.sec) || itemName(x.item).localeCompare(itemName(y.item), lang));
+  const buying = rows.filter(r => counts(r.item));
+  const home = rows.filter(r => plan.home.includes(r.item.k));
+  const pantry = rows.filter(r => r.item.pantry && !plan.home.includes(r.item.k) && !plan.buy.includes(r.item.k));
+  const sum = list => list.reduce((s, r) => s + r.cost, 0);
+  const inCart = buying.filter(r => plan.cart.includes(r.item.k));
+  const packs = r => `${r.packs} × ${fmtAmount(r.item.pack, r.item.unit)}`;
+  const name = r => `<span class="buy-name"><span>${esc(itemName(r.item))}</span><small>${esc(t("needLine", { need: fmtAmount(r.need, r.item.unit), packs: packs(r) }))}${r.item.rare ? " · " + esc(t("rareNote")) : ""}</small></span>`;
+  const price = r => editingPrice === r.item.k
+    ? `<input class="price-edit" type="number" inputmode="numeric" min="1" max="100000" data-price-edit="${esc(r.item.k)}" value="${priceOf(r.item)}" aria-label="${esc(t("priceEditAria"))}">`
+    : `<button type="button" class="price-btn${myPrices[r.item.k] > 0 ? " mine" : ""}" data-price="${esc(r.item.k)}" aria-label="${esc(t("priceAria", fmtMoney(priceOf(r.item))))}">≈ ${esc(fmtMoney(r.cost))}</button>`;
+  const buyRow = r => `<li class="buy-row${plan.cart.includes(r.item.k) ? " in-cart" : ""}"><label><input type="checkbox" data-cart="${esc(r.item.k)}"${plan.cart.includes(r.item.k) ? " checked" : ""}>${name(r)}</label>
+    ${price(r)}<button type="button" class="icon-btn" data-home="${esc(r.item.k)}" aria-label="${esc(t("homeAria"))}" title="${esc(t("homeAria"))}">🏠</button></li>`;
+  const groups = SECTIONS.map(sec => {
+    const list = buying.filter(r => r.item.sec === sec);
+    return list.length ? `<p class="group-title">${esc(t("sec_" + sec))}</p><ul class="buy-list">${list.map(buyRow).join("")}</ul>` : "";
+  }).join("");
+  const side = (title, list, attr, aria, icon, note) => list.length ? `<p class="group-title">${esc(title)}</p>${note ? `<p class="note list-note">${esc(note)}</p>` : ""}
+    <ul class="buy-list">${list.map(r => `<li class="buy-row side">${name(r)}<button type="button" class="icon-btn" data-${attr}="${esc(r.item.k)}" aria-label="${esc(aria)}" title="${esc(aria)}">${icon}</button></li>`).join("")}</ul>` : "";
+  const total = sum(buying), paid = plan.paid;
+  return `<div class="list-head"><h2 id="plan-list-title">${esc(t("listTitle"))}</h2><button type="button" class="soft-btn" data-act="copy">${esc(t("copyList"))}</button></div>
+    <p class="list-totals"><b>${esc(t("toBuyTotal", fmtMoney(total)))}</b> · ${esc(buying.length && inCart.length === buying.length ? t("allInCart") : t("inCartTotal", fmtMoney(sum(inCart))))}</p>
+    <p class="note list-note">${esc(t("priceHint"))}</p>
+    ${groups}
+    ${side(t("pantryTitle"), pantry, "buy", t("buyAria"), "＋", t("pantryNote"))}
+    ${side(t("homeTitle"), home, "unhome", t("unhomeAria"), "↩")}
+    <label class="field paid-field"><span>${esc(t("paidLabel"))}</span>
+      <span class="money-input"><input id="plan-paid" type="number" inputmode="numeric" min="1" max="1000000" value="${paid || ""}"><span aria-hidden="true">₴</span></span></label>
+    <p class="paid-line" id="paid-line">${paid ? esc(t("paidLine", { plan: fmtMoney(total), paid: fmtMoney(paid), less: paid <= total })) : ""}</p>`;
+}
+function renderPlanResult() {
+  const has = plan.slots.length > 0;
+  // Keep the keyboard where it was when the list redraws
+  const f = document.activeElement, attr = f && f.dataset && ["cart", "home", "unhome", "buy", "swap", "open", "price"].find(a => f.dataset[a] !== undefined);
+  const again = attr ? `[data-${attr}="${CSS.escape(f.dataset[attr])}"]` : null;
+  $("plan-budget-tile").hidden = !has;
+  $("plan-list").hidden = !has;
+  if (!has) { $("plan-days").innerHTML = `<p class="hint">${esc(t("planHint"))}</p>`; return; }
+  const { over, html } = budgetHTML();
+  $("plan-budget-tile").classList.toggle("over", over);
+  $("plan-budget-tile").innerHTML = html;
+  const days = [...new Set(plan.slots.map(s => s.d))].sort();
+  $("plan-days").innerHTML = days.map((d, n) => `<article class="tile day-tile c-${n % 5}"><h3>${esc(dayName(d))}</h3>
+    <ul class="slots">${plan.slots.map((s, i) => s.d === d ? slotHTML(s, i) : "").join("")}</ul></article>`).join("");
+  $("plan-list").innerHTML = listHTML(basketOf(planMeals(), planK()));
+  const edit = document.querySelector("[data-price-edit]");
+  if (edit) { edit.focus(); edit.select(); }
+  else if (again && document.querySelector(again)) document.querySelector(again).focus({ preventScroll: true });
+}
+function renderPlan() { renderPlanForm(); renderPlanResult(); }
+function popPlan() {
+  if (reduceMotion) return;
+  [$("plan-budget-tile"), ...$("plan-days").children, $("plan-list")].forEach((el, k) => el && !el.hidden && el.animate([
+    { opacity: 0, transform: "translateY(20px) scale(.96)" }, { opacity: 1, transform: "none" }
+  ], { duration: 650, delay: k * 60, easing: SPRING, fill: "backwards" }));
+}
+function openPlan(push = true) {
+  closePanels();
+  if (!plan) loadPlan();
+  if (push) history.pushState({ view: "plan", d: ++navDepth }, "");
+  swapView("plan", renderPlan).then(() => $("plan-title").focus({ preventScroll: true }));
+}
+// A recipe from the plan opens in the picker, scaled to the plan's portions; "Back to the plan" returns
+function openPlanMeal(i) {
+  const m = mealById(plan.slots[i].id);
+  if (!m) return;
+  planVisit = { saved: servings };
+  servings = portionsOf(plan);
+  history.pushState({ view: "picker", d: ++navDepth }, "");
+  swapView("picker", () => { showMeal(m); $("back-deck").textContent = t("backPlan"); }).then(() => $("back-deck").focus({ preventScroll: true }));
+}
+function endPlanVisit() {
+  if (!planVisit) return;
+  servings = planVisit.saved;
+  planVisit = null;
+  current = null;
+  pickerMode = "deck";
+  $("meal-bar").hidden = true;
+  $("meal-dock").hidden = true;
+  $("back-deck").textContent = t("backDeck");
+  renderDeck();
+}
+function planError(key) {
+  $("plan-error").textContent = key ? t(key) : "";
+  $("plan-error").hidden = !key;
+}
+function newPlan() {
+  const budget = whole($("plan-budget").value, 1, 100000, null);
+  if (!budget) { planError("errBudget"); $("plan-budget").focus(); return; }
+  plan.budget = budget;
+  if (!plan.days.length || !plan.types.length) { planError("errDays"); return; }
+  makePlan();
+  if (!planMeals().length) { plan.slots = []; savePlan(); planError("errNoMeals"); renderPlanResult(); return; }
+  planError(null);
+  renderPlanResult();
+  popPlan();
+  if (window.matchMedia("(max-width: 1023px)").matches) $("plan-budget-tile").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+}
+function commitPrice(input, keep) {
+  const k = input.dataset.priceEdit, item = PRICES.find(p => p.k === k);
+  editingPrice = null;
+  if (keep && item) {
+    const v = whole(input.value, 1, 100000, null);
+    if (v && v !== item.price) myPrices[k] = v; else if (v === item.price || input.value === "") delete myPrices[k];
+    savePrices();
+  }
+  renderPlanResult();
+  const b = document.querySelector(`[data-price="${CSS.escape(k)}"]`);
+  if (b) b.focus({ preventScroll: true });
+}
+async function copyPlanList() {
+  const b = basketOf(planMeals(), planK());
+  const rows = [...b.values()].filter(r => counts(r.item));
+  const lines = [t("listHeader") + " (" + t("store") + ")"];
+  for (const sec of SECTIONS) {
+    const list = rows.filter(r => r.item.sec === sec);
+    if (!list.length) continue;
+    lines.push("", t("sec_" + sec) + ":");
+    list.forEach(r => lines.push(`${plan.cart.includes(r.item.k) ? "☑" : "☐"} ${itemName(r.item)} — ${r.packs} × ${fmtAmount(r.item.pack, r.item.unit)} (≈ ${fmtMoney(r.cost)})`));
+  }
+  lines.push("", t("toBuyTotal", fmtMoney(totalOf(b))));
+  const text = lines.join("\n");
+  try { await navigator.clipboard.writeText(text); }
+  catch (e) { const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); }
+  toast(t("copied"));
+}
+const toggleKey = (list, k, on) => on ? (list.includes(k) ? list : [...list, k]) : list.filter(x => x !== k);
+$("open-plan").addEventListener("click", () => { if (view !== "plan") openPlan(); });
+$("plan-back").addEventListener("click", () => goBack("picker"));
+$("plan-form").addEventListener("submit", e => { e.preventDefault(); newPlan(); });
+$("plan-edit-prefs").addEventListener("click", () => { renderPrefs(); openPanel("prefs", "close-prefs"); });
+$("plan-budget").addEventListener("change", () => {
+  const v = whole($("plan-budget").value, 1, 100000, null);
+  if (!v) return;
+  plan.budget = v; savePlan(); planError(null);
+  if (plan.slots.length) renderPlanResult();
+});
+$("plan-view").addEventListener("click", e => {
+  const el = e.target.closest("button");
+  if (!el || el.disabled) return;
+  const d = el.dataset;
+  if (d.people) {
+    plan[d.people] = Math.min(10, Math.max(d.people === "adults" ? 1 : 0, plan[d.people] + Number(d.d)));
+    savePlan(); renderPlanForm(); renderPlanResult();
+    const again = document.querySelector(`[data-people="${d.people}"][data-d="${d.d}"]`);
+    if (again && !again.disabled) again.focus({ preventScroll: true });
+  } else if (d.day) {
+    plan.days = toggleKey(plan.days.map(String), d.day, !plan.days.includes(Number(d.day))).map(Number);
+    savePlan(); el.setAttribute("aria-pressed", plan.days.includes(Number(d.day)));
+  } else if (d.ptype) {
+    plan.types = toggleKey(plan.types, d.ptype, !plan.types.includes(d.ptype));
+    savePlan(); el.setAttribute("aria-pressed", plan.types.includes(d.ptype));
+  } else if (d.act === "remix") newPlan();
+  else if (d.act === "fit") {
+    const keep = new Set(fitToBudget());
+    plan.slots.forEach((s, i) => { if (s.id && !keep.has(i)) { s.id = null; s.cut = true; } });
+    savePlan(); renderPlanResult(); popPlan();
+  } else if (d.act === "budget") { $("plan-budget").focus(); $("plan-budget").select(); }
+  else if (d.act === "copy") copyPlanList();
+  else if (d.open !== undefined) openPlanMeal(Number(d.open));
+  else if (d.swap !== undefined) swapSlot(Number(d.swap));
+  else if (d.home) { plan.home = toggleKey(plan.home, d.home, true); plan.cart = toggleKey(plan.cart, d.home, false); savePlan(); renderPlanResult(); }
+  else if (d.unhome) { plan.home = toggleKey(plan.home, d.unhome, false); savePlan(); renderPlanResult(); }
+  else if (d.buy) { plan.buy = toggleKey(plan.buy, d.buy, true); savePlan(); renderPlanResult(); }
+  else if (d.price) { editingPrice = d.price; renderPlanResult(); }
+});
+$("plan-view").addEventListener("change", e => {
+  const box = e.target.closest("[data-cart]");
+  if (!box) return;
+  plan.cart = toggleKey(plan.cart, box.dataset.cart, box.checked);
+  savePlan(); renderPlanResult();
+});
+$("plan-view").addEventListener("input", e => {
+  if (e.target.id !== "plan-paid") return;
+  plan.paid = whole(e.target.value, 1, 1000000, null);
+  savePlan();
+  const total = totalOf(basketOf(planMeals(), planK()));
+  $("paid-line").textContent = plan.paid ? t("paidLine", { plan: fmtMoney(total), paid: fmtMoney(plan.paid), less: plan.paid <= total }) : "";
+});
+$("plan-view").addEventListener("keydown", e => {
+  if (!e.target.matches("[data-price-edit]")) return;
+  if (e.key === "Enter") { e.preventDefault(); commitPrice(e.target, true); }
+  if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); commitPrice(e.target, false); }
+});
+$("plan-view").addEventListener("focusout", e => {
+  if (e.target.matches("[data-price-edit]") && editingPrice === e.target.dataset.priceEdit) commitPrice(e.target, true);
 });
 
 

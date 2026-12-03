@@ -40,6 +40,9 @@ A local dish adds two fields after `type`:
 - The name and wording follow that country's own kitchen: for Ukraine, the Ukrainian name is the real one (Вареники з картоплею), and the English name explains it ("Varenyky (Potato Dumplings)").
 - Don't repeat a dish that's already in the menu (check the names first).
 
+## Prices (🗓️ Plan my week)
+Every ingredient's English `n` must appear in exactly one product's `aka` in the price book (`PRICES-START` … `PRICES-END`). For a new ingredient, add its name to the right product's `aka` or add a new product (typical АТБ pack and an approximate ₴ price, `piece` and `spoon` weights). Amounts the planner can't count (like "some") are rejected by the gate: give grams in brackets, e.g. "2 (250 g)".
+
 ## Writing or changing a recipe
 1. Write the English version following the shape above.
 2. Set `diet` and `contains` using [labels.md](labels.md). **A wrong allergy label is a safety bug: when unsure, list the allergen.**
