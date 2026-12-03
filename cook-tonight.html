@@ -33,6 +33,7 @@
     --paper: #fffaf0;           /* little stickers on coloured tiles, same in both themes */
     --line-on-color: rgba(33, 26, 22, 0.16);
     --star-on: #a32a37;
+    --go: #2f6b2a;              /* "in the cart" tick: leaf green, on the light leaf row in both themes */
 
     --radius: 24px;
     --pop: 3px 3px 0 var(--edge);
@@ -989,12 +990,16 @@
   /* The list: "at home" is crossed out in place; the sums sit at the bottom */
   .buy-row.at-home .buy-name > span { text-decoration: line-through; color: var(--muted); }
   .buy-row.at-home { background: transparent; border-style: dashed; }
+  .home-price { flex: none; display: grid; justify-items: end; gap: 2px; color: var(--muted); font-size: .85rem; font-weight: 700; }
+  .cart-tag { flex: none; padding: 3px 10px; border-radius: 999px; background: var(--paper); border: 1.5px solid var(--on-color); color: var(--on-color); font-size: .74rem; font-weight: 800; }
+  .buy-row.in-cart .price-btn { color: var(--on-color); }
+  .list-sum .sum-cart { display: block; margin-top: 2px; padding: 8px 12px; border-radius: 12px; background: var(--mint); color: var(--on-color); font-weight: 700; }
   .home-tag { flex: none; padding: 3px 10px; border-radius: 999px; background: var(--mint); color: var(--on-color); font-size: .78rem; font-weight: 800; }
   .icon-btn[aria-pressed="true"] { background: var(--mint); color: var(--on-color); }
   .buy-row input[type="checkbox"]:disabled { opacity: .35; cursor: default; }
   .list-sum { display: grid; gap: 6px; margin-top: 18px; padding: 16px 18px; border: 2px solid var(--edge); border-radius: 20px; background: var(--row); }
   .list-sum p { margin: 0; display: flex; justify-content: space-between; gap: 12px; font-weight: 700; }
-  .list-sum b { font-variant-numeric: tabular-nums; }
+  .list-sum b { flex: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .list-sum .sum-left { margin-top: 4px; padding-top: 10px; border-top: 1.5px solid var(--line); font-size: 1.1rem; }
   .list-sum .sum-left b { font-size: 1.6rem; font-weight: 900; letter-spacing: -0.02em; }
   .list-sum .sum-budget { display: block; color: var(--muted); font-weight: 600; }
@@ -1048,11 +1053,12 @@
     display: grid; place-items: center; border: 2px solid var(--muted); border-radius: 50%; cursor: pointer;
     transition: background .25s, border-color .25s, transform .35s var(--spring);
   }
-  .buy-row input[type="checkbox"]:checked { background: var(--check); border-color: var(--check); transform: scale(1.08); }
-  .buy-row input[type="checkbox"]:checked::after { content: "✓"; color: var(--surface); font-size: 15px; font-weight: 800; line-height: 1; }
+  .buy-row input[type="checkbox"]:checked { background: var(--go); border-color: var(--go); transform: scale(1.08); }
+  .buy-row input[type="checkbox"]:checked::after { content: "✓"; color: var(--paper); font-size: 15px; font-weight: 800; line-height: 1; }
   .buy-name { display: grid; min-width: 0; font-weight: 700; }
   .buy-name small { color: var(--muted); font-weight: 600; font-size: .8rem; }
-  .buy-row.in-cart .buy-name > span { text-decoration: line-through; color: var(--muted); }
+  .buy-row.in-cart { background: var(--mint); border-color: var(--on-color); color: var(--on-color); }
+  .buy-row.in-cart .buy-name small { color: var(--on-color); }
   .price-btn { flex: none; padding: 6px 4px; border: 0; background: none; color: var(--ink); font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; cursor: pointer; text-decoration: underline dotted; text-underline-offset: 4px; }
   .price-btn.mine::after { content: " ✎"; color: var(--accent-ink); }
   .price-edit { flex: none; width: 86px; padding: 6px 8px; border: 2px solid var(--edge); border-radius: 10px; background: var(--surface); color: var(--ink); font: inherit; font-weight: 800; }
@@ -1079,6 +1085,7 @@
     .day-chips { flex-wrap: nowrap; justify-content: space-between; gap: 4px; }
     .day-chips .chip { min-width: 0; flex: 1 1 0; padding: 9px 0; }
     .buy-row { padding-left: 10px; gap: 6px; }
+    .cart-tag { display: none; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -3169,8 +3176,9 @@ const I18N = {
     moreTitle: "🍽️ Other recipes", moreHint: "Drag a recipe onto any meal in your plan, or tap ＋ to choose where it goes.",
     moreFor: x => `Choose a meal for ${x}:`, placeHere: "Put it here", addWhere: "Put it instead of…", addToPlan: x => `Add ${x} to the plan`, emptySlot: "empty",
     extraCost: x => `+≈ ${x}`, noMore: "No other recipes fit your preferences for this meal time yet.", moreShow: n => `Show more (${n})`, cancel: "Cancel",
-    moveAria: x => `Move ${x}`, moveHint: "Now tap the meal or place where it should go", listHint: "Tick what's in your cart. 🏠 crosses out what you already have.",
-    atHomeTag: "at home", sumTotal: "Shopping list", sumCart: "In the cart", sumLeft: "Still to buy", sumUnder: o => `That's within your ${o.budget} budget, ≈ ${o.diff} to spare.`, sumOver: o => `That's ≈ ${o.diff} over your ${o.budget} budget.`,
+    moveAria: x => `Move ${x}`, moveHint: "Now tap the meal or place where it should go", listHint: "🏠 = you already have it: it's crossed out and not counted. In the store, tick the circle as things go into your cart.",
+    atHomeTag: "at home", inCartTag: "in cart", cartAria: x => `${x} is in my cart`, sumAll: "All the food for these meals", sumHome: "Already at home", sumBuy: "To buy",
+    sumCartLine: o => `In the cart already ≈ ${o.got} · still to get ≈ ${o.left}`, sumUnder: o => `That's within your ${o.budget} budget, ≈ ${o.diff} to spare.`, sumOver: o => `That's ≈ ${o.diff} over your ${o.budget} budget.`,
     pcs: n => `${n} pcs`, unit_g: "g", unit_ml: "ml", unit_kg: "kg", unit_l: "l",
     time: "⏱ Time", min: "min", any: "Any",
     match: n => n ? `${n} ${n === 1 ? "meal matches" : "meals match"}` : "No meals match",
@@ -3251,8 +3259,9 @@ const I18N = {
     moreTitle: "🍽️ Інші рецепти", moreHint: "Перетягни рецепт на будь-яку страву в плані або натисни ＋, щоб обрати, куди його поставити.",
     moreFor: x => `Обери страву на ${x}:`, placeHere: "Поставити сюди", addWhere: "Поставити замість…", addToPlan: x => `Додати «${x}» у план`, emptySlot: "порожньо",
     extraCost: x => `+≈ ${x}`, noMore: "Інших рецептів під твої вподобання на цей прийом їжі поки немає.", moreShow: n => `Показати ще (${n})`, cancel: "Скасувати",
-    moveAria: x => `Перемістити «${x}»`, moveHint: "Тепер натисни на страву чи місце, куди її поставити", listHint: "Відмічай, що вже в кошику. 🏠 — закреслити те, що вже є вдома.",
-    atHomeTag: "вдома", sumTotal: "Увесь список", sumCart: "У кошику", sumLeft: "Ще купити", sumUnder: o => `Це в межах бюджету ${o.budget}, залишиться ≈ ${o.diff}.`, sumOver: o => `Це на ≈ ${o.diff} більше за бюджет ${o.budget}.`,
+    moveAria: x => `Перемістити «${x}»`, moveHint: "Тепер натисни на страву чи місце, куди її поставити", listHint: "🏠 — це в тебе вже є: закреслюється й не рахується. У магазині відмічай кружечок, коли кладеш продукт у кошик.",
+    atHomeTag: "вдома", inCartTag: "у кошику", cartAria: x => `${x} — уже в кошику`, sumAll: "Усі продукти для страв", sumHome: "Уже є вдома", sumBuy: "Купити",
+    sumCartLine: o => `У кошику вже ≈ ${o.got} · залишилось ≈ ${o.left}`, sumUnder: o => `Це в межах бюджету ${o.budget}, залишиться ≈ ${o.diff}.`, sumOver: o => `Це на ≈ ${o.diff} більше за бюджет ${o.budget}.`,
     pcs: n => `${n} шт.`, unit_g: "г", unit_ml: "мл", unit_kg: "кг", unit_l: "л",
     time: "⏱ Час", min: "хв", any: "Будь-який",
     match: n => n ? `${n} ${ukCount(n, "страва підходить", "страви підходять", "страв підходять")}` : "Немає страв",
@@ -4512,7 +4521,7 @@ function savePlan() { try { localStorage.setItem(planKey(), JSON.stringify(plan)
 function savePrices() { try { localStorage.setItem("forkcast-prices", JSON.stringify(myPrices)); } catch (e) {} }
 const portionsOf = p => p.people;
 const planK = () => portionsOf(plan) / 2;   // recipes are written for 2
-const fmtMoney = v => new Intl.NumberFormat(lang === "uk" ? "uk-UA" : "en-GB", { maximumFractionDigits: 0 }).format(Math.round(v)) + " ₴";
+const fmtMoney = v => new Intl.NumberFormat(lang === "uk" ? "uk-UA" : "en-GB", { maximumFractionDigits: 0 }).format(Math.round(v)) + "\u00a0₴";   // a no-break space: "₴" never lands on its own line
 const itemName = item => lang === "uk" ? item.uk : item.en;
 const mealById = id => MEALS.find(m => m.id === id);
 function priceOf(item) { const v = Number(myPrices[item.k]); return v > 0 ? v : item.price; }
@@ -4658,7 +4667,7 @@ function renderPlanForm() {
   $("store-chips").innerHTML = STORES.map(st => st === "atb"
     ? `<button type="button" class="chip" aria-pressed="true">${esc(t("store_" + st))}</button>`
     : `<button type="button" class="chip soon" disabled aria-disabled="true">${esc(t("store_" + st))} <small>${esc(t("soon"))}</small></button>`).join("");
-  $("price-date").textContent = t("priceDate", date);
+  $("price-date").textContent = t("priceDate", date.replace(/ /g, "\u00a0"));   // "грудень 2026 р." stays on one line
   if (document.activeElement !== $("plan-budget")) $("plan-budget").value = plan.budget;
   $("people-step").innerHTML = stepHTML("people", plan.people, 1, 10);
   $("portions-line").textContent = t("portionsLine", plan.people);
@@ -4675,13 +4684,13 @@ function budgetHTML() {
   const filled = planMeals(), total = costOfMeals(filled), over = total > plan.budget;
   const meta = t("planMeta", { meals: filled.length, p: decimal(portionsOf(plan)) });
   const remix = `<button type="button" class="soft-btn" data-act="remix">${esc(t("remix"))}</button>`;
-  if (!over) return { over, html: `<p class="label">${esc(t("planCost"))}</p><span class="big">≈ ${esc(fmtMoney(total))}</span>
+  if (!over) return { over, html: `<p class="label">${esc(t("planCost"))}</p><span class="big">≈&nbsp;${esc(fmtMoney(total))}</span>
     <p>${esc(t("ofBudget", fmtMoney(plan.budget)))} · ${esc(t("youKeep", fmtMoney(plan.budget - total)))}</p>
     <p class="budget-meta">${esc(meta)}</p><div class="budget-actions">${remix}</div>` };
   const fit = fitToBudget().length;
   const text = fit ? t("overText", { budget: fmtMoney(plan.budget), fit, all: filled.length, need: fmtMoney(total) })
     : t("overNone", fmtMoney(Math.min(...filled.map(m => costOfMeals([m])))));
-  return { over, html: `<p class="label">${esc(t("planCost"))}</p><span class="big">≈ ${esc(fmtMoney(total))}</span>
+  return { over, html: `<p class="label">${esc(t("planCost"))}</p><span class="big">≈&nbsp;${esc(fmtMoney(total))}</span>
     <p>${esc(text)}</p><p class="budget-meta">${esc(meta)}</p>
     <div class="budget-actions">${fit ? `<button type="button" class="pick" data-act="fit">${esc(t("planFits"))}</button>` : ""}
     <button type="button" class="soft-btn" data-act="budget">${esc(t("changeBudget"))}</button>${remix}</div>` };
@@ -4697,7 +4706,7 @@ function slotHTML(s, i) {
   const uses = needsOf(m, planK()).reduce((sum, { item, amt }) => sum + (counts(item) ? amt / item.pack * priceOf(item) : 0), 0);
   return `<li class="slot${state}" data-slot="${i}" data-drag="slot:${i}">
     <button type="button" class="slot-open" data-open="${i}"><span class="slot-emo" aria-hidden="true">${esc(m.e)}</span>
-      <span class="slot-text">${kind}<b>${esc(L.name)}</b><small>⏱ ${esc(m.t)} ${esc(t("min"))} · ≈ ${esc(fmtMoney(uses))}</small>
+      <span class="slot-text">${kind}<b>${esc(L.name)}</b><small>⏱ ${esc(m.t)} ${esc(t("min"))} · ≈&nbsp;${esc(fmtMoney(uses))}</small>
       ${isReady(m) ? `<span class="ready">${esc(t("ready"))}</span>` : ""}</span></button>
     <button type="button" class="slot-move" data-move="${i}" aria-pressed="${moveFrom === i}" aria-label="${esc(t("moveAria", L.name))}" title="${esc(t("moveAria", L.name))}">⠿</button></li>`;
 }
@@ -4741,11 +4750,11 @@ function listHTML(b) {
   const name = r => `<span class="buy-name"><span>${esc(itemName(r.item))}</span><small>${esc(t("needLine", { need: fmtAmount(r.need, r.item.unit), packs: packs(r) }))}${r.item.rare ? " · " + esc(t("rareNote")) : ""}</small></span>`;
   const price = r => editingPrice === r.item.k
     ? `<input class="price-edit" type="number" inputmode="numeric" min="1" max="100000" data-price-edit="${esc(r.item.k)}" value="${priceOf(r.item)}" aria-label="${esc(t("priceEditAria"))}">`
-    : `<button type="button" class="price-btn${myPrices[r.item.k] > 0 ? " mine" : ""}" data-price="${esc(r.item.k)}" aria-label="${esc(t("priceAria", fmtMoney(priceOf(r.item))))}">≈ ${esc(fmtMoney(r.cost))}</button>`;
+    : `<button type="button" class="price-btn${myPrices[r.item.k] > 0 ? " mine" : ""}" data-price="${esc(r.item.k)}" aria-label="${esc(t("priceAria", fmtMoney(priceOf(r.item))))}">≈&nbsp;${esc(fmtMoney(r.cost))}</button>`;
   const buyRow = r => {
     const home = plan.home.includes(r.item.k), cart = !home && plan.cart.includes(r.item.k);
-    return `<li class="buy-row${cart ? " in-cart" : ""}${home ? " at-home" : ""}"><label><input type="checkbox" data-cart="${esc(r.item.k)}"${cart ? " checked" : ""}${home ? " disabled" : ""}>${name(r)}</label>
-    ${home ? `<span class="home-tag">${esc(t("atHomeTag"))}</span>` : price(r)}<button type="button" class="icon-btn" data-home="${esc(r.item.k)}" aria-pressed="${home}" aria-label="${esc(t("homeAria"))}" title="${esc(t("homeAria"))}">🏠</button></li>`;
+    return `<li class="buy-row${cart ? " in-cart" : ""}${home ? " at-home" : ""}"><label><input type="checkbox" data-cart="${esc(r.item.k)}"${cart ? " checked" : ""}${home ? " disabled" : ""} aria-label="${esc(t("cartAria", itemName(r.item)))}">${name(r)}</label>
+    ${home ? `<span class="home-price"><s>≈&nbsp;${esc(fmtMoney(r.cost))}</s><span class="home-tag">${esc(t("atHomeTag"))}</span></span>` : `${cart ? `<span class="cart-tag">${esc(t("inCartTag"))}</span>` : ""}${price(r)}`}<button type="button" class="icon-btn" data-home="${esc(r.item.k)}" aria-pressed="${home}" aria-label="${esc(t("homeAria"))}" title="${esc(t("homeAria"))}">🏠</button></li>`;
   };
   const groups = SECTIONS.map(sec => {
     const list = shown.filter(r => r.item.sec === sec);
@@ -4754,15 +4763,17 @@ function listHTML(b) {
   const pantryHTML = pantry.length ? `<p class="group-title">${esc(t("pantryTitle"))}</p><p class="note list-note">${esc(t("pantryNote"))}</p>
     <ul class="buy-list">${pantry.map(r => `<li class="buy-row side at-home">${name(r)}<button type="button" class="icon-btn" data-buy="${esc(r.item.k)}" aria-label="${esc(t("buyAria"))}" title="${esc(t("buyAria"))}">＋</button></li>`).join("")}</ul>` : "";
   const total = sum(buying), got = sum(inCart), left = total - got;
+  const atHome = sum(shown.filter(r => plan.home.includes(r.item.k)));
   return `<div class="list-head"><h2 id="plan-list-title">${esc(t("listTitle"))}</h2><button type="button" class="soft-btn" data-act="copy">${esc(t("copyList"))}</button></div>
     <p class="note list-note">${esc(t("listHint"))}</p>
     ${groups}
     ${pantryHTML}
     <div class="list-sum" aria-live="polite">
-      <p><span>${esc(t("sumTotal"))}</span><b>≈ ${esc(fmtMoney(total))}</b></p>
-      <p><span>${esc(t("sumCart"))}</span><b>≈ ${esc(fmtMoney(got))}</b></p>
-      <p class="sum-left"><span>${esc(buying.length && !left ? t("allInCart") : t("sumLeft"))}</span><b>≈ ${esc(fmtMoney(left))}</b></p>
+      <p><span>${esc(t("sumAll"))}</span><b>≈&nbsp;${esc(fmtMoney(total + atHome))}</b></p>
+      <p><span>${esc(t("sumHome"))}</span><b>− ≈&nbsp;${esc(fmtMoney(atHome))}</b></p>
+      <p class="sum-left"><span>${esc(t("sumBuy"))}</span><b>≈&nbsp;${esc(fmtMoney(total))}</b></p>
       <p class="sum-budget">${esc(t(total <= plan.budget ? "sumUnder" : "sumOver", { budget: fmtMoney(plan.budget), diff: fmtMoney(Math.abs(plan.budget - total)) }))}</p>
+      ${got ? `<p class="sum-cart">${esc(buying.length && !left ? t("allInCart") : t("sumCartLine", { got: fmtMoney(got), left: fmtMoney(left) }))}</p>` : ""}
       <p class="note">${esc(t("priceHint"))}</p>
     </div>`;
 }
