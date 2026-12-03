@@ -23,6 +23,13 @@ HERE = Path(__file__).resolve().parent
 PAGE = HERE / "cook-tonight.html"
 DB_PATH = HERE / "forkcast.db"
 COOKIE = "forkcast_session"
+# Small files beside the page for the phone edition (a fixed list: nothing else in the folder is ever served)
+STATIC_FILES = {
+    "/manifest.webmanifest": ("manifest.webmanifest", "application/manifest+json"),
+    "/icon-192.png": ("icon-192.png", "image/png"),
+    "/icon-512.png": ("icon-512.png", "image/png"),
+    "/apple-touch-icon.png": ("apple-touch-icon.png", "image/png"),
+}
 MAX_BODY = 16 * 1024
 MAX_PHOTO = 4 * 1024 * 1024   # the page shrinks photos first, so real ones are far smaller
 # A photo must really be the kind of picture it says it is (checked by its first bytes)
@@ -38,42 +45,16 @@ DIETS = {"vegetarian", "vegan", "pescatarian"}
 AVOIDS = {"gluten", "dairy", "nuts", "eggs", "fish", "shellfish", "soy", "sesame"}
 # My kitchen: what the person can cook with. Empty means "not told yet" (the planner then assumes everything).
 KITCHEN = {"gas", "electric", "oven", "blender", "mixer", "microwave"}
-# Cities where FORKCAST has a price book: Ukraine (АТБ, Сільпо, Фора, Novus…) and Czechia (Lidl, Albert, Penny…),
-# each with "other". The city decides the country (and so the prices and currency). (id, Ukrainian, English)
-CITIES = [
-    ("kyiv", "Київ", "Kyiv"), ("lviv", "Львів", "Lviv"), ("dnipro", "Дніпро", "Dnipro"), ("odesa", "Одеса", "Odesa"),
-    ("kharkiv", "Харків", "Kharkiv"), ("zaporizhzhia", "Запоріжжя", "Zaporizhzhia"), ("vinnytsia", "Вінниця", "Vinnytsia"),
-    ("poltava", "Полтава", "Poltava"), ("chernihiv", "Чернігів", "Chernihiv"), ("sumy", "Суми", "Sumy"),
-    ("zhytomyr", "Житомир", "Zhytomyr"), ("cherkasy", "Черкаси", "Cherkasy"), ("khmelnytskyi", "Хмельницький", "Khmelnytskyi"),
-    ("rivne", "Рівне", "Rivne"), ("lutsk", "Луцьк", "Lutsk"), ("ternopil", "Тернопіль", "Ternopil"),
-    ("ivano-frankivsk", "Івано-Франківськ", "Ivano-Frankivsk"), ("uzhhorod", "Ужгород", "Uzhhorod"),
-    ("chernivtsi", "Чернівці", "Chernivtsi"), ("kropyvnytskyi", "Кропивницький", "Kropyvnytskyi"),
-    ("mykolaiv", "Миколаїв", "Mykolaiv"), ("kherson", "Херсон", "Kherson"), ("kryvyi-rih", "Кривий Ріг", "Kryvyi Rih"),
-    ("bila-tserkva", "Біла Церква", "Bila Tserkva"), ("kremenchuk", "Кременчук", "Kremenchuk"),
-    ("kamianske", "Кам’янське", "Kamianske"), ("brovary", "Бровари", "Brovary"), ("irpin", "Ірпінь", "Irpin"),
-    ("boryspil", "Бориспіль", "Boryspil"), ("bucha", "Буча", "Bucha"), ("uman", "Умань", "Uman"),
-    ("mukachevo", "Мукачево", "Mukachevo"), ("drohobych", "Дрогобич", "Drohobych"), ("kolomyia", "Коломия", "Kolomyia"),
-    ("kovel", "Ковель", "Kovel"), ("pavlohrad", "Павлоград", "Pavlohrad"), ("nikopol", "Нікополь", "Nikopol"),
-    ("oleksandriia", "Олександрія", "Oleksandriia"), ("kamianets-podilskyi", "Кам’янець-Подільський", "Kamianets-Podilskyi"),
-    ("berdychiv", "Бердичів", "Berdychiv"), ("izmail", "Ізмаїл", "Izmail"), ("chornomorsk", "Чорноморськ", "Chornomorsk"),
-    ("smila", "Сміла", "Smila"), ("konotop", "Конотоп", "Konotop"), ("shostka", "Шостка", "Shostka"), ("stryi", "Стрий", "Stryi"),
-    ("kramatorsk", "Краматорськ", "Kramatorsk"), ("sloviansk", "Слов’янськ", "Sloviansk"), ("fastiv", "Фастів", "Fastiv"),
-    ("vyshhorod", "Вишгород", "Vyshhorod"), ("other", "Інше місто в Україні", "Other city in Ukraine"),
-]
-CZ_CITIES = [
-    ("praha", "Прага", "Prague"), ("brno", "Брно", "Brno"), ("ostrava", "Острава", "Ostrava"), ("plzen", "Пльзень", "Plzeň"),
-    ("liberec", "Ліберець", "Liberec"), ("olomouc", "Оломоуць", "Olomouc"), ("ceske-budejovice", "Чеські Будейовиці", "České Budějovice"),
-    ("hradec-kralove", "Градець-Кралове", "Hradec Králové"), ("usti-nad-labem", "Усті-над-Лабем", "Ústí nad Labem"),
-    ("pardubice", "Пардубіце", "Pardubice"), ("zlin", "Злін", "Zlín"), ("kladno", "Кладно", "Kladno"), ("most", "Мост", "Most"),
-    ("opava", "Опава", "Opava"), ("karvina", "Карвіна", "Karviná"), ("frydek-mistek", "Фрідек-Містек", "Frýdek-Místek"),
-    ("jihlava", "Їглава", "Jihlava"), ("teplice", "Тепліце", "Teplice"), ("karlovy-vary", "Карлові Вари", "Karlovy Vary"),
-    ("chomutov", "Хомутов", "Chomutov"), ("decin", "Дечин", "Děčín"), ("mlada-boleslav", "Млада-Болеслав", "Mladá Boleslav"),
-    ("jablonec", "Яблонець-над-Нисою", "Jablonec nad Nisou"), ("prostejov", "Простейов", "Prostějov"), ("prerov", "Пршеров", "Přerov"),
-    ("tabor", "Табор", "Tábor"), ("znojmo", "Зноймо", "Znojmo"), ("kolin", "Колін", "Kolín"), ("pribram", "Пршибрам", "Příbram"),
-    ("cheb", "Хеб", "Cheb"), ("trutnov", "Трутнов", "Trutnov"), ("pisek", "Пісек", "Písek"), ("kromeriz", "Кромержиж", "Kroměříž"),
-    ("other-cz", "Інше місто в Чехії", "Other city in Czechia"),
-]
-CITY_COUNTRY = {c[0]: "UA" for c in CITIES} | {c[0]: "CZ" for c in CZ_CITIES}
+# Cities live in the page (between CITIES-START and CITIES-END), so the phone edition has them too and there is one list.
+# Each row: [id, Ukrainian, English, country]. The city decides the country (and so the prices and currency).
+def read_cities():
+    text = PAGE.read_text(encoding="utf-8")
+    block = re.search(r"// CITIES-START.*?const CITY_LIST = (\[.*?\n\]);", text, re.S)
+    return json.loads(block.group(1))
+
+
+CITY_ROWS = read_cities()
+CITY_COUNTRY = {row[0]: row[3] for row in CITY_ROWS}
 CITY_IDS = set(CITY_COUNTRY)
 LANGS = {"en", "uk"}
 COUNTRIES = """AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT
@@ -279,6 +260,8 @@ class Handler(BaseHTTPRequestHandler):
                 raise ApiError(403, "forbidden")
             if method == "GET" and path in ("/", "/cook-tonight.html"):
                 return self.send_page()
+            if method == "GET" and path in STATIC_FILES:   # the phone-edition icon and manifest
+                return self.send_static(path)
             if not path.startswith("/api/"):
                 raise ApiError(404, "not_found")
             origin = self.headers.get("Origin")
@@ -322,6 +305,16 @@ class Handler(BaseHTTPRequestHandler):
         except sqlite3.Error as e:
             self.log_error("database error: %s", e)
             self.send_json({"error": "server"}, 500)
+
+    def send_static(self, path):
+        name, content_type = STATIC_FILES[path]
+        body = (HERE / name).read_bytes()
+        self.send_response(200)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.end_headers()
+        self.wfile.write(body)
 
     def send_page(self):
         body = PAGE.read_bytes()
@@ -412,8 +405,7 @@ class Handler(BaseHTTPRequestHandler):
         return {"countries": COUNTRIES}, 200
 
     def cities(self, db):
-        rows = [(c, "UA") for c in CITIES] + [(c, "CZ") for c in CZ_CITIES]
-        return {"cities": [{"id": c[0], "uk": c[1], "en": c[2], "country": country} for c, country in rows]}, 200
+        return {"cities": [{"id": r[0], "uk": r[1], "en": r[2], "country": r[3]} for r in CITY_ROWS]}, 200
 
     def signup(self, db):
         data = self.read_json()

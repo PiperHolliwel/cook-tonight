@@ -55,6 +55,8 @@ Each must work. Use real clicks where possible.
 28. **Theme switch** — the top-bar button cycles 🖥️ device → ☀️ light → 🌙 dark, the colours follow, and the choice is remembered; readable in both.
 29. **Pixel check** — at 1440 and 375 px in both languages no button, chip or heading is cut off (scrollWidth ≤ clientWidth), top-bar controls are all 40px tall, and the page never scrolls sideways.
 
+30. **Phone edition** — serve the folder with a plain file server (`python3 -m http.server 8770 --bind 127.0.0.1` in a Terminal tab) and open it: no email or sign-in on the welcome, «Почати» works, plan / cookbook / stars / note / photo all save and survive a reload, a non-image "photo" and an unknown city are refused, the install tip shows once, «Видалити мої дані» wipes the profile, cookbook, photos and plans. The Mac version on :8765 still has email sign-in. Stop the file server afterwards.
+
 Use only `@example.com` test profiles and delete them when finished. Never touch Olena's own profile.
 
 ## 3. Recipes are clear

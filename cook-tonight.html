@@ -1,6 +1,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>FORKCAST</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="FORKCAST">
+<meta name="theme-color" content="#f8f2e6">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -937,6 +943,11 @@
   .city-row select { min-width: 0; padding: 11px 14px; border: 2px solid var(--on-color); border-radius: 14px; background: var(--paper); color: var(--on-color); font: inherit; font-weight: 700; }
   .city-tile .pick { padding: 11px 22px; border-color: var(--on-color); box-shadow: 3px 3px 0 var(--on-color); }
   .meal-view .meal-bar { justify-content: flex-start; }
+  /* Phone edition: no email, no sign-in, no sign-out */
+  .device-brain #auth-tabs, .device-brain #email-field, .device-brain #sign-out { display: none; }
+  .install-tip { display: flex; align-items: flex-start; gap: 12px; background: var(--butter); color: var(--on-color); }
+  .install-tip p { margin: 0; flex: 1; font-weight: 600; }
+  .install-tip .dismiss { flex: none; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-weight: 800; }
 
   /* Each group of chips has its own Folk colour when chosen */
   .store-chips .chip[aria-pressed="true"] { background: var(--sky); }
@@ -1115,12 +1126,12 @@
         <h1 data-i18n="welcomeTitle"></h1>
         <p class="sub" data-i18n="welcomeSub"></p>
       </div>
-      <div class="chips" role="group" data-i18n-aria="ariaAuth">
+      <div class="chips" id="auth-tabs" role="group" data-i18n-aria="ariaAuth">
         <button class="chip" id="tab-signup" type="button" data-i18n="signUp"></button>
         <button class="chip" id="tab-signin" type="button" data-i18n="signIn"></button>
       </div>
       <form id="auth-form" class="form" novalidate>
-        <label class="field"><span data-i18n="email"></span>
+        <label class="field" id="email-field"><span data-i18n="email"></span>
           <input id="f-email" type="email" autocomplete="email" maxlength="254">
         </label>
         <label class="field" id="name-field"><span data-i18n="name"></span>
@@ -1145,7 +1156,7 @@
         <p id="auth-error" class="form-error" role="alert" hidden></p>
         <button id="auth-submit" class="pick" type="submit"></button>
       </form>
-      <p class="note" data-i18n="practiceNote"></p>
+      <p class="note" id="practice-note" data-i18n="practiceNote"></p>
     </section>
 
     <header id="topbar" class="topbar">
@@ -1211,6 +1222,10 @@
 
     <!-- 🗓️ Plan my week: budget + people + days → meals, one shopping list and the total -->
     <section id="plan-view" class="app plan-view" hidden>
+      <div id="install-tip" class="tile install-tip" role="note" hidden>
+        <p><b data-i18n="installTitle"></b> <span data-i18n="installHow"></span></p>
+        <button type="button" id="install-hide" class="dismiss" data-i18n-aria="ariaHide">✕</button>
+      </div>
       <div class="plan-layout">
         <form id="plan-form" class="tile t-head plan-form" novalidate>
           <div>
@@ -3314,7 +3329,10 @@ const ukCount = (n, one, few, many) => {   // 1 страва, 2–4 страви
 const I18N = {
   en: {
     welcomeTitle: "Welcome to FORKCAST", welcomeSub: "Your food forecast: plan the week’s meals and shopping within your budget.", signUp: "Sign up", signIn: "Sign in",
-    email: "Email", name: "Your name", country: "Country", chooseCountry: "Choose your country…", practiceNote: "Practice version: no password, and everything stays on this computer.",
+    email: "Email", name: "Your name", country: "Country", chooseCountry: "Choose your country…", practiceNote: "Practice version: no password, and everything stays on this computer.", start: "Start",
+    deviceNote: "Everything is saved only on this phone: no email, no password. Clearing your browser's data deletes your plan and cookbook.",
+    deleteDevice: "Delete my data from this phone", onThisPhone: "Your profile lives on this phone.",
+    installTitle: "📲 Make it an app:", installHow: "on iPhone tap Share → Add to Home Screen; on Android tap ⋮ → Add to Home screen.",
     profileWord: "Profile", profileTitle: "My profile", save: "Save", saved: "Saved ✓", saveFailed: "That couldn't be saved. Try again.", signOut: "Sign out", deleteProfile: "Delete my profile", deleteConfirm: "Tap again to delete it for good",
     err_bad_email: "That email doesn't look right.", err_bad_name: "Please enter your name.", err_bad_country: "Please choose your country.", err_email_taken: "That email already has a profile. Try Sign in.", err_no_profile: "No profile with that email yet. Try Sign up.", err_server: "Something went wrong. Please try again.",
     cookbookWord: "Cookbook", cookedQ: "🍳 Cooked it?", cookedBtn: "✓ Cooked", inCookbook: "✓ In your cookbook",
@@ -3404,7 +3422,10 @@ const I18N = {
   },
   uk: {
     welcomeTitle: "Вітаємо у FORKCAST", welcomeSub: "Твій харчовий прогноз: страви й покупки на тиждень у межах бюджету.", signUp: "Зареєструватися", signIn: "Увійти",
-    email: "Електронна пошта", name: "Твоє ім’я", country: "Країна", chooseCountry: "Обери свою країну…", practiceNote: "Тренувальна версія: без пароля, і все залишається на цьому комп’ютері.",
+    email: "Електронна пошта", name: "Твоє ім’я", country: "Країна", chooseCountry: "Обери свою країну…", practiceNote: "Тренувальна версія: без пароля, і все залишається на цьому комп’ютері.", start: "Почати",
+    deviceNote: "Усе зберігається лише на цьому телефоні: без пошти й пароля. Якщо очистити дані браузера, план і книга зникнуть.",
+    deleteDevice: "Видалити мої дані з цього телефона", onThisPhone: "Твій профіль живе на цьому телефоні.",
+    installTitle: "📲 Зроби з цього застосунок:", installHow: "на iPhone натисни «Поділитися» → «На Початковий екран»; на Android — ⋮ → «Додати на головний екран».",
     profileWord: "Профіль", profileTitle: "Мій профіль", save: "Зберегти", saved: "Збережено ✓", saveFailed: "Не вдалося зберегти. Спробуй ще раз.", signOut: "Вийти", deleteProfile: "Видалити мій профіль", deleteConfirm: "Натисни ще раз, щоб видалити назавжди",
     err_bad_email: "Схоже, адреса пошти неправильна.", err_bad_name: "Будь ласка, введи своє ім’я.", err_bad_country: "Будь ласка, обери країну.", err_email_taken: "Ця пошта вже має профіль. Спробуй увійти.", err_no_profile: "Профілю з такою поштою ще немає. Спробуй зареєструватися.", err_server: "Щось пішло не так. Спробуй ще раз.",
     cookbookWord: "Кулінарна книга", cookedQ: "🍳 Уже приготовано?", cookedBtn: "✓ Приготовано", inCookbook: "✓ У твоїй кулінарній книзі",
@@ -3494,8 +3515,99 @@ const I18N = {
   }
 };
 let me = null, authMode = "signup", cookbook = [];
+let BRAIN = "server";   // who keeps profiles: "server" (server.py on the Mac) or "device" (the phone edition)
 const KITCHEN_OPTS = ["gas", "electric", "oven", "blender", "mixer", "microwave"];   // "My kitchen"; null = not told (everything)
-let CITIES = [];                       // from the brain (server.py): [{ id, uk, en }]
+// CITIES-START (server.py reads this list too, so there is only one: [id, Ukrainian, English, country])
+// Cities where FORKCAST has a price book: Ukraine (АТБ…) and Czechia (Lidl…), each with an "other" city. The city decides the country.
+const CITY_LIST = [
+  ["kyiv", "Київ", "Kyiv", "UA"],
+  ["lviv", "Львів", "Lviv", "UA"],
+  ["dnipro", "Дніпро", "Dnipro", "UA"],
+  ["odesa", "Одеса", "Odesa", "UA"],
+  ["kharkiv", "Харків", "Kharkiv", "UA"],
+  ["zaporizhzhia", "Запоріжжя", "Zaporizhzhia", "UA"],
+  ["vinnytsia", "Вінниця", "Vinnytsia", "UA"],
+  ["poltava", "Полтава", "Poltava", "UA"],
+  ["chernihiv", "Чернігів", "Chernihiv", "UA"],
+  ["sumy", "Суми", "Sumy", "UA"],
+  ["zhytomyr", "Житомир", "Zhytomyr", "UA"],
+  ["cherkasy", "Черкаси", "Cherkasy", "UA"],
+  ["khmelnytskyi", "Хмельницький", "Khmelnytskyi", "UA"],
+  ["rivne", "Рівне", "Rivne", "UA"],
+  ["lutsk", "Луцьк", "Lutsk", "UA"],
+  ["ternopil", "Тернопіль", "Ternopil", "UA"],
+  ["ivano-frankivsk", "Івано-Франківськ", "Ivano-Frankivsk", "UA"],
+  ["uzhhorod", "Ужгород", "Uzhhorod", "UA"],
+  ["chernivtsi", "Чернівці", "Chernivtsi", "UA"],
+  ["kropyvnytskyi", "Кропивницький", "Kropyvnytskyi", "UA"],
+  ["mykolaiv", "Миколаїв", "Mykolaiv", "UA"],
+  ["kherson", "Херсон", "Kherson", "UA"],
+  ["kryvyi-rih", "Кривий Ріг", "Kryvyi Rih", "UA"],
+  ["bila-tserkva", "Біла Церква", "Bila Tserkva", "UA"],
+  ["kremenchuk", "Кременчук", "Kremenchuk", "UA"],
+  ["kamianske", "Кам’янське", "Kamianske", "UA"],
+  ["brovary", "Бровари", "Brovary", "UA"],
+  ["irpin", "Ірпінь", "Irpin", "UA"],
+  ["boryspil", "Бориспіль", "Boryspil", "UA"],
+  ["bucha", "Буча", "Bucha", "UA"],
+  ["uman", "Умань", "Uman", "UA"],
+  ["mukachevo", "Мукачево", "Mukachevo", "UA"],
+  ["drohobych", "Дрогобич", "Drohobych", "UA"],
+  ["kolomyia", "Коломия", "Kolomyia", "UA"],
+  ["kovel", "Ковель", "Kovel", "UA"],
+  ["pavlohrad", "Павлоград", "Pavlohrad", "UA"],
+  ["nikopol", "Нікополь", "Nikopol", "UA"],
+  ["oleksandriia", "Олександрія", "Oleksandriia", "UA"],
+  ["kamianets-podilskyi", "Кам’янець-Подільський", "Kamianets-Podilskyi", "UA"],
+  ["berdychiv", "Бердичів", "Berdychiv", "UA"],
+  ["izmail", "Ізмаїл", "Izmail", "UA"],
+  ["chornomorsk", "Чорноморськ", "Chornomorsk", "UA"],
+  ["smila", "Сміла", "Smila", "UA"],
+  ["konotop", "Конотоп", "Konotop", "UA"],
+  ["shostka", "Шостка", "Shostka", "UA"],
+  ["stryi", "Стрий", "Stryi", "UA"],
+  ["kramatorsk", "Краматорськ", "Kramatorsk", "UA"],
+  ["sloviansk", "Слов’янськ", "Sloviansk", "UA"],
+  ["fastiv", "Фастів", "Fastiv", "UA"],
+  ["vyshhorod", "Вишгород", "Vyshhorod", "UA"],
+  ["other", "Інше місто в Україні", "Other city in Ukraine", "UA"],
+  ["praha", "Прага", "Prague", "CZ"],
+  ["brno", "Брно", "Brno", "CZ"],
+  ["ostrava", "Острава", "Ostrava", "CZ"],
+  ["plzen", "Пльзень", "Plzeň", "CZ"],
+  ["liberec", "Ліберець", "Liberec", "CZ"],
+  ["olomouc", "Оломоуць", "Olomouc", "CZ"],
+  ["ceske-budejovice", "Чеські Будейовиці", "České Budějovice", "CZ"],
+  ["hradec-kralove", "Градець-Кралове", "Hradec Králové", "CZ"],
+  ["usti-nad-labem", "Усті-над-Лабем", "Ústí nad Labem", "CZ"],
+  ["pardubice", "Пардубіце", "Pardubice", "CZ"],
+  ["zlin", "Злін", "Zlín", "CZ"],
+  ["kladno", "Кладно", "Kladno", "CZ"],
+  ["most", "Мост", "Most", "CZ"],
+  ["opava", "Опава", "Opava", "CZ"],
+  ["karvina", "Карвіна", "Karviná", "CZ"],
+  ["frydek-mistek", "Фрідек-Містек", "Frýdek-Místek", "CZ"],
+  ["jihlava", "Їглава", "Jihlava", "CZ"],
+  ["teplice", "Тепліце", "Teplice", "CZ"],
+  ["karlovy-vary", "Карлові Вари", "Karlovy Vary", "CZ"],
+  ["chomutov", "Хомутов", "Chomutov", "CZ"],
+  ["decin", "Дечин", "Děčín", "CZ"],
+  ["mlada-boleslav", "Млада-Болеслав", "Mladá Boleslav", "CZ"],
+  ["jablonec", "Яблонець-над-Нисою", "Jablonec nad Nisou", "CZ"],
+  ["prostejov", "Простейов", "Prostějov", "CZ"],
+  ["prerov", "Пршеров", "Přerov", "CZ"],
+  ["tabor", "Табор", "Tábor", "CZ"],
+  ["znojmo", "Зноймо", "Znojmo", "CZ"],
+  ["kolin", "Колін", "Kolín", "CZ"],
+  ["pribram", "Пршибрам", "Příbram", "CZ"],
+  ["cheb", "Хеб", "Cheb", "CZ"],
+  ["trutnov", "Трутнов", "Trutnov", "CZ"],
+  ["pisek", "Пісек", "Písek", "CZ"],
+  ["kromeriz", "Кромержиж", "Kroměříž", "CZ"],
+  ["other-cz", "Інше місто в Чехії", "Other city in Czechia", "CZ"]
+];
+// CITIES-END
+let CITIES = CITY_LIST.map(([id, uk, en, country]) => ({ id, uk, en, country }));
 let signup = { diet: [], avoid: [], kitchen: [...KITCHEN_OPTS] };  // chips chosen while signing up
 // How the greeting addresses someone. Ukrainian calls people with a changed ending (Олена → Олено);
 // only the two endings that are safe to change are changed, other names stay as typed.
@@ -3526,7 +3638,7 @@ function applyStatic() {
   renderAuthMode();
   applyTheme();
   $("delete-profile").dataset.armed = "false";
-  $("delete-profile").textContent = t("deleteProfile");
+  $("delete-profile").textContent = t(BRAIN === "device" ? "deleteDevice" : "deleteProfile");
 }
 // ---------- Light / dark: follow the device, or choose. Remembered on this device ----------
 const THEMES = ["auto", "light", "dark"];
@@ -3998,14 +4110,177 @@ renderHead();
 
 // ---------- Profile: the local "brain" (server.py). No brain (claude.ai, plain file) means no sign-up ----------
 const HAS_BRAIN_ADDRESS = ["localhost", "127.0.0.1"].includes(location.hostname);
-if (HAS_BRAIN_ADDRESS) $("topbar").hidden = true;
+$("topbar").hidden = true;   // shown once we know who's here
 
+// Two "brains": server.py on Olena's Mac, or (the phone edition, e.g. on GitHub Pages) this browser itself.
+// Every save goes through api(), which talks to whichever brain this page has.
 async function api(method, path, body) {
+  if (BRAIN === "device") return deviceApi(method, path, body);
   const res = await fetch(path, { method, headers: body ? { "Content-Type": "application/json" } : {}, body: body ? JSON.stringify(body) : undefined, credentials: "same-origin" });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw { status: res.status, code: data.error || "server" };
   return data;
 }
+// ---------- The device brain: profile, cookbook and photos saved only in this browser (IndexedDB) ----------
+// Same paths, answers and rules as server.py, so the rest of the page doesn't need to know which brain it has.
+let deviceDB = null;
+function openDeviceDB() {
+  if (deviceDB) return deviceDB;
+  deviceDB = new Promise((ok, fail) => {
+    const req = indexedDB.open("forkcast", 1);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      db.createObjectStore("kv");
+      db.createObjectStore("cookbook", { keyPath: "recipeId" });
+      db.createObjectStore("photos");
+    };
+    req.onsuccess = () => ok(req.result);
+    req.onerror = () => { deviceDB = null; fail(req.error); };
+  });
+  return deviceDB;
+}
+async function idb(store, mode, work) {
+  const db = await openDeviceDB();
+  return new Promise((ok, fail) => {
+    const tx = db.transaction(store, mode), st = tx.objectStore(store);
+    let result;
+    Promise.resolve(work(st, r => { result = r; })).catch(fail);
+    tx.oncomplete = () => ok(result);
+    tx.onerror = tx.onabort = () => fail(tx.error);
+  });
+}
+const idbReq = req => new Promise((ok, fail) => { req.onsuccess = () => ok(req.result); req.onerror = () => fail(req.error); });
+const nowISO = () => new Date().toISOString().replace(/\.\d+Z$/, "Z");
+const bad = code => ({ status: code === "signed_out" ? 401 : code === "not_found" ? 404 : 400, code });
+// The same checks as server.py's clean_*() functions
+function cleanProfile(data, creating) {
+  const out = {};
+  const list = (v, allowed) => { if (!Array.isArray(v) || !v.every(x => typeof x === "string" && allowed.includes(x))) throw bad("bad_request"); return [...new Set(v)].sort(); };
+  if (creating || "name" in data) {
+    const name = typeof data.name === "string" ? data.name.trim() : "";
+    if (name.length < 1 || name.length > 60 || /[\u0000-\u001f]/.test(name)) throw bad("bad_name");
+    out.name = name;
+  }
+  if (creating || "city" in data) {
+    if (!CITIES.some(c => c.id === data.city)) throw bad("bad_city");
+    out.city = data.city; out.country = CITIES.find(c => c.id === data.city).country;
+  }
+  if ("lang" in data) { if (!["en", "uk"].includes(data.lang)) throw bad("bad_request"); out.lang = data.lang; }
+  if ("diet" in data) out.diet = list(data.diet, DIET_OPTS);
+  if ("avoid" in data) out.avoid = list(data.avoid, AVOID_OPTS);
+  if ("kitchen" in data) out.kitchen = list(data.kitchen, KITCHEN_OPTS);
+  if ("other" in data) { if (typeof data.other !== "string" || data.other.length > 200) throw bad("bad_request"); out.other = data.other; }
+  return out;
+}
+const RECIPE_ID = /^[a-z0-9-]{1,80}$/;
+function cleanRecipe(r) {
+  if (!r || typeof r !== "object" || typeof r.name !== "string" || r.name.length < 1 || r.name.length > 120) throw bad("bad_request");
+  if (r.id !== slug(r.name) || !RECIPE_ID.test(r.id) || !Array.isArray(r.ing) || !Array.isArray(r.steps)) throw bad("bad_request");
+  return JSON.parse(JSON.stringify(r));
+}
+async function devicePhotoStamp(id) {
+  const p = await idb("photos", "readonly", (st, done) => idbReq(st.get(id)).then(done));
+  return p ? p.updated : null;
+}
+async function deviceEntry(id) {
+  const e = await idb("cookbook", "readonly", (st, done) => idbReq(st.get(id)).then(done));
+  if (!e) throw bad("not_found");
+  return { ...e, photo: await devicePhotoStamp(id) };
+}
+async function deviceApi(method, path, body = {}) {
+  try { await openDeviceDB(); } catch (e) { throw bad("server"); }
+  const me0 = await idb("kv", "readonly", (st, done) => idbReq(st.get("me")).then(done));
+  const route = method + " " + path.replace(/^\/api\/cookbook\/([^/]+)(\/photo)?$/, (all, id, ph) => "/api/cookbook/*" + (ph || ""));
+  const id = (path.match(/^\/api\/cookbook\/([^/]+)/) || [])[1];
+  const recipeId = id && decodeURIComponent(id);
+  if (route === "GET /api/cities") return { cities: CITIES };
+  if (route === "POST /api/signup") {
+    const p = { email: "", lang: "en", diet: [], avoid: [], other: "", kitchen: null, ...cleanProfile(body, true) };
+    await idb("kv", "readwrite", st => st.put(p, "me"));
+    return p;
+  }
+  if (!me0) throw bad("signed_out");
+  if (route === "GET /api/me") return me0;
+  if (route === "PUT /api/me") {
+    const p = { ...me0, ...cleanProfile(body, false) };
+    await idb("kv", "readwrite", st => st.put(p, "me"));
+    return p;
+  }
+  if (route === "DELETE /api/me") {   // forget everything FORKCAST keeps on this phone
+    await Promise.all(["kv", "cookbook", "photos"].map(store => idb(store, "readwrite", st => st.clear())));
+    try { Object.keys(localStorage).filter(k => k.startsWith("forkcast-plan-") || k === "forkcast-prices").forEach(k => localStorage.removeItem(k)); } catch (e) {}
+    return { ok: true };
+  }
+  if (route === "GET /api/cookbook") {
+    const all = await idb("cookbook", "readonly", (st, done) => idbReq(st.getAll()).then(done));
+    const entries = await Promise.all(all.map(async e => ({ ...e, photo: await devicePhotoStamp(e.recipeId) })));
+    return { entries: entries.sort((a, b) => b.lastCooked.localeCompare(a.lastCooked)) };
+  }
+  if (route === "POST /api/cookbook") {
+    const recipe = cleanRecipe(body.recipe), stamp = nowISO();
+    await idb("cookbook", "readwrite", async st => {
+      const old = await idbReq(st.get(recipe.id));
+      st.put(old ? { ...old, times: old.times + 1, lastCooked: stamp, recipe }
+        : { recipeId: recipe.id, recipe, firstCooked: stamp, lastCooked: stamp, times: 1, stars: null, note: "", visibility: "private" });
+    });
+    return deviceEntry(recipe.id);
+  }
+  if (!recipeId || !RECIPE_ID.test(recipeId)) throw bad("not_found");
+  if (route === "PUT /api/cookbook/*") {
+    const e = await deviceEntry(recipeId), next = { ...e };
+    delete next.photo;
+    if ("stars" in body) { if (body.stars !== null && !(Number.isInteger(body.stars) && body.stars >= 1 && body.stars <= 5)) throw bad("bad_request"); next.stars = body.stars; }
+    if ("note" in body) { if (typeof body.note !== "string" || body.note.length > 1000) throw bad("bad_request"); next.note = body.note; }
+    await idb("cookbook", "readwrite", st => st.put(next));
+    return deviceEntry(recipeId);
+  }
+  if (route === "DELETE /api/cookbook/*") {
+    await deviceEntry(recipeId);
+    await idb("cookbook", "readwrite", st => st.delete(recipeId));
+    await idb("photos", "readwrite", st => st.delete(recipeId));
+    forgetPhotoURL(recipeId);
+    return { ok: true };
+  }
+  if (route === "DELETE /api/cookbook/*/photo") {
+    await deviceEntry(recipeId);
+    await idb("photos", "readwrite", st => st.delete(recipeId));
+    forgetPhotoURL(recipeId);
+    return deviceEntry(recipeId);
+  }
+  if (route === "PUT /api/cookbook/*/photo") {   // body is the picture itself
+    await deviceEntry(recipeId);
+    const blob = body, head = new Uint8Array(await blob.slice(0, 12).arrayBuffer());
+    const is = (...b) => b.every((x, k) => head[k] === x);
+    const type = is(0xff, 0xd8, 0xff) ? "image/jpeg" : is(0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a) ? "image/png"
+      : is(0x52, 0x49, 0x46, 0x46) && String.fromCharCode(...head.slice(8, 12)) === "WEBP" ? "image/webp" : null;
+    if (!type || blob.size > 4 * 1024 * 1024) throw bad("bad_photo");
+    await idb("photos", "readwrite", st => st.put({ type, blob: new Blob([blob], { type }), updated: nowISO() + "." + Math.random().toString(16).slice(2, 6) }, recipeId));
+    forgetPhotoURL(recipeId);
+    return deviceEntry(recipeId);
+  }
+  throw bad("not_found");
+}
+// Photos on screen: the server's address, or a picture made from what this phone saved
+const photoURLs = new Map();
+function forgetPhotoURL(id) { const u = photoURLs.get(id); if (u) { URL.revokeObjectURL(u); photoURLs.delete(id); } }
+async function loadDevicePhotos() {
+  if (BRAIN !== "device") return;
+  for (const e of cookbook) if (e.photo && !photoURLs.has(e.recipeId)) {
+    const p = await idb("photos", "readonly", (st, done) => idbReq(st.get(e.recipeId)).then(done)).catch(() => null);
+    if (p) photoURLs.set(e.recipeId, URL.createObjectURL(p.blob));
+  }
+}
+function photoSrc(id, stamp) {
+  return BRAIN === "device" ? photoURLs.get(id) || "" : `/api/cookbook/${encodeURIComponent(id)}/photo?v=${encodeURIComponent(stamp)}`;
+}
+async function uploadPhoto(id, blob) {
+  if (BRAIN === "device") return api("PUT", `/api/cookbook/${encodeURIComponent(id)}/photo`, blob);
+  const res = await fetch(`/api/cookbook/${encodeURIComponent(id)}/photo`, { method: "PUT", headers: { "Content-Type": "image/jpeg" }, body: blob, credentials: "same-origin" });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw { status: res.status, code: data.error || "server" };
+  return data;
+}
+
 function fillCities(id) {
   const sel = $(id), keep = sel.value;
   const group = c => CITIES.filter(x => (x.country || "UA") === c).map(x => `<option value="${esc(x.id)}">${esc(lang === "uk" ? x.uk : x.en)}</option>`).join("");
@@ -4033,7 +4308,7 @@ function renderAuthMode() {
   $("name-field").hidden = !up;
   $("city-field").hidden = !up;
   $("signup-prefs").hidden = !up;
-  $("auth-submit").textContent = t(up ? "signUp" : "signIn");
+  $("auth-submit").textContent = BRAIN === "device" ? t("start") : t(up ? "signUp" : "signIn");
 }
 function setAuthMode(mode) {
   authMode = mode;
@@ -4089,7 +4364,18 @@ function applyProfile(user) {
   renderHead();
   renderPlan();
   loadCookbook();
+  showInstallTip();
 }
+function showInstallTip() {
+  let seen = false;
+  try { seen = localStorage.getItem("forkcast-install-tip") === "1"; } catch (e) {}
+  const installed = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  $("install-tip").hidden = BRAIN !== "device" || seen || installed;
+}
+$("install-hide").addEventListener("click", () => {
+  $("install-tip").hidden = true;
+  try { localStorage.setItem("forkcast-install-tip", "1"); } catch (e) {}
+});
 async function saveProfile(changes) {
   try {
     me = await api("PUT", "/api/me", changes);
@@ -4121,7 +4407,7 @@ $("auth-form").addEventListener("submit", async e => {
 });
 
 $("open-profile").addEventListener("click", () => {
-  $("profile-email").textContent = me.email;
+  $("profile-email").textContent = BRAIN === "device" ? t("onThisPhone") : me.email;
   $("p-name").value = me.name;
   $("p-city").value = me.city || "";
   $("profile-error").hidden = true;
@@ -4148,7 +4434,7 @@ $("sign-out").addEventListener("click", async () => {
 });
 function disarmDelete() {
   $("delete-profile").dataset.armed = "false";
-  $("delete-profile").textContent = t("deleteProfile");
+  $("delete-profile").textContent = t(BRAIN === "device" ? "deleteDevice" : "deleteProfile");
 }
 $("delete-profile").addEventListener("click", async () => {
   const b = $("delete-profile");
@@ -4158,22 +4444,20 @@ $("delete-profile").addEventListener("click", async () => {
   showWelcome();
 });
 
-// Without the brain (a plain file, or claude.ai) the planner still works, saved on this device only
-function startWithoutBrain() {
-  $("topbar").hidden = false;
-  loadPlan();
-  $("plan-view").hidden = false;
-  view = "plan";
-  renderPlan();
+// The Mac's server.py answers → profiles live there. No answer (GitHub Pages, a plain file) → the phone edition:
+// everything is saved in this browser, there's no email or password, and "Delete" forgets this phone's data.
+function useDeviceBrain() {
+  BRAIN = "device";
+  authMode = "signup";
+  document.documentElement.classList.add("device-brain");
+  $("practice-note").dataset.i18n = "deviceNote";
+  applyStatic();
 }
 async function initBrain() {
-  if (!HAS_BRAIN_ADDRESS) return startWithoutBrain();
-  try {
-    CITIES = (await api("GET", "/api/cities")).cities;
-  } catch (e) {   // an older plain web server: carry on without profiles
-    return startWithoutBrain();
-  }
   fillCities("f-city"); fillCities("p-city"); fillCities("c-city");
+  let server = false;
+  if (HAS_BRAIN_ADDRESS) { try { await api("GET", "/api/cities"); server = true; } catch (e) {} }
+  if (!server) useDeviceBrain();
   try {
     applyProfile(await api("GET", "/api/me"));
   } catch (e) {
@@ -4191,6 +4475,7 @@ let rateValue = null;
 
 async function loadCookbook() {
   try { cookbook = (await api("GET", "/api/cookbook")).entries; } catch (e) { cookbook = []; }
+  await loadDevicePhotos();
   renderHead();
   if (current && view === "meal") renderTiles(current);
 }
@@ -4361,7 +4646,7 @@ function photoPage(e) {
   const stars = [1, 2, 3, 4, 5].map(n => `<button class="${e.stars >= n ? "on" : ""}" data-star="${n}" aria-pressed="${e.stars >= n}" aria-label="${esc(t("starLabel", n))}">${e.stars >= n ? "★" : "☆"}</button>`).join("");
   const meta = e.times > 1 ? t("cookedMany", { n: e.times, first: shortDate(e.firstCooked), last: shortDate(e.lastCooked) }) : t("cookedOnce", shortDate(e.lastCooked));
   const photo = e.photo
-    ? `<img src="/api/cookbook/${encodeURIComponent(id)}/photo?v=${encodeURIComponent(e.photo)}" alt="${esc(t("photoOf", loc(r).name))}">`
+    ? `<img src="${esc(photoSrc(id, e.photo))}" alt="${esc(t("photoOf", loc(r).name))}">`
     : `<span>${esc(t("addPhoto"))}</span>`;
   const note = noteEditing === id
     ? `<textarea class="ruled" id="note-input" maxlength="1000" aria-label="${esc(t("noteLabel"))}">${esc(e.note)}</textarea>
@@ -4633,13 +4918,11 @@ $("photo-input").addEventListener("change", async () => {
   if (!file || !id) return;
   let blob;
   try { blob = await shrinkPhoto(file); } catch (err) { toast(t("photoFailed")); return; }
-  let res;
-  try {
-    res = await fetch(`/api/cookbook/${encodeURIComponent(id)}/photo`, { method: "PUT", headers: { "Content-Type": "image/jpeg" }, body: blob, credentials: "same-origin" });
-  } catch (err) { toast(t("saveFailed")); return; }
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) { if (data.error === "signed_out") showWelcome(); else toast(t(data.error === "bad_photo" ? "photoFailed" : "saveFailed")); return; }
+  let data;
+  try { data = await uploadPhoto(id, blob); }
+  catch (err) { if (err && err.code === "signed_out") showWelcome(); else toast(t(err && err.code === "bad_photo" ? "photoFailed" : "saveFailed")); return; }
   cookbook = cookbook.map(x => x.recipeId === id ? data : x);
+  await loadDevicePhotos();
   renderSlots();
   toast(t("photoSaved"));
 });
