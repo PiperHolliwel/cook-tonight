@@ -64,6 +64,7 @@ function run() {
     return q && !/^\s*(to serve|to taste|as needed|optional)\s*$/i.test(q) &&
       /\d|½|¼|¾|handful|pinch|few|piece|clove|slice|bunch|sprig|head|stalk/i.test(q);
   };
+  for (var h = 0; h < M.length; h++) if (!(h in M) || !M[h]) out.push("STARTER_MEALS has an empty place after " + ((M[h - 1] && M[h - 1].name) || "the start") + " (two commas in a row?).");
   var seen = {};
   M.forEach(function (m) {
     var name = (m && m.name) || "(unnamed meal)";
