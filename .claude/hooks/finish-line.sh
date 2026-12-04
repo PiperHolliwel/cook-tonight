@@ -36,7 +36,7 @@ function run() {
   try { new Function(read("page.js")); } catch (e) { out.push("The page script has a problem: " + e); }
   var M = [], check = null, got = {};
   try {
-    got = (0, eval)(read("meals.js") + "\n({ M: STARTER_MEALS, check: labelProblems, types: TYPES, tools: typeof toolProblems === 'function' ? toolProblems : null, P: PRICES, CZ: typeof PRICES_CZ === 'object' ? PRICES_CZ : null, S: SECTIONS, free: FREE_INGREDIENTS, item: priceItemFor, amount: amountIn })");
+    got = (0, eval)(read("meals.js") + "\n({ M: STARTER_MEALS, check: labelProblems, types: TYPES, tools: typeof toolProblems === 'function' ? toolProblems : null, P: PRICES, CZ: typeof PRICES_CZ === 'object' ? PRICES_CZ : null, SP: typeof STORE_PRICES === 'object' ? STORE_PRICES : null, SBC: typeof STORES_BY_COUNTRY === 'object' ? STORES_BY_COUNTRY : null, S: SECTIONS, free: FREE_INGREDIENTS, item: priceItemFor, amount: amountIn })");
     M = got.M; check = got.check;
   } catch (e) { out.push("STARTER_MEALS or the label rules cannot be read: " + e); }
   var TYPES_ = got.types || [];
@@ -109,6 +109,18 @@ function run() {
     });
     Object.keys(got.CZ).forEach(function (k) { if (!keys[k]) out.push("Czech price book: " + k + " isn't a product in PRICES."); });
   }
+  // Every store after the first in each country needs a complete book: k → [pack, price, rare]
+  if (got.SBC && got.SP) Object.keys(got.SBC).forEach(function (c) {
+    got.SBC[c].slice(1).forEach(function (st) {
+      var b = got.SP[st];
+      if (!b) { out.push("Store " + st + " has no price book in STORE_PRICES."); return; }
+      P.forEach(function (p) {
+        var e = b[p.k];
+        if (!e || !(e[0] > 0) || !(e[1] > 0) || typeof e[2] !== "boolean") out.push("Store " + st + ": " + p.k + " needs [pack, price, rare].");
+      });
+      Object.keys(b).forEach(function (k) { if (!keys[k]) out.push("Store " + st + ": " + k + " isn't a product in PRICES."); });
+    });
+  });
   if (got.item && got.amount) M.forEach(function (m) {
     ((m && m.ing) || []).forEach(function (i) {
       if ((got.free || []).indexOf(String(i.n).toLowerCase()) >= 0) return;

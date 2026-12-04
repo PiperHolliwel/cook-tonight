@@ -299,7 +299,6 @@
     font-weight: 800;
     font-size: .9rem;
   }
-  .steps:not(.open) li.more { display: none; }
   .t-method .soft-btn { align-self: flex-start; margin-top: auto; }
 
   .banner-actions { display: flex; align-items: center; gap: 8px; }
@@ -3274,6 +3273,267 @@ const PRICES_CZ = {
   "split_peas": { cs: "Hrách žlutý půlený", pack: 500, price: 29, rare: false },
   "pasta": { cs: "Těstoviny kolínka", pack: 500, price: 25, rare: false },
 };
+// Other stores: store → k → [pack, price, rare], in that country's money and the same units. The first store of each
+// country (АТБ, Lidl) uses PRICES / PRICES_CZ above. Estimates, like everything here.
+const STORES_BY_COUNTRY = {
+  UA: ["atb", "silpo", "fora", "novus", "metro", "varus", "auchan"],
+  CZ: ["lidl", "albert", "penny", "kaufland", "billa", "tesco"]
+};
+const STORE_PRICES = {
+  silpo: {
+    "apples": [1000, 39, false], "avocado": [1, 55, false], "baby_potatoes": [1000, 62, false], "bananas": [1000, 72, false], "beetroot": [1000, 22, false], "broccoli": [400, 75, false], "carrots": [1000, 25, false], "celery": [500, 85, false],
+    "mushrooms": [400, 62, false], "cherry_tomatoes": [250, 79, false], "coriander": [30, 32, false], "cucumbers": [500, 79, false], "dill": [30, 25, false], "mint": [20, 39, false], "spinach": [125, 79, false], "garlic": [100, 22, false],
+    "ginger": [100, 32, false], "grapes": [500, 95, false], "green_onion": [50, 26, false], "kiwi": [500, 59, false], "lemons": [500, 52, false], "lime": [1, 25, false], "onions": [1000, 25, false], "parsley": [30, 25, false],
+    "pears": [1000, 79, false], "potatoes": [1000, 25, false], "raspberries": [125, 115, false], "red_onion": [500, 26, false], "rocket": [125, 85, false], "strawberries": [250, 139, false], "snap_peas": [150, 99, false], "bell_pepper": [500, 99, false],
+    "sweet_potato": [1000, 109, false], "tomatoes": [500, 65, false], "cabbage": [1000, 20, false], "zucchini": [500, 52, false], "brynza": [250, 95, false], "butter": [180, 109, false], "cheddar": [150, 115, false], "cottage_cheese": [300, 72, false],
+    "cream_33": [200, 79, false], "cream_cheese": [180, 95, false], "eggs": [10, 75, false], "feta": [200, 95, false], "tofu": [300, 109, false], "greek_yogurt": [280, 69, false], "halloumi": [225, 199, false], "hard_cheese": [200, 115, false],
+    "kefir": [900, 55, false], "milk": [900, 49, false], "oat_milk": [1000, 99, false], "parmesan": [100, 135, false], "plain_yogurt": [250, 48, false], "sour_cream": [350, 55, false], "soy_milk": [1000, 105, false], "minced_beef": [500, 185, false],
+    "chicken_breast": [600, 175, false], "chicken_thigh_fillet": [600, 165, false], "chicken_thighs": [900, 159, false], "chorizo": [200, 189, false], "herring": [300, 95, false], "hot_smoked_salmon": [150, 249, false], "smoked_salmon": [120, 199, false], "mince_pork_beef": [500, 149, false],
+    "mince_pork": [500, 139, false], "pork_ribs": [800, 199, false], "ham": [120, 69, false], "bagels": [4, 89, false], "baguette": [250, 32, false], "pita": [4, 49, false], "rye_bread": [400, 42, false], "white_loaf": [400, 32, false],
+    "sourdough": [400, 79, false], "tortillas": [4, 85, false], "wholemeal_bread": [300, 55, false], "crackers": [180, 65, false], "arborio": [500, 109, false], "basmati": [500, 89, false], "cornmeal": [1000, 42, false], "egg_noodles": [250, 55, false],
+    "granola": [350, 115, false], "linguine": [500, 75, false], "rice": [1000, 75, false], "millet": [1000, 42, false], "red_lentils": [500, 72, false], "rice_noodles": [200, 65, false], "oats": [500, 42, false], "round_rice": [1000, 65, false],
+    "semolina": [1000, 39, false], "spaghetti": [500, 52, false], "flour": [1000, 36, false], "black_beans": [400, 69, false], "capers": [100, 95, false], "chicken_stock": [4000, 36, false], "chickpeas": [400, 59, false], "canned_tomatoes": [400, 65, false],
+    "coconut_milk": [400, 89, false], "dijon": [130, 55, false], "white_wine": [750, 165, false], "green_peas": [400, 42, false], "hummus": [200, 79, false], "peanut_butter": [250, 99, false], "pickles": [900, 79, false], "black_olives": [280, 85, false],
+    "green_olives": [280, 85, false], "salsa": [200, 85, false], "sauerkraut": [500, 42, false], "sorrel": [340, 55, false], "soy_sauce": [150, 49, false], "tikka_paste": [165, 165, false], "tomato_paste": [70, 19, false], "tuna": [160, 89, false],
+    "veg_stock": [4000, 36, false], "white_beans": [400, 52, false], "green_beans": [400, 65, false], "frozen_berries": [400, 115, false], "shrimp": [400, 299, false], "frozen_cherries": [400, 105, false], "veg_dumplings": [400, 155, false], "baking_powder": [10, 9, false],
+    "baking_soda": [500, 32, false], "brown_sugar": [500, 79, false], "chia": [150, 69, false], "cocoa": [100, 69, false], "dark_chocolate": [85, 65, false], "flaked_almonds": [100, 95, false], "honey": [250, 115, false], "icing_sugar": [200, 32, false],
+    "maple_syrup": [250, 275, false], "meringue": [100, 52, false], "poppy_seeds": [100, 39, false], "potato_starch": [200, 32, false], "pumpkin_seeds": [100, 55, false], "raisins": [200, 55, false], "sunflower_seeds": [100, 25, false], "vanilla_extract": [30, 135, false],
+    "vanilla_sugar": [10, 10, false], "walnuts": [200, 135, false], "sugar": [1000, 36, false], "bay_leaves": [10, 13, false], "chili_flakes": [10, 22, false], "chili_oil": [100, 129, false], "curry": [20, 22, false], "oregano": [10, 18, false],
+    "olive_oil": [500, 319, false], "black_pepper": [20, 19, false], "cinnamon": [15, 19, false], "cumin": [15, 25, false], "turmeric": [20, 19, false], "red_wine_vinegar": [500, 52, false], "sunflower_oil": [850, 72, false], "rice_vinegar": [250, 115, false],
+    "salt": [1000, 15, false], "sesame_oil": [250, 149, false], "shawarma_spice": [30, 19, false], "smoked_paprika": [20, 32, false], "sunflower_oil_unref": [500, 65, false], "buckwheat": [1000, 65, false], "table_vinegar": [500, 19, false], "split_peas": [1000, 42, false],
+    "pasta": [400, 35, false],
+  },
+  fora: {
+    "apples": [1000, 39, false], "avocado": [1, 49, false], "baby_potatoes": [1000, 62, false], "bananas": [1000, 69, false], "beetroot": [1000, 20, false], "broccoli": [400, 67, false], "carrots": [1000, 25, false], "celery": [500, 78, false],
+    "mushrooms": [400, 62, false], "cherry_tomatoes": [250, 73, false], "coriander": [30, 28, false], "cucumbers": [500, 78, false], "dill": [30, 22, false], "mint": [20, 34, false], "spinach": [125, 72, false], "garlic": [100, 20, false],
+    "ginger": [100, 28, false], "grapes": [500, 84, false], "green_onion": [50, 25, false], "kiwi": [500, 56, false], "lemons": [500, 50, false], "lime": [1, 22, false], "onions": [1000, 25, false], "parsley": [30, 22, false],
+    "pears": [1000, 73, false], "potatoes": [1000, 25, false], "raspberries": [125, 115, true], "red_onion": [500, 25, false], "rocket": [125, 79, false], "strawberries": [250, 145, true], "snap_peas": [150, 95, true], "bell_pepper": [500, 95, false],
+    "sweet_potato": [1000, 105, false], "tomatoes": [500, 62, false], "cabbage": [1000, 20, false], "zucchini": [500, 50, false], "brynza": [250, 81, false], "butter": [180, 95, false], "cheddar": [150, 92, false], "cottage_cheese": [300, 63, false],
+    "cream_33": [200, 70, false], "cream_cheese": [180, 81, false], "eggs": [10, 69, false], "feta": [200, 78, false], "tofu": [300, 105, true], "greek_yogurt": [280, 59, false], "halloumi": [200, 195, true], "hard_cheese": [200, 97, false],
+    "kefir": [900, 52, false], "milk": [900, 45, false], "oat_milk": [1000, 89, false], "parmesan": [100, 103, false], "plain_yogurt": [250, 43, false], "sour_cream": [350, 49, false], "soy_milk": [1000, 95, false], "minced_beef": [500, 170, false],
+    "chicken_breast": [600, 165, false], "chicken_thigh_fillet": [600, 154, false], "chicken_thighs": [900, 148, false], "chorizo": [200, 185, true], "herring": [300, 82, false], "hot_smoked_salmon": [150, 235, false], "smoked_salmon": [120, 185, false], "mince_pork_beef": [500, 143, false],
+    "mince_pork": [500, 132, false], "pork_ribs": [800, 176, false], "ham": [120, 61, false], "bagels": [4, 79, false], "baguette": [250, 28, false], "pita": [4, 44, false], "rye_bread": [400, 38, false], "white_loaf": [400, 29, false],
+    "sourdough": [400, 65, false], "tortillas": [4, 79, false], "wholemeal_bread": [300, 50, false], "crackers": [180, 55, false], "arborio": [500, 105, false], "basmati": [500, 84, false], "cornmeal": [1000, 36, false], "egg_noodles": [250, 50, false],
+    "granola": [350, 101, false], "linguine": [500, 67, false], "rice": [1000, 73, false], "millet": [1000, 39, false], "red_lentils": [500, 67, false], "rice_noodles": [200, 62, false], "oats": [500, 39, false], "round_rice": [1000, 62, false],
+    "semolina": [1000, 36, false], "spaghetti": [500, 47, false], "flour": [1000, 33, false], "black_beans": [400, 72, true], "capers": [100, 95, true], "chicken_stock": [4000, 33, false], "chickpeas": [400, 55, false], "canned_tomatoes": [400, 61, false],
+    "coconut_milk": [400, 92, false], "dijon": [130, 50, false], "white_wine": [750, 150, false], "green_peas": [400, 38, false], "hummus": [200, 72, false], "peanut_butter": [250, 94, false], "pickles": [900, 72, false], "black_olives": [280, 77, false],
+    "green_olives": [280, 77, false], "salsa": [200, 82, true], "sauerkraut": [500, 38, false], "sorrel": [340, 50, false], "soy_sauce": [150, 44, false], "tikka_paste": [165, 175, true], "tomato_paste": [70, 17, false], "tuna": [160, 77, false],
+    "veg_stock": [4000, 33, false], "white_beans": [400, 50, false], "green_beans": [400, 61, false], "frozen_berries": [400, 105, false], "shrimp": [400, 285, false], "frozen_cherries": [400, 94, false], "veg_dumplings": [400, 155, true], "baking_powder": [10, 8, false],
+    "baking_soda": [500, 28, false], "brown_sugar": [500, 73, false], "chia": [150, 67, false], "cocoa": [100, 62, false], "dark_chocolate": [85, 62, false], "flaked_almonds": [100, 95, true], "honey": [250, 101, false], "icing_sugar": [200, 28, false],
+    "maple_syrup": [250, 285, true], "meringue": [100, 45, false], "poppy_seeds": [100, 34, false], "potato_starch": [200, 28, false], "pumpkin_seeds": [100, 50, false], "raisins": [200, 50, false], "sunflower_seeds": [100, 22, false], "vanilla_extract": [30, 135, true],
+    "vanilla_sugar": [10, 9, false], "walnuts": [200, 123, false], "sugar": [1000, 35, false], "bay_leaves": [10, 11, false], "chili_flakes": [10, 20, false], "chili_oil": [100, 135, true], "curry": [20, 20, false], "oregano": [10, 15, false],
+    "olive_oil": [500, 299, false], "black_pepper": [20, 16, false], "cinnamon": [15, 16, false], "cumin": [15, 22, false], "turmeric": [20, 16, false], "red_wine_vinegar": [500, 44, false], "sunflower_oil": [850, 72, false], "rice_vinegar": [250, 120, true],
+    "salt": [1000, 13, false], "sesame_oil": [250, 155, true], "shawarma_spice": [30, 16, false], "smoked_paprika": [20, 28, false], "sunflower_oil_unref": [500, 61, false], "buckwheat": [1000, 60, false], "table_vinegar": [500, 18, false], "split_peas": [1000, 39, false],
+    "pasta": [400, 31, false],
+  },
+  novus: {
+    "apples": [1000, 42, false], "avocado": [1, 52, false], "baby_potatoes": [1000, 65, false], "bananas": [1000, 75, false], "beetroot": [1000, 24, false], "broccoli": [400, 79, false], "carrots": [1000, 27, false], "celery": [500, 89, false],
+    "mushrooms": [400, 65, false], "cherry_tomatoes": [250, 85, false], "coriander": [30, 35, false], "cucumbers": [500, 82, false], "dill": [30, 27, false], "mint": [20, 42, false], "spinach": [125, 85, false], "garlic": [100, 24, false],
+    "ginger": [100, 34, false], "grapes": [500, 99, false], "green_onion": [50, 28, false], "kiwi": [500, 62, false], "lemons": [500, 55, false], "lime": [1, 27, false], "onions": [1000, 27, false], "parsley": [30, 27, false],
+    "pears": [1000, 85, false], "potatoes": [1000, 27, false], "raspberries": [125, 119, false], "red_onion": [500, 28, false], "rocket": [125, 89, false], "strawberries": [250, 145, false], "snap_peas": [150, 105, false], "bell_pepper": [500, 105, false],
+    "sweet_potato": [1000, 115, false], "tomatoes": [500, 69, false], "cabbage": [1000, 22, false], "zucchini": [500, 55, false], "brynza": [250, 99, false], "butter": [180, 112, false], "cheddar": [150, 119, false], "cottage_cheese": [350, 85, false],
+    "cream_33": [200, 82, false], "cream_cheese": [180, 99, false], "eggs": [10, 79, false], "feta": [200, 99, false], "tofu": [300, 115, false], "greek_yogurt": [280, 72, false], "halloumi": [250, 225, false], "hard_cheese": [200, 119, false],
+    "kefir": [900, 57, false], "milk": [900, 52, false], "oat_milk": [1000, 105, false], "parmesan": [100, 139, false], "plain_yogurt": [250, 50, false], "sour_cream": [350, 58, false], "soy_milk": [1000, 109, false], "minced_beef": [500, 195, false],
+    "chicken_breast": [600, 179, false], "chicken_thigh_fillet": [600, 169, false], "chicken_thighs": [1000, 179, false], "chorizo": [200, 199, false], "herring": [300, 99, false], "hot_smoked_salmon": [150, 259, false], "smoked_salmon": [120, 209, false], "mince_pork_beef": [500, 155, false],
+    "mince_pork": [500, 145, false], "pork_ribs": [1000, 255, false], "ham": [120, 72, false], "bagels": [4, 95, false], "baguette": [250, 35, false], "pita": [4, 52, false], "rye_bread": [400, 45, false], "white_loaf": [400, 34, false],
+    "sourdough": [400, 85, false], "tortillas": [6, 115, false], "wholemeal_bread": [300, 58, false], "crackers": [180, 69, false], "arborio": [500, 115, false], "basmati": [500, 92, false], "cornmeal": [800, 39, false], "egg_noodles": [250, 59, false],
+    "granola": [350, 119, false], "linguine": [500, 79, false], "rice": [1000, 79, false], "millet": [1000, 45, false], "red_lentils": [500, 75, false], "rice_noodles": [200, 69, false], "oats": [500, 45, false], "round_rice": [1000, 69, false],
+    "semolina": [1000, 42, false], "spaghetti": [500, 55, false], "flour": [1000, 38, false], "black_beans": [400, 72, false], "capers": [100, 99, false], "chicken_stock": [4000, 38, false], "chickpeas": [400, 62, false], "canned_tomatoes": [400, 69, false],
+    "coconut_milk": [400, 95, false], "dijon": [130, 59, false], "white_wine": [750, 175, false], "green_peas": [400, 45, false], "hummus": [200, 82, false], "peanut_butter": [250, 105, false], "pickles": [900, 85, false], "black_olives": [280, 89, false],
+    "green_olives": [280, 89, false], "salsa": [200, 89, false], "sauerkraut": [500, 45, false], "sorrel": [340, 59, false], "soy_sauce": [150, 52, false], "tikka_paste": [165, 175, false], "tomato_paste": [70, 21, false], "tuna": [160, 92, false],
+    "veg_stock": [4000, 38, false], "white_beans": [400, 55, false], "green_beans": [400, 69, false], "frozen_berries": [400, 119, false], "shrimp": [400, 315, false], "frozen_cherries": [400, 109, false], "veg_dumplings": [400, 165, false], "baking_powder": [10, 10, false],
+    "baking_soda": [500, 35, false], "brown_sugar": [500, 82, false], "chia": [150, 75, false], "cocoa": [100, 72, false], "dark_chocolate": [85, 69, false], "flaked_almonds": [100, 99, false], "honey": [250, 119, false], "icing_sugar": [200, 35, false],
+    "maple_syrup": [250, 289, false], "meringue": [100, 55, false], "poppy_seeds": [100, 42, false], "potato_starch": [200, 34, false], "pumpkin_seeds": [100, 59, false], "raisins": [200, 59, false], "sunflower_seeds": [100, 27, false], "vanilla_extract": [30, 145, false],
+    "vanilla_sugar": [10, 11, false], "walnuts": [200, 139, false], "sugar": [1000, 38, false], "bay_leaves": [10, 14, false], "chili_flakes": [10, 24, false], "chili_oil": [100, 139, true], "curry": [20, 24, false], "oregano": [10, 19, false],
+    "olive_oil": [500, 335, false], "black_pepper": [20, 21, false], "cinnamon": [15, 21, false], "cumin": [15, 27, false], "turmeric": [20, 21, false], "red_wine_vinegar": [500, 55, false], "sunflower_oil": [850, 75, false], "rice_vinegar": [250, 119, false],
+    "salt": [1000, 16, false], "sesame_oil": [250, 155, false], "shawarma_spice": [30, 21, false], "smoked_paprika": [20, 34, false], "sunflower_oil_unref": [500, 69, false], "buckwheat": [1000, 69, false], "table_vinegar": [500, 21, false], "split_peas": [1000, 45, false],
+    "pasta": [400, 37, false],
+  },
+  metro: {
+    "apples": [2000, 64, false], "avocado": [1, 42, false], "baby_potatoes": [2000, 95, false], "bananas": [1000, 62, false], "beetroot": [5000, 80, false], "broccoli": [500, 68, false], "carrots": [5000, 95, false], "celery": [500, 65, false],
+    "mushrooms": [1000, 120, false], "cherry_tomatoes": [500, 115, false], "coriander": [100, 65, false], "cucumbers": [1000, 125, false], "dill": [100, 55, false], "mint": [50, 60, false], "spinach": [250, 110, false], "garlic": [500, 80, false],
+    "ginger": [250, 55, false], "grapes": [1000, 140, false], "green_onion": [100, 40, false], "kiwi": [1000, 90, false], "lemons": [1000, 85, false], "lime": [1, 18, false], "onions": [5000, 95, false], "parsley": [100, 55, false],
+    "pears": [1000, 62, false], "potatoes": [5000, 95, false], "raspberries": [125, 90, false], "red_onion": [1000, 40, false], "rocket": [250, 125, false], "strawberries": [500, 210, false], "snap_peas": [250, 130, true], "bell_pepper": [1000, 160, false],
+    "sweet_potato": [1000, 88, false], "tomatoes": [1000, 105, false], "cabbage": [3000, 48, false], "zucchini": [1000, 85, false], "brynza": [1000, 280, false], "butter": [500, 235, false], "cheddar": [1000, 520, false], "cottage_cheese": [1000, 180, false],
+    "cream_33": [1000, 290, false], "cream_cheese": [1500, 560, false], "eggs": [30, 180, false], "feta": [1000, 330, false], "tofu": [300, 90, false], "greek_yogurt": [500, 95, false], "halloumi": [250, 180, false], "hard_cheese": [1000, 410, false],
+    "kefir": [900, 46, false], "milk": [1000, 44, false], "oat_milk": [1000, 80, false], "parmesan": [1000, 850, false], "plain_yogurt": [500, 72, false], "sour_cream": [1000, 120, false], "soy_milk": [1000, 85, false], "minced_beef": [1000, 290, false],
+    "chicken_breast": [2000, 470, false], "chicken_thigh_fillet": [2000, 440, false], "chicken_thighs": [2000, 280, false], "chorizo": [250, 180, false], "herring": [1000, 230, false], "hot_smoked_salmon": [250, 330, false], "smoked_salmon": [500, 640, false], "mince_pork_beef": [1000, 245, false],
+    "mince_pork": [1000, 225, false], "pork_ribs": [1500, 280, false], "ham": [500, 200, false], "bagels": [4, 70, false], "baguette": [250, 24, false], "pita": [6, 52, false], "rye_bread": [700, 55, false], "white_loaf": [600, 38, false],
+    "sourdough": [500, 70, false], "tortillas": [6, 90, false], "wholemeal_bread": [500, 62, false], "crackers": [500, 120, false], "arborio": [1000, 170, false], "basmati": [1000, 135, false], "cornmeal": [1000, 30, false], "egg_noodles": [500, 80, false],
+    "granola": [1000, 230, false], "linguine": [500, 55, false], "rice": [5000, 290, false], "millet": [1000, 33, false], "red_lentils": [1000, 105, false], "rice_noodles": [400, 95, false], "oats": [1000, 60, false], "round_rice": [5000, 250, false],
+    "semolina": [1000, 30, false], "spaghetti": [1000, 75, false], "flour": [2000, 55, false], "black_beans": [400, 58, false], "capers": [200, 140, false], "chicken_stock": [12000, 80, false], "chickpeas": [800, 85, false], "canned_tomatoes": [2500, 280, false],
+    "coconut_milk": [400, 75, false], "dijon": [1000, 230, false], "white_wine": [750, 130, false], "green_peas": [800, 60, false], "hummus": [500, 130, false], "peanut_butter": [1000, 290, false], "pickles": [1800, 120, false], "black_olives": [850, 165, false],
+    "green_olives": [850, 165, false], "salsa": [300, 95, false], "sauerkraut": [1000, 60, false], "sorrel": [340, 45, true], "soy_sauce": [1000, 150, false], "tikka_paste": [283, 165, false], "tomato_paste": [800, 110, false], "tuna": [400, 150, false],
+    "veg_stock": [12000, 80, false], "white_beans": [800, 75, false], "green_beans": [2500, 250, false], "frozen_berries": [2500, 450, false], "shrimp": [1000, 580, false], "frozen_cherries": [2500, 400, false], "veg_dumplings": [1000, 320, true], "baking_powder": [500, 95, false],
+    "baking_soda": [500, 23, false], "brown_sugar": [1000, 115, false], "chia": [500, 170, false], "cocoa": [500, 220, false], "dark_chocolate": [100, 58, false], "flaked_almonds": [500, 330, false], "honey": [1000, 300, false], "icing_sugar": [1000, 85, false],
+    "maple_syrup": [250, 240, false], "meringue": [100, 40, true], "poppy_seeds": [500, 130, false], "potato_starch": [1000, 95, false], "pumpkin_seeds": [500, 190, false], "raisins": [1000, 180, false], "sunflower_seeds": [500, 80, false], "vanilla_extract": [100, 320, false],
+    "vanilla_sugar": [100, 45, false], "walnuts": [1000, 480, false], "sugar": [5000, 150, false], "bay_leaves": [50, 35, false], "chili_flakes": [200, 120, false], "chili_oil": [200, 160, true], "curry": [400, 150, false], "oregano": [100, 75, false],
+    "olive_oil": [1000, 500, false], "black_pepper": [500, 210, false], "cinnamon": [400, 130, false], "cumin": [400, 180, false], "turmeric": [400, 120, false], "red_wine_vinegar": [1000, 75, false], "sunflower_oil": [5000, 340, false], "rice_vinegar": [500, 140, false],
+    "salt": [1000, 11, false], "sesame_oil": [500, 250, false], "shawarma_spice": [400, 140, false], "smoked_paprika": [400, 190, false], "sunflower_oil_unref": [1000, 95, false], "buckwheat": [1000, 52, false], "table_vinegar": [1000, 28, false], "split_peas": [1000, 33, false],
+    "pasta": [1000, 62, false],
+  },
+  varus: {
+    "apples": [1000, 38, false], "avocado": [1, 48, false], "baby_potatoes": [1000, 59, false], "bananas": [1000, 68, false], "beetroot": [1000, 19, false], "broccoli": [400, 65, false], "carrots": [1000, 24, false], "celery": [500, 76, false],
+    "mushrooms": [400, 59, false], "cherry_tomatoes": [250, 70, false], "coriander": [30, 27, false], "cucumbers": [500, 76, false], "dill": [30, 22, false], "mint": [20, 32, false], "spinach": [125, 70, false], "garlic": [100, 19, false],
+    "ginger": [100, 27, false], "grapes": [500, 81, false], "green_onion": [50, 24, false], "kiwi": [500, 54, false], "lemons": [500, 49, false], "lime": [1, 21, false], "onions": [1000, 24, false], "parsley": [30, 22, false],
+    "pears": [1000, 70, false], "potatoes": [1000, 24, false], "raspberries": [125, 110, true], "red_onion": [500, 24, false], "rocket": [125, 78, false], "strawberries": [250, 140, true], "snap_peas": [150, 92, true], "bell_pepper": [500, 92, false],
+    "sweet_potato": [1000, 99, false], "tomatoes": [500, 59, false], "cabbage": [1000, 19, false], "zucchini": [500, 49, false], "brynza": [250, 82, false], "butter": [180, 96, false], "cheddar": [150, 94, false], "cottage_cheese": [300, 64, false],
+    "cream_33": [200, 72, false], "cream_cheese": [180, 82, false], "eggs": [10, 68, false], "feta": [200, 79, false], "tofu": [300, 102, true], "greek_yogurt": [280, 61, false], "halloumi": [225, 199, true], "hard_cheese": [200, 99, false],
+    "kefir": [900, 52, false], "milk": [900, 46, false], "oat_milk": [1000, 92, false], "parmesan": [100, 105, false], "plain_yogurt": [250, 44, false], "sour_cream": [350, 50, false], "soy_milk": [1000, 98, true], "minced_beef": [500, 166, false],
+    "chicken_breast": [600, 160, false], "chicken_thigh_fillet": [600, 150, false], "chicken_thighs": [900, 144, false], "chorizo": [200, 180, true], "herring": [300, 80, false], "hot_smoked_salmon": [150, 230, true], "smoked_salmon": [120, 180, false], "mince_pork_beef": [500, 139, false],
+    "mince_pork": [500, 128, false], "pork_ribs": [800, 171, false], "ham": [120, 59, false], "bagels": [4, 78, true], "baguette": [250, 27, false], "pita": [4, 43, false], "rye_bread": [400, 38, false], "white_loaf": [400, 28, false],
+    "sourdough": [400, 62, false], "tortillas": [4, 82, false], "wholemeal_bread": [300, 49, false], "crackers": [180, 54, false], "arborio": [500, 108, true], "basmati": [500, 82, false], "cornmeal": [1000, 36, false], "egg_noodles": [250, 50, false],
+    "granola": [350, 99, false], "linguine": [500, 66, false], "rice": [1000, 72, false], "millet": [1000, 38, false], "red_lentils": [500, 66, false], "rice_noodles": [200, 60, false], "oats": [500, 38, false], "round_rice": [1000, 61, false],
+    "semolina": [1000, 35, false], "spaghetti": [500, 46, false], "flour": [1000, 32, false], "black_beans": [400, 70, true], "capers": [100, 92, true], "chicken_stock": [4000, 34, false], "chickpeas": [400, 56, false], "canned_tomatoes": [400, 62, false],
+    "coconut_milk": [400, 95, true], "dijon": [130, 50, false], "white_wine": [750, 145, false], "green_peas": [400, 39, false], "hummus": [200, 73, false], "peanut_butter": [250, 95, false], "pickles": [900, 73, false], "black_olives": [280, 78, false],
+    "green_olives": [280, 78, false], "salsa": [200, 80, true], "sauerkraut": [500, 39, false], "sorrel": [340, 52, false], "soy_sauce": [150, 45, false], "tikka_paste": [165, 170, true], "tomato_paste": [70, 17, false], "tuna": [160, 78, false],
+    "veg_stock": [4000, 34, false], "white_beans": [400, 50, false], "green_beans": [400, 62, false], "frozen_berries": [400, 106, false], "shrimp": [400, 280, false], "frozen_cherries": [400, 95, false], "veg_dumplings": [400, 150, true], "baking_powder": [10, 8, false],
+    "baking_soda": [500, 28, false], "brown_sugar": [500, 72, false], "chia": [150, 66, false], "cocoa": [100, 61, false], "dark_chocolate": [85, 61, false], "flaked_almonds": [100, 92, true], "honey": [250, 99, false], "icing_sugar": [200, 28, false],
+    "maple_syrup": [250, 280, true], "meringue": [100, 44, false], "poppy_seeds": [100, 33, false], "potato_starch": [200, 28, false], "pumpkin_seeds": [100, 50, false], "raisins": [200, 50, false], "sunflower_seeds": [100, 22, false], "vanilla_extract": [30, 130, true],
+    "vanilla_sugar": [10, 9, false], "walnuts": [200, 121, false], "sugar": [1000, 34, false], "bay_leaves": [10, 11, false], "chili_flakes": [10, 20, false], "chili_oil": [100, 130, true], "curry": [20, 20, false], "oregano": [10, 16, false],
+    "olive_oil": [500, 295, false], "black_pepper": [20, 17, false], "cinnamon": [15, 17, false], "cumin": [15, 22, false], "turmeric": [20, 17, false], "red_wine_vinegar": [500, 45, false], "sunflower_oil": [850, 70, false], "rice_vinegar": [250, 118, true],
+    "salt": [1000, 13, false], "sesame_oil": [250, 150, true], "shawarma_spice": [30, 17, false], "smoked_paprika": [20, 28, false], "sunflower_oil_unref": [500, 62, false], "buckwheat": [1000, 58, false], "table_vinegar": [500, 18, false], "split_peas": [1000, 38, false],
+    "pasta": [400, 31, false],
+  },
+  auchan: {
+    "apples": [1000, 34, false], "avocado": [1, 42, false], "baby_potatoes": [1000, 54, false], "bananas": [1000, 62, false], "beetroot": [1000, 18, false], "broccoli": [400, 59, false], "carrots": [1000, 21, false], "celery": [500, 69, false],
+    "mushrooms": [400, 54, false], "cherry_tomatoes": [250, 64, false], "coriander": [25, 24, false], "cucumbers": [500, 69, false], "dill": [30, 20, false], "mint": [20, 32, false], "spinach": [125, 62, false], "garlic": [100, 18, false],
+    "ginger": [100, 24, false], "grapes": [500, 74, false], "green_onion": [50, 22, false], "kiwi": [500, 49, false], "lemons": [500, 44, false], "lime": [1, 18, false], "onions": [1000, 21, false], "parsley": [30, 20, false],
+    "pears": [1000, 64, false], "potatoes": [1000, 21, false], "raspberries": [125, 99, false], "red_onion": [500, 22, false], "rocket": [125, 69, false], "strawberries": [250, 125, false], "snap_peas": [150, 85, false], "bell_pepper": [500, 83, false],
+    "sweet_potato": [1000, 89, false], "tomatoes": [500, 54, false], "cabbage": [1000, 18, false], "zucchini": [500, 44, false], "brynza": [250, 76, false], "butter": [180, 92, false], "cheddar": [150, 87, false], "cottage_cheese": [300, 59, false],
+    "cream_33": [200, 66, false], "cream_cheese": [180, 76, false], "eggs": [10, 64, false], "feta": [200, 73, false], "tofu": [300, 92, false], "greek_yogurt": [280, 56, false], "halloumi": [250, 199, false], "hard_cheese": [200, 92, false],
+    "kefir": [900, 49, false], "milk": [900, 43, false], "oat_milk": [1000, 82, false], "parmesan": [100, 97, false], "plain_yogurt": [250, 41, false], "sour_cream": [350, 46, false], "soy_milk": [1000, 85, false], "minced_beef": [500, 155, false],
+    "chicken_breast": [600, 150, false], "chicken_thigh_fillet": [600, 140, false], "chicken_thighs": [900, 135, false], "chorizo": [200, 159, false], "herring": [300, 75, false], "hot_smoked_salmon": [150, 215, false], "smoked_salmon": [120, 165, false], "mince_pork_beef": [500, 130, false],
+    "mince_pork": [500, 120, false], "pork_ribs": [800, 160, false], "ham": [120, 55, false], "bagels": [4, 72, false], "baguette": [250, 26, false], "pita": [4, 42, false], "rye_bread": [400, 37, false], "white_loaf": [400, 27, false],
+    "sourdough": [400, 62, false], "tortillas": [6, 89, false], "wholemeal_bread": [300, 47, false], "crackers": [180, 52, false], "arborio": [500, 89, false], "basmati": [500, 72, false], "cornmeal": [1000, 31, false], "egg_noodles": [250, 44, false],
+    "granola": [350, 85, false], "linguine": [500, 58, false], "rice": [1000, 63, false], "millet": [1000, 34, false], "red_lentils": [500, 58, false], "rice_noodles": [200, 49, false], "oats": [500, 34, false], "round_rice": [1000, 53, false],
+    "semolina": [1000, 31, false], "spaghetti": [500, 41, false], "flour": [1000, 29, false], "black_beans": [400, 59, false], "capers": [100, 79, false], "chicken_stock": [4000, 29, false], "chickpeas": [400, 49, false], "canned_tomatoes": [400, 54, false],
+    "coconut_milk": [400, 79, false], "dijon": [130, 44, false], "white_wine": [750, 129, false], "green_peas": [400, 34, false], "hummus": [200, 64, false], "peanut_butter": [250, 83, false], "pickles": [900, 64, false], "black_olives": [280, 69, false],
+    "green_olives": [280, 69, false], "salsa": [200, 69, false], "sauerkraut": [500, 34, false], "sorrel": [340, 44, false], "soy_sauce": [150, 39, false], "tikka_paste": [165, 149, false], "tomato_paste": [70, 15, false], "tuna": [160, 69, false],
+    "veg_stock": [4000, 29, false], "white_beans": [400, 44, false], "green_beans": [400, 56, false], "frozen_berries": [400, 97, false], "shrimp": [400, 255, false], "frozen_cherries": [400, 87, false], "veg_dumplings": [400, 129, false], "baking_powder": [10, 7, false],
+    "baking_soda": [500, 24, false], "brown_sugar": [500, 64, false], "chia": [150, 59, false], "cocoa": [100, 54, false], "dark_chocolate": [85, 54, false], "flaked_almonds": [100, 79, false], "honey": [250, 88, false], "icing_sugar": [200, 24, false],
+    "maple_syrup": [250, 239, false], "meringue": [100, 39, false], "poppy_seeds": [100, 29, false], "potato_starch": [200, 24, false], "pumpkin_seeds": [100, 44, false], "raisins": [200, 44, false], "sunflower_seeds": [100, 20, false], "vanilla_extract": [30, 109, false],
+    "vanilla_sugar": [10, 7, false], "walnuts": [200, 108, false], "sugar": [1000, 31, false], "bay_leaves": [10, 10, false], "chili_flakes": [10, 17, false], "chili_oil": [100, 109, false], "curry": [20, 17, false], "oregano": [10, 14, false],
+    "olive_oil": [500, 269, false], "black_pepper": [20, 15, false], "cinnamon": [15, 15, false], "cumin": [15, 19, false], "turmeric": [20, 15, false], "red_wine_vinegar": [500, 39, false], "sunflower_oil": [850, 63, false], "rice_vinegar": [250, 95, false],
+    "salt": [1000, 11, false], "sesame_oil": [250, 125, false], "shawarma_spice": [30, 15, false], "smoked_paprika": [20, 24, false], "sunflower_oil_unref": [500, 53, false], "buckwheat": [1000, 54, false], "table_vinegar": [500, 16, false], "split_peas": [1000, 34, false],
+    "pasta": [500, 32, false],
+  },
+  albert: {
+    "apples": [1000, 44, false], "avocado": [1, 29, false], "baby_potatoes": [1000, 54, false], "bananas": [1000, 39, false], "beetroot": [1000, 34, false], "broccoli": [500, 45, false], "carrots": [1000, 29, false], "celery": [500, 45, false],
+    "mushrooms": [250, 35, false], "cherry_tomatoes": [250, 39, false], "coriander": [30, 32, false], "cucumbers": [400, 29, false], "dill": [30, 29, false], "mint": [30, 35, false], "spinach": [125, 45, false], "garlic": [100, 22, false],
+    "ginger": [100, 18, false], "grapes": [500, 65, false], "green_onion": [100, 22, false], "kiwi": [500, 39, false], "lemons": [500, 39, false], "lime": [1, 10, false], "onions": [1000, 29, false], "parsley": [30, 29, false],
+    "pears": [1000, 59, false], "potatoes": [2000, 55, false], "raspberries": [125, 69, false], "red_onion": [500, 25, false], "rocket": [100, 35, false], "strawberries": [250, 79, false], "snap_peas": [150, 59, false], "bell_pepper": [500, 65, false],
+    "sweet_potato": [1000, 59, false], "tomatoes": [500, 45, false], "cabbage": [1000, 22, false], "zucchini": [500, 39, false], "brynza": [250, 55, false], "butter": [250, 62, false], "cheddar": [200, 59, false], "cottage_cheese": [250, 33, false],
+    "cream_33": [250, 39, false], "cream_cheese": [150, 39, false], "eggs": [10, 62, false], "feta": [200, 59, false], "tofu": [180, 45, false], "greek_yogurt": [400, 49, false], "halloumi": [225, 79, false], "hard_cheese": [250, 59, false],
+    "kefir": [500, 29, false], "milk": [1000, 25, false], "oat_milk": [1000, 45, false], "parmesan": [150, 69, false], "plain_yogurt": [400, 29, false], "sour_cream": [200, 25, false], "soy_milk": [1000, 45, false], "minced_beef": [500, 159, false],
+    "chicken_breast": [500, 119, false], "chicken_thigh_fillet": [500, 115, false], "chicken_thighs": [1000, 99, false], "chorizo": [200, 69, false], "herring": [200, 49, false], "hot_smoked_salmon": [150, 99, false], "smoked_salmon": [100, 79, false], "mince_pork_beef": [500, 115, false],
+    "mince_pork": [500, 99, false], "pork_ribs": [1000, 149, false], "ham": [100, 39, false], "bagels": [4, 55, false], "baguette": [250, 25, false], "pita": [4, 35, false], "rye_bread": [500, 45, false], "white_loaf": [500, 35, false],
+    "sourdough": [500, 59, false], "tortillas": [6, 45, false], "wholemeal_bread": [500, 49, false], "crackers": [150, 39, false], "arborio": [500, 59, false], "basmati": [500, 49, false], "cornmeal": [500, 35, false], "egg_noodles": [250, 39, false],
+    "granola": [500, 69, false], "linguine": [500, 45, false], "rice": [1000, 49, false], "millet": [500, 35, false], "red_lentils": [500, 45, false], "rice_noodles": [200, 45, false], "oats": [500, 29, false], "round_rice": [1000, 49, false],
+    "semolina": [500, 25, false], "spaghetti": [500, 35, false], "flour": [1000, 22, false], "black_beans": [400, 35, false], "capers": [100, 49, false], "chicken_stock": [4000, 32, false], "chickpeas": [400, 29, false], "canned_tomatoes": [400, 29, false],
+    "coconut_milk": [400, 45, false], "dijon": [200, 45, false], "white_wine": [750, 119, false], "green_peas": [400, 29, false], "hummus": [200, 45, false], "peanut_butter": [350, 69, false], "pickles": [670, 45, false], "black_olives": [300, 45, false],
+    "green_olives": [300, 45, false], "salsa": [300, 59, false], "sauerkraut": [500, 29, false], "sorrel": [340, 89, true], "soy_sauce": [150, 45, false], "tikka_paste": [165, 99, false], "tomato_paste": [70, 14, false], "tuna": [160, 45, false],
+    "veg_stock": [4000, 32, false], "white_beans": [400, 29, false], "green_beans": [400, 39, false], "frozen_berries": [400, 69, false], "shrimp": [250, 129, false], "frozen_cherries": [300, 59, false], "veg_dumplings": [400, 119, true], "baking_powder": [12, 7, false],
+    "baking_soda": [50, 12, false], "brown_sugar": [500, 45, false], "chia": [200, 55, false], "cocoa": [100, 45, false], "dark_chocolate": [100, 39, false], "flaked_almonds": [100, 45, false], "honey": [250, 79, false], "icing_sugar": [500, 25, false],
+    "maple_syrup": [250, 149, false], "meringue": [100, 39, false], "poppy_seeds": [200, 45, false], "potato_starch": [400, 45, false], "pumpkin_seeds": [200, 59, false], "raisins": [200, 39, false], "sunflower_seeds": [200, 29, false], "vanilla_extract": [50, 119, false],
+    "vanilla_sugar": [20, 6, false], "walnuts": [200, 79, false], "sugar": [1000, 27, false], "bay_leaves": [10, 29, false], "chili_flakes": [20, 29, false], "chili_oil": [100, 89, true], "curry": [20, 29, false], "oregano": [10, 25, false],
+    "olive_oil": [500, 199, false], "black_pepper": [20, 29, false], "cinnamon": [20, 25, false], "cumin": [20, 35, false], "turmeric": [20, 25, false], "red_wine_vinegar": [500, 55, false], "sunflower_oil": [1000, 49, false], "rice_vinegar": [250, 69, false],
+    "salt": [1000, 14, false], "sesame_oil": [150, 79, false], "shawarma_spice": [30, 25, false], "smoked_paprika": [20, 39, false], "sunflower_oil_unref": [500, 99, true], "buckwheat": [500, 49, false], "table_vinegar": [1000, 17, false], "split_peas": [500, 32, false],
+    "pasta": [500, 29, false],
+  },
+  penny: {
+    "apples": [1000, 37, false], "avocado": [1, 25, false], "baby_potatoes": [1000, 45, true], "bananas": [1000, 34, false], "beetroot": [1000, 27, false], "broccoli": [400, 35, false], "carrots": [1000, 24, false], "celery": [500, 39, true],
+    "mushrooms": [400, 44, false], "cherry_tomatoes": [250, 35, false], "coriander": [30, 29, true], "cucumbers": [400, 24, false], "dill": [30, 25, false], "mint": [20, 29, true], "spinach": [125, 39, false], "garlic": [100, 18, false],
+    "ginger": [100, 15, false], "grapes": [500, 55, false], "green_onion": [100, 19, false], "kiwi": [500, 34, false], "lemons": [500, 34, false], "lime": [1, 8, false], "onions": [1000, 24, false], "parsley": [30, 25, false],
+    "pears": [1000, 49, false], "potatoes": [2000, 45, false], "raspberries": [125, 59, true], "red_onion": [500, 22, false], "rocket": [125, 35, true], "strawberries": [250, 69, true], "snap_peas": [150, 49, true], "bell_pepper": [500, 55, false],
+    "sweet_potato": [1000, 49, true], "tomatoes": [500, 39, false], "cabbage": [1000, 19, false], "zucchini": [500, 35, false], "brynza": [250, 45, true], "butter": [250, 54, false], "cheddar": [200, 49, true], "cottage_cheese": [250, 28, false],
+    "cream_33": [250, 34, false], "cream_cheese": [150, 35, false], "eggs": [10, 54, false], "feta": [200, 49, false], "tofu": [200, 39, true], "greek_yogurt": [400, 44, false], "halloumi": [225, 69, true], "hard_cheese": [250, 49, false],
+    "kefir": [500, 25, false], "milk": [1000, 21, false], "oat_milk": [1000, 35, false], "parmesan": [150, 55, true], "plain_yogurt": [400, 24, false], "sour_cream": [200, 22, false], "soy_milk": [1000, 39, true], "minced_beef": [500, 139, false],
+    "chicken_breast": [500, 99, false], "chicken_thigh_fillet": [500, 95, true], "chicken_thighs": [1000, 89, false], "chorizo": [200, 59, true], "herring": [200, 45, false], "hot_smoked_salmon": [150, 89, true], "smoked_salmon": [100, 69, false], "mince_pork_beef": [500, 99, false],
+    "mince_pork": [500, 89, false], "pork_ribs": [1000, 129, false], "ham": [100, 34, false], "bagels": [4, 49, true], "baguette": [250, 19, false], "pita": [4, 32, true], "rye_bread": [500, 37, false], "white_loaf": [500, 27, false],
+    "sourdough": [500, 49, true], "tortillas": [6, 39, false], "wholemeal_bread": [500, 42, false], "crackers": [150, 35, true], "arborio": [500, 49, true], "basmati": [500, 45, false], "cornmeal": [500, 29, true], "egg_noodles": [250, 35, true],
+    "granola": [500, 59, false], "linguine": [500, 39, true], "rice": [1000, 42, false], "millet": [500, 29, false], "red_lentils": [500, 39, false], "rice_noodles": [200, 39, true], "oats": [500, 24, false], "round_rice": [1000, 42, false],
+    "semolina": [500, 21, false], "spaghetti": [500, 27, false], "flour": [1000, 18, false], "black_beans": [400, 29, true], "capers": [100, 45, true], "chicken_stock": [4000, 27, false], "chickpeas": [400, 25, false], "canned_tomatoes": [400, 24, false],
+    "coconut_milk": [400, 39, true], "dijon": [200, 39, true], "white_wine": [750, 99, false], "green_peas": [400, 25, false], "hummus": [200, 39, false], "peanut_butter": [350, 55, true], "pickles": [670, 37, false], "black_olives": [300, 35, false],
+    "green_olives": [300, 35, false], "salsa": [230, 49, true], "sauerkraut": [500, 24, false], "sorrel": [340, 79, true], "soy_sauce": [150, 35, false], "tikka_paste": [165, 89, true], "tomato_paste": [70, 12, false], "tuna": [160, 39, false],
+    "veg_stock": [4000, 27, false], "white_beans": [400, 25, false], "green_beans": [400, 35, false], "frozen_berries": [400, 59, false], "shrimp": [250, 109, true], "frozen_cherries": [300, 49, true], "veg_dumplings": [400, 99, true], "baking_powder": [12, 5, false],
+    "baking_soda": [50, 10, false], "brown_sugar": [500, 39, false], "chia": [200, 45, true], "cocoa": [100, 39, false], "dark_chocolate": [100, 34, false], "flaked_almonds": [100, 39, false], "honey": [250, 65, false], "icing_sugar": [500, 21, false],
+    "maple_syrup": [250, 129, true], "meringue": [100, 35, true], "poppy_seeds": [200, 39, false], "potato_starch": [400, 39, false], "pumpkin_seeds": [200, 49, true], "raisins": [200, 34, false], "sunflower_seeds": [200, 25, false], "vanilla_extract": [50, 99, true],
+    "vanilla_sugar": [20, 5, false], "walnuts": [200, 69, false], "sugar": [1000, 24, false], "bay_leaves": [10, 22, false], "chili_flakes": [20, 25, false], "chili_oil": [100, 79, true], "curry": [20, 25, false], "oregano": [10, 22, false],
+    "olive_oil": [500, 179, false], "black_pepper": [20, 25, false], "cinnamon": [20, 19, false], "cumin": [20, 29, true], "turmeric": [20, 22, true], "red_wine_vinegar": [500, 45, true], "sunflower_oil": [1000, 44, false], "rice_vinegar": [250, 59, true],
+    "salt": [1000, 11, false], "sesame_oil": [150, 69, true], "shawarma_spice": [30, 22, false], "smoked_paprika": [20, 35, true], "sunflower_oil_unref": [500, 89, true], "buckwheat": [500, 45, false], "table_vinegar": [1000, 14, false], "split_peas": [500, 27, false],
+    "pasta": [500, 24, false],
+  },
+  kaufland: {
+    "apples": [1000, 35, false], "avocado": [1, 29, false], "baby_potatoes": [1000, 45, false], "bananas": [1000, 32, false], "beetroot": [1000, 29, false], "broccoli": [400, 35, false], "carrots": [1000, 22, false], "celery": [500, 42, false],
+    "mushrooms": [400, 45, false], "cherry_tomatoes": [250, 35, false], "coriander": [30, 29, false], "cucumbers": [400, 25, false], "dill": [30, 25, false], "mint": [20, 32, false], "spinach": [125, 42, false], "garlic": [100, 20, false],
+    "ginger": [100, 15, false], "grapes": [500, 59, false], "green_onion": [100, 20, false], "kiwi": [500, 35, false], "lemons": [500, 35, false], "lime": [1, 9, false], "onions": [1000, 22, false], "parsley": [30, 25, false],
+    "pears": [1000, 54, false], "potatoes": [2000, 49, false], "raspberries": [125, 65, false], "red_onion": [500, 22, false], "rocket": [125, 35, false], "strawberries": [250, 79, false], "snap_peas": [150, 59, false], "bell_pepper": [500, 59, false],
+    "sweet_potato": [1000, 52, false], "tomatoes": [500, 39, false], "cabbage": [1000, 17, false], "zucchini": [500, 35, false], "brynza": [250, 45, false], "butter": [250, 55, false], "cheddar": [200, 54, false], "cottage_cheese": [250, 29, false],
+    "cream_33": [250, 35, false], "cream_cheese": [150, 35, false], "eggs": [10, 59, false], "feta": [200, 54, false], "tofu": [180, 39, false], "greek_yogurt": [400, 49, false], "halloumi": [200, 69, false], "hard_cheese": [250, 54, false],
+    "kefir": [500, 25, false], "milk": [1000, 23, false], "oat_milk": [1000, 35, false], "parmesan": [150, 59, false], "plain_yogurt": [400, 25, false], "sour_cream": [200, 22, false], "soy_milk": [1000, 42, false], "minced_beef": [500, 145, false],
+    "chicken_breast": [500, 105, false], "chicken_thigh_fillet": [500, 95, false], "chicken_thighs": [1000, 92, false], "chorizo": [200, 59, false], "herring": [200, 49, false], "hot_smoked_salmon": [150, 95, false], "smoked_salmon": [100, 75, false], "mince_pork_beef": [500, 99, false],
+    "mince_pork": [500, 95, false], "pork_ribs": [1000, 119, false], "ham": [100, 39, false], "bagels": [4, 54, false], "baguette": [250, 19, false], "pita": [4, 34, false], "rye_bread": [500, 39, false], "white_loaf": [500, 32, false],
+    "sourdough": [500, 54, false], "tortillas": [6, 44, false], "wholemeal_bread": [500, 49, false], "crackers": [150, 39, false], "arborio": [500, 49, false], "basmati": [500, 45, false], "cornmeal": [500, 29, false], "egg_noodles": [250, 35, false],
+    "granola": [500, 62, false], "linguine": [500, 42, false], "rice": [1000, 49, false], "millet": [500, 32, false], "red_lentils": [500, 39, false], "rice_noodles": [200, 42, false], "oats": [500, 25, false], "round_rice": [1000, 49, false],
+    "semolina": [500, 22, false], "spaghetti": [500, 32, false], "flour": [1000, 18, false], "black_beans": [400, 32, false], "capers": [100, 45, false], "chicken_stock": [4000, 32, false], "chickpeas": [400, 29, false], "canned_tomatoes": [400, 29, false],
+    "coconut_milk": [400, 42, false], "dijon": [200, 42, false], "white_wine": [750, 109, false], "green_peas": [400, 25, false], "hummus": [200, 39, false], "peanut_butter": [350, 55, false], "pickles": [670, 39, false], "black_olives": [300, 39, false],
+    "green_olives": [300, 39, false], "salsa": [230, 54, false], "sauerkraut": [500, 29, false], "sorrel": [340, 89, true], "soy_sauce": [150, 35, false], "tikka_paste": [165, 85, false], "tomato_paste": [70, 12, false], "tuna": [160, 42, false],
+    "veg_stock": [4000, 32, false], "white_beans": [400, 25, false], "green_beans": [400, 35, false], "frozen_berries": [400, 59, false], "shrimp": [200, 99, false], "frozen_cherries": [300, 52, false], "veg_dumplings": [400, 109, false], "baking_powder": [12, 6, false],
+    "baking_soda": [50, 10, false], "brown_sugar": [500, 39, false], "chia": [200, 45, false], "cocoa": [100, 39, false], "dark_chocolate": [100, 35, false], "flaked_almonds": [100, 39, false], "honey": [250, 69, false], "icing_sugar": [500, 22, false],
+    "maple_syrup": [250, 139, false], "meringue": [100, 35, false], "poppy_seeds": [200, 39, false], "potato_starch": [400, 39, false], "pumpkin_seeds": [200, 52, false], "raisins": [200, 39, false], "sunflower_seeds": [200, 25, false], "vanilla_extract": [38, 119, false],
+    "vanilla_sugar": [20, 5, false], "walnuts": [200, 75, false], "sugar": [1000, 24, false], "bay_leaves": [10, 25, false], "chili_flakes": [20, 29, false], "chili_oil": [170, 89, false], "curry": [20, 25, false], "oregano": [10, 22, false],
+    "olive_oil": [500, 189, false], "black_pepper": [20, 29, false], "cinnamon": [20, 22, false], "cumin": [20, 32, false], "turmeric": [20, 24, false], "red_wine_vinegar": [500, 45, false], "sunflower_oil": [1000, 49, false], "rice_vinegar": [150, 69, false],
+    "salt": [1000, 10, false], "sesame_oil": [150, 72, false], "shawarma_spice": [30, 24, false], "smoked_paprika": [20, 35, false], "sunflower_oil_unref": [500, 99, true], "buckwheat": [500, 45, false], "table_vinegar": [1000, 16, false], "split_peas": [500, 29, false],
+    "pasta": [500, 25, false],
+  },
+  billa: {
+    "apples": [1000, 45, false], "avocado": [1, 35, false], "baby_potatoes": [1000, 52, false], "bananas": [1000, 37, false], "beetroot": [1000, 32, false], "broccoli": [400, 42, false], "carrots": [1000, 29, false], "celery": [500, 49, false],
+    "mushrooms": [250, 39, false], "cherry_tomatoes": [250, 45, false], "coriander": [30, 32, false], "cucumbers": [400, 29, false], "dill": [30, 29, false], "mint": [20, 35, false], "spinach": [100, 39, false], "garlic": [100, 22, false],
+    "ginger": [100, 18, false], "grapes": [500, 64, false], "green_onion": [100, 22, false], "kiwi": [500, 42, false], "lemons": [500, 39, false], "lime": [1, 12, false], "onions": [1000, 29, false], "parsley": [30, 29, false],
+    "pears": [1000, 62, false], "potatoes": [2000, 59, false], "raspberries": [125, 75, false], "red_onion": [500, 25, false], "rocket": [100, 39, false], "strawberries": [250, 99, false], "snap_peas": [150, 69, true], "bell_pepper": [500, 64, false],
+    "sweet_potato": [1000, 55, false], "tomatoes": [500, 45, false], "cabbage": [1000, 24, false], "zucchini": [500, 42, false], "brynza": [250, 52, false], "butter": [250, 62, false], "cheddar": [200, 55, false], "cottage_cheese": [250, 35, false],
+    "cream_33": [250, 39, false], "cream_cheese": [150, 39, false], "eggs": [10, 69, false], "feta": [200, 54, false], "tofu": [180, 45, false], "greek_yogurt": [400, 54, false], "halloumi": [225, 85, false], "hard_cheese": [250, 54, false],
+    "kefir": [500, 29, false], "milk": [1000, 26, false], "oat_milk": [1000, 39, false], "parmesan": [150, 69, false], "plain_yogurt": [400, 29, false], "sour_cream": [200, 24, false], "soy_milk": [1000, 45, false], "minced_beef": [500, 165, false],
+    "chicken_breast": [500, 119, false], "chicken_thigh_fillet": [500, 109, false], "chicken_thighs": [1000, 99, false], "chorizo": [200, 69, false], "herring": [200, 52, false], "hot_smoked_salmon": [150, 109, false], "smoked_salmon": [100, 85, false], "mince_pork_beef": [500, 119, false],
+    "mince_pork": [500, 99, false], "pork_ribs": [1000, 149, false], "ham": [100, 42, false], "bagels": [4, 55, false], "baguette": [250, 25, false], "pita": [4, 35, false], "rye_bread": [500, 49, false], "white_loaf": [500, 39, false],
+    "sourdough": [500, 55, false], "tortillas": [6, 45, false], "wholemeal_bread": [500, 55, false], "crackers": [150, 39, false], "arborio": [500, 59, false], "basmati": [500, 54, false], "cornmeal": [500, 32, false], "egg_noodles": [250, 44, false],
+    "granola": [500, 72, false], "linguine": [500, 44, false], "rice": [1000, 55, false], "millet": [500, 35, false], "red_lentils": [500, 49, false], "rice_noodles": [200, 45, false], "oats": [500, 29, false], "round_rice": [1000, 54, false],
+    "semolina": [500, 25, false], "spaghetti": [500, 35, false], "flour": [1000, 23, false], "black_beans": [400, 35, false], "capers": [100, 55, false], "chicken_stock": [4000, 39, false], "chickpeas": [400, 32, false], "canned_tomatoes": [400, 32, false],
+    "coconut_milk": [400, 49, false], "dijon": [200, 49, false], "white_wine": [750, 129, false], "green_peas": [400, 29, false], "hummus": [200, 45, false], "peanut_butter": [350, 65, false], "pickles": [670, 49, false], "black_olives": [300, 39, false],
+    "green_olives": [300, 39, false], "salsa": [230, 62, false], "sauerkraut": [500, 29, false], "sorrel": [340, 99, true], "soy_sauce": [150, 42, false], "tikka_paste": [165, 99, true], "tomato_paste": [70, 15, false], "tuna": [160, 49, false],
+    "veg_stock": [4000, 39, false], "white_beans": [400, 29, false], "green_beans": [400, 42, false], "frozen_berries": [400, 69, false], "shrimp": [200, 129, false], "frozen_cherries": [300, 55, false], "veg_dumplings": [400, 129, true], "baking_powder": [12, 8, false],
+    "baking_soda": [50, 13, false], "brown_sugar": [500, 44, false], "chia": [200, 55, false], "cocoa": [100, 45, false], "dark_chocolate": [100, 44, false], "flaked_almonds": [100, 49, false], "honey": [250, 79, false], "icing_sugar": [500, 25, false],
+    "maple_syrup": [250, 159, false], "meringue": [100, 44, false], "poppy_seeds": [200, 44, false], "potato_starch": [400, 49, false], "pumpkin_seeds": [200, 59, false], "raisins": [200, 42, false], "sunflower_seeds": [200, 29, false], "vanilla_extract": [38, 139, false],
+    "vanilla_sugar": [20, 7, false], "walnuts": [200, 82, false], "sugar": [1000, 29, false], "bay_leaves": [10, 29, false], "chili_flakes": [20, 32, false], "chili_oil": [170, 109, true], "curry": [20, 29, false], "oregano": [10, 25, false],
+    "olive_oil": [500, 219, false], "black_pepper": [20, 29, false], "cinnamon": [20, 24, false], "cumin": [20, 34, false], "turmeric": [20, 25, false], "red_wine_vinegar": [500, 55, false], "sunflower_oil": [1000, 55, false], "rice_vinegar": [150, 79, false],
+    "salt": [1000, 13, false], "sesame_oil": [150, 84, false], "shawarma_spice": [30, 29, false], "smoked_paprika": [20, 39, false], "sunflower_oil_unref": [500, 119, true], "buckwheat": [500, 52, false], "table_vinegar": [1000, 19, false], "split_peas": [500, 35, false],
+    "pasta": [500, 32, false],
+  },
+  tesco: {
+    "apples": [1000, 42, false], "avocado": [1, 30, false], "baby_potatoes": [1000, 52, false], "bananas": [1000, 36, false], "beetroot": [1000, 34, false], "broccoli": [400, 42, false], "carrots": [1000, 26, false], "celery": [500, 42, false],
+    "mushrooms": [400, 52, false], "cherry_tomatoes": [250, 39, false], "coriander": [30, 32, false], "cucumbers": [400, 29, false], "dill": [30, 29, false], "mint": [20, 32, false], "spinach": [125, 44, false], "garlic": [100, 22, false],
+    "ginger": [100, 17, false], "grapes": [500, 62, false], "green_onion": [100, 22, false], "kiwi": [500, 42, false], "lemons": [500, 39, false], "lime": [1, 10, false], "onions": [1000, 26, false], "parsley": [30, 25, false],
+    "pears": [1000, 52, false], "potatoes": [2500, 59, false], "raspberries": [125, 69, false], "red_onion": [500, 25, false], "rocket": [125, 39, false], "strawberries": [250, 89, false], "snap_peas": [150, 65, true], "bell_pepper": [500, 62, false],
+    "sweet_potato": [1000, 55, false], "tomatoes": [500, 42, false], "cabbage": [1000, 22, false], "zucchini": [500, 42, false], "brynza": [250, 49, false], "butter": [250, 59, false], "cheddar": [200, 52, false], "cottage_cheese": [250, 32, false],
+    "cream_33": [250, 35, false], "cream_cheese": [150, 35, false], "eggs": [10, 62, false], "feta": [200, 52, false], "tofu": [180, 42, false], "greek_yogurt": [400, 49, false], "halloumi": [225, 79, false], "hard_cheese": [250, 52, false],
+    "kefir": [500, 25, false], "milk": [1000, 24, false], "oat_milk": [1000, 39, false], "parmesan": [150, 65, false], "plain_yogurt": [400, 25, false], "sour_cream": [200, 24, false], "soy_milk": [1000, 42, false], "minced_beef": [500, 155, false],
+    "chicken_breast": [500, 112, false], "chicken_thigh_fillet": [500, 99, false], "chicken_thighs": [1000, 92, false], "chorizo": [200, 65, false], "herring": [200, 52, false], "hot_smoked_salmon": [150, 99, false], "smoked_salmon": [100, 79, false], "mince_pork_beef": [500, 109, false],
+    "mince_pork": [500, 92, false], "pork_ribs": [1000, 139, false], "ham": [100, 35, false], "bagels": [4, 55, false], "baguette": [250, 22, false], "pita": [4, 39, false], "rye_bread": [500, 42, false], "white_loaf": [500, 34, false],
+    "sourdough": [500, 54, false], "tortillas": [6, 45, false], "wholemeal_bread": [500, 52, false], "crackers": [150, 39, false], "arborio": [500, 55, false], "basmati": [500, 52, false], "cornmeal": [500, 32, false], "egg_noodles": [250, 42, false],
+    "granola": [500, 62, false], "linguine": [500, 45, false], "rice": [1000, 52, false], "millet": [500, 32, false], "red_lentils": [500, 42, false], "rice_noodles": [200, 44, false], "oats": [500, 29, false], "round_rice": [1000, 52, false],
+    "semolina": [500, 25, false], "spaghetti": [500, 32, false], "flour": [1000, 21, false], "black_beans": [400, 32, false], "capers": [100, 52, false], "chicken_stock": [4000, 35, false], "chickpeas": [400, 29, false], "canned_tomatoes": [400, 29, false],
+    "coconut_milk": [400, 44, false], "dijon": [200, 45, false], "white_wine": [750, 119, false], "green_peas": [400, 25, false], "hummus": [200, 42, false], "peanut_butter": [350, 59, false], "pickles": [670, 45, false], "black_olives": [300, 39, false],
+    "green_olives": [300, 42, false], "salsa": [230, 54, false], "sauerkraut": [500, 29, false], "sorrel": [340, 95, true], "soy_sauce": [150, 39, false], "tikka_paste": [165, 89, false], "tomato_paste": [70, 14, false], "tuna": [160, 42, false],
+    "veg_stock": [4000, 35, false], "white_beans": [400, 29, false], "green_beans": [400, 39, false], "frozen_berries": [400, 65, false], "shrimp": [200, 115, false], "frozen_cherries": [300, 54, false], "veg_dumplings": [400, 119, false], "baking_powder": [12, 7, false],
+    "baking_soda": [50, 11, false], "brown_sugar": [500, 42, false], "chia": [200, 49, false], "cocoa": [100, 42, false], "dark_chocolate": [100, 39, false], "flaked_almonds": [100, 42, false], "honey": [250, 72, false], "icing_sugar": [500, 24, false],
+    "maple_syrup": [250, 149, false], "meringue": [100, 39, false], "poppy_seeds": [200, 42, false], "potato_starch": [400, 42, false], "pumpkin_seeds": [200, 55, false], "raisins": [200, 42, false], "sunflower_seeds": [200, 29, false], "vanilla_extract": [38, 129, false],
+    "vanilla_sugar": [20, 6, false], "walnuts": [200, 79, false], "sugar": [1000, 27, false], "bay_leaves": [10, 25, false], "chili_flakes": [20, 25, false], "chili_oil": [170, 95, false], "curry": [20, 29, false], "oregano": [10, 24, false],
+    "olive_oil": [500, 199, false], "black_pepper": [20, 29, false], "cinnamon": [20, 22, false], "cumin": [20, 34, false], "turmeric": [20, 25, false], "red_wine_vinegar": [500, 49, false], "sunflower_oil": [1000, 52, false], "rice_vinegar": [150, 72, false],
+    "salt": [1000, 12, false], "sesame_oil": [150, 75, false], "shawarma_spice": [30, 24, false], "smoked_paprika": [20, 42, false], "sunflower_oil_unref": [500, 109, true], "buckwheat": [500, 49, false], "table_vinegar": [1000, 17, false], "split_peas": [500, 32, false],
+    "pasta": [500, 29, false],
+  },
+};
 const PRICE_BY_NAME = {};
 PRICES.forEach(p => p.aka.forEach(a => { PRICE_BY_NAME[a.toLowerCase()] = p; }));
 function priceItemFor(name) { return PRICE_BY_NAME[String(name).toLowerCase()] || null; }
@@ -3368,6 +3628,7 @@ const I18N = {
     portionsLine: n => `${n} ${n === 1 ? "portion" : "portions"} of every meal`, storeTitle: "Store", soon: "soon",
     store_atb: "ATB", store_silpo: "Silpo", store_fora: "Fora", store_novus: "Novus", store_varus: "Varus", store_auchan: "Auchan",
     store_lidl: "Lidl", store_albert: "Albert", store_kaufland: "Kaufland", store_penny: "Penny", store_billa: "Billa", store_tesco: "Tesco",
+    store_metro: "Metro", metroNote: "needs a free METRO card; packs are bigger", storeToast: x => `Prices for ${x}`,
     country_UA: "🇺🇦 Ukraine", country_CZ: "🇨🇿 Czechia",
     thisWeek: "This week", wk_light: "🥗 Light (≤ 500 kcal)", wk_nomeat: "🥦 No meat", wk_nofish: "🚫🐟 No fish", wk_quick: "⏱ Quick (≤ 30 min)", wk_cheap: "💸 As cheap as possible",
     myPrefs: "My preferences", city: "City", chooseCity: "Choose your city…", err_bad_city: "Please choose your city.",
@@ -3461,6 +3722,7 @@ const I18N = {
     portionsLine: n => `${n} ${ukCount(n, "порція", "порції", "порцій")} кожної страви`, storeTitle: "Магазин", soon: "скоро",
     store_atb: "АТБ", store_silpo: "Сільпо", store_fora: "Фора", store_novus: "Novus", store_varus: "Varus", store_auchan: "Ашан",
     store_lidl: "Lidl", store_albert: "Albert", store_kaufland: "Kaufland", store_penny: "Penny", store_billa: "Billa", store_tesco: "Tesco",
+    store_metro: "Metro", metroNote: "потрібна безкоштовна картка METRO; упаковки більші", storeToast: x => `Ціни для: ${x}`,
     country_UA: "🇺🇦 Україна", country_CZ: "🇨🇿 Чехія",
     thisWeek: "Цього тижня", wk_light: "🥗 Легке (≤ 500 ккал)", wk_nomeat: "🥦 Без м’яса", wk_nofish: "🚫🐟 Без риби", wk_quick: "⏱ Швидко (≤ 30 хв)", wk_cheap: "💸 Якомога дешевше",
     myPrefs: "Мої вподобання", city: "Місто", chooseCity: "Обери своє місто…", err_bad_city: "Будь ласка, обери місто.",
@@ -3822,8 +4084,7 @@ function tilesHTML(m) {
     ${needTileHTML(m)}
     <section class="tile t-method">
       <p class="label">${t("stepByStep")}</p>
-      <ol class="steps" id="steps">${L.steps.map((s, k) => `<li${k > 1 ? ' class="more"' : ""}>${esc(s)}</li>`).join("")}</ol>
-      <button class="soft-btn" id="toggle-steps" aria-expanded="false" aria-controls="steps">${t("showAll", m.steps.length)}</button>
+      <ol class="steps" id="steps">${L.steps.map(s => `<li>${esc(s)}</li>`).join("")}</ol>
       ${m.src ? `<p class="src-line">${srcHTML(m)}</p>` : ""}
     </section>
     ${me ? cookedTileHTML(m) : ""}`;
@@ -3834,7 +4095,6 @@ function renderTiles(m) {
   $("result").dataset.tab = "ingredients";
   renderDock();
   $("open-list").addEventListener("click", () => { openSheet(current); });
-  $("toggle-steps").addEventListener("click", toggleSteps);
   bindCooked();
 }
 
@@ -3873,19 +4133,6 @@ function shuffled(list) {
   const a = [...list];
   for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
   return a;
-}
-function toggleSteps() {
-  const ol = $("steps"), btn = $("toggle-steps");
-  const from = ol.offsetHeight;
-  const open = ol.classList.toggle("open");
-  btn.setAttribute("aria-expanded", open);
-  btn.textContent = open ? t("showLess") : t("showAll", current.steps.length);
-  if (reduceMotion) return;
-  const to = ol.offsetHeight;
-  ol.animate([{ height: from + "px" }, { height: to + "px" }], { duration: 520, easing: SMOOTH });
-  if (open) ol.querySelectorAll("li.more").forEach((li, k) => li.animate([
-    { opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }
-  ], { duration: 420, delay: 80 + k * 60, easing: SMOOTH, fill: "backwards" }));
 }
 
 // ---------- Shopping list ----------
@@ -5000,19 +5247,26 @@ window.addEventListener("popstate", ev => {
 const PLAN_DEFAULT = { budget: 1500, people: 2, days: [0, 1, 2, 3, 4], types: ["lunch", "dinner"] };
 // Each country has its own price book, money and stores; only the first store has prices so far
 const COUNTRY_BOOKS = {
-  UA: { currency: "₴", stores: ["atb", "silpo", "fora", "novus", "varus", "auchan"], budget: 1500 },
-  CZ: { currency: "Kč", stores: ["lidl", "albert", "kaufland", "penny", "billa", "tesco"], budget: 1000 }
+  UA: { currency: "₴", stores: STORES_BY_COUNTRY.UA, budget: 1500 },
+  CZ: { currency: "Kč", stores: STORES_BY_COUNTRY.CZ, budget: 1000 }
 };
 const countryCode = () => me && COUNTRY_BOOKS[me.country] ? me.country : "UA";
 const book = () => COUNTRY_BOOKS[countryCode()];
-const storeName = () => t("store_" + book().stores[0]);
-// A product as this country's shelf has it: pack size, price, "not always there", Czech name
+// The store this plan shops at (each person picks one; the first store of the country until they do)
+const currentStore = () => plan && book().stores.includes(plan.store) ? plan.store : book().stores[0];
+const storeName = () => t("store_" + currentStore());
+// A product as this store's shelf has it: pack size, price, "not always there", Czech name
 function shelf(item) {
   const cz = countryCode() === "CZ" && PRICES_CZ[item.k];
-  return cz ? { pack: cz.pack, price: cz.price, rare: !!cz.rare, cs: cz.cs } : { pack: item.pack, price: item.price, rare: !!item.rare, cs: "" };
+  const base = cz ? { pack: cz.pack, price: cz.price, rare: !!cz.rare, cs: cz.cs } : { pack: item.pack, price: item.price, rare: !!item.rare, cs: "" };
+  const own = STORE_PRICES[currentStore()] && STORE_PRICES[currentStore()][item.k];
+  return own ? { ...base, pack: own[0], price: own[1], rare: !!own[2] } : base;
 }
 const packOf = item => shelf(item).pack;
-const priceKey = item => countryCode() === "UA" ? item.k : countryCode() + ":" + item.k;   // hand-fixed prices, per country
+// Hand-fixed prices are kept per country and store (the first store keeps its older, shorter keys)
+const priceKey = item => currentStore() === book().stores[0]
+  ? (countryCode() === "UA" ? item.k : countryCode() + ":" + item.k)
+  : `${countryCode()}:${currentStore()}:${item.k}`;
 const WEEK_OPTS = ["light", "nomeat", "nofish", "quick", "cheap", "nopower"];       // this week only, not saved to the profile
 let plan = null;        // settings + slots [{ d, type, id, cut }] + cart / home / buy (item keys) + paid
 let planVisit = null;   // while a recipe from the plan is open in the picker: { saved: the picker's own portions }
@@ -5032,6 +5286,7 @@ function loadPlan() {
     budget: whole(p.budget, 1, 100000, book().budget),
     people: whole(p.people ?? (p.adults > 0 ? p.adults + (p.kids || 0) / 2 : null), 1, 10, PLAN_DEFAULT.people),
     week: Array.isArray(p.week) ? p.week.filter(w => WEEK_OPTS.includes(w)) : [],
+    store: typeof p.store === "string" ? p.store : "",
     days: Array.isArray(p.days) ? p.days.filter(d => Number.isInteger(d) && d >= 0 && d <= 6) : [...PLAN_DEFAULT.days],
     types: Array.isArray(p.types) ? p.types.filter(x => TYPES.includes(x)) : [...PLAN_DEFAULT.types],
     slots: Array.isArray(p.slots) ? p.slots.filter(s => s && Number.isInteger(s.d) && TYPES.includes(s.type)).map(s => ({ d: s.d, type: s.type, id: typeof s.id === "string" ? s.id : null, cut: !!s.cut, removed: !!s.removed })) : [],
@@ -5201,10 +5456,9 @@ function stepHTML(kind, v, min, max) {
 function renderPlanForm() {
   $("plan-title").innerHTML = t("planTitle", me ? callName() : "");   // the name inside is escaped in t("planTitle")
   const date = new Intl.DateTimeFormat(lang === "uk" ? "uk-UA" : "en-GB", { month: "long", year: "numeric" }).format(new Date(PRICE_DATE + "-15"));
-  $("store-chips").innerHTML = book().stores.map((st, n) => n === 0
-    ? `<button type="button" class="chip" aria-pressed="true">${esc(t("store_" + st))}</button>`
-    : `<button type="button" class="chip soon" disabled aria-disabled="true">${esc(t("store_" + st))} <small>${esc(t("soon"))}</small></button>`).join("");
-  $("price-date").textContent = t("priceDate", date.replace(/ /g, "\u00a0"));
+  $("store-chips").innerHTML = book().stores.map(st =>
+    `<button type="button" class="chip" data-store="${st}" aria-pressed="${st === currentStore()}">${esc(t("store_" + st))}</button>`).join("");
+  $("price-date").textContent = t("priceDate", date.replace(/ /g, "\u00a0")) + (currentStore() === "metro" ? " · " + t("metroNote") : "");
   $("budget-cur").textContent = book().currency;   // "грудень 2026 р." stays on one line
   if (document.activeElement !== $("plan-budget")) $("plan-budget").value = plan.budget;
   $("people-step").innerHTML = stepHTML("people", plan.people, 1, 10);
@@ -5399,15 +5653,16 @@ function commitPrice(input, keep) {
 }
 async function copyPlanList() {
   const b = basketOf(planMeals(), planK());
-  const rows = [...b.values()].filter(r => counts(r.item));
+  // Only what still has to be bought: not at home, not already in the cart, no pantry basics
+  const rows = [...b.values()].filter(r => counts(r.item) && !plan.cart.includes(r.item.k));
   const lines = [t("listHeader") + " (" + storeName() + ")"];
   for (const sec of SECTIONS) {
     const list = rows.filter(r => r.item.sec === sec);
     if (!list.length) continue;
     lines.push("", t("sec_" + sec) + ":");
-    list.forEach(r => lines.push(`${plan.cart.includes(r.item.k) ? "☑" : "☐"} ${itemName(r.item)}${shelf(r.item).cs ? ` (${shelf(r.item).cs})` : ""} — ${r.packs} × ${fmtAmount(packOf(r.item), r.item.unit)} (≈ ${fmtMoney(r.cost)})`));
+    list.forEach(r => lines.push(`☐ ${itemName(r.item)}${shelf(r.item).cs ? ` (${shelf(r.item).cs})` : ""} — ${r.packs} × ${fmtAmount(packOf(r.item), r.item.unit)} (≈ ${fmtMoney(r.cost)})`));
   }
-  lines.push("", t("toBuyTotal", fmtMoney(totalOf(b))));
+  lines.push("", t("toBuyTotal", fmtMoney(rows.reduce((sum, r) => sum + r.cost, 0))));
   const text = lines.join("\n");
   try { await navigator.clipboard.writeText(text); }
   catch (e) { const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); }
@@ -5432,7 +5687,14 @@ $("plan-view").addEventListener("click", e => {
   const el = e.target.closest("button");
   if (!el || el.disabled) return;
   const d = el.dataset;
-  if (d.people) {
+  if (d.store) {
+    if (d.store === currentStore()) return;
+    plan.store = d.store; editingPrice = null;
+    savePlan(); renderPlan();
+    toast(t("storeToast", t("store_" + d.store)));
+    const again = document.querySelector(`[data-store="${d.store}"]`);
+    if (again) again.focus({ preventScroll: true });
+  } else if (d.people) {
     plan.people = Math.min(10, Math.max(1, plan.people + Number(d.d)));
     savePlan(); renderPlanForm(); renderPlanResult();
     const again = document.querySelector(`[data-people="${d.people}"][data-d="${d.d}"]`);
