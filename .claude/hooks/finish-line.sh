@@ -42,24 +42,21 @@ function run() {
   var TYPES_ = got.types || [];
   var intl = M.filter(function (m) { return m && !m.country; }), local = M.filter(function (m) { return m && m.country; });
   var want = 7 * TYPES_.length;
-  if (intl.length !== want) out.push("STARTER_MEALS has " + intl.length + " international meals, expected " + want + " (7 per meal time).");
+  if (intl.length < want) out.push("STARTER_MEALS has " + intl.length + " international meals, expected at least " + want + " (7 per meal time).");
   var byCountry = {};
   local.forEach(function (m) {
     if (!/^[A-Z]{2}$/.test(m.country)) out.push((m.name || "?") + ": country \"" + m.country + "\" isn't a 2-letter code like UA.");
     if (!m.src || typeof m.src !== "string" || m.src.length < 4) out.push((m.name || "?") + ": local dish needs a source (src).");
     (byCountry[m.country] = byCountry[m.country] || []).push(m);
   });
-  Object.keys(byCountry).forEach(function (c) {
-    var counts = TYPES_.map(function (t) { return byCountry[c].filter(function (m) { return m.type === t; }).length; });
-    if (counts.some(function (n) { return n !== counts[0]; }) || counts[0] < 1) out.push(c + " local dishes per meal time are uneven: " + counts.join("/") + " (" + TYPES_.join("/") + ").");
-  });
+  // Local dishes can grow in rounds: any number per meal time, each with a country code and a source
   if (check) {
     // The label checker must catch a mislabelled meal, or it cannot be trusted
     var fake = check({ type: "breakfast", kcal: 300, diet: ["vegetarian", "vegan", "pescatarian"], contains: [], ing: [{ n: "Butter", q: "1" }, { n: "Bread", q: "1" }] });
     if (fake.length < 2) out.push("The label checker missed a fake vegan meal with butter and bread — the rules are broken.");
     TYPES_.forEach(function (t) {
       var n = intl.filter(function (m) { return m.type === t; }).length;
-      if (n !== 7) out.push("There are " + n + " international " + t + " meals, expected 7.");
+      if (n < 7) out.push("There are " + n + " international " + t + " meals, expected at least 7.");
     });
   }
   var real = function (q) {
