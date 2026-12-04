@@ -36,30 +36,27 @@ function run() {
   try { new Function(read("page.js")); } catch (e) { out.push("The page script has a problem: " + e); }
   var M = [], check = null, got = {};
   try {
-    got = (0, eval)(read("meals.js") + "\n({ M: STARTER_MEALS, check: labelProblems, types: TYPES, tools: typeof toolProblems === 'function' ? toolProblems : null, P: PRICES, CZ: typeof PRICES_CZ === 'object' ? PRICES_CZ : null, S: SECTIONS, free: FREE_INGREDIENTS, item: priceItemFor, amount: amountIn })");
+    got = (0, eval)(read("meals.js") + "\n({ M: STARTER_MEALS, check: labelProblems, types: TYPES, tools: typeof toolProblems === 'function' ? toolProblems : null, P: PRICES, CZ: typeof PRICES_CZ === 'object' ? PRICES_CZ : null, SP: typeof STORE_PRICES === 'object' ? STORE_PRICES : null, SBC: typeof STORES_BY_COUNTRY === 'object' ? STORES_BY_COUNTRY : null, S: SECTIONS, free: FREE_INGREDIENTS, item: priceItemFor, amount: amountIn })");
     M = got.M; check = got.check;
   } catch (e) { out.push("STARTER_MEALS or the label rules cannot be read: " + e); }
   var TYPES_ = got.types || [];
   var intl = M.filter(function (m) { return m && !m.country; }), local = M.filter(function (m) { return m && m.country; });
   var want = 7 * TYPES_.length;
-  if (intl.length !== want) out.push("STARTER_MEALS has " + intl.length + " international meals, expected " + want + " (7 per meal time).");
+  if (intl.length < want) out.push("STARTER_MEALS has " + intl.length + " international meals, expected at least " + want + " (7 per meal time).");
   var byCountry = {};
   local.forEach(function (m) {
     if (!/^[A-Z]{2}$/.test(m.country)) out.push((m.name || "?") + ": country \"" + m.country + "\" isn't a 2-letter code like UA.");
     if (!m.src || typeof m.src !== "string" || m.src.length < 4) out.push((m.name || "?") + ": local dish needs a source (src).");
     (byCountry[m.country] = byCountry[m.country] || []).push(m);
   });
-  Object.keys(byCountry).forEach(function (c) {
-    var counts = TYPES_.map(function (t) { return byCountry[c].filter(function (m) { return m.type === t; }).length; });
-    if (counts.some(function (n) { return n !== counts[0]; }) || counts[0] < 1) out.push(c + " local dishes per meal time are uneven: " + counts.join("/") + " (" + TYPES_.join("/") + ").");
-  });
+  // Local dishes can grow in rounds: any number per meal time, each with a country code and a source
   if (check) {
     // The label checker must catch a mislabelled meal, or it cannot be trusted
     var fake = check({ type: "breakfast", kcal: 300, diet: ["vegetarian", "vegan", "pescatarian"], contains: [], ing: [{ n: "Butter", q: "1" }, { n: "Bread", q: "1" }] });
     if (fake.length < 2) out.push("The label checker missed a fake vegan meal with butter and bread — the rules are broken.");
     TYPES_.forEach(function (t) {
       var n = intl.filter(function (m) { return m.type === t; }).length;
-      if (n !== 7) out.push("There are " + n + " international " + t + " meals, expected 7.");
+      if (n < 7) out.push("There are " + n + " international " + t + " meals, expected at least 7.");
     });
   }
   var real = function (q) {
@@ -109,6 +106,18 @@ function run() {
     });
     Object.keys(got.CZ).forEach(function (k) { if (!keys[k]) out.push("Czech price book: " + k + " isn't a product in PRICES."); });
   }
+  // Every store after the first in each country needs a complete book: k → [pack, price, rare]
+  if (got.SBC && got.SP) Object.keys(got.SBC).forEach(function (c) {
+    got.SBC[c].slice(1).forEach(function (st) {
+      var b = got.SP[st];
+      if (!b) { out.push("Store " + st + " has no price book in STORE_PRICES."); return; }
+      P.forEach(function (p) {
+        var e = b[p.k];
+        if (!e || !(e[0] > 0) || !(e[1] > 0) || typeof e[2] !== "boolean") out.push("Store " + st + ": " + p.k + " needs [pack, price, rare].");
+      });
+      Object.keys(b).forEach(function (k) { if (!keys[k]) out.push("Store " + st + ": " + k + " isn't a product in PRICES."); });
+    });
+  });
   if (got.item && got.amount) M.forEach(function (m) {
     ((m && m.ing) || []).forEach(function (i) {
       if ((got.free || []).indexOf(String(i.n).toLowerCase()) >= 0) return;

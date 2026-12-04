@@ -23,8 +23,7 @@ For each: make a plan, open one of its meals, screenshot both, and confirm:
 ## 2. Every interaction
 Each must work. Use real clicks where possible.
 1. **Home is 🗓️ Plan my week** — after sign-in the planner opens, greeting the person by name; «Скласти план» fills day tiles; tapping a meal opens its recipe with «← Назад до плану».
-2. **Show all steps** — the method tile expands to every numbered step; the button says "Show less".
-3. **Show less** — it shrinks back to the first 2 steps.
+2. **All steps** — the method tile shows every numbered step at once (no show more/less button).
 4. **Shopping list tile** — the list sheet slides up with the meal's name and "N things to buy".
 5. **Tick an ingredient** — it gets a ✓ and strike-through, moves to "Already have", the counter drops by 1, and the tile's "to buy" number drops too.
 6. **Untick it** — it moves back and both numbers go up.

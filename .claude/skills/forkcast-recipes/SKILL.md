@@ -8,8 +8,8 @@ description: Write, translate or review Forkcast recipes — the meals in cook-t
 Every Forkcast recipe serves 2 and lives in `cook-tonight.html`, between the `// MEALS-START` and `// MEALS-END` markers.
 
 ## The menu
-- 42 international meals: exactly 7 each for breakfast, brunch, lunch, snack (snack & lunchbox, kid-friendly), dinner and dessert.
-- Plus **local dishes** (see "Local dishes" below), the same number per meal time for each country.
+- At least 7 international meals for each meal time (breakfast, brunch, lunch, snack (snack & lunchbox, kid-friendly), dinner, dessert), plus **local dishes** (see "Local dishes" below). The collection grows in rounds: see the `forkcast-recipe-round` skill.
+- Every recipe has a `cuisine` label (ukrainian, czech, italian, asian, indian, mexican, middle-eastern, georgian, french, greek, spanish, american, british, mediterranean, international…).
 - Every meal needs an emoji, name, short description, time, ingredients and step-by-step recipe, plus the labels `type`, `kcal`, `diet` and `contains`.
 - `labelProblems()` (between the `LABEL-RULES` markers) compares labels with ingredients, and the finish-line gate runs it.
 - The page shows the recipe in the chosen language through `loc(m)`. Shopping-list ticks are keyed by the English ingredient name, so never change an English `n` just to fix wording, or people lose their ticks.
@@ -24,7 +24,7 @@ Every Forkcast recipe serves 2 and lives in `cook-tonight.html`, between the `//
 ```
 - `tools` lists what the recipe needs, from hob, oven, blender, mixer, microwave (`[]` = no cooking). Write it right after `type`. The gate checks the steps against it; an optional tool ("mash or blend") isn't listed.
 - `t` is total minutes. `kcal` is an honest estimate per portion.
-- `type` is breakfast, brunch, lunch, snack, dinner or dessert. There are exactly 7 international ones of each.
+- `type` is breakfast, brunch, lunch, snack, dinner or dessert.
 - An amount is concrete ("200 g", "2 cloves", "1 can (400 g)"). Never just "to taste" or "to serve".
 - Write amounts as "number unit" (a space between), so the portions stepper can recalculate them.
 - Steps include heat and time where it matters.

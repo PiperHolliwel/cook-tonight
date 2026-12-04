@@ -299,7 +299,6 @@
     font-weight: 800;
     font-size: .9rem;
   }
-  .steps:not(.open) li.more { display: none; }
   .t-method .soft-btn { align-self: flex-start; margin-top: auto; }
 
   .banner-actions { display: flex; align-items: center; gap: 8px; }
@@ -953,7 +952,8 @@
   .store-chips .chip[aria-pressed="true"] { background: var(--sky); }
   .day-chips .chip[aria-pressed="true"] { background: var(--lav); }
   .plan-types .chip[aria-pressed="true"], #su-diet .chip[aria-pressed="true"] { background: var(--mint); }
-  .week-chips .chip[aria-pressed="true"], #su-avoid .chip[aria-pressed="true"] { background: var(--peach); }
+  .week-chips .chip[aria-pressed="true"], #su-avoid .chip[aria-pressed="true"], .mood-chips .chip[aria-pressed="true"] { background: var(--peach); }
+  .mood-note { margin: 6px 0 0; font-size: .85rem; }
   .more-types .chip[aria-pressed="true"], #su-kitchen .chip[aria-pressed="true"] { background: var(--butter); }
   .week-note { margin: 8px 0 0; padding: 8px 12px; border-radius: 12px; background: var(--butter); color: var(--on-color); font-weight: 600; }
   .kitchen-note { margin: -2px 0 8px; }
@@ -1253,6 +1253,11 @@
             <div class="chips plan-types" id="plan-type-chips" role="group" data-i18n-aria="planMeals"></div>
           </div>
           <div>
+            <p class="group-title" data-i18n="moodTitle"></p>
+            <div class="chips mood-chips" id="mood-chips" role="radiogroup" data-i18n-aria="moodTitle"></div>
+            <p class="note mood-note" id="mood-note"></p>
+          </div>
+          <div>
             <p class="group-title" data-i18n="thisWeek"></p>
             <div class="chips week-chips" id="week-chips" role="group" data-i18n-aria="thisWeek"></div>
             <p class="note week-note" id="week-note" hidden></p>
@@ -1431,7 +1436,7 @@ const VEGAN = ["vegetarian", "vegan", "pescatarian"], VEGGIE = ["vegetarian", "p
 const STARTER_MEALS = [
   // ---------- Breakfast ----------
   { e: "🥞", name: "Fluffy Pancakes", d: "Golden stacks with berries and maple syrup.", t: 20,
-    type: "breakfast", tools: ["hob"], kcal: 610, diet: VEGGIE, contains: ["gluten", "dairy", "eggs"],
+    type: "breakfast", tools: ["hob"], cuisine: "american", kcal: 610, diet: VEGGIE, contains: ["gluten", "dairy", "eggs"],
     ing: [{ n: "Flour", q: "200 g" }, { n: "Eggs", q: "2" }, { n: "Milk", q: "250 ml" }, { n: "Baking powder", q: "2 tsp" },
       { n: "Butter", q: "20 g" }, { n: "Maple syrup", q: "4 tbsp" }, { n: "Berries", q: "a handful (100 g)" }],
     steps: ["Whisk the flour, baking powder and a pinch of salt.",
@@ -1447,7 +1452,7 @@ const STARTER_MEALS = [
       "Вилий тісто невеликими порціями. Переверни, коли з’являться бульбашки (приблизно 2 хв), і смаж ще 1 хв.",
       "Склади панкейки стосом і полий кленовим сиропом, зверху — ягоди."] } },
   { e: "🫐", name: "Overnight Oats with Berries", d: "Make it tonight, grab it tomorrow — creamy and no cooking.", t: 5,
-    type: "breakfast", tools: [], kcal: 360, diet: VEGAN, contains: ["gluten"],
+    type: "breakfast", tools: [], cuisine: "international", kcal: 360, diet: VEGAN, contains: ["gluten"],
     ing: [{ n: "Rolled oats", q: "100 g" }, { n: "Oat milk", q: "250 ml" }, { n: "Chia seeds", q: "1 tbsp" }, { n: "Maple syrup", q: "1 tbsp" },
       { n: "Berries", q: "150 g" }, { n: "Cinnamon", q: "a pinch" }],
     steps: ["Mix the oats, oat milk, chia seeds, maple syrup and cinnamon in a bowl or 2 jars.",
@@ -1461,7 +1466,7 @@ const STARTER_MEALS = [
       "Зранку добре перемішай і, якщо надто густо, додай трохи вівсяного молока.",
       "Виклади зверху ягоди та їж холодною."] } },
   { e: "🥑", name: "Avocado Toast with Chili & Lime", d: "Creamy, zesty and ready before the kettle boils.", t: 10,
-    type: "breakfast", tools: ["hob"], kcal: 380, diet: VEGAN, contains: ["gluten"],
+    type: "breakfast", tools: ["hob"], cuisine: "international", kcal: 380, diet: VEGAN, contains: ["gluten"],
     ing: [{ n: "Sourdough bread", q: "2 large slices" }, { n: "Avocado", q: "1 ripe" }, { n: "Lime", q: "½" }, { n: "Cherry tomatoes", q: "6" },
       { n: "Chili flakes", q: "a pinch" }, { n: "Olive oil", q: "1 tsp" }],
     steps: ["Toast the bread until golden and crisp.",
@@ -1475,7 +1480,7 @@ const STARTER_MEALS = [
       "Розріж томати чері навпіл.",
       "Намаж авокадо на тости, виклади зверху томати, посип пластівцями чилі й скропи оливковою олією."] } },
   { e: "🥣", name: "Honey Yogurt Parfait", d: "Layers of creamy yogurt, crunchy granola and fruit.", t: 5,
-    type: "breakfast", tools: [], kcal: 420, diet: VEGGIE, contains: ["dairy", "gluten", "nuts"],
+    type: "breakfast", tools: [], cuisine: "international", kcal: 420, diet: VEGGIE, contains: ["dairy", "gluten", "nuts"],
     ing: [{ n: "Greek yogurt", q: "300 g" }, { n: "Granola", q: "60 g" }, { n: "Honey", q: "2 tbsp" }, { n: "Strawberries", q: "150 g" },
       { n: "Banana", q: "1" }, { n: "Flaked almonds", q: "1 tbsp" }],
     steps: ["Hull and slice the strawberries and slice the banana.",
@@ -1489,7 +1494,7 @@ const STARTER_MEALS = [
       "Додай шар граноли та фруктів, потім повтори шари.",
       "Полий медом і посип мигдальними пластівцями."] } },
   { e: "🍅", name: "Herby Scrambled Eggs with Tomatoes", d: "Soft, buttery eggs with juicy pan-fried tomatoes.", t: 10,
-    type: "breakfast", tools: ["hob"], kcal: 380, diet: VEGGIE, contains: ["eggs", "dairy"],
+    type: "breakfast", tools: ["hob"], cuisine: "international", kcal: 380, diet: VEGGIE, contains: ["eggs", "dairy"],
     ing: [{ n: "Eggs", q: "5" }, { n: "Butter", q: "15 g" }, { n: "Milk", q: "2 tbsp" }, { n: "Cherry tomatoes", q: "150 g" },
       { n: "Baby spinach", q: "a handful (40 g)" }, { n: "Chives", q: "a few stalks" }],
     steps: ["Halve the tomatoes and fry them cut-side down in half the butter for 3 min, then move to plates.",
@@ -1505,7 +1510,7 @@ const STARTER_MEALS = [
       "Розтопи решту масла на слабкому вогні, влий яйця й повільно помішуй 2–3 хв, доки вони ледь схопляться й стануть кремовими.",
       "Виклади яйця поруч із томатами й посип нарізаною зеленою цибулею."] } },
   { e: "🥯", name: "Smoked Salmon Bagels", d: "Cream cheese, salmon and a squeeze of lemon — a classic.", t: 10,
-    type: "breakfast", tools: ["hob"], kcal: 470, diet: FISHY, contains: ["gluten", "dairy", "fish"],
+    type: "breakfast", tools: ["hob"], cuisine: "american", kcal: 470, diet: FISHY, contains: ["gluten", "dairy", "fish"],
     ing: [{ n: "Bagels", q: "2" }, { n: "Cream cheese", q: "60 g" }, { n: "Smoked salmon", q: "100 g" }, { n: "Red onion", q: "¼" },
       { n: "Capers", q: "1 tsp" }, { n: "Lemon", q: "½" }, { n: "Dill", q: "a few sprigs" }],
     steps: ["Slice the bagels in half and toast them.",
@@ -1519,7 +1524,7 @@ const STARTER_MEALS = [
       "Намаж вершковий сир на половинки бейглів.",
       "Виклади зверху копчений лосось, червону цибулю, каперси й кріп, а потім скропи лимонним соком."] } },
   { e: "🍌", name: "Peanut Butter Smoothie Bowl", d: "Thick, frosty and topped with crunchy seeds.", t: 10,
-    type: "breakfast", tools: ["blender"], kcal: 420, diet: VEGAN, contains: ["nuts", "soy"],
+    type: "breakfast", tools: ["blender"], cuisine: "international", kcal: 420, diet: VEGAN, contains: ["nuts", "soy"],
     ing: [{ n: "Frozen banana", q: "2" }, { n: "Frozen berries", q: "150 g" }, { n: "Peanut butter", q: "2 tbsp" }, { n: "Soy milk", q: "150 ml" },
       { n: "Kiwi", q: "1" }, { n: "Chia seeds", q: "1 tbsp" }, { n: "Pumpkin seeds", q: "1 tbsp" }],
     steps: ["Blend the frozen banana, berries, peanut butter and soy milk until thick and smooth, adding a splash more milk if needed.",
@@ -1535,7 +1540,7 @@ const STARTER_MEALS = [
 
   // ---------- Brunch ----------
   { e: "🫕", name: "Shakshuka with Feta", d: "Eggs poached in a spiced tomato and pepper sauce, perfect for mopping up with bread.", t: 35,
-    type: "brunch", tools: ["hob"], kcal: 420, diet: VEGGIE, contains: ["eggs", "dairy"],
+    type: "brunch", tools: ["hob"], cuisine: "middle-eastern", kcal: 420, diet: VEGGIE, contains: ["eggs", "dairy"],
     ing: [{ n: "Olive oil", q: "2 tbsp" }, { n: "Onion", q: "1 medium" }, { n: "Red bell pepper", q: "1" }, { n: "Garlic", q: "2 cloves" },
       { n: "Ground cumin", q: "1 tsp" }, { n: "Smoked paprika", q: "1 tsp" }, { n: "Canned chopped tomatoes", q: "1 can (400 g)" },
       { n: "Eggs", q: "4" }, { n: "Feta cheese", q: "80 g" }],
@@ -1554,7 +1559,7 @@ const STARTER_MEALS = [
       "Зроби в соусі 4 заглибини, розбий у них яйця, накрий кришкою й готуй на слабкому вогні 6–8 хв, доки білки схопляться.",
       "Покриши зверху фету й подавай просто у сковорідці."] } },
   { e: "🍳", name: "Cheesy Omelette", d: "Fluffy eggs, melty cheese, done in a flash.", t: 10,
-    type: "brunch", tools: ["hob"], kcal: 480, diet: VEGGIE, contains: ["eggs", "dairy"],
+    type: "brunch", tools: ["hob"], cuisine: "french", kcal: 480, diet: VEGGIE, contains: ["eggs", "dairy"],
     ing: [{ n: "Eggs", q: "6" }, { n: "Cheese", q: "60 g" }, { n: "Butter", q: "20 g" }, { n: "Chives", q: "a few stalks" },
       { n: "Mushrooms", q: "100 g" }, { n: "Salt & pepper", q: "a pinch" }],
     steps: ["Slice the mushrooms and fry them in a little butter until golden. Set aside.",
@@ -1572,7 +1577,7 @@ const STARTER_MEALS = [
       "Коли омлет майже готовий, посип половину сиру, грибів і нарізаної зеленої цибулі на одну його половину.",
       "Склади омлет навпіл і перекинь на тарілку. Так само приготуй другий."] } },
   { e: "🥚", name: "Salmon & Spinach Frittata", d: "Fluffy oven-finished eggs with flaky salmon and greens.", t: 25,
-    type: "brunch", tools: ["hob", "oven"], kcal: 430, diet: FISHY, contains: ["eggs", "fish", "dairy"],
+    type: "brunch", tools: ["hob", "oven"], cuisine: "italian", kcal: 430, diet: FISHY, contains: ["eggs", "fish", "dairy"],
     ing: [{ n: "Eggs", q: "6" }, { n: "Hot-smoked salmon", q: "120 g" }, { n: "Baby spinach", q: "80 g" }, { n: "Spring onions", q: "2" },
       { n: "Milk", q: "3 tbsp" }, { n: "Butter", q: "15 g" }, { n: "Lemon", q: "½" }],
     steps: ["Heat the grill (broiler) to high.",
@@ -1590,7 +1595,7 @@ const STARTER_MEALS = [
       "Постав сковорідку під гриль на 3–4 хв, доки фритата підніметься й підрум’яниться зверху.",
       "Наріж на трикутники й подавай із часточками лимона."] } },
   { e: "🍞", name: "French Toast with Berries", d: "Crisp, cinnamon-sweet slices with juicy berries.", t: 20,
-    type: "brunch", tools: ["hob"], kcal: 560, diet: VEGGIE, contains: ["gluten", "eggs", "dairy"],
+    type: "brunch", tools: ["hob"], cuisine: "french", kcal: 560, diet: VEGGIE, contains: ["gluten", "eggs", "dairy"],
     ing: [{ n: "Thick bread slices", q: "4" }, { n: "Eggs", q: "2" }, { n: "Milk", q: "120 ml" }, { n: "Cinnamon", q: "½ tsp" },
       { n: "Butter", q: "20 g" }, { n: "Berries", q: "150 g" }, { n: "Maple syrup", q: "2 tbsp" }],
     steps: ["Whisk the eggs, milk and cinnamon in a shallow dish.",
@@ -1604,7 +1609,7 @@ const STARTER_MEALS = [
       "Розтопи трохи масла на сковорідці на середньому вогні й смаж скибки по 2–3 хв з кожного боку до золотистого кольору.",
       "Подавай з ягодами й полий кленовим сиропом."] } },
   { e: "🌯", name: "Tofu Scramble Breakfast Burritos", d: "Turmeric-golden tofu, beans and salsa in a warm wrap.", t: 20,
-    type: "brunch", tools: ["hob"], kcal: 590, diet: VEGAN, contains: ["gluten", "soy"],
+    type: "brunch", tools: ["hob"], cuisine: "mexican", kcal: 590, diet: VEGAN, contains: ["gluten", "soy"],
     ing: [{ n: "Firm tofu", q: "200 g" }, { n: "Black beans", q: "½ can (200 g)" }, { n: "Large tortillas", q: "2" }, { n: "Turmeric", q: "½ tsp" },
       { n: "Baby spinach", q: "a handful (40 g)" }, { n: "Salsa", q: "4 tbsp" }, { n: "Avocado", q: "1" }, { n: "Olive oil", q: "1 tbsp" }],
     steps: ["Drain the tofu, pat it dry and crumble it into small pieces.",
@@ -1620,7 +1625,7 @@ const STARTER_MEALS = [
       "Прогрій тортильї на сухій сковорідці по кілька секунд з кожного боку.",
       "Виклади начинку з тофу, скибочки авокадо й сальсу, загорни боки й скрути буріто."] } },
   { e: "🍠", name: "Sweet Potato & Black Bean Hash", d: "Crispy cubes of sweet potato with smoky beans and lime.", t: 30,
-    type: "brunch", tools: ["hob"], kcal: 460, diet: VEGAN, contains: [],
+    type: "brunch", tools: ["hob"], cuisine: "mexican", kcal: 460, diet: VEGAN, contains: [],
     ing: [{ n: "Sweet potatoes", q: "2 medium (500 g)" }, { n: "Black beans", q: "½ can (200 g)" }, { n: "Red onion", q: "1" }, { n: "Bell pepper", q: "1" },
       { n: "Smoked paprika", q: "1 tsp" }, { n: "Olive oil", q: "2 tbsp" }, { n: "Lime", q: "1" }, { n: "Fresh coriander", q: "small handful" }],
     steps: ["Peel the sweet potatoes and cut them into 1.5 cm cubes. Dice the onion and pepper.",
@@ -1636,7 +1641,7 @@ const STARTER_MEALS = [
       "Додай квасолю без рідини, прогрій 2 хв і посоли.",
       "Скропи соком лайма й посип нарізаною кінзою."] } },
   { e: "🧀", name: "Halloumi & Avocado Brunch Plate", d: "Golden, squeaky halloumi with avocado and juicy tomatoes.", t: 15,
-    type: "brunch", tools: ["hob"], kcal: 560, diet: VEGGIE, contains: ["dairy"],
+    type: "brunch", tools: ["hob"], cuisine: "mediterranean", kcal: 560, diet: VEGGIE, contains: ["dairy"],
     ing: [{ n: "Halloumi", q: "1 block (225 g)" }, { n: "Avocado", q: "1" }, { n: "Cherry tomatoes", q: "150 g" }, { n: "Rocket", q: "40 g" },
       { n: "Lemon", q: "½" }, { n: "Olive oil", q: "1 tbsp" }, { n: "Chili flakes", q: "a pinch" }],
     steps: ["Cut the halloumi into 8 slices and halve the tomatoes.",
@@ -1654,7 +1659,7 @@ const STARTER_MEALS = [
 
   // ---------- Lunch ----------
   { e: "🥗", name: "Greek Salad & Pita", d: "Fresh, salty and bright.", t: 15,
-    type: "lunch", tools: ["hob"], kcal: 480, diet: VEGGIE, contains: ["gluten", "dairy"],
+    type: "lunch", tools: ["hob"], cuisine: "greek", kcal: 480, diet: VEGGIE, contains: ["gluten", "dairy"],
     ing: [{ n: "Cucumber", q: "½" }, { n: "Tomatoes", q: "3" }, { n: "Red onion", q: "½" }, { n: "Feta", q: "150 g" },
       { n: "Olives", q: "a handful (60 g)" }, { n: "Olive oil", q: "3 tbsp" }, { n: "Oregano", q: "1 tsp dried" }, { n: "Pita bread", q: "2" }],
     steps: ["Cut the cucumber and tomatoes into chunks and thinly slice the red onion.",
@@ -1670,7 +1675,7 @@ const STARTER_MEALS = [
       "Прогрій піту на сухій сковорідці або в духовці 1–2 хв.",
       "Подавай разом і вмочай піту в соус від салату."] } },
   { e: "🍜", name: "Chicken Noodle Soup", d: "A warm hug in a bowl.", t: 35,
-    type: "lunch", tools: ["hob"], kcal: 420, diet: [], contains: ["gluten", "eggs"],
+    type: "lunch", tools: ["hob"], cuisine: "international", kcal: 420, diet: [], contains: ["gluten", "eggs"],
     ing: [{ n: "Chicken breast", q: "1 large (about 250 g)" }, { n: "Egg noodles", q: "100 g" }, { n: "Carrot", q: "2" }, { n: "Celery", q: "2 sticks" },
       { n: "Onion", q: "1" }, { n: "Chicken stock", q: "1 litre" }, { n: "Parsley", q: "small handful" }],
     steps: ["Chop the onion, carrot and celery and soften them in 1 tbsp oil for 5 min.",
@@ -1686,7 +1691,7 @@ const STARTER_MEALS = [
       "Додай у каструлю локшину й вари, як написано на упаковці.",
       "Поверни курку, посоли до смаку й посип нарізаною петрушкою."] } },
   { e: "🥘", name: "Chickpea & Spinach Stew", d: "Smoky, filling and meat-free.", t: 30,
-    type: "lunch", tools: ["hob"], kcal: 460, diet: VEGAN, contains: ["gluten"],
+    type: "lunch", tools: ["hob"], cuisine: "mediterranean", kcal: 460, diet: VEGAN, contains: ["gluten"],
     ing: [{ n: "Chickpeas", q: "1 can (400 g)" }, { n: "Spinach", q: "150 g" }, { n: "Canned tomatoes", q: "1 can (400 g)" }, { n: "Onion", q: "1" },
       { n: "Garlic", q: "2 cloves" }, { n: "Smoked paprika", q: "1 tsp" }, { n: "Crusty bread", q: "½ loaf" }],
     steps: ["Soften the chopped onion and garlic in 1 tbsp oil for 5 min.",
@@ -1702,7 +1707,7 @@ const STARTER_MEALS = [
       "Вмішай шпинат, доки він прив’яне, потім посоли й поперчи.",
       "Подавай у мисках із хрустким хлібом, щоб вмочати."] } },
   { e: "🥙", name: "Chicken Shawarma Rice Bowls", d: "Spiced, golden chicken over fluffy rice with cool yogurt sauce.", t: 35,
-    type: "lunch", tools: ["hob"], kcal: 640, diet: [], contains: ["dairy"],
+    type: "lunch", tools: ["hob"], cuisine: "middle-eastern", kcal: 640, diet: [], contains: ["dairy"],
     ing: [{ n: "Boneless chicken thighs", q: "350 g" }, { n: "Shawarma or mixed Middle Eastern spice blend", q: "2 tsp" }, { n: "Olive oil", q: "2 tbsp" },
       { n: "Basmati rice", q: "150 g" }, { n: "Plain yogurt", q: "120 g" }, { n: "Lemon", q: "1" }, { n: "Tomatoes", q: "2 medium" }, { n: "Cucumber", q: "1 small" }],
     steps: ["Cut the chicken into bite-sized pieces and toss with the spice blend, 1 tbsp oil and the juice of half the lemon.",
@@ -1720,7 +1725,7 @@ const STARTER_MEALS = [
       "Наріж кубиками помідори й огірок.",
       "Розпуш рис, розклади у 2 миски й виклади зверху курку, овочі та йогуртовий соус."] } },
   { e: "🫘", name: "Smoky Chorizo & White Bean Skillet", d: "A hearty one-pan lunch with paprika-spiced sausage and tender beans.", t: 25,
-    type: "lunch", tools: ["hob"], kcal: 610, diet: [], contains: ["gluten"],
+    type: "lunch", tools: ["hob"], cuisine: "spanish", kcal: 610, diet: [], contains: ["gluten"],
     ing: [{ n: "Cooking chorizo", q: "150 g" }, { n: "Onion", q: "1" }, { n: "Garlic", q: "2 cloves" }, { n: "Canned cannellini beans", q: "1 can (400 g)" },
       { n: "Canned chopped tomatoes", q: "1 can (400 g)" }, { n: "Smoked paprika", q: "1 tsp" }, { n: "Baby spinach", q: "100 g" }, { n: "Crusty bread", q: "4 slices" }],
     steps: ["Slice the chorizo and dice the onion; mince the garlic.",
@@ -1738,7 +1743,7 @@ const STARTER_MEALS = [
       "Вмішай шпинат на 1–2 хв, доки він прив’яне.",
       "Подавай у мисках із хрустким хлібом."] } },
   { e: "🥪", name: "Chickpea Avocado Sandwiches", d: "Creamy smashed chickpeas and avocado with lemon and crunch.", t: 10,
-    type: "lunch", tools: [], kcal: 450, diet: VEGAN, contains: ["gluten"],
+    type: "lunch", tools: [], cuisine: "international", kcal: 450, diet: VEGAN, contains: ["gluten"],
     ing: [{ n: "Chickpeas", q: "1 can (400 g)" }, { n: "Avocado", q: "1 ripe" }, { n: "Lemon", q: "½" }, { n: "Wholemeal bread", q: "4 slices" },
       { n: "Cucumber", q: "¼" }, { n: "Spring onion", q: "1" }],
     steps: ["Drain and rinse the chickpeas, then mash them roughly in a bowl with a fork.",
@@ -1754,7 +1759,7 @@ const STARTER_MEALS = [
       "За бажанням підсмаж хліб і тонко наріж огірок.",
       "Намаж начинку на 2 скибки, виклади огірок, накрий рештою хліба й розріж навпіл."] } },
   { e: "🐟", name: "Tuna Niçoise Salad", d: "Tuna, eggs, potatoes and beans with a mustardy dressing.", t: 20,
-    type: "lunch", tools: ["hob"], kcal: 480, diet: FISHY, contains: ["eggs", "fish"],
+    type: "lunch", tools: ["hob"], cuisine: "french", kcal: 480, diet: FISHY, contains: ["eggs", "fish"],
     ing: [{ n: "Baby potatoes", q: "250 g" }, { n: "Green beans", q: "120 g" }, { n: "Eggs", q: "2" }, { n: "Canned tuna", q: "1 can (145 g)" },
       { n: "Cherry tomatoes", q: "150 g" }, { n: "Black olives", q: "a handful (40 g)" }, { n: "Olive oil", q: "3 tbsp" },
       { n: "Dijon mustard", q: "1 tsp" }, { n: "Red wine vinegar", q: "1 tbsp" }],
@@ -1773,7 +1778,7 @@ const STARTER_MEALS = [
 
   // ---------- Dinner ----------
   { e: "🍝", name: "Spaghetti Bolognese", d: "Rich tomato and beef sauce over pasta.", t: 40,
-    type: "dinner", tools: ["hob"], kcal: 720, diet: [], contains: ["gluten", "dairy"],
+    type: "dinner", tools: ["hob"], cuisine: "italian", kcal: 720, diet: [], contains: ["gluten", "dairy"],
     ing: [{ n: "Spaghetti", q: "200 g" }, { n: "Minced beef", q: "250 g" }, { n: "Onion", q: "1" }, { n: "Garlic", q: "2 cloves" },
       { n: "Carrot", q: "1" }, { n: "Canned tomatoes", q: "1 can (400 g)" }, { n: "Tomato paste", q: "1 tbsp" }, { n: "Parmesan", q: "30 g" }],
     steps: ["Finely chop the onion, carrot and garlic.",
@@ -1791,7 +1796,7 @@ const STARTER_MEALS = [
       "Тим часом звари спагеті в підсоленому окропі до готовності (дивись час на упаковці) і злий воду.",
       "Перемішай пасту із соусом і посип тертим пармезаном."] } },
   { e: "🍛", name: "Chicken Curry", d: "Creamy, gently spiced and great with rice.", t: 35,
-    type: "dinner", tools: ["hob"], kcal: 780, diet: [], contains: [],
+    type: "dinner", tools: ["hob"], cuisine: "indian", kcal: 780, diet: [], contains: [],
     ing: [{ n: "Chicken thighs", q: "4 (about 400 g)" }, { n: "Onion", q: "1" }, { n: "Garlic", q: "2 cloves" }, { n: "Ginger", q: "thumb-size piece" },
       { n: "Tikka masala curry paste", q: "2 tbsp" }, { n: "Coconut milk", q: "1 can (400 ml)" }, { n: "Rice", q: "150 g" }, { n: "Fresh coriander", q: "small handful" }],
     steps: ["Cut the chicken into bite-size pieces. Chop the onion, garlic and ginger.",
@@ -1809,7 +1814,7 @@ const STARTER_MEALS = [
       "Влий кокосове молоко й туши 15 хв, доки курка повністю приготується.",
       "Подавай на рисі, посипавши кінзою."] } },
   { e: "🍲", name: "Coconut Sweet Potato Dal", d: "Creamy coconut and tender sweet potato in a gently spiced lentil bowl.", t: 35,
-    type: "dinner", tools: ["hob"], kcal: 560, diet: VEGAN, contains: [],
+    type: "dinner", tools: ["hob"], cuisine: "indian", kcal: 560, diet: VEGAN, contains: [],
     ing: [{ n: "Red lentils", q: "120 g" }, { n: "Sweet potato", q: "1 medium (250 g)" }, { n: "Onion", q: "1 small" }, { n: "Garlic", q: "2 cloves" },
       { n: "Curry powder", q: "1 tbsp" }, { n: "Coconut milk", q: "1 can (400 ml)" }, { n: "Vegetable stock", q: "300 ml" },
       { n: "Fresh spinach", q: "60 g" }, { n: "Vegetable oil", q: "1 tbsp" }],
@@ -1828,7 +1833,7 @@ const STARTER_MEALS = [
       "Зменш вогонь і вари 20 хв, час від часу помішуючи, доки сочевиця й батат стануть м’якими.",
       "Вмішай шпинат на 2 хв, доки він прив’яне, і подавай у мисках."] } },
   { e: "🍄", name: "Mushroom Risotto", d: "Slow-stirred, creamy and comforting.", t: 40,
-    type: "dinner", tools: ["hob"], kcal: 620, diet: VEGGIE, contains: ["dairy"],
+    type: "dinner", tools: ["hob"], cuisine: "italian", kcal: 620, diet: VEGGIE, contains: ["dairy"],
     ing: [{ n: "Arborio rice", q: "150 g" }, { n: "Mushrooms", q: "200 g" }, { n: "Onion", q: "1" }, { n: "Garlic", q: "1 clove" },
       { n: "Vegetable stock", q: "750 ml" }, { n: "White wine", q: "100 ml" }, { n: "Parmesan or vegetarian hard cheese", q: "40 g" }, { n: "Butter", q: "30 g" }],
     steps: ["Keep the stock warm in a small pot.",
@@ -1846,7 +1851,7 @@ const STARTER_MEALS = [
       "Додавай бульйон по одному черпаку, помішуючи й чекаючи, доки кожна порція вбереться, — приблизно 18–20 хв, доки рис стане кремовим і м’яким.",
       "Вмішай гриби, тертий сир і решту масла. Дай постояти 2 хв і подавай."] } },
   { e: "🍤", name: "Garlic Butter Shrimp Pasta", d: "Fancy-tasting but super quick.", t: 20,
-    type: "dinner", tools: ["hob"], kcal: 650, diet: FISHY, contains: ["gluten", "dairy", "shellfish"],
+    type: "dinner", tools: ["hob"], cuisine: "italian", kcal: 650, diet: FISHY, contains: ["gluten", "dairy", "shellfish"],
     ing: [{ n: "Linguine", q: "200 g" }, { n: "Shrimp", q: "250 g raw, peeled" }, { n: "Garlic", q: "3 cloves" }, { n: "Butter", q: "40 g" },
       { n: "Lemon", q: "1" }, { n: "Chili flakes", q: "½ tsp" }, { n: "Parsley", q: "small handful" }],
     steps: ["Cook the linguine and save a cup of the pasta water before draining.",
@@ -1862,7 +1867,7 @@ const STARTER_MEALS = [
       "Додай пасту, сік лимона й трохи води з-під пасти. Перемішуй, доки все заблищить.",
       "Посип нарізаною петрушкою й трохи лимонною цедрою."] } },
   { e: "🥦", name: "Veggie Stir-Fry", d: "Crunchy vegetables and rice noodles in a sticky soy glaze.", t: 15,
-    type: "dinner", tools: ["hob"], kcal: 450, diet: VEGAN, contains: ["gluten", "soy"],
+    type: "dinner", tools: ["hob"], cuisine: "asian", kcal: 450, diet: VEGAN, contains: ["gluten", "soy"],
     ing: [{ n: "Broccoli", q: "1 small head" }, { n: "Bell pepper", q: "1" }, { n: "Carrot", q: "1" }, { n: "Snap peas", q: "100 g" },
       { n: "Soy sauce", q: "3 tbsp" }, { n: "Garlic", q: "2 cloves" }, { n: "Ginger", q: "thumb-size piece" }, { n: "Rice noodles", q: "150 g" }],
     steps: ["Soak or cook the rice noodles following the pack, then drain.",
@@ -1878,7 +1883,7 @@ const STARTER_MEALS = [
       "Додай перець, цукровий горошок, часник та імбир і готуй ще 2 хв.",
       "Додай локшину й соєвий соус. Перемішуй 1–2 хв, доки все заблищить, і подавай гарячим."] } },
   { e: "🥟", name: "Pan-Fried Dumplings", d: "Crispy bottoms with a dipping sauce.", t: 15,
-    type: "dinner", tools: ["hob"], kcal: 470, diet: VEGGIE, contains: ["gluten", "soy", "sesame"],
+    type: "dinner", tools: ["hob"], cuisine: "asian", kcal: 470, diet: VEGGIE, contains: ["gluten", "soy", "sesame"],
     ing: [{ n: "Frozen vegetable dumplings", q: "16–20" }, { n: "Soy sauce", q: "3 tbsp" }, { n: "Rice vinegar", q: "1 tbsp" }, { n: "Spring onion", q: "1" },
       { n: "Sesame oil", q: "1 tsp" }, { n: "Chili oil", q: "1 tsp, to taste" }],
     steps: ["Mix the soy sauce, rice vinegar, sesame oil and chili oil for the dip.",
@@ -1895,7 +1900,7 @@ const STARTER_MEALS = [
       "Посип нарізаною зеленою цибулею й подавай із соусом."] } },
   // ---------- Snack & lunchbox (kid-friendly) ----------
   { e: "🍎", name: "Apple & Peanut Butter Slices", d: "Crunchy, sweet and ready in five minutes.", t: 5,
-    type: "snack", tools: [], kcal: 290, diet: VEGAN, contains: ["nuts"],
+    type: "snack", tools: [], cuisine: "american", kcal: 290, diet: VEGAN, contains: ["nuts"],
     ing: [{ n: "Apples", q: "2" }, { n: "Peanut butter", q: "3 tbsp" }, { n: "Lemon juice", q: "1 tsp" }, { n: "Sunflower seeds", q: "20 g" },
       { n: "Raisins", q: "20 g" }, { n: "Ground cinnamon", q: "a pinch" }],
     steps: ["Core the apples and cut them into 1 cm rings or slices.",
@@ -1912,7 +1917,7 @@ const STARTER_MEALS = [
         "Посип соняшниковим насінням, родзинками й дрібкою кориці.",
         "Склади в ланчбокс або їж одразу."] } },
   { e: "🌯", name: "Hummus Veggie Pinwheels", d: "Rolled-up wraps cut into bite-size swirls.", t: 10,
-    type: "snack", tools: [], kcal: 380, diet: VEGAN, contains: ["gluten", "sesame"],
+    type: "snack", tools: [], cuisine: "middle-eastern", kcal: 380, diet: VEGAN, contains: ["gluten", "sesame"],
     ing: [{ n: "Large flour tortillas", q: "2" }, { n: "Hummus", q: "120 g" }, { n: "Carrot", q: "1" }, { n: "Cucumber", q: "½" },
       { n: "Red pepper", q: "½" }, { n: "Baby spinach", q: "a handful (30 g)" }],
     steps: ["Grate the carrot and cut the cucumber and pepper into thin strips.",
@@ -1929,7 +1934,7 @@ const STARTER_MEALS = [
         "Щільно згорни рулетом, починаючи з боку начинки.",
         "Наріж кожен рулет шматочками по 3 см і склади зрізом догори."] } },
   { e: "🧀", name: "Ham & Cheese Cracker Box", d: "A build-your-own lunchbox kids love.", t: 10,
-    type: "snack", tools: [], kcal: 460, diet: [], contains: ["gluten", "dairy"],
+    type: "snack", tools: [], cuisine: "international", kcal: 460, diet: [], contains: ["gluten", "dairy"],
     ing: [{ n: "Wholegrain crackers", q: "12" }, { n: "Cheddar", q: "80 g" }, { n: "Ham", q: "4 slices (80 g)" }, { n: "Cherry tomatoes", q: "8" },
       { n: "Cucumber", q: "½" }, { n: "Grapes", q: "150 g" }],
     steps: ["Cut the cheddar into squares about the size of the crackers.",
@@ -1946,7 +1951,7 @@ const STARTER_MEALS = [
         "Розклади все по відділеннях двох ланчбоксів.",
         "Тримай у холодильнику, доки не час виходити."] } },
   { e: "🧁", name: "Mini Egg & Veggie Muffins", d: "Fluffy, savoury and easy to pack.", t: 25,
-    type: "snack", tools: ["oven"], kcal: 250, diet: VEGGIE, contains: ["eggs", "dairy"],
+    type: "snack", tools: ["oven"], cuisine: "international", kcal: 250, diet: VEGGIE, contains: ["eggs", "dairy"],
     ing: [{ n: "Eggs", q: "4" }, { n: "Milk", q: "3 tbsp" }, { n: "Grated cheddar", q: "40 g" }, { n: "Red pepper", q: "½" },
       { n: "Baby spinach", q: "a handful (30 g)" }, { n: "Spring onion", q: "1" }, { n: "Sunflower oil", q: "1 tsp" }, { n: "Salt", q: "a pinch" }],
     steps: ["Heat the oven to 190 °C and brush a 6-hole muffin tin with the oil.",
@@ -1965,7 +1970,7 @@ const STARTER_MEALS = [
         "Випікай 15–18 хв, доки яйця схопляться й ледь зарум’яняться.",
         "Остуди 5 хв, а тоді обережно відокрем кожен мафін ножем."] } },
   { e: "🍪", name: "Banana Oat Cookies", d: "Soft and naturally sweet, with no sugar added.", t: 25,
-    type: "snack", tools: ["oven"], kcal: 300, diet: VEGAN, contains: ["gluten"],
+    type: "snack", tools: ["oven"], cuisine: "international", kcal: 300, diet: VEGAN, contains: ["gluten"],
     ing: [{ n: "Ripe bananas", q: "2" }, { n: "Rolled oats", q: "100 g" }, { n: "Raisins", q: "30 g" }, { n: "Ground cinnamon", q: "½ tsp" },
       { n: "Salt", q: "a pinch" }],
     steps: ["Heat the oven to 180 °C and line a baking tray with baking paper.",
@@ -1984,7 +1989,7 @@ const STARTER_MEALS = [
         "Випікай 15 хв, доки краї стануть золотистими.",
         "Залиш на деку на 5 хв, щоб печиво застигло."] } },
   { e: "🥕", name: "Veggie Sticks with Tzatziki", d: "Cool, garlicky dip with crunchy vegetables.", t: 10,
-    type: "snack", tools: [], kcal: 190, diet: VEGGIE, contains: ["dairy"],
+    type: "snack", tools: [], cuisine: "greek", kcal: 190, diet: VEGGIE, contains: ["dairy"],
     ing: [{ n: "Greek yogurt", q: "150 g" }, { n: "Cucumber", q: "1" }, { n: "Carrots", q: "2" }, { n: "Red pepper", q: "1" },
       { n: "Garlic", q: "1 small clove" }, { n: "Dill", q: "a few sprigs" }, { n: "Lemon juice", q: "1 tsp" }, { n: "Salt", q: "a pinch" }],
     steps: ["Grate a third of the cucumber and squeeze out the water.",
@@ -1999,7 +2004,7 @@ const STARTER_MEALS = [
         "Решту огірка, моркву й перець наріж паличками.",
         "Розклади соус у маленькі баночки й додай до них палички."] } },
   { e: "🫘", name: "Crunchy Roasted Chickpeas", d: "A salty, crunchy snack straight from the oven.", t: 35,
-    type: "snack", tools: ["oven"], kcal: 280, diet: VEGAN, contains: [],
+    type: "snack", tools: ["oven"], cuisine: "middle-eastern", kcal: 280, diet: VEGAN, contains: [],
     ing: [{ n: "Chickpeas", q: "1 can (400 g)" }, { n: "Olive oil", q: "1 tbsp" }, { n: "Smoked paprika", q: "1 tsp" }, { n: "Ground cumin", q: "½ tsp" },
       { n: "Salt", q: "½ tsp" }],
     steps: ["Heat the oven to 200 °C.",
@@ -2017,7 +2022,7 @@ const STARTER_MEALS = [
         "Дай охолонути на деку — так нут стане ще хрусткішим."] } },
   // ---------- Dessert ----------
   { e: "🍫", name: "Chocolate Mug Cakes", d: "Warm, gooey chocolate cake in two minutes.", t: 10,
-    type: "dessert", tools: ["microwave"], kcal: 460, diet: VEGGIE, contains: ["gluten", "dairy", "eggs", "soy"],
+    type: "dessert", tools: ["microwave"], cuisine: "american", kcal: 460, diet: VEGGIE, contains: ["gluten", "dairy", "eggs", "soy"],
     ing: [{ n: "Plain flour", q: "50 g" }, { n: "Cocoa powder", q: "2 tbsp" }, { n: "Sugar", q: "3 tbsp" }, { n: "Baking powder", q: "½ tsp" },
       { n: "Egg", q: "1" }, { n: "Milk", q: "4 tbsp" }, { n: "Butter, melted", q: "30 g" }, { n: "Dark chocolate chips", q: "20 g" }],
     steps: ["Mix the flour, cocoa, sugar and baking powder and divide between 2 large mugs.",
@@ -2034,7 +2039,7 @@ const STARTER_MEALS = [
         "Готуй кожну чашку окремо в мікрохвильовці 70–90 с на 800 Вт, доки кекс підніметься, але всередині залишиться трохи тягучим.",
         "Дай постояти 1 хв перед тим, як їсти, — кекси дуже гарячі."] } },
   { e: "🍏", name: "Apple Crumble", d: "Soft cinnamon apples under a buttery crunch.", t: 45,
-    type: "dessert", tools: ["oven"], kcal: 520, diet: VEGGIE, contains: ["gluten", "dairy"],
+    type: "dessert", tools: ["oven"], cuisine: "british", kcal: 520, diet: VEGGIE, contains: ["gluten", "dairy"],
     ing: [{ n: "Apples", q: "3" }, { n: "Sugar", q: "1 tbsp" }, { n: "Ground cinnamon", q: "1 tsp" }, { n: "Lemon juice", q: "1 tsp" },
       { n: "Plain flour", q: "80 g" }, { n: "Cold butter", q: "50 g" }, { n: "Rolled oats", q: "30 g" }, { n: "Brown sugar", q: "40 g" }],
     steps: ["Heat the oven to 190 °C.",
@@ -2053,7 +2058,7 @@ const STARTER_MEALS = [
         "Випікай 30–35 хв, доки верх зарум’яниться, а сік почне булькати.",
         "Дай постояти 5 хв перед подаванням."] } },
   { e: "🥮", name: "Syrnyky with Sour Cream", d: "Golden Ukrainian cottage cheese pancakes.", t: 25,
-    type: "dessert", tools: ["hob"], kcal: 480, diet: VEGGIE, contains: ["dairy", "eggs", "gluten"],
+    type: "dessert", tools: ["hob"], cuisine: "ukrainian", kcal: 480, diet: VEGGIE, contains: ["dairy", "eggs", "gluten"],
     ing: [{ n: "Cottage cheese", q: "300 g" }, { n: "Egg", q: "1" }, { n: "Sugar", q: "2 tbsp" }, { n: "Vanilla sugar", q: "1 tsp" },
       { n: "Plain flour", q: "5 tbsp (40 g)" }, { n: "Salt", q: "a pinch" }, { n: "Sunflower oil", q: "2 tbsp" }, { n: "Sour cream", q: "4 tbsp" }],
     steps: ["Mash the cottage cheese with a fork until there are no big lumps.",
@@ -2070,7 +2075,7 @@ const STARTER_MEALS = [
         "Смаж на олії на середньому вогні по 3–4 хв з кожного боку до золотистого кольору.",
         "Подавай теплими зі сметаною."] } },
   { e: "🍓", name: "Strawberry Eton Mess", d: "Strawberries, cream and crunchy meringue — a British classic.", t: 10,
-    type: "dessert", tools: [], kcal: 420, diet: VEGGIE, contains: ["dairy", "eggs"],
+    type: "dessert", tools: [], cuisine: "british", kcal: 420, diet: VEGGIE, contains: ["dairy", "eggs"],
     ing: [{ n: "Strawberries", q: "250 g" }, { n: "Double cream", q: "150 ml" }, { n: "Meringue nests", q: "2 (30 g)" }, { n: "Icing sugar", q: "1 tbsp" },
       { n: "Vanilla extract", q: "½ tsp" }, { n: "Fresh mint", q: "a few sprigs" }],
     steps: ["Hull and quarter the strawberries, then mash a third of them with the icing sugar.",
@@ -2087,7 +2092,7 @@ const STARTER_MEALS = [
         "Обережно перемішай вершки, безе, розім’яту й цілу полуницю.",
         "Розклади по склянках, прикрась листочками м’яти й подавай одразу."] } },
   { e: "🍌", name: "Chocolate Banana Nice Cream", d: "Creamy “ice cream” made from frozen bananas.", t: 10,
-    type: "dessert", tools: ["blender"], kcal: 280, diet: VEGAN, contains: ["nuts"],
+    type: "dessert", tools: ["blender"], cuisine: "international", kcal: 280, diet: VEGAN, contains: ["nuts"],
     ing: [{ n: "Frozen sliced ripe bananas", q: "3" }, { n: "Cocoa powder", q: "1 tbsp" }, { n: "Peanut butter", q: "1 tbsp" }, { n: "Coconut milk", q: "3 tbsp" },
       { n: "Raspberries", q: "50 g" }],
     steps: ["Let the frozen banana slices sit for 2 min to soften slightly.",
@@ -2104,7 +2109,7 @@ const STARTER_MEALS = [
         "Подавай одразу або заморозь на 30 хв, щоб було щільніше.",
         "Прикрась малиною."] } },
   { e: "🍚", name: "Creamy Rice Pudding", d: "Slow-simmered, vanilla-scented and cosy.", t: 40,
-    type: "dessert", tools: ["hob"], kcal: 430, diet: VEGGIE, contains: ["dairy"],
+    type: "dessert", tools: ["hob"], cuisine: "british", kcal: 430, diet: VEGGIE, contains: ["dairy"],
     ing: [{ n: "Pudding rice", q: "80 g" }, { n: "Whole milk", q: "600 ml" }, { n: "Sugar", q: "2 tbsp" }, { n: "Butter", q: "10 g" },
       { n: "Vanilla extract", q: "1 tsp" }, { n: "Raisins", q: "30 g" }, { n: "Ground cinnamon", q: "a pinch" }],
     steps: ["Rinse the rice in a sieve.",
@@ -2121,7 +2126,7 @@ const STARTER_MEALS = [
         "За 5 хв до готовності додай ваніль і родзинки.",
         "Подавай теплим, посипавши дрібкою кориці."] } },
   { e: "🍐", name: "Baked Pears with Honey & Walnuts", d: "Soft, warm pears with a crunchy, sticky top.", t: 30,
-    type: "dessert", tools: ["oven"], kcal: 330, diet: VEGGIE, contains: ["nuts", "dairy"],
+    type: "dessert", tools: ["oven"], cuisine: "international", kcal: 330, diet: VEGGIE, contains: ["nuts", "dairy"],
     ing: [{ n: "Pears", q: "2" }, { n: "Walnuts", q: "30 g" }, { n: "Honey", q: "2 tbsp" }, { n: "Ground cinnamon", q: "½ tsp" },
       { n: "Butter", q: "10 g" }, { n: "Greek yogurt", q: "4 tbsp" }],
     steps: ["Heat the oven to 190 °C.",
@@ -2141,7 +2146,7 @@ const STARTER_MEALS = [
   // ===== Local dishes: Ukraine (country "UA") — famous dishes + everyday meals from Ukrainian shops =====
   // ---------- Ukraine: breakfast ----------
   { e: "🥣", name: "Kasha Zozulia (Millet Porridge with Poppy Seeds)", d: "Creamy millet cooked in milk with poppy seeds, egg and butter — an old village breakfast.", t: 60,
-    type: "breakfast", tools: ["hob"], country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/samobutnya-ukrayinska-strava-avtentychna-kasha-zozulya/", kcal: 750, diet: VEGGIE, contains: ["dairy", "eggs"],
+    type: "breakfast", tools: ["hob"], cuisine: "ukrainian", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/samobutnya-ukrayinska-strava-avtentychna-kasha-zozulya/", kcal: 750, diet: VEGGIE, contains: ["dairy", "eggs"],
     ing: [{ n: "Millet", q: "150 g" }, { n: "Milk", q: "500 ml" }, { n: "Poppy seeds", q: "40 g" }, { n: "Eggs", q: "1" },
       { n: "Sugar", q: "3 tbsp" }, { n: "Butter", q: "40 g" }, { n: "Salt", q: "1 pinch" }],
     steps: ["Pour boiling water over the poppy seeds and leave them for 30 min.",
@@ -2160,7 +2165,7 @@ const STARTER_MEALS = [
         "Збий яйце з цукром і вмішай у кашу разом із половиною масла. Накрий кришкою й томи на найменшому вогні 15 хв, час від часу помішуючи.",
         "Вмішай решту масла й подавай теплою."] } },
   { e: "🥔", name: "Deruny (Potato Pancakes)", d: "Crispy grated-potato pancakes with cool sour cream.", t: 35,
-    type: "dinner", tools: ["hob"], country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/kartoplyani-deruny-u-blenderi-reczept-vid-yevgena-klopotenka/", kcal: 540, diet: VEGGIE, contains: ["gluten", "dairy", "eggs"],
+    type: "dinner", tools: ["hob"], cuisine: "ukrainian", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/kartoplyani-deruny-u-blenderi-reczept-vid-yevgena-klopotenka/", kcal: 540, diet: VEGGIE, contains: ["gluten", "dairy", "eggs"],
     ing: [{ n: "Potatoes", q: "600 g" }, { n: "Onion", q: "1" }, { n: "Eggs", q: "1" }, { n: "Wheat flour", q: "2 tbsp" },
       { n: "Salt", q: "1 tsp" }, { n: "Black pepper", q: "1 pinch" }, { n: "Sunflower oil", q: "4 tbsp" }, { n: "Sour cream", q: "100 g" }],
     steps: ["Peel the potatoes and the onion and grate both on the fine side of a grater.",
@@ -2179,7 +2184,7 @@ const STARTER_MEALS = [
         "Викладай ложкою невеликі пласкі деруни й смаж по 3–4 хв з кожного боку до насиченого золотистого кольору. Для другої партії долий решту олії.",
         "Виклади на паперовий рушник і подавай гарячими зі сметаною."] } },
   { e: "🫓", name: "Nalysnyky (Crepes with Sweet Cottage Cheese)", d: "Thin crepes rolled around sweet tvorog and baked until golden.", t: 50,
-    type: "breakfast", tools: ["hob", "oven"], country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/ukrayinska-lyubov-nalysnyky-z-syrom-vid-yevgena-klopotenka/", kcal: 800, diet: VEGGIE, contains: ["gluten", "dairy", "eggs"],
+    type: "breakfast", tools: ["hob", "oven"], cuisine: "ukrainian", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/ukrayinska-lyubov-nalysnyky-z-syrom-vid-yevgena-klopotenka/", kcal: 800, diet: VEGGIE, contains: ["gluten", "dairy", "eggs"],
     ing: [{ n: "Milk", q: "300 ml" }, { n: "Eggs", q: "2" }, { n: "Wheat flour", q: "120 g" }, { n: "Sugar", q: "2 tbsp" },
       { n: "Sunflower oil", q: "2 tbsp" }, { n: "Salt", q: "1 pinch" }, { n: "Cottage cheese (tvorog)", q: "300 g" }, { n: "Butter", q: "20 g" },
       { n: "Sour cream", q: "80 g" }],
@@ -2201,7 +2206,7 @@ const STARTER_MEALS = [
         "Подавай теплими зі сметаною."] } },
   // ---------- Ukraine: brunch ----------
   { e: "🥒", name: "Kabachkovi Oladky (Zucchini Fritters)", d: "Soft, garlicky zucchini fritters with dill and sour cream.", t: 35,
-    type: "brunch", tools: ["hob"], country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/oladky-z-kabachkiv-iz-jogurtovym-sousom/", kcal: 540, diet: VEGGIE, contains: ["gluten", "dairy", "eggs"],
+    type: "brunch", tools: ["hob"], cuisine: "ukrainian", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/oladky-z-kabachkiv-iz-jogurtovym-sousom/", kcal: 540, diet: VEGGIE, contains: ["gluten", "dairy", "eggs"],
     ing: [{ n: "Zucchini", q: "500 g" }, { n: "Eggs", q: "2" }, { n: "Wheat flour", q: "80 g" }, { n: "Garlic", q: "2 cloves" },
       { n: "Dill", q: "15 g" }, { n: "Salt", q: "1 tsp" }, { n: "Sunflower oil", q: "4 tbsp" }, { n: "Sour cream", q: "100 g" }],
     steps: ["Grate the zucchini coarsely, mix with the salt and leave for 10 min.",
@@ -2220,7 +2225,7 @@ const STARTER_MEALS = [
         "Викладай ложкою невеликі оладки й смаж по 3 хв з кожного боку до золотистого кольору. Для другої партії долий решту олії.",
         "Подавай теплими зі сметаною."] } },
   { e: "🌽", name: "Banosh (Hutsul Cornmeal with Brynza and Mushrooms)", d: "Creamy Carpathian cornmeal topped with salty brynza and fried mushrooms.", t: 35,
-    type: "brunch", tools: ["hob"], country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/avtentychnyj-karpatskyj-banosh-na-smetani/", kcal: 740, diet: VEGGIE, contains: ["dairy"],
+    type: "brunch", tools: ["hob"], cuisine: "ukrainian", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/avtentychnyj-karpatskyj-banosh-na-smetani/", kcal: 740, diet: VEGGIE, contains: ["dairy"],
     ing: [{ n: "Sour cream", q: "200 g" }, { n: "Milk", q: "300 ml" }, { n: "Cornmeal", q: "120 g" }, { n: "Salt", q: "½ tsp" },
       { n: "Mushrooms (champignons)", q: "200 g" }, { n: "Onion", q: "1" }, { n: "Butter", q: "20 g" }, { n: "Brynza (sheep cheese)", q: "100 g" }],
     steps: ["Bring the sour cream, milk and salt to a gentle boil in a heavy pan over medium heat.",
@@ -2237,7 +2242,7 @@ const STARTER_MEALS = [
         "Тим часом наріж печериці й цибулю. Обсмаж їх на маслі на вогні вище середнього 8–10 хв до золотистого кольору.",
         "Виклади банош на тарілки, покриши зверху бринзу й додай гриби."] } },
   { e: "🐟", name: "Kanapky (Rye Toasts with Herring, Egg and Green Onion)", d: "Little open sandwiches with buttery rye, salty herring and egg.", t: 20,
-    type: "brunch", tools: ["hob"], country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/kanapky-z-oseledczem-ta-girchyczeyu-za-reczeptom-yevgena-klopotenka/", kcal: 550, diet: FISHY, contains: ["gluten", "dairy", "eggs", "fish"],
+    type: "brunch", tools: ["hob"], cuisine: "ukrainian", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/kanapky-z-oseledczem-ta-girchyczeyu-za-reczeptom-yevgena-klopotenka/", kcal: 550, diet: FISHY, contains: ["gluten", "dairy", "eggs", "fish"],
     ing: [{ n: "Rye bread", q: "4 slices (160 g)" }, { n: "Butter", q: "30 g" }, { n: "Herring fillet (salted fish)", q: "150 g" }, { n: "Eggs", q: "2" },
       { n: "Green onions", q: "3 stalks" }, { n: "Black pepper", q: "1 pinch" }],
     steps: ["Boil the eggs for 10 min, cool them in cold water, peel and slice into rounds.",
@@ -2255,7 +2260,7 @@ const STARTER_MEALS = [
         "Виклади на кожну грінку яйце, потім оселедець, посип зеленою цибулею й дрібкою перцю та подавай."] } },
   // ---------- Ukraine: lunch ----------
   { e: "🍲", name: "Red Borscht (Beet Soup)", d: "Ukraine's famous ruby soup — slow, deep and even better the next day.", t: 120,
-    type: "lunch", tools: ["hob"], country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/ukrainskij-borshh-na-svinaychuh-rebrah/", kcal: 560, diet: [], contains: ["dairy"],
+    type: "lunch", tools: ["hob"], cuisine: "ukrainian", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/ukrainskij-borshh-na-svinaychuh-rebrah/", kcal: 560, diet: [], contains: ["dairy"],
     ing: [{ n: "Pork ribs", q: "400 g" }, { n: "Beetroot", q: "1 (250 g)" }, { n: "Potatoes", q: "2 (250 g)" }, { n: "White cabbage", q: "200 g" },
       { n: "Carrot", q: "1" }, { n: "Onion", q: "1" }, { n: "Tomato paste", q: "1 tbsp" }, { n: "Garlic", q: "2 cloves" },
       { n: "Sunflower oil", q: "2 tbsp" }, { n: "Sour cream", q: "4 tbsp" }],
@@ -2276,7 +2281,7 @@ const STARTER_MEALS = [
         "Додай засмажку з буряком, розчавлений часник і близько 1 ч. л. солі, тоді скуштуй. Повари 5 хв, вимкни вогонь і дай борщу настоятися 15 хв.",
         "Подавай гарячим із ложкою сметани."] } },
   { e: "🥬", name: "Green Borscht (Sorrel Soup)", d: "A tangy spring soup with sorrel, dill and boiled egg.", t: 40,
-    type: "lunch", tools: ["hob"], country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/zelenyj-borshh-klasychnyj-reczept-vid-yevgena-klopotenka/", kcal: 380, diet: VEGGIE, contains: ["eggs", "dairy"],
+    type: "lunch", tools: ["hob"], cuisine: "ukrainian", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/zelenyj-borshh-klasychnyj-reczept-vid-yevgena-klopotenka/", kcal: 380, diet: VEGGIE, contains: ["eggs", "dairy"],
     ing: [{ n: "Sorrel (fresh, frozen or jarred)", q: "150 g" }, { n: "Potatoes", q: "3 (350 g)" }, { n: "Carrot", q: "1" }, { n: "Onion", q: "1" },
       { n: "Eggs", q: "3" }, { n: "Dill", q: "20 g" }, { n: "Sunflower oil", q: "1 tbsp" }, { n: "Salt", q: "1 tsp" }, { n: "Sour cream", q: "3 tbsp" }],
     steps: ["Boil the eggs for 10 min, cool them in cold water and peel.",
@@ -2295,7 +2300,7 @@ const STARTER_MEALS = [
         "Поріж 2 яйця, вмішай у борщ, посоли й скуштуй.",
         "Подавай із половинками третього яйця та ложкою сметани."] } },
   { e: "🥗", name: "Vinegret (Beet & Pickle Salad)", d: "A bright, tangy winter salad of beets, pickles and sauerkraut.", t: 90,
-    type: "lunch", tools: ["hob"], country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/klasychnyj-reczept-vinegretu-gotuyemo-z-kvasoleyu-ta-zapravkoyu-z-vynnogo-ocztu/", kcal: 450, diet: VEGAN, contains: [],
+    type: "lunch", tools: ["hob"], cuisine: "ukrainian", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/klasychnyj-reczept-vinegretu-gotuyemo-z-kvasoleyu-ta-zapravkoyu-z-vynnogo-ocztu/", kcal: 450, diet: VEGAN, contains: [],
     ing: [{ n: "Beetroot", q: "1 (300 g)" }, { n: "Potatoes", q: "2 (250 g)" }, { n: "Carrot", q: "1" }, { n: "Pickled cucumbers", q: "2 (150 g)" },
       { n: "Sauerkraut", q: "150 g" }, { n: "Canned green peas", q: "150 g" }, { n: "Red onion", q: "½" }, { n: "Unrefined sunflower oil", q: "3 tbsp" },
       { n: "Salt", q: "1 pinch" }],
@@ -2315,7 +2320,7 @@ const STARTER_MEALS = [
         "Змішай усе з рештою олії та сіллю. Дай постояти 10 хв перед подачею."] } },
   // ---------- Ukraine: snack & lunchbox ----------
   { e: "🥕", name: "Morkvyani Oladky (Carrot Fritters)", d: "Fluffy kefir pancakes made with sweet carrot purée — just as good cold in a lunchbox.", t: 65,
-    type: "snack", tools: ["hob"], country: "UA", src: "Slava Johnson (klopotenko.com)", url: "https://klopotenko.com/z-ameryky-z-lyubovyu-pyshni-morkvyani-oladky-za-reczeptom-slavy-dzhonson/", kcal: 560, diet: VEGGIE, contains: ["gluten", "eggs", "dairy"],
+    type: "snack", tools: ["hob"], cuisine: "ukrainian", country: "UA", src: "Slava Johnson (klopotenko.com)", url: "https://klopotenko.com/z-ameryky-z-lyubovyu-pyshni-morkvyani-oladky-za-reczeptom-slavy-dzhonson/", kcal: 560, diet: VEGGIE, contains: ["gluten", "eggs", "dairy"],
     ing: [{ n: "Carrots", q: "2 (250 g)" }, { n: "Kefir", q: "100 ml" }, { n: "Eggs", q: "1" }, { n: "Wheat flour", q: "100 g" },
       { n: "Sugar", q: "1 tbsp" }, { n: "Baking soda", q: "¼ tsp" }, { n: "Ground cinnamon", q: "½ tsp" }, { n: "Salt", q: "1 pinch" },
       { n: "Sunflower oil", q: "4 tbsp" }, { n: "Sour cream", q: "4 tbsp" }],
@@ -2336,7 +2341,7 @@ const STARTER_MEALS = [
         "Розігрій 2 ст. л. олії на сковорідці на середньому вогні. Викладай ложкою невеликі оладки й смаж приблизно по 2 хв з кожного боку: перевертай, коли з’являться бульбашки, і смаж до золотистого кольору. Для другої партії долий решту олії.",
         "Виклади на паперовий рушник і подавай теплими чи холодними зі сметаною."] } },
   { e: "🫑", name: "Roasted Peppers with Brynza (and Rye Bread)", d: "Soft, smoky roasted peppers with salty sheep cheese and herbs — bread packed on the side.", t: 50,
-    type: "snack", tools: ["oven"], country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/bilshe-nizh-salat-zakuska-z-perczyu-i-brynzy-vid-yevgena-klopotenka/", kcal: 530, diet: VEGGIE, contains: ["gluten", "dairy"],
+    type: "snack", tools: ["oven"], cuisine: "ukrainian", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/bilshe-nizh-salat-zakuska-z-perczyu-i-brynzy-vid-yevgena-klopotenka/", kcal: 530, diet: VEGGIE, contains: ["gluten", "dairy"],
     ing: [{ n: "Sweet peppers", q: "3 (450 g)" }, { n: "Brynza (sheep cheese)", q: "120 g" }, { n: "Dill", q: "10 g" }, { n: "Parsley", q: "10 g" },
       { n: "Sunflower oil", q: "2 tbsp" }, { n: "Black pepper", q: "1 pinch" }, { n: "Rye bread", q: "4 slices (160 g)" }],
     steps: ["Heat the oven to 200°C. Put the whole peppers on a lined tray and roast for 30 min, turning once, until soft and charred in places.",
@@ -2353,7 +2358,7 @@ const STARTER_MEALS = [
         "Дрібно поріж кріп і петрушку. Виклади перець у ланчбокс, покриши зверху бринзу й посип зеленню.",
         "Полий олією й поперчи. Хліб поклади окремо, щоб він лишився хрустким."] } },
   { e: "🍎", name: "Baked Apples with Cottage Cheese", d: "Soft, warm apples filled with sweet tvorog and raisins.", t: 35,
-    type: "snack", tools: ["oven"], country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/zapecheni-yabluka-z-sirom-zgushhenim-molokom-i-gorihami/", kcal: 370, diet: VEGGIE, contains: ["dairy", "eggs"],
+    type: "snack", tools: ["oven"], cuisine: "ukrainian", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/zapecheni-yabluka-z-sirom-zgushhenim-molokom-i-gorihami/", kcal: 370, diet: VEGGIE, contains: ["dairy", "eggs"],
     ing: [{ n: "Apples", q: "4" }, { n: "Cottage cheese (tvorog)", q: "150 g" }, { n: "Eggs", q: "1 yolk" }, { n: "Sugar", q: "1 tbsp" },
       { n: "Raisins", q: "30 g" }, { n: "Cinnamon", q: "1 pinch" }],
     steps: ["Heat the oven to 180°C.",
@@ -2371,7 +2376,7 @@ const STARTER_MEALS = [
         "Запікай 20–25 хв, доки яблука не стануть м’якими. Їж теплими або остуди й поклади в ланчбокс."] } },
   // ---------- Ukraine: dinner ----------
   { e: "🥬", name: "Holubtsi (Cabbage Rolls with Pork & Rice)", d: "Soft cabbage leaves wrapped round pork and rice, slowly stewed in tomato.", t: 100,
-    type: "dinner", tools: ["hob"], country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/zi-svynynoyu-ta-paprykoyu-golubczi-po-zakarpatsky-vid-yevgena-klopotenka/", kcal: 760, diet: [], contains: ["dairy"],
+    type: "dinner", tools: ["hob"], cuisine: "ukrainian", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/zi-svynynoyu-ta-paprykoyu-golubczi-po-zakarpatsky-vid-yevgena-klopotenka/", kcal: 760, diet: [], contains: ["dairy"],
     ing: [{ n: "White cabbage", q: "1 head (1 kg)" }, { n: "Pork mince", q: "300 g" }, { n: "Rice", q: "80 g" }, { n: "Onion", q: "1" },
       { n: "Carrot", q: "1" }, { n: "Tomato paste", q: "2 tbsp" }, { n: "Sunflower oil", q: "2 tbsp" }, { n: "Water", q: "400 ml" },
       { n: "Bay leaves", q: "2" }, { n: "Sour cream", q: "4 tbsp" }],
@@ -2392,7 +2397,7 @@ const STARTER_MEALS = [
       "Склади голубці в каструлю швом донизу. Розведи томатну пасту у воді з рештою засмажки, залий, додай лавровий лист і туши під кришкою на малому вогні 50 хв.",
       "Подавай гарячими з ложкою сметани."] } },
   { e: "🍖", name: "Kotlety with Mashed Potatoes (Homestyle Meat Patties)", d: "Juicy pan-fried patties with buttery mash, just like at home.", t: 50,
-    type: "dinner", tools: ["hob"], country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/myasni-kotlety-v-aerogryli-prostyj-reczept-vid-yevgena-klopotenka/", kcal: 880, diet: [], contains: ["gluten", "dairy", "eggs"],
+    type: "dinner", tools: ["hob"], cuisine: "ukrainian", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/myasni-kotlety-v-aerogryli-prostyj-reczept-vid-yevgena-klopotenka/", kcal: 880, diet: [], contains: ["gluten", "dairy", "eggs"],
     ing: [{ n: "Pork and beef mince", q: "300 g" }, { n: "White bread", q: "1 slice (40 g)" }, { n: "Milk", q: "150 ml" }, { n: "Onion", q: "1" },
       { n: "Garlic", q: "1 clove" }, { n: "Eggs", q: "1" }, { n: "Wheat flour", q: "2 tbsp" }, { n: "Potatoes", q: "600 g" },
       { n: "Butter", q: "20 g" }, { n: "Sunflower oil", q: "3 tbsp" }],
@@ -2411,7 +2416,7 @@ const STARTER_MEALS = [
       "Накрий сковорідку кришкою, зменш вогонь до малого й готуй ще 5 хв, доки котлети не просмажаться.",
       "Злий воду з картоплі, додай масло й решту теплого молока та розтовчи в пюре. Подавай із котлетами."] } },
   { e: "🥟", name: "Varenyky with Potatoes & Fried Onion (Dumplings)", d: "Soft boiled dumplings with potato filling, golden onions and sour cream.", t: 75,
-    type: "dinner", tools: ["hob"], country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/klasychni-varenyky-z-kartopleyu-za-reczeptom-yevgena-klopotenka/", kcal: 840, diet: VEGGIE, contains: ["gluten", "dairy"],
+    type: "dinner", tools: ["hob"], cuisine: "ukrainian", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/klasychni-varenyky-z-kartopleyu-za-reczeptom-yevgena-klopotenka/", kcal: 840, diet: VEGGIE, contains: ["gluten", "dairy"],
     ing: [{ n: "Wheat flour", q: "200 g" }, { n: "Water", q: "100 ml" }, { n: "Sunflower oil", q: "3 tbsp" }, { n: "Potatoes", q: "400 g" },
       { n: "Onions", q: "2" }, { n: "Butter", q: "20 g" }, { n: "Salt", q: "1 tsp" }, { n: "Sour cream", q: "4 tbsp" }],
     steps: ["Mix the flour with a pinch of the salt, the water and 1 tbsp of the oil. Knead for 5 min into a smooth, soft dough, cover and rest for 30 min.",
@@ -2430,7 +2435,7 @@ const STARTER_MEALS = [
       "Вийми шумівкою, полий рештою засмажки й подавай зі сметаною."] } },
   // ---------- Ukraine: dessert ----------
   { e: "🍒", name: "Varenyky with Cherries (Sweet Dumplings)", d: "Tender dumplings bursting with sweet-sour cherries, with sour cream.", t: 70,
-    type: "dessert", tools: ["hob"], country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/en/sour-cherry-dumplings/", kcal: 630, diet: VEGGIE, contains: ["gluten", "eggs", "dairy"],
+    type: "dessert", tools: ["hob"], cuisine: "ukrainian", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/en/sour-cherry-dumplings/", kcal: 630, diet: VEGGIE, contains: ["gluten", "eggs", "dairy"],
     ing: [{ n: "Wheat flour", q: "200 g" }, { n: "Water", q: "90 ml" }, { n: "Eggs", q: "1" }, { n: "Pitted cherries (frozen)", q: "300 g" },
       { n: "Sugar", q: "4 tbsp" }, { n: "Potato starch", q: "1 tbsp" }, { n: "Salt", q: "1 pinch" }, { n: "Sour cream", q: "4 tbsp" }],
     steps: ["Thaw the cherries in a sieve over a bowl for 20 min, so the juice drains off. Keep the juice.",
@@ -2448,7 +2453,7 @@ const STARTER_MEALS = [
       "Вари партіями у великій кількості води. Коли спливуть, вари ще 3 хв і вийми шумівкою.",
       "Прогрій вишневий сік з останньою 1 ст. л. цукру 2 хв. Полий ним вареники й подавай зі сметаною."] } },
   { e: "🥧", name: "Sharlotka (Fluffy Apple Sponge Cake)", d: "A light, airy sponge packed with juicy apples and a hint of cinnamon.", t: 60,
-    type: "dessert", tools: ["oven"], country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/sharlotka-prostuj-retsept/", kcal: 490, diet: VEGGIE, contains: ["gluten", "eggs", "dairy"],
+    type: "dessert", tools: ["oven"], cuisine: "ukrainian", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/sharlotka-prostuj-retsept/", kcal: 490, diet: VEGGIE, contains: ["gluten", "eggs", "dairy"],
     ing: [{ n: "Eggs", q: "2" }, { n: "Sugar", q: "80 g" }, { n: "Wheat flour", q: "80 g" }, { n: "Baking powder", q: "½ tsp" },
       { n: "Apples", q: "2 (300 g)" }, { n: "Cinnamon", q: "½ tsp" }, { n: "Butter", q: "10 g" }],
     steps: ["Heat the oven to 180°C. Grease a small round tin (18 cm) with the butter.",
@@ -2466,7 +2471,7 @@ const STARTER_MEALS = [
       "Вилий тісто на яблука й випікай 30–35 хв, доки шарлотка зарум’яниться, а шпажка виходитиме сухою.",
       "Дай охолонути у формі 10 хв, тоді вийми й наріж."] } },
   { e: "🍰", name: "Syrna Zapikanka (Baked Cottage Cheese Pudding)", d: "A soft, creamy tvorog bake with raisins — a childhood favourite.", t: 75,
-    type: "dessert", tools: ["hob", "oven", "blender"], country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/syrna-zapikanka-v-duhov/", kcal: 600, diet: VEGGIE, contains: ["dairy", "eggs", "gluten"],
+    type: "dessert", tools: ["hob", "oven", "blender"], cuisine: "ukrainian", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/syrna-zapikanka-v-duhov/", kcal: 600, diet: VEGGIE, contains: ["dairy", "eggs", "gluten"],
     ing: [{ n: "Cottage cheese (tvorog)", q: "400 g" }, { n: "Eggs", q: "2" }, { n: "Sugar", q: "3 tbsp" }, { n: "Semolina (wheat)", q: "2 tbsp" },
       { n: "Sour cream", q: "3 tbsp" }, { n: "Raisins", q: "40 g" }, { n: "Vanilla sugar", q: "1 tsp" }, { n: "Butter", q: "10 g" }],
     steps: ["Pour boiling water over the raisins and leave for 10 min, then drain. Heat the oven to 180°C.",
@@ -3274,6 +3279,267 @@ const PRICES_CZ = {
   "split_peas": { cs: "Hrách žlutý půlený", pack: 500, price: 29, rare: false },
   "pasta": { cs: "Těstoviny kolínka", pack: 500, price: 25, rare: false },
 };
+// Other stores: store → k → [pack, price, rare], in that country's money and the same units. The first store of each
+// country (АТБ, Lidl) uses PRICES / PRICES_CZ above. Estimates, like everything here.
+const STORES_BY_COUNTRY = {
+  UA: ["atb", "silpo", "fora", "novus", "metro", "varus", "auchan"],
+  CZ: ["lidl", "albert", "penny", "kaufland", "billa", "tesco"]
+};
+const STORE_PRICES = {
+  silpo: {
+    "apples": [1000, 39, false], "avocado": [1, 55, false], "baby_potatoes": [1000, 62, false], "bananas": [1000, 72, false], "beetroot": [1000, 22, false], "broccoli": [400, 75, false], "carrots": [1000, 25, false], "celery": [500, 85, false],
+    "mushrooms": [400, 62, false], "cherry_tomatoes": [250, 79, false], "coriander": [30, 32, false], "cucumbers": [500, 79, false], "dill": [30, 25, false], "mint": [20, 39, false], "spinach": [125, 79, false], "garlic": [100, 22, false],
+    "ginger": [100, 32, false], "grapes": [500, 95, false], "green_onion": [50, 26, false], "kiwi": [500, 59, false], "lemons": [500, 52, false], "lime": [1, 25, false], "onions": [1000, 25, false], "parsley": [30, 25, false],
+    "pears": [1000, 79, false], "potatoes": [1000, 25, false], "raspberries": [125, 115, false], "red_onion": [500, 26, false], "rocket": [125, 85, false], "strawberries": [250, 139, false], "snap_peas": [150, 99, false], "bell_pepper": [500, 99, false],
+    "sweet_potato": [1000, 109, false], "tomatoes": [500, 65, false], "cabbage": [1000, 20, false], "zucchini": [500, 52, false], "brynza": [250, 95, false], "butter": [180, 109, false], "cheddar": [150, 115, false], "cottage_cheese": [300, 72, false],
+    "cream_33": [200, 79, false], "cream_cheese": [180, 95, false], "eggs": [10, 75, false], "feta": [200, 95, false], "tofu": [300, 109, false], "greek_yogurt": [280, 69, false], "halloumi": [225, 199, false], "hard_cheese": [200, 115, false],
+    "kefir": [900, 55, false], "milk": [900, 49, false], "oat_milk": [1000, 99, false], "parmesan": [100, 135, false], "plain_yogurt": [250, 48, false], "sour_cream": [350, 55, false], "soy_milk": [1000, 105, false], "minced_beef": [500, 185, false],
+    "chicken_breast": [600, 175, false], "chicken_thigh_fillet": [600, 165, false], "chicken_thighs": [900, 159, false], "chorizo": [200, 189, false], "herring": [300, 95, false], "hot_smoked_salmon": [150, 249, false], "smoked_salmon": [120, 199, false], "mince_pork_beef": [500, 149, false],
+    "mince_pork": [500, 139, false], "pork_ribs": [800, 199, false], "ham": [120, 69, false], "bagels": [4, 89, false], "baguette": [250, 32, false], "pita": [4, 49, false], "rye_bread": [400, 42, false], "white_loaf": [400, 32, false],
+    "sourdough": [400, 79, false], "tortillas": [4, 85, false], "wholemeal_bread": [300, 55, false], "crackers": [180, 65, false], "arborio": [500, 109, false], "basmati": [500, 89, false], "cornmeal": [1000, 42, false], "egg_noodles": [250, 55, false],
+    "granola": [350, 115, false], "linguine": [500, 75, false], "rice": [1000, 75, false], "millet": [1000, 42, false], "red_lentils": [500, 72, false], "rice_noodles": [200, 65, false], "oats": [500, 42, false], "round_rice": [1000, 65, false],
+    "semolina": [1000, 39, false], "spaghetti": [500, 52, false], "flour": [1000, 36, false], "black_beans": [400, 69, false], "capers": [100, 95, false], "chicken_stock": [4000, 36, false], "chickpeas": [400, 59, false], "canned_tomatoes": [400, 65, false],
+    "coconut_milk": [400, 89, false], "dijon": [130, 55, false], "white_wine": [750, 165, false], "green_peas": [400, 42, false], "hummus": [200, 79, false], "peanut_butter": [250, 99, false], "pickles": [900, 79, false], "black_olives": [280, 85, false],
+    "green_olives": [280, 85, false], "salsa": [200, 85, false], "sauerkraut": [500, 42, false], "sorrel": [340, 55, false], "soy_sauce": [150, 49, false], "tikka_paste": [165, 165, false], "tomato_paste": [70, 19, false], "tuna": [160, 89, false],
+    "veg_stock": [4000, 36, false], "white_beans": [400, 52, false], "green_beans": [400, 65, false], "frozen_berries": [400, 115, false], "shrimp": [400, 299, false], "frozen_cherries": [400, 105, false], "veg_dumplings": [400, 155, false], "baking_powder": [10, 9, false],
+    "baking_soda": [500, 32, false], "brown_sugar": [500, 79, false], "chia": [150, 69, false], "cocoa": [100, 69, false], "dark_chocolate": [85, 65, false], "flaked_almonds": [100, 95, false], "honey": [250, 115, false], "icing_sugar": [200, 32, false],
+    "maple_syrup": [250, 275, false], "meringue": [100, 52, false], "poppy_seeds": [100, 39, false], "potato_starch": [200, 32, false], "pumpkin_seeds": [100, 55, false], "raisins": [200, 55, false], "sunflower_seeds": [100, 25, false], "vanilla_extract": [30, 135, false],
+    "vanilla_sugar": [10, 10, false], "walnuts": [200, 135, false], "sugar": [1000, 36, false], "bay_leaves": [10, 13, false], "chili_flakes": [10, 22, false], "chili_oil": [100, 129, false], "curry": [20, 22, false], "oregano": [10, 18, false],
+    "olive_oil": [500, 319, false], "black_pepper": [20, 19, false], "cinnamon": [15, 19, false], "cumin": [15, 25, false], "turmeric": [20, 19, false], "red_wine_vinegar": [500, 52, false], "sunflower_oil": [850, 72, false], "rice_vinegar": [250, 115, false],
+    "salt": [1000, 15, false], "sesame_oil": [250, 149, false], "shawarma_spice": [30, 19, false], "smoked_paprika": [20, 32, false], "sunflower_oil_unref": [500, 65, false], "buckwheat": [1000, 65, false], "table_vinegar": [500, 19, false], "split_peas": [1000, 42, false],
+    "pasta": [400, 35, false],
+  },
+  fora: {
+    "apples": [1000, 39, false], "avocado": [1, 49, false], "baby_potatoes": [1000, 62, false], "bananas": [1000, 69, false], "beetroot": [1000, 20, false], "broccoli": [400, 67, false], "carrots": [1000, 25, false], "celery": [500, 78, false],
+    "mushrooms": [400, 62, false], "cherry_tomatoes": [250, 73, false], "coriander": [30, 28, false], "cucumbers": [500, 78, false], "dill": [30, 22, false], "mint": [20, 34, false], "spinach": [125, 72, false], "garlic": [100, 20, false],
+    "ginger": [100, 28, false], "grapes": [500, 84, false], "green_onion": [50, 25, false], "kiwi": [500, 56, false], "lemons": [500, 50, false], "lime": [1, 22, false], "onions": [1000, 25, false], "parsley": [30, 22, false],
+    "pears": [1000, 73, false], "potatoes": [1000, 25, false], "raspberries": [125, 115, true], "red_onion": [500, 25, false], "rocket": [125, 79, false], "strawberries": [250, 145, true], "snap_peas": [150, 95, true], "bell_pepper": [500, 95, false],
+    "sweet_potato": [1000, 105, false], "tomatoes": [500, 62, false], "cabbage": [1000, 20, false], "zucchini": [500, 50, false], "brynza": [250, 81, false], "butter": [180, 95, false], "cheddar": [150, 92, false], "cottage_cheese": [300, 63, false],
+    "cream_33": [200, 70, false], "cream_cheese": [180, 81, false], "eggs": [10, 69, false], "feta": [200, 78, false], "tofu": [300, 105, true], "greek_yogurt": [280, 59, false], "halloumi": [200, 195, true], "hard_cheese": [200, 97, false],
+    "kefir": [900, 52, false], "milk": [900, 45, false], "oat_milk": [1000, 89, false], "parmesan": [100, 103, false], "plain_yogurt": [250, 43, false], "sour_cream": [350, 49, false], "soy_milk": [1000, 95, false], "minced_beef": [500, 170, false],
+    "chicken_breast": [600, 165, false], "chicken_thigh_fillet": [600, 154, false], "chicken_thighs": [900, 148, false], "chorizo": [200, 185, true], "herring": [300, 82, false], "hot_smoked_salmon": [150, 235, false], "smoked_salmon": [120, 185, false], "mince_pork_beef": [500, 143, false],
+    "mince_pork": [500, 132, false], "pork_ribs": [800, 176, false], "ham": [120, 61, false], "bagels": [4, 79, false], "baguette": [250, 28, false], "pita": [4, 44, false], "rye_bread": [400, 38, false], "white_loaf": [400, 29, false],
+    "sourdough": [400, 65, false], "tortillas": [4, 79, false], "wholemeal_bread": [300, 50, false], "crackers": [180, 55, false], "arborio": [500, 105, false], "basmati": [500, 84, false], "cornmeal": [1000, 36, false], "egg_noodles": [250, 50, false],
+    "granola": [350, 101, false], "linguine": [500, 67, false], "rice": [1000, 73, false], "millet": [1000, 39, false], "red_lentils": [500, 67, false], "rice_noodles": [200, 62, false], "oats": [500, 39, false], "round_rice": [1000, 62, false],
+    "semolina": [1000, 36, false], "spaghetti": [500, 47, false], "flour": [1000, 33, false], "black_beans": [400, 72, true], "capers": [100, 95, true], "chicken_stock": [4000, 33, false], "chickpeas": [400, 55, false], "canned_tomatoes": [400, 61, false],
+    "coconut_milk": [400, 92, false], "dijon": [130, 50, false], "white_wine": [750, 150, false], "green_peas": [400, 38, false], "hummus": [200, 72, false], "peanut_butter": [250, 94, false], "pickles": [900, 72, false], "black_olives": [280, 77, false],
+    "green_olives": [280, 77, false], "salsa": [200, 82, true], "sauerkraut": [500, 38, false], "sorrel": [340, 50, false], "soy_sauce": [150, 44, false], "tikka_paste": [165, 175, true], "tomato_paste": [70, 17, false], "tuna": [160, 77, false],
+    "veg_stock": [4000, 33, false], "white_beans": [400, 50, false], "green_beans": [400, 61, false], "frozen_berries": [400, 105, false], "shrimp": [400, 285, false], "frozen_cherries": [400, 94, false], "veg_dumplings": [400, 155, true], "baking_powder": [10, 8, false],
+    "baking_soda": [500, 28, false], "brown_sugar": [500, 73, false], "chia": [150, 67, false], "cocoa": [100, 62, false], "dark_chocolate": [85, 62, false], "flaked_almonds": [100, 95, true], "honey": [250, 101, false], "icing_sugar": [200, 28, false],
+    "maple_syrup": [250, 285, true], "meringue": [100, 45, false], "poppy_seeds": [100, 34, false], "potato_starch": [200, 28, false], "pumpkin_seeds": [100, 50, false], "raisins": [200, 50, false], "sunflower_seeds": [100, 22, false], "vanilla_extract": [30, 135, true],
+    "vanilla_sugar": [10, 9, false], "walnuts": [200, 123, false], "sugar": [1000, 35, false], "bay_leaves": [10, 11, false], "chili_flakes": [10, 20, false], "chili_oil": [100, 135, true], "curry": [20, 20, false], "oregano": [10, 15, false],
+    "olive_oil": [500, 299, false], "black_pepper": [20, 16, false], "cinnamon": [15, 16, false], "cumin": [15, 22, false], "turmeric": [20, 16, false], "red_wine_vinegar": [500, 44, false], "sunflower_oil": [850, 72, false], "rice_vinegar": [250, 120, true],
+    "salt": [1000, 13, false], "sesame_oil": [250, 155, true], "shawarma_spice": [30, 16, false], "smoked_paprika": [20, 28, false], "sunflower_oil_unref": [500, 61, false], "buckwheat": [1000, 60, false], "table_vinegar": [500, 18, false], "split_peas": [1000, 39, false],
+    "pasta": [400, 31, false],
+  },
+  novus: {
+    "apples": [1000, 42, false], "avocado": [1, 52, false], "baby_potatoes": [1000, 65, false], "bananas": [1000, 75, false], "beetroot": [1000, 24, false], "broccoli": [400, 79, false], "carrots": [1000, 27, false], "celery": [500, 89, false],
+    "mushrooms": [400, 65, false], "cherry_tomatoes": [250, 85, false], "coriander": [30, 35, false], "cucumbers": [500, 82, false], "dill": [30, 27, false], "mint": [20, 42, false], "spinach": [125, 85, false], "garlic": [100, 24, false],
+    "ginger": [100, 34, false], "grapes": [500, 99, false], "green_onion": [50, 28, false], "kiwi": [500, 62, false], "lemons": [500, 55, false], "lime": [1, 27, false], "onions": [1000, 27, false], "parsley": [30, 27, false],
+    "pears": [1000, 85, false], "potatoes": [1000, 27, false], "raspberries": [125, 119, false], "red_onion": [500, 28, false], "rocket": [125, 89, false], "strawberries": [250, 145, false], "snap_peas": [150, 105, false], "bell_pepper": [500, 105, false],
+    "sweet_potato": [1000, 115, false], "tomatoes": [500, 69, false], "cabbage": [1000, 22, false], "zucchini": [500, 55, false], "brynza": [250, 99, false], "butter": [180, 112, false], "cheddar": [150, 119, false], "cottage_cheese": [350, 85, false],
+    "cream_33": [200, 82, false], "cream_cheese": [180, 99, false], "eggs": [10, 79, false], "feta": [200, 99, false], "tofu": [300, 115, false], "greek_yogurt": [280, 72, false], "halloumi": [250, 225, false], "hard_cheese": [200, 119, false],
+    "kefir": [900, 57, false], "milk": [900, 52, false], "oat_milk": [1000, 105, false], "parmesan": [100, 139, false], "plain_yogurt": [250, 50, false], "sour_cream": [350, 58, false], "soy_milk": [1000, 109, false], "minced_beef": [500, 195, false],
+    "chicken_breast": [600, 179, false], "chicken_thigh_fillet": [600, 169, false], "chicken_thighs": [1000, 179, false], "chorizo": [200, 199, false], "herring": [300, 99, false], "hot_smoked_salmon": [150, 259, false], "smoked_salmon": [120, 209, false], "mince_pork_beef": [500, 155, false],
+    "mince_pork": [500, 145, false], "pork_ribs": [1000, 255, false], "ham": [120, 72, false], "bagels": [4, 95, false], "baguette": [250, 35, false], "pita": [4, 52, false], "rye_bread": [400, 45, false], "white_loaf": [400, 34, false],
+    "sourdough": [400, 85, false], "tortillas": [6, 115, false], "wholemeal_bread": [300, 58, false], "crackers": [180, 69, false], "arborio": [500, 115, false], "basmati": [500, 92, false], "cornmeal": [800, 39, false], "egg_noodles": [250, 59, false],
+    "granola": [350, 119, false], "linguine": [500, 79, false], "rice": [1000, 79, false], "millet": [1000, 45, false], "red_lentils": [500, 75, false], "rice_noodles": [200, 69, false], "oats": [500, 45, false], "round_rice": [1000, 69, false],
+    "semolina": [1000, 42, false], "spaghetti": [500, 55, false], "flour": [1000, 38, false], "black_beans": [400, 72, false], "capers": [100, 99, false], "chicken_stock": [4000, 38, false], "chickpeas": [400, 62, false], "canned_tomatoes": [400, 69, false],
+    "coconut_milk": [400, 95, false], "dijon": [130, 59, false], "white_wine": [750, 175, false], "green_peas": [400, 45, false], "hummus": [200, 82, false], "peanut_butter": [250, 105, false], "pickles": [900, 85, false], "black_olives": [280, 89, false],
+    "green_olives": [280, 89, false], "salsa": [200, 89, false], "sauerkraut": [500, 45, false], "sorrel": [340, 59, false], "soy_sauce": [150, 52, false], "tikka_paste": [165, 175, false], "tomato_paste": [70, 21, false], "tuna": [160, 92, false],
+    "veg_stock": [4000, 38, false], "white_beans": [400, 55, false], "green_beans": [400, 69, false], "frozen_berries": [400, 119, false], "shrimp": [400, 315, false], "frozen_cherries": [400, 109, false], "veg_dumplings": [400, 165, false], "baking_powder": [10, 10, false],
+    "baking_soda": [500, 35, false], "brown_sugar": [500, 82, false], "chia": [150, 75, false], "cocoa": [100, 72, false], "dark_chocolate": [85, 69, false], "flaked_almonds": [100, 99, false], "honey": [250, 119, false], "icing_sugar": [200, 35, false],
+    "maple_syrup": [250, 289, false], "meringue": [100, 55, false], "poppy_seeds": [100, 42, false], "potato_starch": [200, 34, false], "pumpkin_seeds": [100, 59, false], "raisins": [200, 59, false], "sunflower_seeds": [100, 27, false], "vanilla_extract": [30, 145, false],
+    "vanilla_sugar": [10, 11, false], "walnuts": [200, 139, false], "sugar": [1000, 38, false], "bay_leaves": [10, 14, false], "chili_flakes": [10, 24, false], "chili_oil": [100, 139, true], "curry": [20, 24, false], "oregano": [10, 19, false],
+    "olive_oil": [500, 335, false], "black_pepper": [20, 21, false], "cinnamon": [15, 21, false], "cumin": [15, 27, false], "turmeric": [20, 21, false], "red_wine_vinegar": [500, 55, false], "sunflower_oil": [850, 75, false], "rice_vinegar": [250, 119, false],
+    "salt": [1000, 16, false], "sesame_oil": [250, 155, false], "shawarma_spice": [30, 21, false], "smoked_paprika": [20, 34, false], "sunflower_oil_unref": [500, 69, false], "buckwheat": [1000, 69, false], "table_vinegar": [500, 21, false], "split_peas": [1000, 45, false],
+    "pasta": [400, 37, false],
+  },
+  metro: {
+    "apples": [2000, 64, false], "avocado": [1, 42, false], "baby_potatoes": [2000, 95, false], "bananas": [1000, 62, false], "beetroot": [5000, 80, false], "broccoli": [500, 68, false], "carrots": [5000, 95, false], "celery": [500, 65, false],
+    "mushrooms": [1000, 120, false], "cherry_tomatoes": [500, 115, false], "coriander": [100, 65, false], "cucumbers": [1000, 125, false], "dill": [100, 55, false], "mint": [50, 60, false], "spinach": [250, 110, false], "garlic": [500, 80, false],
+    "ginger": [250, 55, false], "grapes": [1000, 140, false], "green_onion": [100, 40, false], "kiwi": [1000, 90, false], "lemons": [1000, 85, false], "lime": [1, 18, false], "onions": [5000, 95, false], "parsley": [100, 55, false],
+    "pears": [1000, 62, false], "potatoes": [5000, 95, false], "raspberries": [125, 90, false], "red_onion": [1000, 40, false], "rocket": [250, 125, false], "strawberries": [500, 210, false], "snap_peas": [250, 130, true], "bell_pepper": [1000, 160, false],
+    "sweet_potato": [1000, 88, false], "tomatoes": [1000, 105, false], "cabbage": [3000, 48, false], "zucchini": [1000, 85, false], "brynza": [1000, 280, false], "butter": [500, 235, false], "cheddar": [1000, 520, false], "cottage_cheese": [1000, 180, false],
+    "cream_33": [1000, 290, false], "cream_cheese": [1500, 560, false], "eggs": [30, 180, false], "feta": [1000, 330, false], "tofu": [300, 90, false], "greek_yogurt": [500, 95, false], "halloumi": [250, 180, false], "hard_cheese": [1000, 410, false],
+    "kefir": [900, 46, false], "milk": [1000, 44, false], "oat_milk": [1000, 80, false], "parmesan": [1000, 850, false], "plain_yogurt": [500, 72, false], "sour_cream": [1000, 120, false], "soy_milk": [1000, 85, false], "minced_beef": [1000, 290, false],
+    "chicken_breast": [2000, 470, false], "chicken_thigh_fillet": [2000, 440, false], "chicken_thighs": [2000, 280, false], "chorizo": [250, 180, false], "herring": [1000, 230, false], "hot_smoked_salmon": [250, 330, false], "smoked_salmon": [500, 640, false], "mince_pork_beef": [1000, 245, false],
+    "mince_pork": [1000, 225, false], "pork_ribs": [1500, 280, false], "ham": [500, 200, false], "bagels": [4, 70, false], "baguette": [250, 24, false], "pita": [6, 52, false], "rye_bread": [700, 55, false], "white_loaf": [600, 38, false],
+    "sourdough": [500, 70, false], "tortillas": [6, 90, false], "wholemeal_bread": [500, 62, false], "crackers": [500, 120, false], "arborio": [1000, 170, false], "basmati": [1000, 135, false], "cornmeal": [1000, 30, false], "egg_noodles": [500, 80, false],
+    "granola": [1000, 230, false], "linguine": [500, 55, false], "rice": [5000, 290, false], "millet": [1000, 33, false], "red_lentils": [1000, 105, false], "rice_noodles": [400, 95, false], "oats": [1000, 60, false], "round_rice": [5000, 250, false],
+    "semolina": [1000, 30, false], "spaghetti": [1000, 75, false], "flour": [2000, 55, false], "black_beans": [400, 58, false], "capers": [200, 140, false], "chicken_stock": [12000, 80, false], "chickpeas": [800, 85, false], "canned_tomatoes": [2500, 280, false],
+    "coconut_milk": [400, 75, false], "dijon": [1000, 230, false], "white_wine": [750, 130, false], "green_peas": [800, 60, false], "hummus": [500, 130, false], "peanut_butter": [1000, 290, false], "pickles": [1800, 120, false], "black_olives": [850, 165, false],
+    "green_olives": [850, 165, false], "salsa": [300, 95, false], "sauerkraut": [1000, 60, false], "sorrel": [340, 45, true], "soy_sauce": [1000, 150, false], "tikka_paste": [283, 165, false], "tomato_paste": [800, 110, false], "tuna": [400, 150, false],
+    "veg_stock": [12000, 80, false], "white_beans": [800, 75, false], "green_beans": [2500, 250, false], "frozen_berries": [2500, 450, false], "shrimp": [1000, 580, false], "frozen_cherries": [2500, 400, false], "veg_dumplings": [1000, 320, true], "baking_powder": [500, 95, false],
+    "baking_soda": [500, 23, false], "brown_sugar": [1000, 115, false], "chia": [500, 170, false], "cocoa": [500, 220, false], "dark_chocolate": [100, 58, false], "flaked_almonds": [500, 330, false], "honey": [1000, 300, false], "icing_sugar": [1000, 85, false],
+    "maple_syrup": [250, 240, false], "meringue": [100, 40, true], "poppy_seeds": [500, 130, false], "potato_starch": [1000, 95, false], "pumpkin_seeds": [500, 190, false], "raisins": [1000, 180, false], "sunflower_seeds": [500, 80, false], "vanilla_extract": [100, 320, false],
+    "vanilla_sugar": [100, 45, false], "walnuts": [1000, 480, false], "sugar": [5000, 150, false], "bay_leaves": [50, 35, false], "chili_flakes": [200, 120, false], "chili_oil": [200, 160, true], "curry": [400, 150, false], "oregano": [100, 75, false],
+    "olive_oil": [1000, 500, false], "black_pepper": [500, 210, false], "cinnamon": [400, 130, false], "cumin": [400, 180, false], "turmeric": [400, 120, false], "red_wine_vinegar": [1000, 75, false], "sunflower_oil": [5000, 340, false], "rice_vinegar": [500, 140, false],
+    "salt": [1000, 11, false], "sesame_oil": [500, 250, false], "shawarma_spice": [400, 140, false], "smoked_paprika": [400, 190, false], "sunflower_oil_unref": [1000, 95, false], "buckwheat": [1000, 52, false], "table_vinegar": [1000, 28, false], "split_peas": [1000, 33, false],
+    "pasta": [1000, 62, false],
+  },
+  varus: {
+    "apples": [1000, 38, false], "avocado": [1, 48, false], "baby_potatoes": [1000, 59, false], "bananas": [1000, 68, false], "beetroot": [1000, 19, false], "broccoli": [400, 65, false], "carrots": [1000, 24, false], "celery": [500, 76, false],
+    "mushrooms": [400, 59, false], "cherry_tomatoes": [250, 70, false], "coriander": [30, 27, false], "cucumbers": [500, 76, false], "dill": [30, 22, false], "mint": [20, 32, false], "spinach": [125, 70, false], "garlic": [100, 19, false],
+    "ginger": [100, 27, false], "grapes": [500, 81, false], "green_onion": [50, 24, false], "kiwi": [500, 54, false], "lemons": [500, 49, false], "lime": [1, 21, false], "onions": [1000, 24, false], "parsley": [30, 22, false],
+    "pears": [1000, 70, false], "potatoes": [1000, 24, false], "raspberries": [125, 110, true], "red_onion": [500, 24, false], "rocket": [125, 78, false], "strawberries": [250, 140, true], "snap_peas": [150, 92, true], "bell_pepper": [500, 92, false],
+    "sweet_potato": [1000, 99, false], "tomatoes": [500, 59, false], "cabbage": [1000, 19, false], "zucchini": [500, 49, false], "brynza": [250, 82, false], "butter": [180, 96, false], "cheddar": [150, 94, false], "cottage_cheese": [300, 64, false],
+    "cream_33": [200, 72, false], "cream_cheese": [180, 82, false], "eggs": [10, 68, false], "feta": [200, 79, false], "tofu": [300, 102, true], "greek_yogurt": [280, 61, false], "halloumi": [225, 199, true], "hard_cheese": [200, 99, false],
+    "kefir": [900, 52, false], "milk": [900, 46, false], "oat_milk": [1000, 92, false], "parmesan": [100, 105, false], "plain_yogurt": [250, 44, false], "sour_cream": [350, 50, false], "soy_milk": [1000, 98, true], "minced_beef": [500, 166, false],
+    "chicken_breast": [600, 160, false], "chicken_thigh_fillet": [600, 150, false], "chicken_thighs": [900, 144, false], "chorizo": [200, 180, true], "herring": [300, 80, false], "hot_smoked_salmon": [150, 230, true], "smoked_salmon": [120, 180, false], "mince_pork_beef": [500, 139, false],
+    "mince_pork": [500, 128, false], "pork_ribs": [800, 171, false], "ham": [120, 59, false], "bagels": [4, 78, true], "baguette": [250, 27, false], "pita": [4, 43, false], "rye_bread": [400, 38, false], "white_loaf": [400, 28, false],
+    "sourdough": [400, 62, false], "tortillas": [4, 82, false], "wholemeal_bread": [300, 49, false], "crackers": [180, 54, false], "arborio": [500, 108, true], "basmati": [500, 82, false], "cornmeal": [1000, 36, false], "egg_noodles": [250, 50, false],
+    "granola": [350, 99, false], "linguine": [500, 66, false], "rice": [1000, 72, false], "millet": [1000, 38, false], "red_lentils": [500, 66, false], "rice_noodles": [200, 60, false], "oats": [500, 38, false], "round_rice": [1000, 61, false],
+    "semolina": [1000, 35, false], "spaghetti": [500, 46, false], "flour": [1000, 32, false], "black_beans": [400, 70, true], "capers": [100, 92, true], "chicken_stock": [4000, 34, false], "chickpeas": [400, 56, false], "canned_tomatoes": [400, 62, false],
+    "coconut_milk": [400, 95, true], "dijon": [130, 50, false], "white_wine": [750, 145, false], "green_peas": [400, 39, false], "hummus": [200, 73, false], "peanut_butter": [250, 95, false], "pickles": [900, 73, false], "black_olives": [280, 78, false],
+    "green_olives": [280, 78, false], "salsa": [200, 80, true], "sauerkraut": [500, 39, false], "sorrel": [340, 52, false], "soy_sauce": [150, 45, false], "tikka_paste": [165, 170, true], "tomato_paste": [70, 17, false], "tuna": [160, 78, false],
+    "veg_stock": [4000, 34, false], "white_beans": [400, 50, false], "green_beans": [400, 62, false], "frozen_berries": [400, 106, false], "shrimp": [400, 280, false], "frozen_cherries": [400, 95, false], "veg_dumplings": [400, 150, true], "baking_powder": [10, 8, false],
+    "baking_soda": [500, 28, false], "brown_sugar": [500, 72, false], "chia": [150, 66, false], "cocoa": [100, 61, false], "dark_chocolate": [85, 61, false], "flaked_almonds": [100, 92, true], "honey": [250, 99, false], "icing_sugar": [200, 28, false],
+    "maple_syrup": [250, 280, true], "meringue": [100, 44, false], "poppy_seeds": [100, 33, false], "potato_starch": [200, 28, false], "pumpkin_seeds": [100, 50, false], "raisins": [200, 50, false], "sunflower_seeds": [100, 22, false], "vanilla_extract": [30, 130, true],
+    "vanilla_sugar": [10, 9, false], "walnuts": [200, 121, false], "sugar": [1000, 34, false], "bay_leaves": [10, 11, false], "chili_flakes": [10, 20, false], "chili_oil": [100, 130, true], "curry": [20, 20, false], "oregano": [10, 16, false],
+    "olive_oil": [500, 295, false], "black_pepper": [20, 17, false], "cinnamon": [15, 17, false], "cumin": [15, 22, false], "turmeric": [20, 17, false], "red_wine_vinegar": [500, 45, false], "sunflower_oil": [850, 70, false], "rice_vinegar": [250, 118, true],
+    "salt": [1000, 13, false], "sesame_oil": [250, 150, true], "shawarma_spice": [30, 17, false], "smoked_paprika": [20, 28, false], "sunflower_oil_unref": [500, 62, false], "buckwheat": [1000, 58, false], "table_vinegar": [500, 18, false], "split_peas": [1000, 38, false],
+    "pasta": [400, 31, false],
+  },
+  auchan: {
+    "apples": [1000, 34, false], "avocado": [1, 42, false], "baby_potatoes": [1000, 54, false], "bananas": [1000, 62, false], "beetroot": [1000, 18, false], "broccoli": [400, 59, false], "carrots": [1000, 21, false], "celery": [500, 69, false],
+    "mushrooms": [400, 54, false], "cherry_tomatoes": [250, 64, false], "coriander": [25, 24, false], "cucumbers": [500, 69, false], "dill": [30, 20, false], "mint": [20, 32, false], "spinach": [125, 62, false], "garlic": [100, 18, false],
+    "ginger": [100, 24, false], "grapes": [500, 74, false], "green_onion": [50, 22, false], "kiwi": [500, 49, false], "lemons": [500, 44, false], "lime": [1, 18, false], "onions": [1000, 21, false], "parsley": [30, 20, false],
+    "pears": [1000, 64, false], "potatoes": [1000, 21, false], "raspberries": [125, 99, false], "red_onion": [500, 22, false], "rocket": [125, 69, false], "strawberries": [250, 125, false], "snap_peas": [150, 85, false], "bell_pepper": [500, 83, false],
+    "sweet_potato": [1000, 89, false], "tomatoes": [500, 54, false], "cabbage": [1000, 18, false], "zucchini": [500, 44, false], "brynza": [250, 76, false], "butter": [180, 92, false], "cheddar": [150, 87, false], "cottage_cheese": [300, 59, false],
+    "cream_33": [200, 66, false], "cream_cheese": [180, 76, false], "eggs": [10, 64, false], "feta": [200, 73, false], "tofu": [300, 92, false], "greek_yogurt": [280, 56, false], "halloumi": [250, 199, false], "hard_cheese": [200, 92, false],
+    "kefir": [900, 49, false], "milk": [900, 43, false], "oat_milk": [1000, 82, false], "parmesan": [100, 97, false], "plain_yogurt": [250, 41, false], "sour_cream": [350, 46, false], "soy_milk": [1000, 85, false], "minced_beef": [500, 155, false],
+    "chicken_breast": [600, 150, false], "chicken_thigh_fillet": [600, 140, false], "chicken_thighs": [900, 135, false], "chorizo": [200, 159, false], "herring": [300, 75, false], "hot_smoked_salmon": [150, 215, false], "smoked_salmon": [120, 165, false], "mince_pork_beef": [500, 130, false],
+    "mince_pork": [500, 120, false], "pork_ribs": [800, 160, false], "ham": [120, 55, false], "bagels": [4, 72, false], "baguette": [250, 26, false], "pita": [4, 42, false], "rye_bread": [400, 37, false], "white_loaf": [400, 27, false],
+    "sourdough": [400, 62, false], "tortillas": [6, 89, false], "wholemeal_bread": [300, 47, false], "crackers": [180, 52, false], "arborio": [500, 89, false], "basmati": [500, 72, false], "cornmeal": [1000, 31, false], "egg_noodles": [250, 44, false],
+    "granola": [350, 85, false], "linguine": [500, 58, false], "rice": [1000, 63, false], "millet": [1000, 34, false], "red_lentils": [500, 58, false], "rice_noodles": [200, 49, false], "oats": [500, 34, false], "round_rice": [1000, 53, false],
+    "semolina": [1000, 31, false], "spaghetti": [500, 41, false], "flour": [1000, 29, false], "black_beans": [400, 59, false], "capers": [100, 79, false], "chicken_stock": [4000, 29, false], "chickpeas": [400, 49, false], "canned_tomatoes": [400, 54, false],
+    "coconut_milk": [400, 79, false], "dijon": [130, 44, false], "white_wine": [750, 129, false], "green_peas": [400, 34, false], "hummus": [200, 64, false], "peanut_butter": [250, 83, false], "pickles": [900, 64, false], "black_olives": [280, 69, false],
+    "green_olives": [280, 69, false], "salsa": [200, 69, false], "sauerkraut": [500, 34, false], "sorrel": [340, 44, false], "soy_sauce": [150, 39, false], "tikka_paste": [165, 149, false], "tomato_paste": [70, 15, false], "tuna": [160, 69, false],
+    "veg_stock": [4000, 29, false], "white_beans": [400, 44, false], "green_beans": [400, 56, false], "frozen_berries": [400, 97, false], "shrimp": [400, 255, false], "frozen_cherries": [400, 87, false], "veg_dumplings": [400, 129, false], "baking_powder": [10, 7, false],
+    "baking_soda": [500, 24, false], "brown_sugar": [500, 64, false], "chia": [150, 59, false], "cocoa": [100, 54, false], "dark_chocolate": [85, 54, false], "flaked_almonds": [100, 79, false], "honey": [250, 88, false], "icing_sugar": [200, 24, false],
+    "maple_syrup": [250, 239, false], "meringue": [100, 39, false], "poppy_seeds": [100, 29, false], "potato_starch": [200, 24, false], "pumpkin_seeds": [100, 44, false], "raisins": [200, 44, false], "sunflower_seeds": [100, 20, false], "vanilla_extract": [30, 109, false],
+    "vanilla_sugar": [10, 7, false], "walnuts": [200, 108, false], "sugar": [1000, 31, false], "bay_leaves": [10, 10, false], "chili_flakes": [10, 17, false], "chili_oil": [100, 109, false], "curry": [20, 17, false], "oregano": [10, 14, false],
+    "olive_oil": [500, 269, false], "black_pepper": [20, 15, false], "cinnamon": [15, 15, false], "cumin": [15, 19, false], "turmeric": [20, 15, false], "red_wine_vinegar": [500, 39, false], "sunflower_oil": [850, 63, false], "rice_vinegar": [250, 95, false],
+    "salt": [1000, 11, false], "sesame_oil": [250, 125, false], "shawarma_spice": [30, 15, false], "smoked_paprika": [20, 24, false], "sunflower_oil_unref": [500, 53, false], "buckwheat": [1000, 54, false], "table_vinegar": [500, 16, false], "split_peas": [1000, 34, false],
+    "pasta": [500, 32, false],
+  },
+  albert: {
+    "apples": [1000, 44, false], "avocado": [1, 29, false], "baby_potatoes": [1000, 54, false], "bananas": [1000, 39, false], "beetroot": [1000, 34, false], "broccoli": [500, 45, false], "carrots": [1000, 29, false], "celery": [500, 45, false],
+    "mushrooms": [250, 35, false], "cherry_tomatoes": [250, 39, false], "coriander": [30, 32, false], "cucumbers": [400, 29, false], "dill": [30, 29, false], "mint": [30, 35, false], "spinach": [125, 45, false], "garlic": [100, 22, false],
+    "ginger": [100, 18, false], "grapes": [500, 65, false], "green_onion": [100, 22, false], "kiwi": [500, 39, false], "lemons": [500, 39, false], "lime": [1, 10, false], "onions": [1000, 29, false], "parsley": [30, 29, false],
+    "pears": [1000, 59, false], "potatoes": [2000, 55, false], "raspberries": [125, 69, false], "red_onion": [500, 25, false], "rocket": [100, 35, false], "strawberries": [250, 79, false], "snap_peas": [150, 59, false], "bell_pepper": [500, 65, false],
+    "sweet_potato": [1000, 59, false], "tomatoes": [500, 45, false], "cabbage": [1000, 22, false], "zucchini": [500, 39, false], "brynza": [250, 55, false], "butter": [250, 62, false], "cheddar": [200, 59, false], "cottage_cheese": [250, 33, false],
+    "cream_33": [250, 39, false], "cream_cheese": [150, 39, false], "eggs": [10, 62, false], "feta": [200, 59, false], "tofu": [180, 45, false], "greek_yogurt": [400, 49, false], "halloumi": [225, 79, false], "hard_cheese": [250, 59, false],
+    "kefir": [500, 29, false], "milk": [1000, 25, false], "oat_milk": [1000, 45, false], "parmesan": [150, 69, false], "plain_yogurt": [400, 29, false], "sour_cream": [200, 25, false], "soy_milk": [1000, 45, false], "minced_beef": [500, 159, false],
+    "chicken_breast": [500, 119, false], "chicken_thigh_fillet": [500, 115, false], "chicken_thighs": [1000, 99, false], "chorizo": [200, 69, false], "herring": [200, 49, false], "hot_smoked_salmon": [150, 99, false], "smoked_salmon": [100, 79, false], "mince_pork_beef": [500, 115, false],
+    "mince_pork": [500, 99, false], "pork_ribs": [1000, 149, false], "ham": [100, 39, false], "bagels": [4, 55, false], "baguette": [250, 25, false], "pita": [4, 35, false], "rye_bread": [500, 45, false], "white_loaf": [500, 35, false],
+    "sourdough": [500, 59, false], "tortillas": [6, 45, false], "wholemeal_bread": [500, 49, false], "crackers": [150, 39, false], "arborio": [500, 59, false], "basmati": [500, 49, false], "cornmeal": [500, 35, false], "egg_noodles": [250, 39, false],
+    "granola": [500, 69, false], "linguine": [500, 45, false], "rice": [1000, 49, false], "millet": [500, 35, false], "red_lentils": [500, 45, false], "rice_noodles": [200, 45, false], "oats": [500, 29, false], "round_rice": [1000, 49, false],
+    "semolina": [500, 25, false], "spaghetti": [500, 35, false], "flour": [1000, 22, false], "black_beans": [400, 35, false], "capers": [100, 49, false], "chicken_stock": [4000, 32, false], "chickpeas": [400, 29, false], "canned_tomatoes": [400, 29, false],
+    "coconut_milk": [400, 45, false], "dijon": [200, 45, false], "white_wine": [750, 119, false], "green_peas": [400, 29, false], "hummus": [200, 45, false], "peanut_butter": [350, 69, false], "pickles": [670, 45, false], "black_olives": [300, 45, false],
+    "green_olives": [300, 45, false], "salsa": [300, 59, false], "sauerkraut": [500, 29, false], "sorrel": [340, 89, true], "soy_sauce": [150, 45, false], "tikka_paste": [165, 99, false], "tomato_paste": [70, 14, false], "tuna": [160, 45, false],
+    "veg_stock": [4000, 32, false], "white_beans": [400, 29, false], "green_beans": [400, 39, false], "frozen_berries": [400, 69, false], "shrimp": [250, 129, false], "frozen_cherries": [300, 59, false], "veg_dumplings": [400, 119, true], "baking_powder": [12, 7, false],
+    "baking_soda": [50, 12, false], "brown_sugar": [500, 45, false], "chia": [200, 55, false], "cocoa": [100, 45, false], "dark_chocolate": [100, 39, false], "flaked_almonds": [100, 45, false], "honey": [250, 79, false], "icing_sugar": [500, 25, false],
+    "maple_syrup": [250, 149, false], "meringue": [100, 39, false], "poppy_seeds": [200, 45, false], "potato_starch": [400, 45, false], "pumpkin_seeds": [200, 59, false], "raisins": [200, 39, false], "sunflower_seeds": [200, 29, false], "vanilla_extract": [50, 119, false],
+    "vanilla_sugar": [20, 6, false], "walnuts": [200, 79, false], "sugar": [1000, 27, false], "bay_leaves": [10, 29, false], "chili_flakes": [20, 29, false], "chili_oil": [100, 89, true], "curry": [20, 29, false], "oregano": [10, 25, false],
+    "olive_oil": [500, 199, false], "black_pepper": [20, 29, false], "cinnamon": [20, 25, false], "cumin": [20, 35, false], "turmeric": [20, 25, false], "red_wine_vinegar": [500, 55, false], "sunflower_oil": [1000, 49, false], "rice_vinegar": [250, 69, false],
+    "salt": [1000, 14, false], "sesame_oil": [150, 79, false], "shawarma_spice": [30, 25, false], "smoked_paprika": [20, 39, false], "sunflower_oil_unref": [500, 99, true], "buckwheat": [500, 49, false], "table_vinegar": [1000, 17, false], "split_peas": [500, 32, false],
+    "pasta": [500, 29, false],
+  },
+  penny: {
+    "apples": [1000, 37, false], "avocado": [1, 25, false], "baby_potatoes": [1000, 45, true], "bananas": [1000, 34, false], "beetroot": [1000, 27, false], "broccoli": [400, 35, false], "carrots": [1000, 24, false], "celery": [500, 39, true],
+    "mushrooms": [400, 44, false], "cherry_tomatoes": [250, 35, false], "coriander": [30, 29, true], "cucumbers": [400, 24, false], "dill": [30, 25, false], "mint": [20, 29, true], "spinach": [125, 39, false], "garlic": [100, 18, false],
+    "ginger": [100, 15, false], "grapes": [500, 55, false], "green_onion": [100, 19, false], "kiwi": [500, 34, false], "lemons": [500, 34, false], "lime": [1, 8, false], "onions": [1000, 24, false], "parsley": [30, 25, false],
+    "pears": [1000, 49, false], "potatoes": [2000, 45, false], "raspberries": [125, 59, true], "red_onion": [500, 22, false], "rocket": [125, 35, true], "strawberries": [250, 69, true], "snap_peas": [150, 49, true], "bell_pepper": [500, 55, false],
+    "sweet_potato": [1000, 49, true], "tomatoes": [500, 39, false], "cabbage": [1000, 19, false], "zucchini": [500, 35, false], "brynza": [250, 45, true], "butter": [250, 54, false], "cheddar": [200, 49, true], "cottage_cheese": [250, 28, false],
+    "cream_33": [250, 34, false], "cream_cheese": [150, 35, false], "eggs": [10, 54, false], "feta": [200, 49, false], "tofu": [200, 39, true], "greek_yogurt": [400, 44, false], "halloumi": [225, 69, true], "hard_cheese": [250, 49, false],
+    "kefir": [500, 25, false], "milk": [1000, 21, false], "oat_milk": [1000, 35, false], "parmesan": [150, 55, true], "plain_yogurt": [400, 24, false], "sour_cream": [200, 22, false], "soy_milk": [1000, 39, true], "minced_beef": [500, 139, false],
+    "chicken_breast": [500, 99, false], "chicken_thigh_fillet": [500, 95, true], "chicken_thighs": [1000, 89, false], "chorizo": [200, 59, true], "herring": [200, 45, false], "hot_smoked_salmon": [150, 89, true], "smoked_salmon": [100, 69, false], "mince_pork_beef": [500, 99, false],
+    "mince_pork": [500, 89, false], "pork_ribs": [1000, 129, false], "ham": [100, 34, false], "bagels": [4, 49, true], "baguette": [250, 19, false], "pita": [4, 32, true], "rye_bread": [500, 37, false], "white_loaf": [500, 27, false],
+    "sourdough": [500, 49, true], "tortillas": [6, 39, false], "wholemeal_bread": [500, 42, false], "crackers": [150, 35, true], "arborio": [500, 49, true], "basmati": [500, 45, false], "cornmeal": [500, 29, true], "egg_noodles": [250, 35, true],
+    "granola": [500, 59, false], "linguine": [500, 39, true], "rice": [1000, 42, false], "millet": [500, 29, false], "red_lentils": [500, 39, false], "rice_noodles": [200, 39, true], "oats": [500, 24, false], "round_rice": [1000, 42, false],
+    "semolina": [500, 21, false], "spaghetti": [500, 27, false], "flour": [1000, 18, false], "black_beans": [400, 29, true], "capers": [100, 45, true], "chicken_stock": [4000, 27, false], "chickpeas": [400, 25, false], "canned_tomatoes": [400, 24, false],
+    "coconut_milk": [400, 39, true], "dijon": [200, 39, true], "white_wine": [750, 99, false], "green_peas": [400, 25, false], "hummus": [200, 39, false], "peanut_butter": [350, 55, true], "pickles": [670, 37, false], "black_olives": [300, 35, false],
+    "green_olives": [300, 35, false], "salsa": [230, 49, true], "sauerkraut": [500, 24, false], "sorrel": [340, 79, true], "soy_sauce": [150, 35, false], "tikka_paste": [165, 89, true], "tomato_paste": [70, 12, false], "tuna": [160, 39, false],
+    "veg_stock": [4000, 27, false], "white_beans": [400, 25, false], "green_beans": [400, 35, false], "frozen_berries": [400, 59, false], "shrimp": [250, 109, true], "frozen_cherries": [300, 49, true], "veg_dumplings": [400, 99, true], "baking_powder": [12, 5, false],
+    "baking_soda": [50, 10, false], "brown_sugar": [500, 39, false], "chia": [200, 45, true], "cocoa": [100, 39, false], "dark_chocolate": [100, 34, false], "flaked_almonds": [100, 39, false], "honey": [250, 65, false], "icing_sugar": [500, 21, false],
+    "maple_syrup": [250, 129, true], "meringue": [100, 35, true], "poppy_seeds": [200, 39, false], "potato_starch": [400, 39, false], "pumpkin_seeds": [200, 49, true], "raisins": [200, 34, false], "sunflower_seeds": [200, 25, false], "vanilla_extract": [50, 99, true],
+    "vanilla_sugar": [20, 5, false], "walnuts": [200, 69, false], "sugar": [1000, 24, false], "bay_leaves": [10, 22, false], "chili_flakes": [20, 25, false], "chili_oil": [100, 79, true], "curry": [20, 25, false], "oregano": [10, 22, false],
+    "olive_oil": [500, 179, false], "black_pepper": [20, 25, false], "cinnamon": [20, 19, false], "cumin": [20, 29, true], "turmeric": [20, 22, true], "red_wine_vinegar": [500, 45, true], "sunflower_oil": [1000, 44, false], "rice_vinegar": [250, 59, true],
+    "salt": [1000, 11, false], "sesame_oil": [150, 69, true], "shawarma_spice": [30, 22, false], "smoked_paprika": [20, 35, true], "sunflower_oil_unref": [500, 89, true], "buckwheat": [500, 45, false], "table_vinegar": [1000, 14, false], "split_peas": [500, 27, false],
+    "pasta": [500, 24, false],
+  },
+  kaufland: {
+    "apples": [1000, 35, false], "avocado": [1, 29, false], "baby_potatoes": [1000, 45, false], "bananas": [1000, 32, false], "beetroot": [1000, 29, false], "broccoli": [400, 35, false], "carrots": [1000, 22, false], "celery": [500, 42, false],
+    "mushrooms": [400, 45, false], "cherry_tomatoes": [250, 35, false], "coriander": [30, 29, false], "cucumbers": [400, 25, false], "dill": [30, 25, false], "mint": [20, 32, false], "spinach": [125, 42, false], "garlic": [100, 20, false],
+    "ginger": [100, 15, false], "grapes": [500, 59, false], "green_onion": [100, 20, false], "kiwi": [500, 35, false], "lemons": [500, 35, false], "lime": [1, 9, false], "onions": [1000, 22, false], "parsley": [30, 25, false],
+    "pears": [1000, 54, false], "potatoes": [2000, 49, false], "raspberries": [125, 65, false], "red_onion": [500, 22, false], "rocket": [125, 35, false], "strawberries": [250, 79, false], "snap_peas": [150, 59, false], "bell_pepper": [500, 59, false],
+    "sweet_potato": [1000, 52, false], "tomatoes": [500, 39, false], "cabbage": [1000, 17, false], "zucchini": [500, 35, false], "brynza": [250, 45, false], "butter": [250, 55, false], "cheddar": [200, 54, false], "cottage_cheese": [250, 29, false],
+    "cream_33": [250, 35, false], "cream_cheese": [150, 35, false], "eggs": [10, 59, false], "feta": [200, 54, false], "tofu": [180, 39, false], "greek_yogurt": [400, 49, false], "halloumi": [200, 69, false], "hard_cheese": [250, 54, false],
+    "kefir": [500, 25, false], "milk": [1000, 23, false], "oat_milk": [1000, 35, false], "parmesan": [150, 59, false], "plain_yogurt": [400, 25, false], "sour_cream": [200, 22, false], "soy_milk": [1000, 42, false], "minced_beef": [500, 145, false],
+    "chicken_breast": [500, 105, false], "chicken_thigh_fillet": [500, 95, false], "chicken_thighs": [1000, 92, false], "chorizo": [200, 59, false], "herring": [200, 49, false], "hot_smoked_salmon": [150, 95, false], "smoked_salmon": [100, 75, false], "mince_pork_beef": [500, 99, false],
+    "mince_pork": [500, 95, false], "pork_ribs": [1000, 119, false], "ham": [100, 39, false], "bagels": [4, 54, false], "baguette": [250, 19, false], "pita": [4, 34, false], "rye_bread": [500, 39, false], "white_loaf": [500, 32, false],
+    "sourdough": [500, 54, false], "tortillas": [6, 44, false], "wholemeal_bread": [500, 49, false], "crackers": [150, 39, false], "arborio": [500, 49, false], "basmati": [500, 45, false], "cornmeal": [500, 29, false], "egg_noodles": [250, 35, false],
+    "granola": [500, 62, false], "linguine": [500, 42, false], "rice": [1000, 49, false], "millet": [500, 32, false], "red_lentils": [500, 39, false], "rice_noodles": [200, 42, false], "oats": [500, 25, false], "round_rice": [1000, 49, false],
+    "semolina": [500, 22, false], "spaghetti": [500, 32, false], "flour": [1000, 18, false], "black_beans": [400, 32, false], "capers": [100, 45, false], "chicken_stock": [4000, 32, false], "chickpeas": [400, 29, false], "canned_tomatoes": [400, 29, false],
+    "coconut_milk": [400, 42, false], "dijon": [200, 42, false], "white_wine": [750, 109, false], "green_peas": [400, 25, false], "hummus": [200, 39, false], "peanut_butter": [350, 55, false], "pickles": [670, 39, false], "black_olives": [300, 39, false],
+    "green_olives": [300, 39, false], "salsa": [230, 54, false], "sauerkraut": [500, 29, false], "sorrel": [340, 89, true], "soy_sauce": [150, 35, false], "tikka_paste": [165, 85, false], "tomato_paste": [70, 12, false], "tuna": [160, 42, false],
+    "veg_stock": [4000, 32, false], "white_beans": [400, 25, false], "green_beans": [400, 35, false], "frozen_berries": [400, 59, false], "shrimp": [200, 99, false], "frozen_cherries": [300, 52, false], "veg_dumplings": [400, 109, false], "baking_powder": [12, 6, false],
+    "baking_soda": [50, 10, false], "brown_sugar": [500, 39, false], "chia": [200, 45, false], "cocoa": [100, 39, false], "dark_chocolate": [100, 35, false], "flaked_almonds": [100, 39, false], "honey": [250, 69, false], "icing_sugar": [500, 22, false],
+    "maple_syrup": [250, 139, false], "meringue": [100, 35, false], "poppy_seeds": [200, 39, false], "potato_starch": [400, 39, false], "pumpkin_seeds": [200, 52, false], "raisins": [200, 39, false], "sunflower_seeds": [200, 25, false], "vanilla_extract": [38, 119, false],
+    "vanilla_sugar": [20, 5, false], "walnuts": [200, 75, false], "sugar": [1000, 24, false], "bay_leaves": [10, 25, false], "chili_flakes": [20, 29, false], "chili_oil": [170, 89, false], "curry": [20, 25, false], "oregano": [10, 22, false],
+    "olive_oil": [500, 189, false], "black_pepper": [20, 29, false], "cinnamon": [20, 22, false], "cumin": [20, 32, false], "turmeric": [20, 24, false], "red_wine_vinegar": [500, 45, false], "sunflower_oil": [1000, 49, false], "rice_vinegar": [150, 69, false],
+    "salt": [1000, 10, false], "sesame_oil": [150, 72, false], "shawarma_spice": [30, 24, false], "smoked_paprika": [20, 35, false], "sunflower_oil_unref": [500, 99, true], "buckwheat": [500, 45, false], "table_vinegar": [1000, 16, false], "split_peas": [500, 29, false],
+    "pasta": [500, 25, false],
+  },
+  billa: {
+    "apples": [1000, 45, false], "avocado": [1, 35, false], "baby_potatoes": [1000, 52, false], "bananas": [1000, 37, false], "beetroot": [1000, 32, false], "broccoli": [400, 42, false], "carrots": [1000, 29, false], "celery": [500, 49, false],
+    "mushrooms": [250, 39, false], "cherry_tomatoes": [250, 45, false], "coriander": [30, 32, false], "cucumbers": [400, 29, false], "dill": [30, 29, false], "mint": [20, 35, false], "spinach": [100, 39, false], "garlic": [100, 22, false],
+    "ginger": [100, 18, false], "grapes": [500, 64, false], "green_onion": [100, 22, false], "kiwi": [500, 42, false], "lemons": [500, 39, false], "lime": [1, 12, false], "onions": [1000, 29, false], "parsley": [30, 29, false],
+    "pears": [1000, 62, false], "potatoes": [2000, 59, false], "raspberries": [125, 75, false], "red_onion": [500, 25, false], "rocket": [100, 39, false], "strawberries": [250, 99, false], "snap_peas": [150, 69, true], "bell_pepper": [500, 64, false],
+    "sweet_potato": [1000, 55, false], "tomatoes": [500, 45, false], "cabbage": [1000, 24, false], "zucchini": [500, 42, false], "brynza": [250, 52, false], "butter": [250, 62, false], "cheddar": [200, 55, false], "cottage_cheese": [250, 35, false],
+    "cream_33": [250, 39, false], "cream_cheese": [150, 39, false], "eggs": [10, 69, false], "feta": [200, 54, false], "tofu": [180, 45, false], "greek_yogurt": [400, 54, false], "halloumi": [225, 85, false], "hard_cheese": [250, 54, false],
+    "kefir": [500, 29, false], "milk": [1000, 26, false], "oat_milk": [1000, 39, false], "parmesan": [150, 69, false], "plain_yogurt": [400, 29, false], "sour_cream": [200, 24, false], "soy_milk": [1000, 45, false], "minced_beef": [500, 165, false],
+    "chicken_breast": [500, 119, false], "chicken_thigh_fillet": [500, 109, false], "chicken_thighs": [1000, 99, false], "chorizo": [200, 69, false], "herring": [200, 52, false], "hot_smoked_salmon": [150, 109, false], "smoked_salmon": [100, 85, false], "mince_pork_beef": [500, 119, false],
+    "mince_pork": [500, 99, false], "pork_ribs": [1000, 149, false], "ham": [100, 42, false], "bagels": [4, 55, false], "baguette": [250, 25, false], "pita": [4, 35, false], "rye_bread": [500, 49, false], "white_loaf": [500, 39, false],
+    "sourdough": [500, 55, false], "tortillas": [6, 45, false], "wholemeal_bread": [500, 55, false], "crackers": [150, 39, false], "arborio": [500, 59, false], "basmati": [500, 54, false], "cornmeal": [500, 32, false], "egg_noodles": [250, 44, false],
+    "granola": [500, 72, false], "linguine": [500, 44, false], "rice": [1000, 55, false], "millet": [500, 35, false], "red_lentils": [500, 49, false], "rice_noodles": [200, 45, false], "oats": [500, 29, false], "round_rice": [1000, 54, false],
+    "semolina": [500, 25, false], "spaghetti": [500, 35, false], "flour": [1000, 23, false], "black_beans": [400, 35, false], "capers": [100, 55, false], "chicken_stock": [4000, 39, false], "chickpeas": [400, 32, false], "canned_tomatoes": [400, 32, false],
+    "coconut_milk": [400, 49, false], "dijon": [200, 49, false], "white_wine": [750, 129, false], "green_peas": [400, 29, false], "hummus": [200, 45, false], "peanut_butter": [350, 65, false], "pickles": [670, 49, false], "black_olives": [300, 39, false],
+    "green_olives": [300, 39, false], "salsa": [230, 62, false], "sauerkraut": [500, 29, false], "sorrel": [340, 99, true], "soy_sauce": [150, 42, false], "tikka_paste": [165, 99, true], "tomato_paste": [70, 15, false], "tuna": [160, 49, false],
+    "veg_stock": [4000, 39, false], "white_beans": [400, 29, false], "green_beans": [400, 42, false], "frozen_berries": [400, 69, false], "shrimp": [200, 129, false], "frozen_cherries": [300, 55, false], "veg_dumplings": [400, 129, true], "baking_powder": [12, 8, false],
+    "baking_soda": [50, 13, false], "brown_sugar": [500, 44, false], "chia": [200, 55, false], "cocoa": [100, 45, false], "dark_chocolate": [100, 44, false], "flaked_almonds": [100, 49, false], "honey": [250, 79, false], "icing_sugar": [500, 25, false],
+    "maple_syrup": [250, 159, false], "meringue": [100, 44, false], "poppy_seeds": [200, 44, false], "potato_starch": [400, 49, false], "pumpkin_seeds": [200, 59, false], "raisins": [200, 42, false], "sunflower_seeds": [200, 29, false], "vanilla_extract": [38, 139, false],
+    "vanilla_sugar": [20, 7, false], "walnuts": [200, 82, false], "sugar": [1000, 29, false], "bay_leaves": [10, 29, false], "chili_flakes": [20, 32, false], "chili_oil": [170, 109, true], "curry": [20, 29, false], "oregano": [10, 25, false],
+    "olive_oil": [500, 219, false], "black_pepper": [20, 29, false], "cinnamon": [20, 24, false], "cumin": [20, 34, false], "turmeric": [20, 25, false], "red_wine_vinegar": [500, 55, false], "sunflower_oil": [1000, 55, false], "rice_vinegar": [150, 79, false],
+    "salt": [1000, 13, false], "sesame_oil": [150, 84, false], "shawarma_spice": [30, 29, false], "smoked_paprika": [20, 39, false], "sunflower_oil_unref": [500, 119, true], "buckwheat": [500, 52, false], "table_vinegar": [1000, 19, false], "split_peas": [500, 35, false],
+    "pasta": [500, 32, false],
+  },
+  tesco: {
+    "apples": [1000, 42, false], "avocado": [1, 30, false], "baby_potatoes": [1000, 52, false], "bananas": [1000, 36, false], "beetroot": [1000, 34, false], "broccoli": [400, 42, false], "carrots": [1000, 26, false], "celery": [500, 42, false],
+    "mushrooms": [400, 52, false], "cherry_tomatoes": [250, 39, false], "coriander": [30, 32, false], "cucumbers": [400, 29, false], "dill": [30, 29, false], "mint": [20, 32, false], "spinach": [125, 44, false], "garlic": [100, 22, false],
+    "ginger": [100, 17, false], "grapes": [500, 62, false], "green_onion": [100, 22, false], "kiwi": [500, 42, false], "lemons": [500, 39, false], "lime": [1, 10, false], "onions": [1000, 26, false], "parsley": [30, 25, false],
+    "pears": [1000, 52, false], "potatoes": [2500, 59, false], "raspberries": [125, 69, false], "red_onion": [500, 25, false], "rocket": [125, 39, false], "strawberries": [250, 89, false], "snap_peas": [150, 65, true], "bell_pepper": [500, 62, false],
+    "sweet_potato": [1000, 55, false], "tomatoes": [500, 42, false], "cabbage": [1000, 22, false], "zucchini": [500, 42, false], "brynza": [250, 49, false], "butter": [250, 59, false], "cheddar": [200, 52, false], "cottage_cheese": [250, 32, false],
+    "cream_33": [250, 35, false], "cream_cheese": [150, 35, false], "eggs": [10, 62, false], "feta": [200, 52, false], "tofu": [180, 42, false], "greek_yogurt": [400, 49, false], "halloumi": [225, 79, false], "hard_cheese": [250, 52, false],
+    "kefir": [500, 25, false], "milk": [1000, 24, false], "oat_milk": [1000, 39, false], "parmesan": [150, 65, false], "plain_yogurt": [400, 25, false], "sour_cream": [200, 24, false], "soy_milk": [1000, 42, false], "minced_beef": [500, 155, false],
+    "chicken_breast": [500, 112, false], "chicken_thigh_fillet": [500, 99, false], "chicken_thighs": [1000, 92, false], "chorizo": [200, 65, false], "herring": [200, 52, false], "hot_smoked_salmon": [150, 99, false], "smoked_salmon": [100, 79, false], "mince_pork_beef": [500, 109, false],
+    "mince_pork": [500, 92, false], "pork_ribs": [1000, 139, false], "ham": [100, 35, false], "bagels": [4, 55, false], "baguette": [250, 22, false], "pita": [4, 39, false], "rye_bread": [500, 42, false], "white_loaf": [500, 34, false],
+    "sourdough": [500, 54, false], "tortillas": [6, 45, false], "wholemeal_bread": [500, 52, false], "crackers": [150, 39, false], "arborio": [500, 55, false], "basmati": [500, 52, false], "cornmeal": [500, 32, false], "egg_noodles": [250, 42, false],
+    "granola": [500, 62, false], "linguine": [500, 45, false], "rice": [1000, 52, false], "millet": [500, 32, false], "red_lentils": [500, 42, false], "rice_noodles": [200, 44, false], "oats": [500, 29, false], "round_rice": [1000, 52, false],
+    "semolina": [500, 25, false], "spaghetti": [500, 32, false], "flour": [1000, 21, false], "black_beans": [400, 32, false], "capers": [100, 52, false], "chicken_stock": [4000, 35, false], "chickpeas": [400, 29, false], "canned_tomatoes": [400, 29, false],
+    "coconut_milk": [400, 44, false], "dijon": [200, 45, false], "white_wine": [750, 119, false], "green_peas": [400, 25, false], "hummus": [200, 42, false], "peanut_butter": [350, 59, false], "pickles": [670, 45, false], "black_olives": [300, 39, false],
+    "green_olives": [300, 42, false], "salsa": [230, 54, false], "sauerkraut": [500, 29, false], "sorrel": [340, 95, true], "soy_sauce": [150, 39, false], "tikka_paste": [165, 89, false], "tomato_paste": [70, 14, false], "tuna": [160, 42, false],
+    "veg_stock": [4000, 35, false], "white_beans": [400, 29, false], "green_beans": [400, 39, false], "frozen_berries": [400, 65, false], "shrimp": [200, 115, false], "frozen_cherries": [300, 54, false], "veg_dumplings": [400, 119, false], "baking_powder": [12, 7, false],
+    "baking_soda": [50, 11, false], "brown_sugar": [500, 42, false], "chia": [200, 49, false], "cocoa": [100, 42, false], "dark_chocolate": [100, 39, false], "flaked_almonds": [100, 42, false], "honey": [250, 72, false], "icing_sugar": [500, 24, false],
+    "maple_syrup": [250, 149, false], "meringue": [100, 39, false], "poppy_seeds": [200, 42, false], "potato_starch": [400, 42, false], "pumpkin_seeds": [200, 55, false], "raisins": [200, 42, false], "sunflower_seeds": [200, 29, false], "vanilla_extract": [38, 129, false],
+    "vanilla_sugar": [20, 6, false], "walnuts": [200, 79, false], "sugar": [1000, 27, false], "bay_leaves": [10, 25, false], "chili_flakes": [20, 25, false], "chili_oil": [170, 95, false], "curry": [20, 29, false], "oregano": [10, 24, false],
+    "olive_oil": [500, 199, false], "black_pepper": [20, 29, false], "cinnamon": [20, 22, false], "cumin": [20, 34, false], "turmeric": [20, 25, false], "red_wine_vinegar": [500, 49, false], "sunflower_oil": [1000, 52, false], "rice_vinegar": [150, 72, false],
+    "salt": [1000, 12, false], "sesame_oil": [150, 75, false], "shawarma_spice": [30, 24, false], "smoked_paprika": [20, 42, false], "sunflower_oil_unref": [500, 109, true], "buckwheat": [500, 49, false], "table_vinegar": [1000, 17, false], "split_peas": [500, 32, false],
+    "pasta": [500, 29, false],
+  },
+};
 const PRICE_BY_NAME = {};
 PRICES.forEach(p => p.aka.forEach(a => { PRICE_BY_NAME[a.toLowerCase()] = p; }));
 function priceItemFor(name) { return PRICE_BY_NAME[String(name).toLowerCase()] || null; }
@@ -3368,8 +3634,11 @@ const I18N = {
     portionsLine: n => `${n} ${n === 1 ? "portion" : "portions"} of every meal`, storeTitle: "Store", soon: "soon",
     store_atb: "ATB", store_silpo: "Silpo", store_fora: "Fora", store_novus: "Novus", store_varus: "Varus", store_auchan: "Auchan",
     store_lidl: "Lidl", store_albert: "Albert", store_kaufland: "Kaufland", store_penny: "Penny", store_billa: "Billa", store_tesco: "Tesco",
+    store_metro: "Metro", metroNote: "needs a free METRO card; packs are bigger", storeToast: x => `Prices for ${x}`,
     country_UA: "🇺🇦 Ukraine", country_CZ: "🇨🇿 Czechia",
-    thisWeek: "This week", wk_light: "🥗 Light (≤ 500 kcal)", wk_nomeat: "🥦 No meat", wk_nofish: "🚫🐟 No fish", wk_quick: "⏱ Quick (≤ 30 min)", wk_cheap: "💸 As cheap as possible",
+    thisWeek: "This week", wk_light: "🥗 Light (≤ 500 kcal)", wk_nomeat: "🥦 No meat", wk_nofish: "🚫🐟 No fish", wk_quick: "⏱ Quick (≤ 30 min)", moodTitle: "Budget mood",
+    mood_save: "💸 Thrifty", mood_normal: "🍽️ Everyday", mood_treat: "🥂 Festive",
+    moodNote_save: "The cheapest meals; the same dish may come back up to 3 times.", moodNote_normal: "A mix of good-value meals, no repeats.", moodNote_treat: "Nicer, dearer dishes for a special week.",
     myPrefs: "My preferences", city: "City", chooseCity: "Choose your city…", err_bad_city: "Please choose your city.",
     cityAsk: "📍 Which city are you in?", cityWhy: "Prices differ between cities. We'll use it for prices and nearby shops soon.",
     whatYouEat: "What do you eat?", dislikes: "Strong dislikes (optional)", changeLater: "You can change all of this later.", backPlan: "← Back to the plan", fewerOf: x => `${x}: fewer`, moreOf: x => `${x}: more`,
@@ -3461,8 +3730,11 @@ const I18N = {
     portionsLine: n => `${n} ${ukCount(n, "порція", "порції", "порцій")} кожної страви`, storeTitle: "Магазин", soon: "скоро",
     store_atb: "АТБ", store_silpo: "Сільпо", store_fora: "Фора", store_novus: "Novus", store_varus: "Varus", store_auchan: "Ашан",
     store_lidl: "Lidl", store_albert: "Albert", store_kaufland: "Kaufland", store_penny: "Penny", store_billa: "Billa", store_tesco: "Tesco",
+    store_metro: "Metro", metroNote: "потрібна безкоштовна картка METRO; упаковки більші", storeToast: x => `Ціни для: ${x}`,
     country_UA: "🇺🇦 Україна", country_CZ: "🇨🇿 Чехія",
-    thisWeek: "Цього тижня", wk_light: "🥗 Легке (≤ 500 ккал)", wk_nomeat: "🥦 Без м’яса", wk_nofish: "🚫🐟 Без риби", wk_quick: "⏱ Швидко (≤ 30 хв)", wk_cheap: "💸 Якомога дешевше",
+    thisWeek: "Цього тижня", wk_light: "🥗 Легке (≤ 500 ккал)", wk_nomeat: "🥦 Без м’яса", wk_nofish: "🚫🐟 Без риби", wk_quick: "⏱ Швидко (≤ 30 хв)", moodTitle: "Бюджет",
+    mood_save: "💸 Економно", mood_normal: "🍽️ Звичайно", mood_treat: "🥂 Святково",
+    moodNote_save: "Найдешевші страви; одна страва може повторитися до 3 разів.", moodNote_normal: "Мікс вигідних страв без повторів.", moodNote_treat: "Смачніші й дорожчі страви для особливого тижня.",
     myPrefs: "Мої вподобання", city: "Місто", chooseCity: "Обери своє місто…", err_bad_city: "Будь ласка, обери місто.",
     cityAsk: "📍 У якому ти місті?", cityWhy: "Ціни в різних містах різні. Скоро використаємо це для цін і найближчих магазинів.",
     whatYouEat: "Що ти їси?", dislikes: "Що зовсім не любиш (необов’язково)", changeLater: "Усе це можна змінити пізніше.", backPlan: "← Назад до плану", fewerOf: x => `${x}: менше`, moreOf: x => `${x}: більше`,
@@ -3822,8 +4094,7 @@ function tilesHTML(m) {
     ${needTileHTML(m)}
     <section class="tile t-method">
       <p class="label">${t("stepByStep")}</p>
-      <ol class="steps" id="steps">${L.steps.map((s, k) => `<li${k > 1 ? ' class="more"' : ""}>${esc(s)}</li>`).join("")}</ol>
-      <button class="soft-btn" id="toggle-steps" aria-expanded="false" aria-controls="steps">${t("showAll", m.steps.length)}</button>
+      <ol class="steps" id="steps">${L.steps.map(s => `<li>${esc(s)}</li>`).join("")}</ol>
       ${m.src ? `<p class="src-line">${srcHTML(m)}</p>` : ""}
     </section>
     ${me ? cookedTileHTML(m) : ""}`;
@@ -3834,7 +4105,6 @@ function renderTiles(m) {
   $("result").dataset.tab = "ingredients";
   renderDock();
   $("open-list").addEventListener("click", () => { openSheet(current); });
-  $("toggle-steps").addEventListener("click", toggleSteps);
   bindCooked();
 }
 
@@ -3873,19 +4143,6 @@ function shuffled(list) {
   const a = [...list];
   for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
   return a;
-}
-function toggleSteps() {
-  const ol = $("steps"), btn = $("toggle-steps");
-  const from = ol.offsetHeight;
-  const open = ol.classList.toggle("open");
-  btn.setAttribute("aria-expanded", open);
-  btn.textContent = open ? t("showLess") : t("showAll", current.steps.length);
-  if (reduceMotion) return;
-  const to = ol.offsetHeight;
-  ol.animate([{ height: from + "px" }, { height: to + "px" }], { duration: 520, easing: SMOOTH });
-  if (open) ol.querySelectorAll("li.more").forEach((li, k) => li.animate([
-    { opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }
-  ], { duration: 420, delay: 80 + k * 60, easing: SMOOTH, fill: "backwards" }));
 }
 
 // ---------- Shopping list ----------
@@ -5000,20 +5257,28 @@ window.addEventListener("popstate", ev => {
 const PLAN_DEFAULT = { budget: 1500, people: 2, days: [0, 1, 2, 3, 4], types: ["lunch", "dinner"] };
 // Each country has its own price book, money and stores; only the first store has prices so far
 const COUNTRY_BOOKS = {
-  UA: { currency: "₴", stores: ["atb", "silpo", "fora", "novus", "varus", "auchan"], budget: 1500 },
-  CZ: { currency: "Kč", stores: ["lidl", "albert", "kaufland", "penny", "billa", "tesco"], budget: 1000 }
+  UA: { currency: "₴", stores: STORES_BY_COUNTRY.UA, budget: 1500 },
+  CZ: { currency: "Kč", stores: STORES_BY_COUNTRY.CZ, budget: 1000 }
 };
 const countryCode = () => me && COUNTRY_BOOKS[me.country] ? me.country : "UA";
 const book = () => COUNTRY_BOOKS[countryCode()];
-const storeName = () => t("store_" + book().stores[0]);
-// A product as this country's shelf has it: pack size, price, "not always there", Czech name
+// The store this plan shops at (each person picks one; the first store of the country until they do)
+const currentStore = () => plan && book().stores.includes(plan.store) ? plan.store : book().stores[0];
+const storeName = () => t("store_" + currentStore());
+// A product as this store's shelf has it: pack size, price, "not always there", Czech name
 function shelf(item) {
   const cz = countryCode() === "CZ" && PRICES_CZ[item.k];
-  return cz ? { pack: cz.pack, price: cz.price, rare: !!cz.rare, cs: cz.cs } : { pack: item.pack, price: item.price, rare: !!item.rare, cs: "" };
+  const base = cz ? { pack: cz.pack, price: cz.price, rare: !!cz.rare, cs: cz.cs } : { pack: item.pack, price: item.price, rare: !!item.rare, cs: "" };
+  const own = STORE_PRICES[currentStore()] && STORE_PRICES[currentStore()][item.k];
+  return own ? { ...base, pack: own[0], price: own[1], rare: !!own[2] } : base;
 }
 const packOf = item => shelf(item).pack;
-const priceKey = item => countryCode() === "UA" ? item.k : countryCode() + ":" + item.k;   // hand-fixed prices, per country
-const WEEK_OPTS = ["light", "nomeat", "nofish", "quick", "cheap", "nopower"];       // this week only, not saved to the profile
+// Hand-fixed prices are kept per country and store (the first store keeps its older, shorter keys)
+const priceKey = item => currentStore() === book().stores[0]
+  ? (countryCode() === "UA" ? item.k : countryCode() + ":" + item.k)
+  : `${countryCode()}:${currentStore()}:${item.k}`;
+const WEEK_OPTS = ["light", "nomeat", "nofish", "quick", "nopower"];       // this week only, not saved to the profile
+const MOODS = ["save", "normal", "treat"];   // budget mood: 💸 cheapest (repeats allowed) · 🍽️ a mix · 🥂 nicer, dearer dishes
 let plan = null;        // settings + slots [{ d, type, id, cut }] + cart / home / buy (item keys) + paid
 let planVisit = null;   // while a recipe from the plan is open in the picker: { saved: the picker's own portions }
 let editingPrice = null;
@@ -5032,6 +5297,8 @@ function loadPlan() {
     budget: whole(p.budget, 1, 100000, book().budget),
     people: whole(p.people ?? (p.adults > 0 ? p.adults + (p.kids || 0) / 2 : null), 1, 10, PLAN_DEFAULT.people),
     week: Array.isArray(p.week) ? p.week.filter(w => WEEK_OPTS.includes(w)) : [],
+    mood: MOODS.includes(p.mood) ? p.mood : Array.isArray(p.week) && p.week.includes("cheap") ? "save" : "normal",   // old "cheap" plans → Економно
+    store: typeof p.store === "string" ? p.store : "",
     days: Array.isArray(p.days) ? p.days.filter(d => Number.isInteger(d) && d >= 0 && d <= 6) : [...PLAN_DEFAULT.days],
     types: Array.isArray(p.types) ? p.types.filter(x => TYPES.includes(x)) : [...PLAN_DEFAULT.types],
     slots: Array.isArray(p.slots) ? p.slots.filter(s => s && Number.isInteger(s.d) && TYPES.includes(s.type)).map(s => ({ d: s.d, type: s.type, id: typeof s.id === "string" ? s.id : null, cut: !!s.cut, removed: !!s.removed })) : [],
@@ -5110,15 +5377,25 @@ function fitsWeek(m) {
 // Pick one of the 3 cheapest fitting meals for a slot, so 🎲 still gives variety ("as cheap as possible": the cheapest)
 function chooseMeal(type, used, b, k, not) {
   const fit = MEALS.filter(m => m.type === type && m.id !== not && fitsPrefs(m) && fitsWeek(m));
-  const cheap = plan.week.includes("cheap");
-  // "As cheap as possible" may repeat a meal (up to 3 times a week), like cooking a big pot of pasta twice;
+  const cheap = plan.mood === "save";
+  // 💸 Економно may repeat a meal (up to 3 times a week), like cooking a big pot of pasta twice;
   // a new meal still wins unless the repeat saves more than ~15 ₴
   const times = id => plan.slots.filter(s => s.id === id).length;
   const fresh = fit.filter(m => !used.has(m.id));
   const list = cheap ? fit.filter(m => times(m.id) < 3) : fresh.length ? fresh : fit;
   if (!list.length) return null;
+  // 🥂 Святково: any of the dearer half (by what one portion costs at this store), for a nicer week
+  if (plan.mood === "treat") {
+    const dear = list.map(m => ({ m, c: portionCost(m) })).sort((x, y) => y.c - x.c);
+    const top = dear.slice(0, Math.max(1, Math.ceil(dear.length / 2)));
+    return top[Math.floor(Math.random() * top.length)].m;
+  }
   const ranked = shuffled(list).map(m => ({ m, c: extraCost(b, m, k) + (cheap && used.has(m.id) ? 15 : 0) })).sort((x, y) => x.c - y.c);
   return ranked[cheap ? 0 : Math.floor(Math.random() * Math.min(3, ranked.length))].m;
+}
+// What the food in one portion costs at this store (only the amounts used, not whole packs)
+function portionCost(m) {
+  return needsOf(m, 0.5).reduce((sum, { item, amt }) => sum + (item.pantry ? 0 : amt / packOf(item) * priceOf(item)), 0);
 }
 function makePlan() {
   const k = planK(), b = new Map(), used = new Set();
@@ -5201,10 +5478,9 @@ function stepHTML(kind, v, min, max) {
 function renderPlanForm() {
   $("plan-title").innerHTML = t("planTitle", me ? callName() : "");   // the name inside is escaped in t("planTitle")
   const date = new Intl.DateTimeFormat(lang === "uk" ? "uk-UA" : "en-GB", { month: "long", year: "numeric" }).format(new Date(PRICE_DATE + "-15"));
-  $("store-chips").innerHTML = book().stores.map((st, n) => n === 0
-    ? `<button type="button" class="chip" aria-pressed="true">${esc(t("store_" + st))}</button>`
-    : `<button type="button" class="chip soon" disabled aria-disabled="true">${esc(t("store_" + st))} <small>${esc(t("soon"))}</small></button>`).join("");
-  $("price-date").textContent = t("priceDate", date.replace(/ /g, "\u00a0"));
+  $("store-chips").innerHTML = book().stores.map(st =>
+    `<button type="button" class="chip" data-store="${st}" aria-pressed="${st === currentStore()}">${esc(t("store_" + st))}</button>`).join("");
+  $("price-date").textContent = t("priceDate", date.replace(/ /g, "\u00a0")) + (currentStore() === "metro" ? " · " + t("metroNote") : "");
   $("budget-cur").textContent = book().currency;   // "грудень 2026 р." stays on one line
   if (document.activeElement !== $("plan-budget")) $("plan-budget").value = plan.budget;
   $("people-step").innerHTML = stepHTML("people", plan.people, 1, 10);
@@ -5212,6 +5488,9 @@ function renderPlanForm() {
   $("week-chips").innerHTML = WEEK_OPTS.map(w =>
     `<button type="button" class="chip" data-week="${w}" aria-pressed="${plan.week.includes(w)}">${esc(t("wk_" + w))}</button>`).join("");
   renderWeekNote();
+  $("mood-chips").innerHTML = MOODS.map(md =>
+    `<button type="button" class="chip" role="radio" data-mood="${md}" aria-checked="${plan.mood === md}" aria-pressed="${plan.mood === md}">${esc(t("mood_" + md))}</button>`).join("");
+  $("mood-note").textContent = t("moodNote_" + plan.mood);
   $("city-tile").hidden = !me || !!me.city;
   $("day-chips").innerHTML = [0, 1, 2, 3, 4, 5, 6].map(d =>
     `<button type="button" class="chip" data-day="${d}" aria-pressed="${plan.days.includes(d)}" aria-label="${esc(dayName(d))}">${esc(dayShort(d))}</button>`).join("");
@@ -5399,15 +5678,16 @@ function commitPrice(input, keep) {
 }
 async function copyPlanList() {
   const b = basketOf(planMeals(), planK());
-  const rows = [...b.values()].filter(r => counts(r.item));
+  // Only what still has to be bought: not at home, not already in the cart, no pantry basics
+  const rows = [...b.values()].filter(r => counts(r.item) && !plan.cart.includes(r.item.k));
   const lines = [t("listHeader") + " (" + storeName() + ")"];
   for (const sec of SECTIONS) {
     const list = rows.filter(r => r.item.sec === sec);
     if (!list.length) continue;
     lines.push("", t("sec_" + sec) + ":");
-    list.forEach(r => lines.push(`${plan.cart.includes(r.item.k) ? "☑" : "☐"} ${itemName(r.item)}${shelf(r.item).cs ? ` (${shelf(r.item).cs})` : ""} — ${r.packs} × ${fmtAmount(packOf(r.item), r.item.unit)} (≈ ${fmtMoney(r.cost)})`));
+    list.forEach(r => lines.push(`☐ ${itemName(r.item)}${shelf(r.item).cs ? ` (${shelf(r.item).cs})` : ""} — ${r.packs} × ${fmtAmount(packOf(r.item), r.item.unit)} (≈ ${fmtMoney(r.cost)})`));
   }
-  lines.push("", t("toBuyTotal", fmtMoney(totalOf(b))));
+  lines.push("", t("toBuyTotal", fmtMoney(rows.reduce((sum, r) => sum + r.cost, 0))));
   const text = lines.join("\n");
   try { await navigator.clipboard.writeText(text); }
   catch (e) { const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); }
@@ -5432,7 +5712,14 @@ $("plan-view").addEventListener("click", e => {
   const el = e.target.closest("button");
   if (!el || el.disabled) return;
   const d = el.dataset;
-  if (d.people) {
+  if (d.store) {
+    if (d.store === currentStore()) return;
+    plan.store = d.store; editingPrice = null;
+    savePlan(); renderPlan();
+    toast(t("storeToast", t("store_" + d.store)));
+    const again = document.querySelector(`[data-store="${d.store}"]`);
+    if (again) again.focus({ preventScroll: true });
+  } else if (d.people) {
     plan.people = Math.min(10, Math.max(1, plan.people + Number(d.d)));
     savePlan(); renderPlanForm(); renderPlanResult();
     const again = document.querySelector(`[data-people="${d.people}"][data-d="${d.d}"]`);
@@ -5440,6 +5727,10 @@ $("plan-view").addEventListener("click", e => {
   } else if (d.day) {
     plan.days = toggleKey(plan.days.map(String), d.day, !plan.days.includes(Number(d.day))).map(Number);
     savePlan(); el.setAttribute("aria-pressed", plan.days.includes(Number(d.day)));
+  } else if (d.mood) {
+    plan.mood = d.mood; savePlan(); renderPlanForm();
+    const again = document.querySelector(`[data-mood="${d.mood}"]`);
+    if (again) again.focus({ preventScroll: true });
   } else if (d.week) {
     plan.week = toggleKey(plan.week, d.week, !plan.week.includes(d.week));
     savePlan(); el.setAttribute("aria-pressed", plan.week.includes(d.week)); renderWeekNote();
