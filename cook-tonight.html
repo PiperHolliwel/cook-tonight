@@ -1035,10 +1035,55 @@
   .upgrades { margin-top: 12px; border-top: 2px dashed currentColor; padding-top: 8px; }
   .up-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 0; font-size: .92rem; }
   .up-row small { font-weight: 600; opacity: .8; }
+  /* 🗓️ The plan as a deck of day cards (Olena, 2026-12-04): one flat coloured card per day, meal rows that swipe */
+  .span-switch { display: flex; gap: 2px; padding: 3px; border: 2px solid var(--edge); border-radius: 999px; background: var(--surface); }
+  .span-switch button { flex: 1; padding: 9px 12px; border: 0; border-radius: 999px; background: transparent; color: var(--ink); font: inherit; font-weight: 800; cursor: pointer; transition: background .25s var(--smooth), color .25s; }
+  .span-switch button[aria-checked="true"] { background: var(--ink); color: var(--bg); }
+  .plan-days { display: block; }
+  .deck-chips { display: flex; justify-content: space-between; gap: 4px; margin: 0 0 14px; }
+  .deck-chip { flex: 1; max-width: 52px; aspect-ratio: 1; display: grid; place-content: center; justify-items: center; gap: 3px; padding: 0; border: 2px solid transparent; border-radius: 50%; background: transparent; color: var(--ink); font: inherit; font-size: .82rem; font-weight: 800; cursor: pointer; transition: border-color .2s, background .2s, transform .3s var(--spring); }
+  .deck-chip i { width: 8px; height: 8px; border-radius: 50%; border: 1px solid var(--edge); }
+  .deck-chip[aria-selected="true"] { border-color: var(--edge); background: var(--surface); transform: scale(1.06); }
+  .deck { position: relative; padding-bottom: 22px; }
+  .deck-back { position: absolute; inset: 0 0 22px; border: 2px solid var(--edge); border-radius: var(--radius); transform-origin: 50% 100%; }
+  .deck-back.b1 { transform: translateY(11px) scale(.95); }
+  .deck-back.b2 { transform: translateY(22px) scale(.9); opacity: .7; }
+  .day-card { position: relative; display: grid; gap: 16px; padding: 18px 16px 16px; border: 2px solid var(--edge); border-radius: var(--radius); color: var(--on-color); touch-action: pan-y; }
+  .c-0 { --tile: var(--peach); } .c-1 { --tile: var(--mint); } .c-2 { --tile: var(--lav); } .c-3 { --tile: var(--butter); } .c-4 { --tile: var(--sky); }
+  .day-card, .deck-back, .deck-chip i { background: var(--tile); }
+  .day-head { display: flex; align-items: center; gap: 10px; user-select: none; -webkit-user-select: none; }
+  .day-head[data-swipe-day] { cursor: grab; }
+  .day-head h3 { flex: 1; min-width: 0; margin: 0; font-size: 1.55rem; font-weight: 900; letter-spacing: -0.02em; line-height: 1.1; }
+  .day-count { font-size: .85rem; font-weight: 800; }
+  .round-btn, .mini-btn { flex: none; display: grid; place-items: center; padding: 0; border: 2px solid var(--on-color); border-radius: 50%; background: var(--paper); color: var(--on-color); font: inherit; font-weight: 900; line-height: 1; cursor: pointer; transition: transform .2s var(--spring), box-shadow .2s; }
+  .round-btn { width: 38px; height: 38px; font-size: 1.3rem; }
+  .mini-btn { width: 30px; height: 30px; font-size: 1.1rem; }
+  .round-btn:hover, .mini-btn:hover { transform: translate(-1px, -1px); box-shadow: 2px 2px 0 var(--on-color); }
+  .round-btn:active, .mini-btn:active { transform: translate(1px, 1px); box-shadow: none; }
+  .meal-row { display: grid; gap: 6px; }
+  .meal-top { display: flex; align-items: center; gap: 10px; }
+  .meal-top .label { flex: 1; margin: 0; font-size: .7rem; color: var(--on-color); }
+  .opt-nav { display: flex; gap: 6px; }
+  .dots { display: flex; align-items: center; gap: 4px; }
+  .dots i { width: 6px; height: 6px; border-radius: 3px; background: var(--on-color); opacity: .3; transition: width .35s var(--spring), opacity .2s; }
+  .dots i.on { width: 18px; opacity: 1; }
+  .strip { overflow: hidden; border-radius: 18px; touch-action: pan-y; cursor: grab; }
+  .track { display: flex; gap: 8px; transition: transform .35s var(--spring); }
+  .meal-card { flex: 0 0 82%; min-width: 0; display: flex; align-items: center; gap: 8px; text-align: left; padding: 10px 10px 10px 12px; border-radius: 18px; background: var(--paper); color: var(--on-color); }
+  .meal-card:only-child { flex-basis: 100%; }
+  .meal-card.peek { opacity: .5; pointer-events: none; }
+  .meal-card.peek .slot-emo { font-size: 1.5rem; }
+  .meal-card.empty { justify-content: space-between; background: transparent; border: 2px dashed var(--on-color); }
+  .meal-card .slot-open { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  .meal-card .slot-emo { -webkit-user-drag: none; }
+  .all-btn { justify-self: start; padding: 2px 0; color: var(--on-color); font-size: .85rem; font-weight: 700; }
+  .strip.hint .track { animation: nudge 1.4s .8s var(--smooth) 2; }
+  @keyframes nudge { 0%, 100% { transform: none; } 45% { transform: translateX(-34%); } 70% { transform: translateX(-30%); } }
+  @media (prefers-reduced-motion: reduce) { .strip.hint .track { animation: none; } .track, .deck-chip, .dots i { transition: none; } }
+
   .budget-tile .soft-btn { background: var(--paper); color: var(--on-color); border-color: var(--on-color); }
   .budget-tile .pick { padding: 10px 18px; font-size: .95rem; border-color: var(--on-color); box-shadow: 3px 3px 0 var(--on-color); }
 
-  .plan-days { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
   .day-tile { display: grid; gap: 10px; align-content: start; padding: 18px; color: var(--on-color); }
   .day-tile.c-0 { background: var(--peach); } .day-tile.c-1 { background: var(--mint); } .day-tile.c-2 { background: var(--lav); }
   .day-tile.c-3 { background: var(--butter); } .day-tile.c-4 { background: var(--sky); }
@@ -1104,7 +1149,6 @@
   }
   @media (max-width: 640px) {
     .people { grid-template-columns: minmax(0, 1fr); }
-    .plan-days { grid-template-columns: minmax(0, 1fr); }
     .day-chips { flex-wrap: nowrap; justify-content: space-between; gap: 4px; }
     .day-chips .chip { min-width: 0; flex: 1 1 0; padding: 9px 0; }
     .buy-row { padding-left: 10px; gap: 6px; }
@@ -1235,24 +1279,25 @@
             <h1 id="plan-title" tabindex="-1"></h1>
             <p class="sub" data-i18n="planSub"></p>
           </div>
+          <div class="span-switch" id="span-switch" role="radiogroup" data-i18n-aria="spanAria"></div>
           <div>
             <p class="group-title" data-i18n="storeTitle"></p>
             <div class="chips store-chips" id="store-chips" role="group" data-i18n-aria="storeTitle"></div>
             <p class="store-line" id="price-date"></p>
           </div>
-          <label class="field"><span data-i18n="budget"></span>
+          <label class="field"><span id="budget-label"></span>
             <span class="money-input"><input id="plan-budget" type="number" inputmode="numeric" min="1" max="100000" step="50"><span aria-hidden="true" id="budget-cur">₴</span></span>
           </label>
           <div class="people">
             <div class="person"><span data-i18n="people"></span><span id="people-step"></span></div>
             <p id="portions-line" class="note"></p>
           </div>
-          <div>
+          <div id="days-group">
             <p class="group-title" data-i18n="planDays"></p>
             <div class="chips day-chips" id="day-chips" role="group" data-i18n-aria="planDays"></div>
           </div>
           <div>
-            <p class="group-title" data-i18n="planMeals"></p>
+            <p class="group-title" id="plan-meals-title"></p>
             <div class="chips plan-types" id="plan-type-chips" role="group" data-i18n-aria="planMeals"></div>
           </div>
           <div>
@@ -4267,7 +4312,7 @@ const I18N = {
     tabIng: "🧺 Ingredients", tabSteps: "📋 Steps", dockList: n => `🛒 List · ${n}`, ariaTabs: "Recipe parts",
     type_breakfast: "🥞 Breakfast", type_brunch: "🍳 Brunch", type_lunch: "🥗 Lunch", type_snack: "🍎 Snack & lunchbox", type_dinner: "🍝 Dinner", type_dessert: "🍰 Dessert", local: "Local dishes", ariaLocal: "Only dishes from your country", inspired: "Inspired by",
     planTitle: name => name ? `Plan the week, <em>${esc(name)}</em>` : "Plan the <em>week</em>", planSub: "Set a budget and who’s eating. I’ll pick the meals and add up one shopping list.",
-    store: "ATB", priceDate: d => `prices are approximate (≈), as of ${d}`, budget: "Budget for the week", people: "People",
+    store: "ATB", priceDate: d => `prices are approximate (≈), as of ${d}`, budget: "Budget for the week", budgetDay: "Budget for today", planTitleDay: name => name ? `Plan today, <em>${esc(name)}</em>` : "Plan <em>today</em>", planMealsDay: "Meals today", people: "People",
     portionsLine: n => `${n} ${n === 1 ? "portion" : "portions"} of every meal`, storeTitle: "Store", soon: "soon",
     store_atb: "ATB", store_silpo: "Silpo", store_fora: "Fora", store_novus: "Novus", store_varus: "Varus", store_auchan: "Auchan",
     store_lidl: "Lidl", store_albert: "Albert", store_kaufland: "Kaufland", store_penny: "Penny", store_billa: "Billa", store_tesco: "Tesco",
@@ -4281,9 +4326,9 @@ const I18N = {
     whatYouEat: "What do you eat?", dislikes: "Strong dislikes (optional)", changeLater: "You can change all of this later.", backPlan: "← Back to the plan", fewerOf: x => `${x}: fewer`, moreOf: x => `${x}: more`,
     planDays: "Days", planMeals: "Meals each day", makePlan: "Make my plan", remix: "🎲 New mix", planHint: "Choose the days and meals, then tap “Make my plan”.",
     errDays: "Choose at least one day and one meal.", errBudget: c => `Enter your budget in ${c}.`, errNoMeals: "No meals fit your preferences for these meal times. Try other meals or change your preferences.",
-    planCost: "This week’s shopping", ofBudget: b => `of your ${b}`, youKeep: x => `you keep ≈ ${x} 🎉`, planMeta: o => `${o.meals} meals · ${o.p} portions each`,
+    planCost: "This week’s shopping", planCostDay: "Today’s shopping", ofBudget: b => `of your ${b}`, youKeep: x => `you keep ≈ ${x} 🎉`, planMeta: o => `${o.meals} meals · ${o.p} portions each`,
     overText: o => `With ${o.budget} we can cover ${o.fit} of ${o.all} meals. For all ${o.all}, you’d need ≈ ${o.need}.`,
-    overNone: x => `That budget doesn’t cover even one meal. The cheapest needs ≈ ${x}.`, planFits: "Plan what fits", changeBudget: "Change budget", upTitle: "A little more for something nicer", upRow: o => `${o.to} instead of ${o.from} (${o.day})`, upOver: "over budget", upTake: "Take it", upDone: "Swapped",
+    overNone: x => `That budget doesn’t cover even one meal. The cheapest needs ≈ ${x}.`, planFits: "Plan what fits", changeBudget: "Change budget", span_week: "Week", span_today: "Today", spanAria: "Plan for", todayTitle: d => `Today · ${d}`, dayPrev: "Previous day", dayNext: "Next day", optPrev: x => `Cheaper ${x.toLowerCase()}`, optNext: x => `Another ${x.toLowerCase()} (dearer)`, allOf: x => `All ${x} dishes`, upTitle: "A little more for something nicer", upRow: o => `${o.to} instead of ${o.from}${o.day ? ` (${o.day})` : ""}`, upOver: "over budget", upTake: "Take it", upDone: "Swapped",
     cutSlot: "Skipped to fit the budget", noMealSlot: "No meal fits here", addMeal: "+ Add", swapAria: "Swap for another meal", noSwap: "No other meal fits here.",
     ready: "✓ Ready to cook",
     listTitle: "🛒 Shopping list", toBuyTotal: x => `To buy ≈ ${x}`, inCartTotal: x => `in cart ≈ ${x}`, allInCart: "Everything is in the cart ✓",
@@ -4363,7 +4408,7 @@ const I18N = {
     tabIng: "🧺 Інгредієнти", tabSteps: "📋 Кроки", dockList: n => `🛒 Список · ${n}`, ariaTabs: "Частини рецепта",
     type_breakfast: "🥞 Сніданок", type_brunch: "🍳 Бранч", type_lunch: "🥗 Обід", type_snack: "🍎 Перекус і ланчбокс", type_dinner: "🍝 Вечеря", type_dessert: "🍰 Десерт", local: "Місцеві страви", ariaLocal: "Лише страви з твоєї країни", inspired: "За мотивами:",
     planTitle: name => name ? `Плануємо тиждень, <em>${esc(name)}</em>` : "Плануємо <em>тиждень</em>", planSub: "Вкажи бюджет і хто їстиме. Я доберу страви й складу один список покупок.",
-    store: "АТБ", priceDate: d => `ціни орієнтовні (≈), станом на ${d}`, budget: "Бюджет на тиждень", people: "Скільки людей",
+    store: "АТБ", priceDate: d => `ціни орієнтовні (≈), станом на ${d}`, budget: "Бюджет на тиждень", budgetDay: "Бюджет на сьогодні", planTitleDay: name => name ? `Плануємо день, <em>${esc(name)}</em>` : "Плануємо <em>день</em>", planMealsDay: "Страви на сьогодні", people: "Скільки людей",
     portionsLine: n => `${n} ${ukCount(n, "порція", "порції", "порцій")} кожної страви`, storeTitle: "Магазин", soon: "скоро",
     store_atb: "АТБ", store_silpo: "Сільпо", store_fora: "Фора", store_novus: "Novus", store_varus: "Varus", store_auchan: "Ашан",
     store_lidl: "Lidl", store_albert: "Albert", store_kaufland: "Kaufland", store_penny: "Penny", store_billa: "Billa", store_tesco: "Tesco",
@@ -4377,9 +4422,9 @@ const I18N = {
     whatYouEat: "Що ти їси?", dislikes: "Що зовсім не любиш (необов’язково)", changeLater: "Усе це можна змінити пізніше.", backPlan: "← Назад до плану", fewerOf: x => `${x}: менше`, moreOf: x => `${x}: більше`,
     planDays: "Дні", planMeals: "Страви щодня", makePlan: "Скласти план", remix: "🎲 Інший варіант", planHint: "Обери дні та страви й натисни «Скласти план».",
     errDays: "Обери хоча б один день і одну страву.", errBudget: c => `Вкажи бюджет (${c}).`, errNoMeals: "Під твої вподобання немає страв на ці прийоми їжі. Обери інші або зміни вподобання.",
-    planCost: "Покупки на тиждень", ofBudget: b => `із ${b} бюджету`, youKeep: x => `залишиться ≈ ${x} 🎉`, planMeta: o => `${o.meals} ${ukCount(o.meals, "страва", "страви", "страв")} · порцій на страву: ${o.p}`,
+    planCost: "Покупки на тиждень", planCostDay: "Покупки на сьогодні", ofBudget: b => `із ${b} бюджету`, youKeep: x => `залишиться ≈ ${x} 🎉`, planMeta: o => `${o.meals} ${ukCount(o.meals, "страва", "страви", "страв")} · порцій на страву: ${o.p}`,
     overText: o => `За ${o.budget} вийде ${o.fit} з ${o.all} страв. На всі ${o.all} треба ≈ ${o.need}.`,
-    overNone: x => `Цього бюджету не вистачить навіть на одну страву. Найдешевша — ≈ ${x}.`, planFits: "План у межах бюджету", changeBudget: "Змінити бюджет", upTitle: "Трохи більше — і смачніше", upRow: o => `${o.to} замість «${o.from}» (${o.day})`, upOver: "понад бюджет", upTake: "Взяти", upDone: "Замінено",
+    overNone: x => `Цього бюджету не вистачить навіть на одну страву. Найдешевша — ≈ ${x}.`, planFits: "План у межах бюджету", changeBudget: "Змінити бюджет", span_week: "Тиждень", span_today: "Сьогодні", spanAria: "План на", todayTitle: d => `Сьогодні · ${d}`, dayPrev: "Попередній день", dayNext: "Наступний день", optPrev: x => `${x}: дешевший варіант`, optNext: x => `${x}: інший варіант (дорожчий)`, allOf: x => `Усі страви: ${x}`, upTitle: "Трохи більше — і смачніше", upRow: o => `${o.to} замість «${o.from}»${o.day ? ` (${o.day})` : ""}`, upOver: "понад бюджет", upTake: "Взяти", upDone: "Замінено",
     cutSlot: "Пропущено, щоб вкластися в бюджет", noMealSlot: "Немає відповідної страви", addMeal: "+ Додати", swapAria: "Замінити на іншу страву", noSwap: "Іншої відповідної страви немає.",
     ready: "✓ Можна готувати",
     listTitle: "🛒 Список покупок", toBuyTotal: x => `Купити ≈ ${x}`, inCartTotal: x => `у кошику ≈ ${x}`, allInCart: "Усе в кошику ✓",
@@ -5248,6 +5293,7 @@ function applyProfile(user) {
   $("open-profile").hidden = false;
   $("open-cookbook").hidden = false;
   loadPlan();   // this person's saved plan on this device
+  deckAt = Math.max(0, [...new Set(plan.slots.map(x => x.d))].sort().indexOf(todayIdx()));   // the deck opens on today
   $("welcome").hidden = true;
   $("topbar").hidden = false;
   $("app").hidden = true;
@@ -5919,6 +5965,7 @@ const MOODS = ["save", "normal", "treat"];   // budget mood: 💸 cheapest (repe
 let plan = null;        // settings + slots [{ d, type, id, cut }] + cart / home / buy (item keys) + paid
 let planVisit = null;   // while a recipe from the plan is open in the picker: { saved: the picker's own portions }
 let editingPrice = null;
+let deckAt = 0, optCache = {}, swipe = null, swipedAt = 0;   // the day deck, each place's options, a swipe in progress
 let moveFrom = null;          // a meal picked up with ⠿ (tap a place to put it there)
 let moreType = null, moreCount = 8, addFor = null, moreFor = null;   // 🍽️ Other recipes: meal time shown, how many, open "where to?", slot being filled
 let myPrices = {};      // prices fixed by hand on this device: { itemKey: ₴ per pack }
@@ -5934,6 +5981,7 @@ function loadPlan() {
     budget: whole(p.budget, 1, 100000, book().budget),
     people: whole(p.people ?? (p.adults > 0 ? p.adults + (p.kids || 0) / 2 : null), 1, 10, PLAN_DEFAULT.people),
     week: Array.isArray(p.week) ? p.week.filter(w => WEEK_OPTS.includes(w)) : [],
+    span: p.span === "today" ? "today" : "week",
     mood: MOODS.includes(p.mood) ? p.mood : Array.isArray(p.week) && p.week.includes("cheap") ? "save" : "normal",   // old "cheap" plans → Економно
     store: typeof p.store === "string" ? p.store : "",
     days: Array.isArray(p.days) ? p.days.filter(d => Number.isInteger(d) && d >= 0 && d <= 6) : [...PLAN_DEFAULT.days],
@@ -6042,10 +6090,13 @@ function chooseMeal(type, used, b, k, not) {
 function portionCost(m) {
   return needsOf(m, 0.5).reduce((sum, { item, amt }) => sum + (item.pantry ? 0 : amt / packOf(item) * priceOf(item)), 0);
 }
+// Monday = 0 … Sunday = 6
+const todayIdx = () => (new Date().getDay() + 6) % 7;
+const planDays = () => plan.span === "today" ? [todayIdx()] : [...plan.days].sort();
 function fillSlots() {
   const k = planK(), b = new Map(), used = new Set();
   plan.slots = [];
-  for (const d of [...plan.days].sort()) for (const type of TYPES.filter(x => plan.types.includes(x))) {
+  for (const d of planDays()) for (const type of TYPES.filter(x => plan.types.includes(x))) {
     const m = chooseMeal(type, used, b, k);
     if (m) { used.add(m.id); addTo(b, m, k); }
     plan.slots.push({ d, type, id: m ? m.id : null, cut: false, removed: false });
@@ -6065,6 +6116,9 @@ function makePlan() {
   }
   plan.cart = []; plan.paid = null;
   editingPrice = null; moveFrom = null; addFor = null; moreFor = null; moreCount = 8;
+  optCache = {};
+  const days = [...new Set(plan.slots.map(x => x.d))];
+  deckAt = Math.max(0, days.indexOf(todayIdx()));   // the deck opens on today when today is planned
   savePlan();
 }
 // Other meals that could take place i (same meal time, fits the person and this week; no repeats, except 💸 Економно up to 3×)
@@ -6104,7 +6158,7 @@ function upgradesHTML() {
   if (!ups.length) return "";
   return `<div class="upgrades"><p class="label">${esc(t("upTitle"))}</p>` + ups.map(u => {
     const from = loc(mealById(plan.slots[u.i].id)).name, to = loc(mealById(u.id)).name, over = now + u.more > plan.budget;
-    return `<div class="up-row"><span><b>+${esc(fmtMoney(u.more))}</b> · ${esc(t("upRow", { to, from, day: dayShort(plan.slots[u.i].d) }))}${over ? ` <small>${esc(t("upOver"))}</small>` : ""}</span>
+    return `<div class="up-row"><span><b>+${esc(fmtMoney(u.more))}</b> · ${esc(t("upRow", { to, from, day: plan.span === "today" ? "" : dayShort(plan.slots[u.i].d) }))}${over ? ` <small>${esc(t("upOver"))}</small>` : ""}</span>
       <button type="button" class="soft-btn" data-up="${u.i}" data-upid="${esc(u.id)}">${esc(t("upTake"))}</button></div>`;
   }).join("") + `</div>`;
 }
@@ -6133,7 +6187,7 @@ function removeMeal(i) {
   if (!s || !s.id) return;
   const name = loc(mealById(s.id) || { name: "" }).name;
   s.id = null; s.cut = false; s.removed = true;
-  moveFrom = null; addFor = null;
+  moveFrom = null; addFor = null; optCache = {};
   savePlan();
   renderPlanResult();
   toast(t("removedToast", name));
@@ -6146,7 +6200,9 @@ function placeMeal(id, j) {
   afterMove([j]);
 }
 function afterMove(changed) {
-  moveFrom = null; addFor = null; moreFor = null;
+  moveFrom = null; addFor = null; moreFor = null; optCache = {};
+  const at = plan.slots[changed[0]] ? deckDays().indexOf(plan.slots[changed[0]].d) : -1;
+  if (at >= 0) deckAt = at;
   savePlan();
   renderPlanResult();
   if (reduceMotion) return;
@@ -6175,7 +6231,10 @@ function stepHTML(kind, v, min, max) {
     <button type="button" data-people="${kind}" data-d="1" aria-label="${esc(t("moreOf", t(kind)))}"${v >= max ? " disabled" : ""}>+</button></span>`;
 }
 function renderPlanForm() {
-  $("plan-title").innerHTML = t("planTitle", me ? callName() : "");   // the name inside is escaped in t("planTitle")
+  const day = plan.span === "today";
+  $("plan-title").innerHTML = t(day ? "planTitleDay" : "planTitle", me ? callName() : "");
+  $("budget-label").textContent = t(day ? "budgetDay" : "budget");
+  $("plan-meals-title").textContent = t(day ? "planMealsDay" : "planMeals");   // the name inside is escaped in t("planTitle")
   const date = new Intl.DateTimeFormat(lang === "uk" ? "uk-UA" : "en-GB", { month: "long", year: "numeric" }).format(new Date(PRICE_DATE + "-15"));
   $("store-chips").innerHTML = book().stores.map(st =>
     `<button type="button" class="chip" data-store="${st}" aria-pressed="${st === currentStore()}">${esc(t("store_" + st))}</button>`).join("");
@@ -6196,6 +6255,9 @@ function renderPlanForm() {
   $("plan-type-chips").innerHTML = TYPES.map(v =>
     `<button type="button" class="chip" data-ptype="${v}" aria-pressed="${plan.types.includes(v)}">${esc(t("type_" + v))}</button>`).join("");
   $("plan-prefs").textContent = prefsSummary();
+  $("span-switch").innerHTML = ["week", "today"].map(v =>
+    `<button type="button" role="radio" data-span="${v}" aria-checked="${plan.span === v}">${esc(t("span_" + v))}</button>`).join("");
+  $("days-group").hidden = plan.span === "today";
 }
 function renderWeekNote() {
   const on = plan.week.includes("nopower");
@@ -6206,32 +6268,96 @@ function budgetHTML() {
   const filled = planMeals(), total = costOfMeals(filled), over = total > plan.budget;
   const meta = t("planMeta", { meals: filled.length, p: decimal(portionsOf(plan)) });
   const remix = `<button type="button" class="soft-btn" data-act="remix">${esc(t("remix"))}</button>`;
-  if (!over) return { over, html: `<p class="label">${esc(t("planCost"))}</p><span class="big">≈&nbsp;${esc(fmtMoney(total))}</span>
+  if (!over) return { over, html: `<p class="label">${esc(t(plan.span === "today" ? "planCostDay" : "planCost"))}</p><span class="big">≈&nbsp;${esc(fmtMoney(total))}</span>
     <p>${esc(t("ofBudget", fmtMoney(plan.budget)))} · ${esc(t("youKeep", fmtMoney(plan.budget - total)))}</p>
     <p class="budget-meta">${esc(meta)}</p><div class="budget-actions">${remix}</div>${upgradesHTML()}` };
   const fit = fitToBudget().length;
   const text = fit ? t("overText", { budget: fmtMoney(plan.budget), fit, all: filled.length, need: fmtMoney(total) })
     : t("overNone", fmtMoney(Math.min(...filled.map(m => costOfMeals([m])))));
-  return { over, html: `<p class="label">${esc(t("planCost"))}</p><span class="big">≈&nbsp;${esc(fmtMoney(total))}</span>
+  return { over, html: `<p class="label">${esc(t(plan.span === "today" ? "planCostDay" : "planCost"))}</p><span class="big">≈&nbsp;${esc(fmtMoney(total))}</span>
     <p>${esc(text)}</p><p class="budget-meta">${esc(meta)}</p>
     <div class="budget-actions">${fit ? `<button type="button" class="pick" data-act="fit">${esc(t("planFits"))}</button>` : ""}
     <button type="button" class="soft-btn" data-act="budget">${esc(t("changeBudget"))}</button>${remix}</div>` };
 }
-// A meal in a day tile. Drag it (or its ⠿ handle) onto another meal to swap them; tap ⠿, then a place, to do the same by tapping
+// The deck of day cards and the meal rows inside them.
+// Every meal row is a little carousel of the meals that could go there, cheapest first:
+// swipe left (or ›) for the next, dearer one; swipe right (or ‹) for a cheaper one; it goes round and round.
+const usesOf = m => needsOf(m, planK()).reduce((sum, { item, amt }) => sum + (counts(item) ? amt / packOf(item) * priceOf(item) : 0), 0);
+function optionsFor(i) {
+  const s = plan.slots[i];
+  if (optCache[i] && (!s.id || optCache[i].includes(s.id))) return optCache[i];
+  const times = id => plan.slots.filter((x, j) => j !== i && x.id === id).length;
+  optCache[i] = MEALS.filter(m => m.type === s.type && fitsPrefs(m) && fitsWeek(m) &&
+      (m.id === s.id || (plan.mood === "save" ? times(m.id) < 3 : !times(m.id))))
+    .map(m => ({ id: m.id, c: portionCost(m) })).sort((a, b) => a.c - b.c).map(x => x.id);
+  return optCache[i];
+}
+function dotsHTML(list, cur) {
+  const n = Math.min(list.length, 7);
+  if (n < 2) return "";
+  const on = cur < 0 ? -1 : Math.round(cur / (list.length - 1) * (n - 1));
+  return `<span class="dots" aria-hidden="true">${Array.from({ length: n }, (_, k) => `<i class="${k === on ? "on" : ""}"></i>`).join("")}</span>`;
+}
 function slotHTML(s, i) {
-  const m = s.id && mealById(s.id);
-  const kind = `<small class="label">${esc(typeWord(s.type))}</small>`;
-  const state = (moveFrom === i ? " moving" : "") + (moveFrom !== null && moveFrom !== i ? " can-drop" : "");
-  if (!m) return `<li class="slot empty${state}" data-slot="${i}"><span class="slot-text">${kind}<span>${esc(t(s.cut ? "cutSlot" : s.removed ? "removedSlot" : "noMealSlot"))}</span></span>
-    <button type="button" class="soft-btn slot-add" data-fill="${i}">${esc(t("addMeal"))}</button></li>`;
-  const L = loc(m);
-  const uses = needsOf(m, planK()).reduce((sum, { item, amt }) => sum + (counts(item) ? amt / packOf(item) * priceOf(item) : 0), 0);
-  return `<li class="slot${state}" data-slot="${i}" data-drag="slot:${i}">
-    <button type="button" class="slot-open" data-open="${i}"><span class="slot-emo" aria-hidden="true">${esc(m.e)}</span>
-      <span class="slot-text">${kind}<b>${esc(L.name)}</b><small>⏱ ${esc(m.t)} ${esc(t("min"))} · ≈&nbsp;${esc(fmtMoney(uses))}</small>
+  const m = s.id && mealById(s.id), list = optionsFor(i), cur = m ? list.indexOf(m.id) : -1;
+  const next = list.length ? mealById(list[(cur + 1) % list.length]) : null;
+  const type = typeWord(s.type);
+  const nav = list.length > (m ? 1 : 0) ? `<span class="opt-nav">
+      <button type="button" class="mini-btn" data-opt="${i}" data-dir="-1" aria-label="${esc(t("optPrev", type))}" title="${esc(t("optPrev", type))}">‹</button>
+      <button type="button" class="mini-btn" data-opt="${i}" data-dir="1" aria-label="${esc(t("optNext", type))}" title="${esc(t("optNext", type))}">›</button></span>` : "";
+  let card;
+  if (m) {
+    const L = loc(m);
+    card = `<div class="meal-card"><button type="button" class="slot-open" data-open="${i}"><span class="slot-emo" aria-hidden="true">${esc(m.e)}</span>
+      <span class="slot-text"><b>${esc(L.name)}</b><small>⏱ ${esc(m.t)} ${esc(t("min"))} · ≈&nbsp;${esc(fmtMoney(usesOf(m)))}</small>
       ${isReady(m) ? `<span class="ready">${esc(t("ready"))}</span>` : ""}</span></button>
-    <span class="slot-btns"><button type="button" class="slot-move" data-move="${i}" aria-pressed="${moveFrom === i}" aria-label="${esc(t("moveAria", L.name))}" title="${esc(t("moveAria", L.name))}">⠿</button>
-    <button type="button" class="slot-remove" data-remove="${i}" aria-label="${esc(t("removeAria", L.name))}" title="${esc(t("removeAria", L.name))}">✕</button></span></li>`;
+      <button type="button" class="slot-remove" data-remove="${i}" aria-label="${esc(t("removeAria", L.name))}" title="${esc(t("removeAria", L.name))}">✕</button></div>`;
+  } else card = `<div class="meal-card empty"><span class="slot-text"><span>${esc(t(s.cut ? "cutSlot" : s.removed ? "removedSlot" : "noMealSlot"))}</span></span>
+      <button type="button" class="soft-btn slot-add" data-fill="${i}">${esc(t("addMeal"))}</button></div>`;
+  const peek = next && next.id !== (m && m.id) ? `<div class="meal-card peek" aria-hidden="true"><span class="slot-emo">${esc(next.e)}</span>
+      <span class="slot-text"><b>${esc(loc(next).name)}</b><small>≈&nbsp;${esc(fmtMoney(usesOf(next)))}</small></span></div>` : "";
+  return `<section class="meal-row" data-slot="${i}" aria-label="${esc(type)}">
+    <div class="meal-top"><span class="label">${esc(type)}</span>${dotsHTML(list, cur)}${nav}</div>
+    <div class="strip" data-strip="${i}"><div class="track">${card}${peek}</div></div>
+    <button type="button" class="link-btn all-btn" data-fill="${i}">${esc(t("allOf", type.toLowerCase()))} ›</button></section>`;
+}
+function deckDays() { return [...new Set(plan.slots.map(s => s.d))].sort(); }
+function renderDeck(dir = 0) {
+  const days = deckDays(), n = days.length;
+  if (!n) return;
+  deckAt = (deckAt % n + n) % n;
+  const d = days[deckAt], today = plan.span === "today";
+  const chips = n > 1 ? `<div class="deck-chips" role="tablist" aria-label="${esc(t("planDays"))}">${days.map((x, k) =>
+    `<button type="button" role="tab" class="deck-chip" data-deck="${k}" aria-selected="${k === deckAt}" aria-label="${esc(dayName(x))}">${esc(dayShort(x))}<i class="c-${x % 5}"></i></button>`).join("")}</div>` : "";
+  const backs = [2, 1].filter(k => k < n).map(k => `<div class="deck-back b${k} c-${days[(deckAt + k) % n] % 5}" aria-hidden="true"></div>`).join("");
+  const title = today ? t("todayTitle", lang === "uk" ? dayName(d).toLowerCase() : dayName(d)) : dayName(d);
+  $("plan-days").innerHTML = `${chips}<div class="deck">${backs}<article class="day-card c-${d % 5}" id="day-card">
+    <header class="day-head"${n > 1 ? " data-swipe-day" : ""}>${n > 1 ? `<button type="button" class="round-btn" data-deck-step="-1" aria-label="${esc(t("dayPrev"))}">‹</button>` : ""}
+      <h3>${esc(title)}</h3>${n > 1 ? `<span class="day-count">${deckAt + 1}/${n}</span><button type="button" class="round-btn" data-deck-step="1" aria-label="${esc(t("dayNext"))}">›</button>` : ""}</header>
+    ${plan.slots.map((s, i) => s.d === d ? slotHTML(s, i) : "").join("")}</article></div>`;
+  // The first time: one row slides a little by itself, to show that it can be swiped
+  let shown = true;
+  try { shown = !!localStorage.getItem("forkcast-swipe-hint"); } catch (e) {}
+  const st = !shown && !reduceMotion && [...document.querySelectorAll("#plan-days .strip")].find(x => x.querySelector(".peek"));
+  if (st) { st.classList.add("hint"); try { localStorage.setItem("forkcast-swipe-hint", "1"); } catch (e) {} }
+  if (dir && !reduceMotion) $("day-card").animate([{ transform: `translateX(${dir * 60}px) rotate(${dir * 2}deg)`, opacity: .3 }, { transform: "none", opacity: 1 }], { duration: 480, easing: SPRING });
+}
+function stepDay(dir) {
+  deckAt += dir;
+  const inDeck = document.activeElement && document.activeElement.closest && document.activeElement.closest(".day-head");
+  renderDeck(dir);
+  if (inDeck) { const b = document.querySelector(`[data-deck-step="${dir}"]`); if (b) b.focus({ preventScroll: true }); }
+}
+function stepOption(i, dir) {
+  const s = plan.slots[i], list = optionsFor(i);
+  if (!s || !list.length) return;
+  const cur = s.id ? list.indexOf(s.id) : -1;
+  s.id = list[cur < 0 ? (dir > 0 ? 0 : list.length - 1) : (cur + dir + list.length) % list.length];
+  s.cut = false; s.removed = false;
+  Object.keys(optCache).forEach(k => { if (Number(k) !== i) delete optCache[k]; });
+  savePlan(); renderPlanResult();
+  const card = document.querySelector(`[data-strip="${i}"] .meal-card`);
+  if (card && !reduceMotion) card.animate([{ transform: `translateX(${dir * 50}px)`, opacity: .2 }, { transform: "none", opacity: 1 }], { duration: 420, easing: SPRING });
 }
 // 🍽️ Other recipes: everything else that fits, cheapest first; drag one onto a day, or ＋ to choose where it goes
 function moreHTML() {
@@ -6247,7 +6373,7 @@ function moreHTML() {
     const L = loc(m);
     const where = addFor === m.id && !target ? `<div class="add-to" role="group" aria-label="${esc(t("addWhere"))}"><p class="label">${esc(t("addWhere"))}</p>
       ${plan.slots.map((s, i) => s.type === m.type ? `<button type="button" class="chip" data-place="${i}" data-meal="${esc(m.id)}">${esc(dayShort(s.d))} · ${esc(s.id && mealById(s.id) ? loc(mealById(s.id)).name : t("emptySlot"))}</button>` : "").join("")}</div>` : "";
-    return `<li class="more-card c-${n % 5}" data-drag="meal:${esc(m.id)}">
+    return `<li class="more-card c-${n % 5}">
       <span class="slot-emo" aria-hidden="true">${esc(m.e)}</span>
       <span class="slot-text"><b>${esc(L.name)}</b><small>⏱ ${esc(m.t)} ${esc(t("min"))} · ${esc(t("extraCost", fmtMoney(c)))}</small></span>
       ${target ? `<button type="button" class="soft-btn more-add" data-place="${moreFor}" data-meal="${esc(m.id)}">${esc(t("placeHere"))}</button>`
@@ -6308,16 +6434,13 @@ function renderPlanResult() {
   const again = attr ? `[data-${attr.replace(/[A-Z]/g, c => "-" + c.toLowerCase())}="${CSS.escape(f.dataset[attr])}"]` : null;
   $("plan-budget-tile").hidden = !has;
   $("plan-list").hidden = !has;
-  $("more-recipes").hidden = !has;
+  $("more-recipes").hidden = !has || moreFor === null;
   if (!has) { $("plan-days").innerHTML = `<p class="hint">${esc(t("planHint"))}</p>`; return; }
   const { over, html } = budgetHTML();
   $("plan-budget-tile").classList.toggle("over", over);
   $("plan-budget-tile").innerHTML = html;
-  const days = [...new Set(plan.slots.map(s => s.d))].sort();
-  $("plan-days").innerHTML = days.map((d, n) => `<article class="tile day-tile c-${n % 5}"><h3>${esc(dayName(d))}</h3>
-    <ul class="slots">${plan.slots.map((s, i) => s.d === d ? slotHTML(s, i) : "").join("")}</ul></article>`).join("");
-  $("plan-days").classList.toggle("moving", moveFrom !== null);
-  $("more-recipes").innerHTML = moreHTML();
+  renderDeck();
+  if (moreFor !== null) $("more-recipes").innerHTML = moreHTML();
   $("plan-list").innerHTML = listHTML(basketOf(planMeals(), planK()));
   const edit = document.querySelector("[data-price-edit]");
   if (edit) { edit.focus(); edit.select(); }
@@ -6354,7 +6477,7 @@ function newPlan() {
   const budget = whole($("plan-budget").value, 1, 100000, null);
   if (!budget) { planError("errBudget"); $("plan-budget").focus(); return; }
   plan.budget = budget;
-  if (!plan.days.length || !plan.types.length) { planError("errDays"); return; }
+  if ((plan.span === "week" && !plan.days.length) || !plan.types.length) { planError("errDays"); return; }
   makePlan();
   if (!planMeals().length) { plan.slots = []; savePlan(); planError("errNoMeals"); renderPlanResult(); return; }
   planError(null);
@@ -6436,16 +6559,27 @@ $("plan-view").addEventListener("click", e => {
   } else if (d.ptype) {
     plan.types = toggleKey(plan.types, d.ptype, !plan.types.includes(d.ptype));
     savePlan(); el.setAttribute("aria-pressed", plan.types.includes(d.ptype));
-  } else if (d.act === "remix") newPlan();
+  } else if (d.span) {
+    if (d.span === plan.span) return;
+    // A day costs about a quarter of a week: whole packs are bought even for one day
+    plan.budget = d.span === "today" ? Math.max(50, Math.round(plan.budget / 4 / 10) * 10) : Math.round(plan.budget * 4 / 50) * 50;
+    plan.span = d.span; savePlan(); renderPlanForm();
+    if (plan.slots.length) newPlan();
+    const again = document.querySelector(`[data-span="${d.span}"]`);
+    if (again) again.focus({ preventScroll: true });
+  } else if (d.deck !== undefined) { const k = Number(d.deck); if (k !== deckAt) { const dir = k > deckAt ? 1 : -1; deckAt = k; renderDeck(dir); document.querySelector(`[data-deck="${k}"]`).focus({ preventScroll: true }); } }
+  else if (d.deckStep) stepDay(Number(d.deckStep));
+  else if (d.opt !== undefined) { stepOption(Number(d.opt), Number(d.dir)); const b = document.querySelector(`[data-opt="${d.opt}"][data-dir="${d.dir}"]`); if (b) b.focus({ preventScroll: true }); }
+  else if (d.act === "remix") newPlan();
   else if (d.up !== undefined) {
     const i = Number(d.up);
-    if (plan.slots[i] && mealById(d.upid)) { plan.slots[i].id = d.upid; plan.slots[i].cut = false; savePlan(); renderPlanResult(); toast(t("upDone")); }
+    if (plan.slots[i] && mealById(d.upid)) { plan.slots[i].id = d.upid; plan.slots[i].cut = false; optCache = {}; deckAt = Math.max(0, deckDays().indexOf(plan.slots[i].d)); savePlan(); renderPlanResult(); toast(t("upDone")); }
   }
   else if (d.act === "fit") {
     squeezeToBudget();
     const keep = new Set(fitToBudget());
     plan.slots.forEach((s, i) => { if (s.id && !keep.has(i)) { s.id = null; s.cut = true; } });
-    savePlan(); renderPlanResult(); popPlan();
+    optCache = {}; savePlan(); renderPlanResult(); popPlan();
   } else if (d.act === "budget") { $("plan-budget").focus(); $("plan-budget").select(); }
   else if (d.act === "copy") copyPlanList();
   else if (d.remove !== undefined) removeMeal(Number(d.remove));
@@ -6482,78 +6616,39 @@ $("plan-view").addEventListener("change", e => {
   plan.cart = toggleKey(plan.cart, box.dataset.cart, box.checked);
   savePlan(); renderPlanResult();
 });
-// Dragging a meal: a mouse drags at once; a finger drags from ⠿ at once, or anywhere after holding still for a moment
-let drag = null, droppedAt = 0;
-function dropTargetAt(x, y) {
-  const el = document.elementFromPoint(x, y);
-  return el && (el.closest("#plan-days [data-slot]") || (drag && drag.src.startsWith("slot:") && el.closest("#more-recipes")));
-}
-function endDrag(drop) {
-  if (!drag) return;
-  clearTimeout(drag.timer);
-  if (drag.started) {
-    const target = drop && dropTargetAt(drag.x, drag.y);
-    drag.ghost.remove();
-    drag.el.classList.remove("drag-src");
-    document.querySelectorAll(".drop-over").forEach(x => x.classList.remove("drop-over"));
-    document.documentElement.classList.remove("dragging");
-    droppedAt = Date.now();
-    const src = drag.src;
-    drag = null;
-    if (target && target.id === "more-recipes") removeMeal(Number(src.slice(5)));
-    else if (target) {
-      const j = Number(target.dataset.slot);
-      if (src.startsWith("slot:")) swapSlots(Number(src.slice(5)), j); else placeMeal(src.slice(5), j);
-    }
-    return;
-  }
-  drag = null;
-}
-function beginDrag() {
-  const r = drag.el.getBoundingClientRect();
-  drag.ghost = drag.el.cloneNode(true);
-  drag.ghost.classList.add("drag-ghost");
-  drag.ghost.removeAttribute("data-slot");
-  Object.assign(drag.ghost.style, { width: r.width + "px", left: r.left + "px", top: r.top + "px" });
-  drag.dx = drag.x0 - r.left; drag.dy = drag.y0 - r.top;
-  document.body.appendChild(drag.ghost);
-  drag.el.classList.add("drag-src");
-  document.documentElement.classList.add("dragging");
-  drag.started = true;
-  moveFrom = null; addFor = null;
-  moveGhost();
-}
-function moveGhost() {
-  drag.ghost.style.transform = `translate(${drag.x - drag.x0}px, ${drag.y - drag.y0}px) rotate(-2deg) scale(1.03)`;
-  const over = dropTargetAt(drag.x, drag.y);
-  document.querySelectorAll(".drop-over").forEach(x => x !== over && x.classList.remove("drop-over"));
-  if (over && over !== drag.el) over.classList.add("drop-over");
-  // Near the top or bottom of the screen, scroll so far-away days can be reached
-  const edge = 70;
-  if (drag.y < edge) window.scrollBy(0, -14); else if (drag.y > innerHeight - edge) window.scrollBy(0, 14);
-}
+// Swiping: a meal row (to change that meal) or the day's name (to change the day). Up and down still scrolls the page.
 $("plan-view").addEventListener("pointerdown", e => {
-  const el = e.target.closest("[data-drag]");
-  if (!el || e.button !== 0 || e.target.closest("[data-add], [data-place], [data-remove], input")) return;
-  const handle = !!e.target.closest(".slot-move");
-  drag = { el, src: el.dataset.drag, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, started: false, touch: e.pointerType !== "mouse", handle };
-  if (drag.touch && !handle) drag.timer = setTimeout(() => { if (drag && !drag.started) beginDrag(); }, 320);
+  if (e.button !== 0) return;
+  const strip = e.target.closest("[data-strip]"), head = e.target.closest("[data-swipe-day]");
+  if (!(strip || head) || e.target.closest(".round-btn, .mini-btn, .slot-remove, .slot-add")) return;
+  swipe = { kind: strip ? "meal" : "day", i: strip ? Number(strip.dataset.strip) : null, x0: e.clientX, y0: e.clientY, dx: 0, on: false,
+    mover: strip ? strip.firstElementChild : $("day-card") };
 });
 document.addEventListener("pointermove", e => {
-  if (!drag) return;
-  drag.x = e.clientX; drag.y = e.clientY;
-  if (drag.started) { moveGhost(); return; }
-  const far = Math.hypot(drag.x - drag.x0, drag.y - drag.y0);
-  if (drag.touch && !drag.handle) { if (far > 10) { clearTimeout(drag.timer); drag = null; } return; }   // a finger moving early is scrolling
-  if (far > 6) beginDrag();
+  if (!swipe) return;
+  const dx = e.clientX - swipe.x0, dy = e.clientY - swipe.y0;
+  if (!swipe.on) {
+    if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { swipe = null; return; }   // scrolling the page
+    if (Math.abs(dx) < 8) return;
+    swipe.on = true; swipe.mover.style.transition = "none";
+  }
+  swipe.dx = dx;
+  swipe.mover.style.transform = swipe.kind === "day" ? `translateX(${dx}px) rotate(${dx / 40}deg)` : `translateX(${dx}px)`;
 });
-document.addEventListener("pointerup", () => endDrag(true));
-document.addEventListener("pointercancel", () => endDrag(false));
-// While a finger drags, the page must not scroll underneath
-document.addEventListener("touchmove", e => { if (drag && drag.started) e.preventDefault(); }, { passive: false });
-// A drag ends with a click on what was under the finger; that click shouldn't open the recipe
+function endSwipe(go) {
+  if (!swipe) return;
+  const s = swipe;
+  swipe = null;
+  if (!s.on) return;
+  swipedAt = Date.now();
+  s.mover.style.transition = ""; s.mover.style.transform = "";
+  if (go && Math.abs(s.dx) > 50) { const dir = s.dx < 0 ? 1 : -1; if (s.kind === "meal") stepOption(s.i, dir); else stepDay(dir); }
+}
+document.addEventListener("pointerup", () => endSwipe(true));
+document.addEventListener("pointercancel", () => endSwipe(false));
+// A swipe ends with a click on what was under the finger; that click shouldn't open the recipe
 $("plan-view").addEventListener("click", e => {
-  if (Date.now() - droppedAt < 500) { e.stopPropagation(); e.preventDefault(); }
+  if (Date.now() - swipedAt < 400) { e.stopPropagation(); e.preventDefault(); }
 }, true);
 document.addEventListener("keydown", e => {
   if (e.key === "Escape" && (moveFrom !== null || addFor || moreFor !== null) && view === "plan") { moveFrom = null; addFor = null; moreFor = null; renderPlanResult(); }
