@@ -870,7 +870,7 @@
     }
     .dock[hidden] { display: none; }
     .dock .soft-btn, .dock .pick { flex: 1 1 0; padding: 13px 12px; }
-    .dock .soft-btn, .dock .pick { white-space: nowrap; padding: 13px 8px; font-size: .95rem; }
+    .dock .soft-btn, .dock .pick { flex: 1 1 auto; white-space: nowrap; padding: 13px 6px; font-size: min(.95rem, 3.7vw); }
 
     .toast { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
     /* Recipe: tabs for ingredients and steps */
@@ -940,7 +940,8 @@
   .city-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
   .city-row select { min-width: 0; padding: 11px 14px; border: 2px solid var(--on-color); border-radius: 14px; background: var(--paper); color: var(--on-color); font: inherit; font-weight: 700; }
   .city-tile .pick { padding: 11px 22px; border-color: var(--on-color); box-shadow: 3px 3px 0 var(--on-color); }
-  .meal-view .meal-bar { justify-content: flex-start; }
+  .meal-view .meal-bar { justify-content: space-between; }
+  @media (max-width: 640px) { #bar-save { display: none; } }   /* phones have it in the bottom bar */
   /* Phone edition: no email, no sign-in, no sign-out */
   .device-brain #auth-tabs, .device-brain #email-field, .device-brain #sign-out { display: none; }
   .install-tip { display: flex; align-items: flex-start; gap: 12px; background: var(--butter); color: var(--on-color); }
@@ -1216,7 +1217,9 @@
   .day-chips .chip small { font-size: .74rem; font-weight: 600; }
   .day-chips .chip.saved::after { content: "✓"; position: absolute; top: -6px; right: -3px; width: 18px; height: 18px; display: grid; place-items: center; border-radius: 50%; background: #2f6b2a; color: #fff; font-size: .68rem; font-weight: 900; }
   .form-extra { min-height: 46px; padding: 10px 16px; border: 1px solid var(--glass-edge); border-radius: 999px; background: var(--glass); color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; }
-  .form-extra[hidden] { display: none; }
+  .form-end { display: flex; gap: 10px; align-items: stretch; }
+  .form-end .pick { flex: 1 1 auto; min-width: 0; padding-inline: 12px; }
+  .form-end .form-extra { flex: none; white-space: nowrap; }
   /* A question in the middle of the screen */
   .ask { width: min(400px, calc(100% - 32px)); padding: 24px 22px 20px; border: 1px solid var(--glass-edge); border-radius: 28px; background: var(--surface); color: var(--ink); box-shadow: 0 24px 60px rgba(0,0,0,.35); }
   .ask::backdrop { background: rgba(20,16,14,.55); }
@@ -1433,7 +1436,7 @@
     <!-- A recipe from the plan: meal, time, steps, shopping list, ingredients, method -->
     <div id="app" class="app meal-view" hidden>
     <div class="stage">
-    <div id="meal-bar" class="meal-bar"><button class="soft-btn back-btn" id="back-deck" data-i18n="backPlan"></button></div>
+    <div id="meal-bar" class="meal-bar"><button class="soft-btn back-btn" id="back-deck" data-i18n="backPlan"></button><button class="pick" id="bar-save"></button></div>
     <section id="result" class="grid" aria-live="polite"></section>
     </div>
     <!-- Phone only: a bottom bar for the open recipe -->
@@ -1528,9 +1531,10 @@
           </div>
           <p id="plan-error" class="form-error" role="alert" hidden></p>
           <p class="note plan-live" id="plan-live" data-i18n="planLive" hidden></p>
-          <button class="pick" type="submit" id="make-plan" data-i18n="makePlan"></button>
-          <button type="button" class="form-extra" id="plan-continue" data-act="continue" data-i18n="continuePlan" hidden></button>
-          <button type="button" class="form-extra" id="start-over" data-act="start-over" data-i18n="startOver" hidden></button>
+          <div class="form-end">
+            <button class="pick" type="submit" id="make-plan" data-i18n="makePlan"></button>
+            <button type="button" class="form-extra" id="start-over" data-act="start-over" data-i18n="startOver"></button>
+          </div>
         </form>
         <div class="plan-main">
           <div id="city-tile" class="tile city-tile" hidden>
@@ -4562,7 +4566,7 @@ const I18N = {
     myPlanSub: n => `${n} agreed days`, myPlanNone: "empty for now", editProfile: "Edit profile", editProfileSub: "name, city, sign out", whatIEat: "What I eat", whatIEatSub: "diet, allergies, dislikes, kitchen",
     folderTap: "Tap a folder to open it.", folderEmpty: "Nothing here yet. Save a recipe and it lands in this folder.", closeFolder: "Close the folder",
     folder_breakfast: "Breakfasts", folder_brunch: "Brunches", folder_lunch: "Lunches", folder_snack: "Snacks", folder_dinner: "Dinners", folder_dessert: "Desserts",
-    collapse: "Collapse", remake: "Make a new plan", showRecipes: "Show recipes",
+    collapse: "Collapse", remake: "New plan", showRecipes: "Show recipes",
     planLive: "Change anything above: the recipes and the shopping list below update at once. Agreed days stay unless a dish no longer fits.",
     cookbookWord: "My recipes", cookedQ: "📂 Like this recipe?", cookedBtn: "📂 Save to my recipes", inCookbook: "✓ In my recipes",
     timesCooked: n => `Cooked ${n}×`, rateBtn: "✎ Rate & note", cookedAgain: "Cooked again", removeCb: "Remove from cookbook", removeConfirm: "Tap again to remove",
@@ -4625,12 +4629,12 @@ const I18N = {
     extraCost: x => `+≈ ${x}`, noMore: "No other recipes fit your preferences for this meal time yet.", moreShow: n => `Show more (${n})`, cancel: "Cancel",
     moveAria: x => `Move ${x}`, removeAria: x => `Take ${x} out of the plan`, removedToast: x => `${x} is back in Other recipes`,
     removedSlot: "Empty. Drag a recipe here, or tap Add.", moveHint: "Now tap the meal or place where it should go", listHint: "🏠 = you already have it: it's crossed out and not counted. In the store, tick the circle as things go into your cart.",
-    continuePlan: "Continue my last plan", startOver: "↺ Start over", savedShop: x => `Shopping list · ≈\u00a0${x}`, removeDay: "Remove this day", noLongerFits: "doesn't fit what you eat now",
+    startOver: "↺ Start over", savedShop: x => `Shopping list · ≈\u00a0${x}`, removeDay: "Remove this day", noLongerFits: "doesn't fit what you eat now",
     askChange: d => `Change your plan for ${d}?`, askChangeText: x => `Already saved: ${x}. It stays until you agree to the new dishes.`, askChangeYes: "Yes, change it", askChangeNo: "No, keep it",
     askBusy: "Some days already have a plan", askBusyText: x => `${x}. Pick new dishes for them too? The saved ones stay until you agree to the new ones.`, askOthers: "Only plan the other days",
     askRemove: d => `Remove ${d} from your plan?`, askRemoveText: "Its dishes and groceries leave 📅 My plan.", askRemoveYes: "Remove",
     askOver: "Start over?", askOverText: "Dishes you haven't agreed to will disappear.", savedStay: "Your saved days stay in 📅 My plan.", askOverYes: "Start over",
-    askClose: "Close Recipes and Shopping?", askCloseSaved: "You can open your agreed days any time in 📅 My plan, with the recipes and the shopping list.", askCloseUnsaved: "To bring back dishes you haven't agreed to, tap “Continue my last plan”.", askCloseYes: "Close", askCloseNo: "Keep them",
+    askClose: "Close Recipes and Shopping?", askCloseSaved: "You can open your agreed days any time in 📅 My plan, with the recipes and the shopping list.", askCloseUnsaved: "Dishes you haven't agreed to will disappear.", askCloseYes: "Close", askCloseNo: "Keep them",
     pickStores: "Pick your 3 shops", allStores: n => `All ${n} shops`, storesTitle: "My 3 shops", storesHint: "Star up to 3 shops near you, the ones you go to most. They stay on the main screen.", storesDone: n => n ? `Done · ${n} of 3` : "Done", storesFull: "That's 3 already. Tap a starred shop to free a place.",
     step_home: "1. At home", step_buy: "2. To buy", stepHint_home: "Tick what you already have. It's crossed out and you don't pay for it.", stepHint_buy: "Only what you need to buy. Tick things as they go into your cart.",
     haveAria: x => `I already have ${x}`, toPay: "To pay", payWhole: o => `All the food ≈ ${o.all}, you already have ≈ ${o.home}`, payNoHome: "All the food for these meals", goBuy: "Show only what to buy", nothingToBuy: "You have everything already 🎉",
@@ -4681,7 +4685,7 @@ const I18N = {
     myPlanSub: n => `погоджених днів: ${n}`, myPlanNone: "поки порожньо", editProfile: "Змінити профіль", editProfileSub: "імʼя, місто, вихід", whatIEat: "Що я їм", whatIEatSub: "раціон, алергії, що не любиш, кухня",
     folderTap: "Торкнись теки, щоб відкрити.", folderEmpty: "Тут ще порожньо. Збережи рецепт — і він ляже в цю теку.", closeFolder: "Закрити теку",
     folder_breakfast: "Сніданки", folder_brunch: "Бранчі", folder_lunch: "Обіди", folder_snack: "Перекуси", folder_dinner: "Вечері", folder_dessert: "Десерти",
-    collapse: "Згорнути", remake: "Скласти план заново", showRecipes: "Показати рецепти",
+    collapse: "Згорнути", remake: "Новий план", showRecipes: "Показати рецепти",
     planLive: "Змінюй що завгодно вгорі — рецепти й покупки внизу оновлюються одразу. Погоджені дні лишаються, хіба що страва більше не підходить.",
     cookbookWord: "Мої рецепти", cookedQ: "📂 Сподобався рецепт?", cookedBtn: "📂 Зберегти в мої рецепти", inCookbook: "✓ У моїх рецептах",
     timesCooked: n => `Приготовано ${n}×`, rateBtn: "✎ Оцінка й нотатка", cookedAgain: "Приготовано ще раз", removeCb: "Прибрати з книги", removeConfirm: "Натисни ще раз, щоб прибрати",
@@ -4744,12 +4748,12 @@ const I18N = {
     extraCost: x => `+≈ ${x}`, noMore: "Інших рецептів під твої вподобання на цей прийом їжі поки немає.", moreShow: n => `Показати ще (${n})`, cancel: "Скасувати",
     moveAria: x => `Перемістити «${x}»`, removeAria: x => `Прибрати «${x}» з плану`, removedToast: x => `«${x}» повернулася в Інші рецепти`,
     removedSlot: "Порожньо. Перетягни сюди рецепт або натисни «Додати».", moveHint: "Тепер натисни на страву чи місце, куди її поставити", listHint: "🏠 — це в тебе вже є: закреслюється й не рахується. У магазині відмічай кружечок, коли кладеш продукт у кошик.",
-    continuePlan: "Продовжити попередній план", startOver: "↺ Почати спочатку", savedShop: x => `Список покупок · ≈\u00a0${x}`, removeDay: "Прибрати цей день", noLongerFits: "уже не підходить до того, що ти їси",
+    startOver: "↺ Спочатку", savedShop: x => `Список покупок · ≈\u00a0${x}`, removeDay: "Прибрати цей день", noLongerFits: "уже не підходить до того, що ти їси",
     askChange: d => `Змінити план на ${d.replace(/^(серед|п[ʼ’']ятниц|субот|неділ)(а|я)/, (_, a, b) => a + (b === "а" ? "у" : "ю"))}?`, askChangeText: x => `Уже збережено: ${x}. Ці страви лишаться, доки не погодиш нові.`, askChangeYes: "Так, змінити", askChangeNo: "Ні, залишити",
     askBusy: "На деякі дні вже є план", askBusyText: x => `${x}. Підібрати нові страви й для них? Збережені лишаться, доки не погодиш нові.`, askOthers: "Лише інші дні",
     askRemove: d => `Прибрати ${d.replace(/^(серед|п[ʼ’']ятниц|субот|неділ)(а|я)/, (_, a, b) => a + (b === "а" ? "у" : "ю"))} з плану?`, askRemoveText: "Страви й продукти цього дня зникнуть із «📅 Мій план».", askRemoveYes: "Прибрати",
     askOver: "Почати спочатку?", askOverText: "Непогоджені страви зникнуть.", savedStay: "Збережені дні лишаться в «📅 Мій план».", askOverYes: "Почати спочатку",
-    askClose: "Закрити рецепти й покупки?", askCloseSaved: "Погоджені дні завжди можна відкрити в «📅 Мій план»: там рецепти й список покупок.", askCloseUnsaved: "Непогоджені страви поверне кнопка «Продовжити попередній план».", askCloseYes: "Закрити", askCloseNo: "Залишити",
+    askClose: "Закрити рецепти й покупки?", askCloseSaved: "Погоджені дні завжди можна відкрити в «📅 Мій план»: там рецепти й список покупок.", askCloseUnsaved: "Непогоджені страви зникнуть.", askCloseYes: "Закрити", askCloseNo: "Залишити",
     pickStores: "Обери свої 3 магазини", allStores: n => `Усі магазини (${n})`, storesTitle: "Мої 3 магазини", storesHint: "Познач зірочкою до 3 магазинів поруч, куди ходиш найчастіше. Вони завжди будуть на головному екрані.", storesDone: n => n ? `Готово · ${n} з 3` : "Готово", storesFull: "Уже 3 магазини. Торкнись позначеного, щоб звільнити місце.",
     step_home: "1. Що є вдома", step_buy: "2. Що купити", stepHint_home: "Познач те, що вже маєш. Воно закреслиться, і платити за нього не треба.", stepHint_buy: "Тут лише те, що треба купити. Познач продукт, коли кладеш його в кошик.",
     haveAria: x => `${x} — вже маю`, toPay: "До сплати", payWhole: o => `Усі продукти ≈ ${o.all}, з них уже маєш ≈ ${o.home}`, payNoHome: "Усі продукти для цих страв", goBuy: "Показати лише те, що купити", nothingToBuy: "Усе вже є вдома 🎉",
@@ -5110,12 +5114,14 @@ function renderDock() {
   $("meal-dock").hidden = !m;
   if (!m) return;
   $("dock-list").textContent = t("dockList", toBuyCount(m));
-  $("dock-cooked").hidden = !me;
-  $("dock-cooked").disabled = false;
-  if (me) $("dock-cooked").textContent = isCooked(m.id) ? t("rateBtn") : t("cookedBtn");
+  for (const id of ["dock-cooked", "bar-save"]) {   // the same button: in the phone's bottom bar, and at the top on bigger screens
+    $(id).hidden = !me;
+    $(id).disabled = false;
+    if (me) $(id).textContent = isCooked(m.id) ? t("rateBtn") : t("cookedBtn");
+  }
 }
 $("dock-list").addEventListener("click", () => { openSheet(current); });
-$("dock-cooked").addEventListener("click", ev => { if (isCooked(current.id)) openRate(); else markCooked(ev); });
+["dock-cooked", "bar-save"].forEach(id => $(id).addEventListener("click", ev => { if (isCooked(current.id)) openRate(); else markCooked(ev); }));
 $("result").addEventListener("click", e => {
   const b = e.target.closest("[data-tab]");
   if (!b) return;
@@ -6329,11 +6335,7 @@ function loadPlan() {
     if (/^\d{4}-\d\d-\d\d$/.test(k) && k >= now && meals.length) plan.saved[k] = { people: whole(v.people, 1, 10, 2), meals };
   }
   if (!p.saved) Object.keys(plan.agreed).forEach(d => saveDay(Number(d)));   // days agreed before saved days existed
-  // An unfinished plan waits behind "Continue" until its last day has passed
-  dockOpen = true;
-  const over = plan.slots.length && deckDays().every(d => dateKey(dateOfDay(d)) < now);
-  dockOpen = false;
-  if (over) { plan.slots = []; plan.agreed = {}; plan.chosen = {}; }
+  freshStart();   // every visit starts from the start: only saved days and the shops stay (Olena, 2026-12-07)
 }
 function savePlan() { try { localStorage.setItem(planKey(), JSON.stringify(plan)); } catch (e) {} }
 function savePrices() { try { localStorage.setItem("forkcast-prices", JSON.stringify(myPrices)); } catch (e) {} }
@@ -6641,8 +6643,6 @@ function renderPlanForm() {
     `<button type="button" role="radio" data-span="${v}" aria-checked="${plan.span === v}">${esc(t("span_" + v))}</button>`).join("");
   $("days-group").hidden = plan.span === "today";
   const has = dockOpen && plan.slots.length > 0;
-  $("plan-continue").hidden = dockOpen || !unsavedDays().length;
-  $("start-over").hidden = !has;
   $("make-plan").textContent = t(has ? "remake" : day ? "showRecipes" : "makePlan");
   $("plan-live").hidden = !has;
 }
@@ -6685,7 +6685,7 @@ const weekFrom = base => Array.from({ length: 7 }, (_, k) => (weekdayOf(base) + 
 const longDate = x => x.toLocaleDateString(lang === "uk" ? "uk-UA" : "en-GB", { weekday: "long", day: "numeric", month: "long" });
 
 // ---------- saved days (Olena, 2026-12-07): 📅 My plan is kept by real date, apart from the plan on the main screen ----------
-let dockOpen = false;   // the cards show only after "Make my plan" (or "Continue"); every visit starts with a clean main screen
+let dockOpen = false;   // the cards show only after "Make my plan"; every visit starts with a clean main screen
 const savedOn = d => plan.saved[dateKey(dateOfDay(d))];
 const savedKeys = () => Object.keys(plan.saved).sort();
 const needsAsking = d => savedOn(d) && !plan.agreed[d] && !plan.replace[d];
@@ -6697,7 +6697,7 @@ function askUser({ title, text, yes, alt, no }) {
     $("ask-title").textContent = title; $("ask-text").textContent = text;
     $("ask-btns").innerHTML = `<button type="button" class="pick" data-a="yes">${esc(yes)}</button>${alt ? `<button type="button" class="soft-btn" data-a="alt">${esc(alt)}</button>` : ""}<button type="button" class="soft-btn" data-a="no">${esc(no || t("cancel"))}</button>`;
     let answer = "no";
-    $("ask-btns").onclick = e => { const b = e.target.closest("[data-a]"); if (b) { answer = b.dataset.a; box.close(); } };
+    $("ask-btns").onclick = e => { const b = e.target.closest("[data-a]"); if (b) { answer = b.dataset.a; box.close(); done(answer); } };   // at once: the "close" event can come late
     box.onclick = e => { if (e.target === box) box.close(); };
     box.onclose = () => done(answer);
     box.showModal();
@@ -6727,11 +6727,14 @@ async function unsaveDay(key) {
 }
 // "Start over": a clean main screen. Saved days and the chosen shops stay
 const unsavedDays = () => deckDays().filter(d => !plan.agreed[d]);
-async function startOver() {
-  if (unsavedDays().length && (await askUser({ title: t("askOver"), text: t("askOverText") + (savedKeys().length ? "\n" + t("savedStay") : ""), yes: t("askOverYes"), no: t("cancel") })) !== "yes") return;
+function freshStart() {
   dockOpen = false;
   Object.assign(plan, { slots: [], agreed: {}, chosen: {}, replace: {}, home: [], cart: [], buy: [], listStep: "home", week: [], mood: "normal", span: "week", people: PLAN_DEFAULT.people, budget: book().budget, types: [...PLAN_DEFAULT.types] });
   plan.days = PLAN_DEFAULT.days.filter(d => !savedOn(d));
+}
+async function startOver() {
+  if (unsavedDays().length && (await askUser({ title: t("askOver"), text: t("askOverText") + (savedKeys().length ? "\n" + t("savedStay") : ""), yes: t("askOverYes"), no: t("cancel") })) !== "yes") return;
+  freshStart();
   deckAt = 0; optCache = {}; $("plan-budget").value = plan.budget;
   planError(null); savePlan(); renderPlan();
   window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
@@ -6741,7 +6744,10 @@ async function startOver() {
 async function dismissCards() {
   const text = [savedKeys().length ? t("askCloseSaved") : "", unsavedDays().length ? t("askCloseUnsaved") : ""].filter(Boolean).join("\n");
   if ((await askUser({ title: t("askClose"), text, yes: t("askCloseYes"), no: t("askCloseNo") })) !== "yes") return;
-  dockOpen = false; renderPlan();
+  // What wasn't agreed goes away with the cards; the choices in the form stay
+  dockOpen = false;
+  Object.assign(plan, { slots: [], agreed: {}, chosen: {}, replace: {}, home: [], cart: [], buy: [], listStep: "home" });
+  deckAt = 0; optCache = {}; savePlan(); renderPlan();
 }
 // A grey day in the Recipes calendar joins the plan
 async function addDay(d) {
@@ -7240,7 +7246,6 @@ $("plan-view").addEventListener("click", async e => {
   else if (d.opt !== undefined) { stepOption(Number(d.opt), Number(d.dir)); const b = document.querySelector(`[data-opt="${d.opt}"][data-dir="${d.dir}"]`); if (b) b.focus({ preventScroll: true }); }
   else if (d.act === "remix") { if (unsavedDays().length) { plan.chosen = {}; replanKeep(); } else toast(t("allAgreed")); }
   else if (d.act === "start-over") startOver();
-  else if (d.act === "continue") { dockOpen = true; deckAt = 0; optCache = {}; renderPlan(); }
   else if (d.act === "saved-shop") openSheet("buy");
   else if (d.unsave) { if (await unsaveDay(d.unsave)) renderPlan(); }
   else if (d.addDay !== undefined) addDay(Number(d.addDay));
