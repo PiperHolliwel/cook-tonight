@@ -930,7 +930,6 @@
   .people { grid-template-columns: minmax(0, 1fr); }
   .chip.soon { opacity: 1; background: transparent; border-style: dashed; border-color: var(--line); color: var(--muted); cursor: default; transform: none; box-shadow: none; }
   .chip.soon small { font-size: .72rem; font-weight: 700; }
-  .store-chips { margin-bottom: 6px; }
   .signup-prefs { display: grid; gap: 4px; }
   .signup-prefs .group-title { margin: 8px 0 6px; }
   .signup-prefs .field { margin-top: 10px; }
@@ -949,7 +948,6 @@
   .install-tip .dismiss { flex: none; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-weight: 800; }
 
   /* Each group of chips has its own Folk colour when chosen */
-  .store-chips .chip[aria-pressed="true"] { background: var(--sky); }
   .day-chips .chip[aria-pressed="true"] { background: var(--lav); }
   .plan-types .chip[aria-pressed="true"], #su-diet .chip[aria-pressed="true"] { background: var(--mint); }
   .week-chips .chip[aria-pressed="true"], #su-avoid .chip[aria-pressed="true"], .mood-chips .chip[aria-pressed="true"] { background: var(--peach); }
@@ -1198,6 +1196,21 @@
   @keyframes bob { 0%, 100% { transform: none } 40% { transform: translateY(-12px) } }
   @keyframes bob2 { 0%, 100% { transform: none } 40% { transform: translateY(-18px) } }
   @media (hover: hover) { .dcard.shop:hover { transform: translateY(-6px); } }
+
+  /* Shops as little market stalls in each shop's own colours: --a and --b awning stripes, --d door */
+  .stalls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 10px; padding-top: 5px; }
+  .stall { position: relative; display: flex; justify-content: center; align-items: flex-start; height: 94px; padding: 33px 4px 0; overflow: hidden; border: 2px solid #211a16; border-radius: 14px; background: var(--paper); color: var(--on-color); font: inherit; font-size: .98rem; font-weight: 800; line-height: 1.1; cursor: pointer; transition: transform .3s var(--spring), background .2s; }
+  .stall::before { content: ""; position: absolute; inset: 0 0 auto; height: 24px; border-bottom: 2px solid #211a16; background: repeating-linear-gradient(90deg, var(--a) 0 14px, var(--b) 14px 28px); }
+  .stall::after { content: ""; position: absolute; left: 50%; bottom: -2px; width: 20px; height: 25px; margin-left: -10px; border: 2px solid #211a16; border-radius: 8px 8px 0 0; background: var(--d); }
+  .stall[aria-pressed="true"] { background: var(--butter); transform: translateY(-5px); box-shadow: 0 5px 0 #211a16; }
+  .stall:focus-visible { outline: 3px solid var(--accent-ink); outline-offset: 2px; }
+  .stall i { position: absolute; right: 7px; bottom: 5px; font-style: normal; font-size: 1.3rem; line-height: 1; }
+  .all-stores { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 44px; margin: 12px 0 8px; padding: 8px 14px; border: 1px solid var(--glass-edge); border-radius: 999px; background: var(--glass); color: var(--ink); font: inherit; font-size: .9rem; font-weight: 700; cursor: pointer; touch-action: none; }
+  .all-stores svg { width: 14px; height: 14px; flex: none; }
+  #sheet-stores { height: auto; max-height: calc(100% - 10px); touch-action: none; user-select: none; -webkit-user-select: none; }
+  #sheet-stores .note { margin: 0; }
+  @media (max-height: 600px) { #sheet-stores .psheet-body { touch-action: pan-y; } }
+  .chooser-top { flex: none; cursor: grab; touch-action: none; }
 
   /* Full-screen sheets */
   .pscrim, .chooser-scrim { position: fixed; inset: 0; background: var(--backdrop); opacity: 0; pointer-events: none; transition: opacity .3s; z-index: 14; }
@@ -1463,7 +1476,8 @@
           <div class="span-switch" id="span-switch" role="radiogroup" data-i18n-aria="spanAria"></div>
           <div>
             <p class="group-title" data-i18n="storeTitle"></p>
-            <div class="chips store-chips" id="store-chips" role="group" data-i18n-aria="storeTitle"></div>
+            <div class="stalls" id="store-chips" role="group" data-i18n-aria="storeTitle"></div>
+            <button type="button" class="all-stores" id="all-stores" data-pull="stores" aria-haspopup="dialog"></button>
             <p class="store-line" id="price-date"></p>
           </div>
           <label class="field"><span id="budget-label"></span>
@@ -1520,6 +1534,10 @@
       <section class="psheet" id="sheet-myplan" role="dialog" aria-modal="true" aria-labelledby="st-myplan" aria-hidden="true">
         <div class="grab" data-grab><div class="psheet-head"><h2 id="st-myplan" data-i18n="myPlan"></h2><button type="button" class="round" data-close-sheet data-i18n-aria="collapse"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5.5 9.5 12 16l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
         <div class="psheet-body" id="myplan-body"></div>
+      </section>
+      <section class="psheet" id="sheet-stores" role="dialog" aria-modal="true" aria-labelledby="st-stores" aria-hidden="true" data-grab data-grab-all>
+        <div class="grab"><div class="psheet-head"><h2 id="st-stores" data-i18n="storesTitle"></h2><button type="button" class="round" data-close-sheet data-i18n-aria="collapse"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5.5 9.5 12 16l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
+        <div class="psheet-body" id="stores-body"></div>
       </section>
       <section class="psheet" id="sheet-profile" role="dialog" aria-modal="true" aria-labelledby="st-profile" aria-hidden="true">
         <div class="grab" data-grab><div class="psheet-head"><h2 id="st-profile" data-i18n="profileTitle"></h2><button type="button" class="round" data-close-sheet data-i18n-aria="collapse"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5.5 9.5 12 16l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
@@ -4583,6 +4601,7 @@ const I18N = {
     extraCost: x => `+≈ ${x}`, noMore: "No other recipes fit your preferences for this meal time yet.", moreShow: n => `Show more (${n})`, cancel: "Cancel",
     moveAria: x => `Move ${x}`, removeAria: x => `Take ${x} out of the plan`, removedToast: x => `${x} is back in Other recipes`,
     removedSlot: "Empty. Drag a recipe here, or tap Add.", moveHint: "Now tap the meal or place where it should go", listHint: "🏠 = you already have it: it's crossed out and not counted. In the store, tick the circle as things go into your cart.",
+    pickStores: "Pick your 3 shops", allStores: n => `All ${n} shops`, storesTitle: "My 3 shops", storesHint: "Star up to 3 shops near you, the ones you go to most. They stay on the main screen.", storesDone: n => n ? `Done · ${n} of 3` : "Done", storesFull: "That's 3 already. Tap a starred shop to free a place.",
     step_home: "1. At home", step_buy: "2. To buy", stepHint_home: "Tick what you already have. It's crossed out and you don't pay for it.", stepHint_buy: "Only what you need to buy. Tick things as they go into your cart.",
     haveAria: x => `I already have ${x}`, toPay: "To pay", payWhole: o => `All the food ≈ ${o.all}, you already have ≈ ${o.home}`, payNoHome: "All the food for these meals", goBuy: "Show only what to buy", nothingToBuy: "You have everything already 🎉",
     yourBudget: x => `Budget ${x}`, budgetLeft: x => `≈ ${x} to spare`, budgetShort: x => `≈ ${x} over`, store_kyshenia: "Kyshenia",
@@ -4695,6 +4714,7 @@ const I18N = {
     extraCost: x => `+≈ ${x}`, noMore: "Інших рецептів під твої вподобання на цей прийом їжі поки немає.", moreShow: n => `Показати ще (${n})`, cancel: "Скасувати",
     moveAria: x => `Перемістити «${x}»`, removeAria: x => `Прибрати «${x}» з плану`, removedToast: x => `«${x}» повернулася в Інші рецепти`,
     removedSlot: "Порожньо. Перетягни сюди рецепт або натисни «Додати».", moveHint: "Тепер натисни на страву чи місце, куди її поставити", listHint: "🏠 — це в тебе вже є: закреслюється й не рахується. У магазині відмічай кружечок, коли кладеш продукт у кошик.",
+    pickStores: "Обери свої 3 магазини", allStores: n => `Усі магазини (${n})`, storesTitle: "Мої 3 магазини", storesHint: "Познач зірочкою до 3 магазинів поруч, куди ходиш найчастіше. Вони завжди будуть на головному екрані.", storesDone: n => n ? `Готово · ${n} з 3` : "Готово", storesFull: "Уже 3 магазини. Торкнись позначеного, щоб звільнити місце.",
     step_home: "1. Що є вдома", step_buy: "2. Що купити", stepHint_home: "Познач те, що вже маєш. Воно закреслиться, і платити за нього не треба.", stepHint_buy: "Тут лише те, що треба купити. Познач продукт, коли кладеш його в кошик.",
     haveAria: x => `${x} — вже маю`, toPay: "До сплати", payWhole: o => `Усі продукти ≈ ${o.all}, з них уже маєш ≈ ${o.home}`, payNoHome: "Усі продукти для цих страв", goBuy: "Показати лише те, що купити", nothingToBuy: "Усе вже є вдома 🎉",
     yourBudget: x => `Бюджет ${x}`, budgetLeft: x => `Залишається ≈ ${x}`, budgetShort: x => `Бракує ≈ ${x}`, store_kyshenia: "Кишеня",
@@ -6204,6 +6224,12 @@ window.addEventListener("popstate", ev => {
 // Saved on this device for now (per profile); it moves to the server when FORKCAST opens to phones.
 const PLAN_DEFAULT = { budget: 1500, people: 2, days: [0, 1, 2, 3, 4], types: ["lunch", "dinner"] };
 // Each country has its own price book, money and stores; only the first store has prices so far
+// Each shop's own colours, from its logo: two awning stripes and the door
+const STORE_LOOK = {
+  atb: ["#1d4f9f", "#e2382f", "#1d4f9f"], silpo: ["#f58220", "#fffaf0", "#f58220"], fora: ["#3fae5a", "#fffaf0", "#e0402f"], kyshenia: ["#4f9e3e", "#f3b632", "#f3b632"],
+  novus: ["#3cab5a", "#fffaf0", "#3cab5a"], metro: ["#1c3f8f", "#ffe22d", "#1c3f8f"], varus: ["#f36f21", "#b9dc3c", "#f36f21"], auchan: ["#e0262b", "#fffaf0", "#2a8b44"],
+  lidl: ["#0050aa", "#ffe600", "#e2231a"], albert: ["#1c75bc", "#fffaf0", "#8cc04b"], penny: ["#cd1719", "#fffaf0", "#ffd500"], kaufland: ["#e10915", "#fffaf0", "#e10915"], billa: ["#ffd42e", "#e2001a", "#ffd42e"], tesco: ["#00539f", "#fffaf0", "#e1251b"]
+};
 const COUNTRY_BOOKS = {
   UA: { currency: "₴", stores: STORES_BY_COUNTRY.UA, budget: 1500 },
   CZ: { currency: "Kč", stores: STORES_BY_COUNTRY.CZ, budget: 1000 }
@@ -6252,6 +6278,7 @@ function loadPlan() {
     listStep: p.listStep === "buy" ? "buy" : "home",
     mood: MOODS.includes(p.mood) ? p.mood : Array.isArray(p.week) && p.week.includes("cheap") ? "save" : "normal",   // old "cheap" plans → Економно
     store: typeof p.store === "string" ? p.store : "",
+    favs: Object.fromEntries(Object.keys(STORES_BY_COUNTRY).map(c => [c, p.favs && Array.isArray(p.favs[c]) ? p.favs[c].filter(x => STORES_BY_COUNTRY[c].includes(x)).slice(0, 3) : []])),
     days: Array.isArray(p.days) ? p.days.filter(d => Number.isInteger(d) && d >= 0 && d <= 6) : [...PLAN_DEFAULT.days],
     types: Array.isArray(p.types) ? p.types.filter(x => TYPES.includes(x)) : [...PLAN_DEFAULT.types],
     slots: Array.isArray(p.slots) ? p.slots.filter(s => s && Number.isInteger(s.d) && TYPES.includes(s.type)).map(s => ({ d: s.d, type: s.type, id: typeof s.id === "string" ? s.id : null, cut: !!s.cut, removed: !!s.removed })) : [],
@@ -6501,14 +6528,39 @@ function stepHTML(kind, v, min, max) {
     <output aria-live="polite">${v}</output>
     <button type="button" data-people="${kind}" data-d="1" aria-label="${esc(t("moreOf", t(kind)))}"${v >= max ? " disabled" : ""}>+</button></span>`;
 }
+// "My 3 shops" (Olena, 2026-12-07): the starred shops; before any are chosen, the country's first three. The shop in use always shows.
+const myStores = () => {
+  const own = plan.favs[countryCode()] || [], list = own.length ? own : book().stores.slice(0, 3);
+  return list.includes(currentStore()) ? list : [...list.slice(0, 2), currentStore()];
+};
+const stallHTML = (st, attrs, extra = "") => { const [a, b, d] = STORE_LOOK[st]; return `<button type="button" class="stall" style="--a:${a};--b:${b};--d:${d}" ${attrs}>${esc(t("store_" + st))}${extra}</button>`; };
+function renderStalls() {
+  const own = (plan.favs[countryCode()] || []).length;
+  $("store-chips").innerHTML = myStores().map(st => stallHTML(st, `data-store="${st}" aria-pressed="${st === currentStore()}"`)).join("");
+  $("all-stores").innerHTML = `${ICON_UP}<span>${esc(own ? t("allStores", book().stores.length) : t("pickStores"))}</span>`;
+}
+function storesHTML() {
+  const own = plan.favs[countryCode()] || [];
+  return `<p class="note">${esc(t("storesHint"))}</p>
+    <div class="stalls">${book().stores.map(st => { const on = own.includes(st); return stallHTML(st, `data-fav="${st}" aria-pressed="${on}"`, `<i aria-hidden="true">${on ? "★" : "☆"}</i>`); }).join("")}</div>
+    <button type="button" class="pick" data-close-sheet>${esc(t("storesDone", own.length))}</button>`;
+}
+function toggleFav(st) {
+  const c = countryCode(), own = plan.favs[c] || [];
+  if (!own.includes(st) && own.length >= 3) { toast(t("storesFull")); return; }
+  plan.favs[c] = own.includes(st) ? own.filter(x => x !== st) : [...own, st];
+  if (plan.favs[c].length && !plan.favs[c].includes(currentStore())) { plan.store = plan.favs[c][0]; editingPrice = null; }
+  savePlan(); renderPlan();
+  const again = document.querySelector(`[data-fav="${st}"]`);
+  if (again) again.focus({ preventScroll: true });
+}
 function renderPlanForm() {
   const day = plan.span === "today";
   $("plan-title").innerHTML = t(day ? "planTitleDay" : "planTitle", me ? callName() : "");
   $("budget-label").textContent = t(day ? "budgetDay" : "budget");
   $("plan-meals-title").textContent = t(day ? "planMealsDay" : "planMeals");   // the name inside is escaped in t("planTitle")
   const date = new Intl.DateTimeFormat(lang === "uk" ? "uk-UA" : "en-GB", { month: "long", year: "numeric" }).format(new Date(PRICE_DATE + "-15"));
-  $("store-chips").innerHTML = book().stores.map(st =>
-    `<button type="button" class="chip" data-store="${st}" aria-pressed="${st === currentStore()}">${esc(t("store_" + st))}</button>`).join("");
+  renderStalls();
   $("price-date").textContent = t("priceDate", date.replace(/ /g, "\u00a0")) + (currentStore() === "metro" ? " · " + t("metroNote") : "");
   $("budget-cur").textContent = book().currency;   // "грудень 2026 р." stays on one line
   if (document.activeElement !== $("plan-budget")) $("plan-budget").value = plan.budget;
@@ -6640,6 +6692,7 @@ function renderDock(flash) {
 function renderSheet(name) {
   if (name === "recipes" || name === "shop") renderPlanResult();
   else if (name === "myplan") $("myplan-body").innerHTML = myPlanHTML();
+  else if (name === "stores") $("stores-body").innerHTML = storesHTML();
   else if (name === "profile") $("profile-body").innerHTML = profileHTML();
   else if (name === "folders") $("folders-body").innerHTML = foldersHTML();
 }
@@ -6670,8 +6723,8 @@ function closeSheet() { if (history.state && history.state.sheet) history.back()
 // «Інший рецепт»: every meal that fits that place, cheapest first, with the difference in money
 function chooserHTML(i) {
   const s = plan.slots[i], cur = s.id && mealById(s.id), now = cur ? usesOf(cur) : 0;
-  return `<div class="grip" aria-hidden="true"></div><h3 id="chooser-title">${esc(t("chooseTitle", typeWord(s.type)))}</h3>
-    <p class="note">${esc(t("chooseSub", dayLabel(s.d)))}</p>
+  return `<div class="chooser-top" data-grab><div class="grip" aria-hidden="true"></div><h3 id="chooser-title">${esc(t("chooseTitle", typeWord(s.type)))}</h3>
+    <p class="note">${esc(t("chooseSub", dayLabel(s.d)))}</p></div>
     <ul>${optionsFor(i).map(m => { const c = usesOf(m), diff = c - now;
       return `<li><button type="button" class="opt-row" data-choose="${esc(m.id)}" aria-current="${!!cur && m.id === cur.id}"><span class="em" aria-hidden="true">${esc(m.e)}</span>
         <span><b>${esc(loc(m).name)}</b><small>⏱ ${esc(m.t)} ${esc(t("min"))} · ≈&nbsp;${esc(fmtMoney(c))}</small></span>
@@ -7077,14 +7130,14 @@ $("plan-view").addEventListener("pointerdown", e => {
   if (e.button !== 0) return;
   const pull = e.target.closest("[data-pull]"), grab = e.target.closest("[data-grab]"), card = e.target.closest("[data-swipecard]");
   if (pull) gesture = { kind: "pull", el: pull, which: pull.dataset.pull, x0: e.clientX, y0: e.clientY, d: 0 };
-  else if (grab && !e.target.closest("button")) gesture = { kind: "down", el: grab.closest(".psheet"), x0: e.clientX, y0: e.clientY, d: 0 };
+  else if (grab && (grab.dataset.grabAll !== undefined || !e.target.closest("button"))) gesture = { kind: "down", el: grab.closest(".psheet, .chooser"), x0: e.clientX, y0: e.clientY, d: 0 };
   else if (card && !e.target.closest("button") && deckDays().length > 1) gesture = { kind: "swipe", el: card, x0: e.clientX, y0: e.clientY, d: 0 };
 });
 document.addEventListener("pointermove", e => {
   if (!gesture) return;
   const dx = e.clientX - gesture.x0, dy = e.clientY - gesture.y0;
   if (gesture.kind === "pull") { gesture.d = Math.min(0, dy); if (gesture.d < -6) { gesture.on = true; gesture.el.style.transition = "none"; gesture.el.style.transform = `translateY(${gesture.d}px)`; } return; }
-  if (gesture.kind === "down") { gesture.d = Math.max(0, dy); if (gesture.d > 4) { gesture.on = true; gesture.el.style.transition = "none"; gesture.el.style.transform = `translateY(${gesture.d}px)`; } return; }
+  if (gesture.kind === "down") { gesture.d = Math.max(0, dy); if (gesture.d > 8) { gesture.on = true; gesture.el.style.transition = "none"; gesture.el.style.transform = `translate(-50%, ${gesture.d}px)`; } return; }
   if (!gesture.on) {
     if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { gesture = null; return; }   // scrolling
     if (Math.abs(dx) < 8) return;
@@ -7101,7 +7154,7 @@ function endGesture(go) {
   if (!g.on || !go) return;
   swipedAt = Date.now();
   if (g.kind === "pull" && g.d < -24) openSheet(g.which);
-  else if (g.kind === "down" && g.d > 90) closeSheet();
+  else if (g.kind === "down" && g.d > 70) { if (g.el.id === "chooser") closeChooser(); else closeSheet(); }
   else if (g.kind === "swipe" && Math.abs(g.d) > 50) stepDay(g.d < 0 ? 1 : -1);
 }
 document.addEventListener("pointerup", () => endGesture(true));
@@ -7122,6 +7175,7 @@ $("plan-view").addEventListener("click", e => {
   }
   const d = b.dataset;
   if (d.pull) openSheet(d.pull);
+  else if (d.fav) toggleFav(d.fav);
   else if (d.closeSheet !== undefined) closeSheet();
   else if (d.other !== undefined) openChooser(Number(d.other));
   else if (d.choose && chooserFor !== null) chooseMealFor(chooserFor, d.choose);
