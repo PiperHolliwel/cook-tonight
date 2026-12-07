@@ -1168,7 +1168,7 @@
   .plan-layout { display: block; max-width: 640px; margin: 0 auto; }
   .plan-form.tile { background: transparent; border: 0; box-shadow: none; padding: 4px 0 0; position: static; max-height: none; overflow: visible; }
   .plan-form h1 { font-size: clamp(1.8rem, 6vw, 2.3rem); }
-  .plan-view .chip, .plan-view .field input, .plan-view .money-input, .plan-view .people, .plan-view .span-switch, .plan-view .prefs-line, #topbar .nav-pill {
+  .plan-view .chip, .plan-view .field input, .plan-view .person, .plan-view .span-switch, #topbar .nav-pill {
     background: var(--glass); -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5);
     border-color: var(--glass-edge); box-shadow: inset 0 1px 0 var(--glass-edge); }
   .plan-view .chip[aria-pressed="true"] { border-color: color-mix(in srgb, var(--ink) 35%, transparent); box-shadow: 0 4px 12px rgba(60,40,30,.12); }
@@ -1182,7 +1182,7 @@
   @keyframes dockIn { from { transform: translate(-50%, 120%); } }
   .dcard { position: absolute; left: 0; right: 0; bottom: 0; height: 108px; display: grid; align-content: start; gap: 2px; text-align: left; cursor: grab; touch-action: none; pointer-events: auto;
     padding: 18px 18px 14px; border-radius: 26px; color: var(--on-color); font: inherit; user-select: none; -webkit-user-select: none;
-    background: color-mix(in srgb, var(--c) 66%, transparent); -webkit-backdrop-filter: blur(24px) saturate(1.7); backdrop-filter: blur(24px) saturate(1.7);
+    background: color-mix(in srgb, var(--c) 88%, transparent); -webkit-backdrop-filter: blur(24px) saturate(1.7); backdrop-filter: blur(24px) saturate(1.7);
     border: 1px solid var(--glass-edge); box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-edge); transition: transform .35s var(--spring); }
   .dcard::before { content: ""; position: absolute; top: 6px; left: 50%; width: 34px; height: 4px; margin-left: -17px; border-radius: 2px; background: rgba(33,26,22,.3); }
   .dcard.rec { --c: var(--mint); z-index: 2; }
@@ -1190,7 +1190,7 @@
   .dcard.shop .row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
   .dcard .t { font-weight: 800; font-size: 1.05rem; }
   .dcard .s { font-size: .78rem; font-weight: 600; opacity: .85; }
-  .dcard .up { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: .72rem; font-weight: 800; opacity: .7; }
+  .dcard .up { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: .76rem; font-weight: 800; }
   .dcard .up svg { width: 14px; height: 14px; }
   .dcard:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
   .pdock.hint .dcard.rec { animation: bob 1.1s ease-in-out .7s 3; }
@@ -1216,14 +1216,26 @@
   .round svg { display: block; }
   .psheet-body { flex: 1; min-height: 0; overflow: auto; padding: 4px 16px calc(24px + env(safe-area-inset-bottom, 0px)); display: grid; grid-auto-rows: max-content; gap: 14px; align-content: start; overscroll-behavior: contain; }
   .psheet-body > .tile { margin: 0; }
-  #sheet-shop .tile { background: var(--glass); border: 1px solid var(--glass-edge); box-shadow: none; }
+  #sheet-shop .tile { border: 1px solid var(--glass-edge); box-shadow: none; }
+  #sheet-shop .plan-list { background: var(--glass); overflow: visible; }   /* visible: the pay bar sticks to the bottom of the sheet */
+  .budget-tile .big.diff { font-size: clamp(1.6rem, 7vw, 2.1rem); line-height: 1.15; }
+  .list-steps { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 10px 0 4px; padding: 4px; border-radius: 18px; background: var(--row); }
+  .list-steps button { min-height: 46px; padding: 8px 6px; border: 0; border-radius: 14px; background: transparent; color: var(--ink); font: inherit; font-size: .92rem; font-weight: 800; cursor: pointer; }
+  .list-steps button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+  .buy-row.at-home input[type="checkbox"]:checked { background: var(--go); border-color: var(--go); }
+  .pay-bar { position: sticky; bottom: -1px; z-index: 2; display: grid; gap: 10px; margin: 14px -8px -8px; padding: 14px 16px; border-radius: 22px; background: var(--butter); color: var(--on-color); box-shadow: 0 -6px 22px rgba(0,0,0,.18); }
+  .pay-bar p { margin: 0; }
+  .pay-main { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-size: 1.1rem; font-weight: 800; }
+  .pay-main b { font-size: clamp(1.8rem, 8vw, 2.3rem); font-weight: 900; letter-spacing: -.02em; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .pay-small { font-size: .84rem; font-weight: 600; }
+  .pay-bar .pick { width: 100%; padding: 12px 16px; border-color: var(--on-color); box-shadow: 3px 3px 0 var(--on-color); }
 
   /* Calendar strip and the day card */
   .pcal { display: flex; justify-content: space-between; gap: 3px; }
   .pcal button { flex: 1; max-width: 50px; border: 0; border-radius: 14px; padding: 6px 0 7px; background: none; cursor: pointer; display: grid; justify-items: center; gap: 1px; color: var(--muted); font: inherit; font-size: .68rem; font-weight: 700; }
-  .pcal button b { font-size: 1.02rem; font-weight: 800; color: var(--ink); opacity: .4; }
+  .pcal button b { font-size: 1.02rem; font-weight: 800; color: var(--muted); }
   .pcal button.picked { background: var(--tile); color: var(--on-color); }
-  .pcal button.picked b { color: var(--on-color); opacity: 1; }
+  .pcal button.picked b { color: var(--on-color); }
   .pcal button.on { box-shadow: 0 0 0 2px var(--ink); }
   .pcal button i { width: 6px; height: 6px; border-radius: 50%; }
   .pcal button.agreed i { background: var(--go); }
@@ -1245,8 +1257,8 @@
   .pmeal b { font-weight: 700; font-size: 1rem; line-height: 1.2; overflow-wrap: anywhere; }
   .pmeal small { font-size: .74rem; font-weight: 500; opacity: .8; }
   .pmeal .ready { justify-self: start; }
-  .other { grid-column: 2; justify-self: start; margin-top: 4px; border: 1.5px solid var(--on-color); background: var(--paper); color: var(--on-color); border-radius: 999px; padding: 6px 12px; font: inherit; font-size: .78rem; font-weight: 700; cursor: pointer; transition: transform .2s var(--spring); }
-  .other:active { transform: scale(.95); }
+  .pmeal .other { grid-column: 2; justify-self: start; margin-top: 4px; border: 1.5px solid var(--on-color); background: var(--paper); color: var(--on-color); border-radius: 999px; padding: 6px 12px; font: inherit; font-size: .78rem; font-weight: 700; cursor: pointer; transition: transform .2s var(--spring); }
+  .pmeal .other:active { transform: scale(.95); }
   .pfoot { margin-top: 6px; padding-top: 10px; border-top: 1px solid var(--line-on-color); display: grid; gap: 10px; }
   .psum { margin: 0; display: flex; justify-content: space-between; font-weight: 800; }
   .pagree { width: 100%; }
@@ -1269,7 +1281,8 @@
   .opt-row small { font-size: .74rem; color: var(--muted); }
   .opt-row .diff { font-size: .82rem; font-weight: 800; white-space: nowrap; }
   .opt-row .diff.up { color: var(--accent-ink); }
-  .opt-row[aria-current="true"] { background: color-mix(in srgb, var(--butter) 45%, transparent); border-radius: 14px; }
+  .opt-row[aria-current="true"] { background: var(--butter); color: var(--on-color); border-radius: 14px; }
+  .opt-row[aria-current="true"] small { color: var(--on-color); }
 
   /* 📅 My plan, 👤 profile, 📂 folders */
   .pday { border-radius: 22px; background: var(--tile); color: var(--on-color); padding: 14px 16px; border: 1px solid var(--glass-edge); box-shadow: var(--glass-shadow); }
@@ -4142,7 +4155,7 @@ const PRICES_CZ = {
 // Other stores: store → k → [pack, price, rare], in that country's money and the same units. The first store of each
 // country (АТБ, Lidl) uses PRICES / PRICES_CZ above. Estimates, like everything here.
 const STORES_BY_COUNTRY = {
-  UA: ["atb", "silpo", "fora", "novus", "metro", "varus", "auchan"],
+  UA: ["atb", "silpo", "fora", "kyshenia", "novus", "metro", "varus", "auchan"],
   CZ: ["lidl", "albert", "penny", "kaufland", "billa", "tesco"]
 };
 const STORE_PRICES = {
@@ -4241,6 +4254,30 @@ const STORE_PRICES = {
     "salt": [1000, 11, false], "sesame_oil": [500, 250, false], "shawarma_spice": [400, 140, false], "smoked_paprika": [400, 190, false], "sunflower_oil_unref": [1000, 95, false], "buckwheat": [1000, 52, false], "table_vinegar": [1000, 28, false], "split_peas": [1000, 33, false],
     "pasta": [1000, 62, false],
     "chicken_liver": [1000, 105, false], "pollock_fillet": [1000, 210, false], "red_beans": [800, 75, false]
+  },
+  // Кишеня (Olena, 2026-12-07): a rough estimate, halfway between Фора and Varus
+  kyshenia: {
+    "apples": [1000, 38, false], "avocado": [1, 48, false], "baby_potatoes": [1000, 60, false], "bananas": [1000, 68, false], "beetroot": [1000, 20, false], "broccoli": [400, 66, false], "carrots": [1000, 24, false], "celery": [500, 77, false],
+    "mushrooms": [400, 60, false], "cherry_tomatoes": [250, 72, false], "coriander": [30, 28, false], "cucumbers": [500, 77, false], "dill": [30, 22, false], "mint": [20, 33, false], "spinach": [125, 71, false], "garlic": [100, 20, false],
+    "ginger": [100, 28, false], "grapes": [500, 82, false], "green_onion": [50, 24, false], "kiwi": [500, 55, false], "lemons": [500, 50, false], "lime": [1, 22, false], "onions": [1000, 24, false], "parsley": [30, 22, false],
+    "pears": [1000, 72, false], "potatoes": [1000, 24, false], "raspberries": [125, 112, true], "red_onion": [500, 24, false], "rocket": [125, 78, false], "strawberries": [250, 142, true], "snap_peas": [150, 94, true], "bell_pepper": [500, 94, false],
+    "sweet_potato": [1000, 102, false], "tomatoes": [500, 60, false], "cabbage": [1000, 20, false], "zucchini": [500, 50, false], "brynza": [250, 82, false], "butter": [180, 96, false], "cheddar": [150, 93, false], "cottage_cheese": [300, 64, false],
+    "cream_33": [200, 71, false], "cream_cheese": [180, 82, false], "eggs": [10, 68, false], "feta": [200, 78, false], "tofu": [300, 104, true], "greek_yogurt": [280, 60, false], "halloumi": [200, 186, true], "hard_cheese": [200, 98, false],
+    "kefir": [900, 52, false], "milk": [900, 46, false], "oat_milk": [1000, 90, false], "parmesan": [100, 104, false], "plain_yogurt": [250, 44, false], "sour_cream": [350, 50, false], "soy_milk": [1000, 96, false], "minced_beef": [500, 168, false],
+    "chicken_breast": [600, 162, false], "chicken_thigh_fillet": [600, 152, false], "chicken_thighs": [900, 146, false], "chorizo": [200, 182, true], "herring": [300, 81, false], "hot_smoked_salmon": [150, 232, false], "smoked_salmon": [120, 182, false], "mince_pork_beef": [500, 141, false],
+    "mince_pork": [500, 130, false], "pork_ribs": [800, 174, false], "ham": [120, 60, false], "bagels": [4, 78, false], "baguette": [250, 28, false], "pita": [4, 44, false], "rye_bread": [400, 38, false], "white_loaf": [400, 28, false],
+    "sourdough": [400, 64, false], "tortillas": [4, 80, false], "wholemeal_bread": [300, 50, false], "crackers": [180, 54, false], "arborio": [500, 106, false], "basmati": [500, 83, false], "cornmeal": [1000, 36, false], "egg_noodles": [250, 50, false],
+    "granola": [350, 100, false], "linguine": [500, 66, false], "rice": [1000, 72, false], "millet": [1000, 38, false], "red_lentils": [500, 66, false], "rice_noodles": [200, 61, false], "oats": [500, 38, false], "round_rice": [1000, 62, false],
+    "semolina": [1000, 36, false], "spaghetti": [500, 46, false], "flour": [1000, 32, false], "black_beans": [400, 71, true], "capers": [100, 94, true], "chicken_stock": [4000, 34, false], "chickpeas": [400, 56, false], "canned_tomatoes": [400, 62, false],
+    "coconut_milk": [400, 94, false], "dijon": [130, 50, false], "white_wine": [750, 148, false], "green_peas": [400, 38, false], "hummus": [200, 72, false], "peanut_butter": [250, 94, false], "pickles": [900, 72, false], "black_olives": [280, 78, false],
+    "green_olives": [280, 78, false], "salsa": [200, 81, true], "sauerkraut": [500, 38, false], "sorrel": [340, 51, false], "soy_sauce": [150, 44, false], "tikka_paste": [165, 172, true], "tomato_paste": [70, 17, false], "tuna": [160, 78, false],
+    "veg_stock": [4000, 34, false], "white_beans": [400, 50, false], "green_beans": [400, 62, false], "frozen_berries": [400, 106, false], "shrimp": [400, 282, false], "frozen_cherries": [400, 94, false], "veg_dumplings": [400, 152, true], "baking_powder": [10, 8, false],
+    "baking_soda": [500, 28, false], "brown_sugar": [500, 72, false], "chia": [150, 66, false], "cocoa": [100, 62, false], "dark_chocolate": [85, 62, false], "flaked_almonds": [100, 94, true], "honey": [250, 100, false], "icing_sugar": [200, 28, false],
+    "maple_syrup": [250, 282, true], "meringue": [100, 44, false], "poppy_seeds": [100, 34, false], "potato_starch": [200, 28, false], "pumpkin_seeds": [100, 50, false], "raisins": [200, 50, false], "sunflower_seeds": [100, 22, false], "vanilla_extract": [30, 132, true],
+    "vanilla_sugar": [10, 9, false], "walnuts": [200, 122, false], "sugar": [1000, 34, false], "bay_leaves": [10, 11, false], "chili_flakes": [10, 20, false], "chili_oil": [100, 132, true], "curry": [20, 20, false], "oregano": [10, 16, false],
+    "olive_oil": [500, 297, false], "black_pepper": [20, 16, false], "cinnamon": [15, 16, false], "cumin": [15, 22, false], "turmeric": [20, 16, false], "red_wine_vinegar": [500, 44, false], "sunflower_oil": [850, 71, false], "rice_vinegar": [250, 119, true],
+    "salt": [1000, 13, false], "sesame_oil": [250, 152, true], "shawarma_spice": [30, 16, false], "smoked_paprika": [20, 28, false], "sunflower_oil_unref": [500, 62, false], "buckwheat": [1000, 59, false], "table_vinegar": [500, 18, false], "split_peas": [1000, 38, false],
+    "pasta": [400, 31, false], "chicken_liver": [500, 66, false], "pollock_fillet": [500, 127, false], "red_beans": [400, 48, false]
   },
   varus: {
     "apples": [1000, 38, false], "avocado": [1, 48, false], "baby_potatoes": [1000, 59, false], "bananas": [1000, 68, false], "beetroot": [1000, 19, false], "broccoli": [400, 65, false], "carrots": [1000, 24, false], "celery": [500, 76, false],
@@ -4546,6 +4583,9 @@ const I18N = {
     extraCost: x => `+≈ ${x}`, noMore: "No other recipes fit your preferences for this meal time yet.", moreShow: n => `Show more (${n})`, cancel: "Cancel",
     moveAria: x => `Move ${x}`, removeAria: x => `Take ${x} out of the plan`, removedToast: x => `${x} is back in Other recipes`,
     removedSlot: "Empty. Drag a recipe here, or tap Add.", moveHint: "Now tap the meal or place where it should go", listHint: "🏠 = you already have it: it's crossed out and not counted. In the store, tick the circle as things go into your cart.",
+    step_home: "1. At home", step_buy: "2. To buy", stepHint_home: "Tick what you already have. It's crossed out and you don't pay for it.", stepHint_buy: "Only what you need to buy. Tick things as they go into your cart.",
+    haveAria: x => `I already have ${x}`, toPay: "To pay", payWhole: o => `All the food ≈ ${o.all}, you already have ≈ ${o.home}`, payNoHome: "All the food for these meals", goBuy: "Show only what to buy", nothingToBuy: "You have everything already 🎉",
+    yourBudget: x => `Budget ${x}`, budgetLeft: x => `≈ ${x} to spare`, budgetShort: x => `≈ ${x} over`, store_kyshenia: "Kyshenia",
     atHomeTag: "at home", inCartTag: "in cart", cartAria: x => `${x} is in my cart`, sumAll: "All the food for these meals", sumHome: "Already at home", sumBuy: "To buy",
     sumCartLine: o => `In the cart already ≈ ${o.got} · still to get ≈ ${o.left}`, sumUnder: o => `That's within your ${o.budget} budget, ≈ ${o.diff} to spare.`, sumOver: o => `That's ≈ ${o.diff} over your ${o.budget} budget.`,
     myKitchen: "My kitchen", kitchenNote: "Untick what you don't have, and recipes that need it won't be planned.",
@@ -4655,6 +4695,9 @@ const I18N = {
     extraCost: x => `+≈ ${x}`, noMore: "Інших рецептів під твої вподобання на цей прийом їжі поки немає.", moreShow: n => `Показати ще (${n})`, cancel: "Скасувати",
     moveAria: x => `Перемістити «${x}»`, removeAria: x => `Прибрати «${x}» з плану`, removedToast: x => `«${x}» повернулася в Інші рецепти`,
     removedSlot: "Порожньо. Перетягни сюди рецепт або натисни «Додати».", moveHint: "Тепер натисни на страву чи місце, куди її поставити", listHint: "🏠 — це в тебе вже є: закреслюється й не рахується. У магазині відмічай кружечок, коли кладеш продукт у кошик.",
+    step_home: "1. Що є вдома", step_buy: "2. Що купити", stepHint_home: "Познач те, що вже маєш. Воно закреслиться, і платити за нього не треба.", stepHint_buy: "Тут лише те, що треба купити. Познач продукт, коли кладеш його в кошик.",
+    haveAria: x => `${x} — вже маю`, toPay: "До сплати", payWhole: o => `Усі продукти ≈ ${o.all}, з них уже маєш ≈ ${o.home}`, payNoHome: "Усі продукти для цих страв", goBuy: "Показати лише те, що купити", nothingToBuy: "Усе вже є вдома 🎉",
+    yourBudget: x => `Бюджет ${x}`, budgetLeft: x => `Залишається ≈ ${x}`, budgetShort: x => `Бракує ≈ ${x}`, store_kyshenia: "Кишеня",
     atHomeTag: "вдома", inCartTag: "у кошику", cartAria: x => `${x} — уже в кошику`, sumAll: "Усі продукти для страв", sumHome: "Уже є вдома", sumBuy: "Купити",
     sumCartLine: o => `У кошику вже ≈ ${o.got} · залишилось ≈ ${o.left}`, sumUnder: o => `Це в межах бюджету ${o.budget}, залишиться ≈ ${o.diff}.`, sumOver: o => `Це на ≈ ${o.diff} більше за бюджет ${o.budget}.`,
     myKitchen: "Моя кухня", kitchenNote: "Зніми позначку з того, чого немає, — рецептів, яким це потрібно, не буде в плані.",
@@ -6206,6 +6249,7 @@ function loadPlan() {
     span: p.span === "today" ? "today" : "week",
     agreed: p.agreed && typeof p.agreed === "object" ? Object.fromEntries(Object.keys(p.agreed).filter(d => /^[0-6]$/.test(d)).map(d => [d, 1])) : {},
     chosen: p.chosen && typeof p.chosen === "object" ? Object.fromEntries(Object.keys(p.chosen).filter(k => /^[0-6]\|[a-z]+$/.test(k)).map(k => [k, 1])) : {},
+    listStep: p.listStep === "buy" ? "buy" : "home",
     mood: MOODS.includes(p.mood) ? p.mood : Array.isArray(p.week) && p.week.includes("cheap") ? "save" : "normal",   // old "cheap" plans → Економно
     store: typeof p.store === "string" ? p.store : "",
     days: Array.isArray(p.days) ? p.days.filter(d => Number.isInteger(d) && d >= 0 && d <= 6) : [...PLAN_DEFAULT.days],
@@ -6224,8 +6268,8 @@ const mealById = id => MEALS.find(m => m.id === id);
 function priceOf(item) { const v = Number(myPrices[priceKey(item)]); return v > 0 ? v : shelf(item).price; }
 function fmtAmount(v, unit) {
   if (unit === "pc") return t("pcs", Math.max(1, Math.round(v)));
-  if (v >= 1000) return `${decimal(v / 1000)} ${t(unit === "g" ? "unit_kg" : "unit_l")}`;
-  return `${Math.max(1, v < 20 ? Math.round(v) : v < 100 ? Math.round(v / 5) * 5 : Math.round(v / 10) * 10)} ${t("unit_" + unit)}`;
+  if (v >= 1000) return `${decimal(v / 1000)}\u00a0${t(unit === "g" ? "unit_kg" : "unit_l")}`;
+  return `${Math.max(1, v < 20 ? Math.round(v) : v < 100 ? Math.round(v / 5) * 5 : Math.round(v / 10) * 10)}\u00a0${t("unit_" + unit)}`;
 }
 // What one meal needs from the store, for k times the recipe
 // Remembered per recipe and portion size: the amounts never change while the page is open
@@ -6330,7 +6374,7 @@ function makePlan() {
   plan.agreed = {}; plan.chosen = {};
   fillSlots();
   // 🥂 only a little over: swap a few dishes and keep the rest festive (far over: the step-down below is quicker)
-  if (plan.mood !== "treat" || costOfMeals(planMeals()) <= plan.budget * 1.6) squeezeToBudget();
+  if (plan.mood !== "treat" || plan.slots.length <= 6 || costOfMeals(planMeals()) <= plan.budget * 1.6) squeezeToBudget();
   // Still over? Step down: 🥂 → an everyday week → the cheapest week (💸 Економно's way), keeping whichever costs least
   const mood = plan.mood;
   for (const down of ["normal", "save"]) {
@@ -6362,8 +6406,11 @@ function squeezeOnce(repeats) {
   for (let round = 0; round < 80; round++) {
     const now = costOfMeals(planMeals());
     if (now <= plan.budget) return;
+    // 🥂 takes the smallest step down that is enough, so the evening stays festive; otherwise the biggest saving wins
+    const need = now - plan.budget;
+    const better = (a, b) => plan.mood === "treat" && a >= need ? b < need || a < b : plan.mood === "treat" && b >= need ? false : a > b;
     let best = null;
-    plan.slots.forEach((s, i) => { if (s.id && !isLocked(s)) altsFor(i, repeats).forEach(m => { const save = now - costWith(i, m.id); if (save > 0.5 && (!best || save > best.save)) best = { i, id: m.id, save }; }); });
+    plan.slots.forEach((s, i) => { if (s.id && !isLocked(s)) altsFor(i, repeats).forEach(m => { const save = now - costWith(i, m.id); if (save > 0.5 && (!best || better(save, best.save))) best = { i, id: m.id, save }; }); });
     if (!best) return;   // even the cheapest meals don't fit: the budget tile says so honestly
     plan.slots[best.i].id = best.id;
   }
@@ -6495,13 +6542,12 @@ function budgetHTML() {
   const filled = planMeals(), total = costOfMeals(filled), over = total > plan.budget;
   const meta = t("planMeta", { meals: filled.length, p: decimal(portionsOf(plan)) });
   const remix = `<button type="button" class="soft-btn" data-act="remix">${esc(t("remix"))}</button>`;
-  if (!over) return { over, html: `<p class="label">${esc(t(plan.span === "today" ? "planCostDay" : "planCost"))}</p><span class="big">≈&nbsp;${esc(fmtMoney(total))}</span>
-    <p>${esc(t("ofBudget", fmtMoney(plan.budget)))} · ${esc(t("youKeep", fmtMoney(plan.budget - total)))}</p>
+  if (!over) return { over, html: `<p class="label">${esc(t("yourBudget", fmtMoney(plan.budget)))}</p><span class="big diff">${esc(t("budgetLeft", fmtMoney(plan.budget - total)))}</span>
     <p class="budget-meta">${esc(meta)}</p><div class="budget-actions">${remix}</div>${upgradesHTML()}` };
   const fit = fitToBudget().length;
   const text = fit ? t("overText", { budget: fmtMoney(plan.budget), fit, all: filled.length, need: fmtMoney(total) })
     : t("overNone", fmtMoney(Math.min(...filled.map(m => costOfMeals([m])))));
-  return { over, html: `<p class="label">${esc(t(plan.span === "today" ? "planCostDay" : "planCost"))}</p><span class="big">≈&nbsp;${esc(fmtMoney(total))}</span>
+  return { over, html: `<p class="label">${esc(t("yourBudget", fmtMoney(plan.budget)))}</p><span class="big diff">${esc(t("budgetShort", fmtMoney(total - plan.budget)))}</span>
     <p>${esc(text)}</p><p class="budget-meta">${esc(meta)}</p>
     <div class="budget-actions">${fit ? `<button type="button" class="pick" data-act="fit">${esc(t("planFits"))}</button>` : ""}
     <button type="button" class="soft-btn" data-act="budget">${esc(t("changeBudget"))}</button>${remix}</div>` };
@@ -6790,36 +6836,43 @@ function listHTML(b) {
   const price = r => editingPrice === r.item.k
     ? `<input class="price-edit" type="number" inputmode="numeric" min="1" max="100000" data-price-edit="${esc(r.item.k)}" value="${priceOf(r.item)}" aria-label="${esc(t("priceEditAria", book().currency))}">`
     : `<button type="button" class="price-btn${myPrices[priceKey(r.item)] > 0 ? " mine" : ""}" data-price="${esc(r.item.k)}" aria-label="${esc(t("priceAria", fmtMoney(priceOf(r.item))))}">≈&nbsp;${esc(fmtMoney(r.cost))}</button>`;
+  // Two steps, one tick each (Olena, 2026-12-07: 🏠 and the cart circle side by side were easy to mix up).
+  // "home": tick what you already have, it's crossed out and not paid for. "buy": only what's left; tick = in the cart.
+  const step = plan.listStep, atHomeStep = step === "home";
   const buyRow = r => {
     const home = plan.home.includes(r.item.k), cart = !home && plan.cart.includes(r.item.k);
-    return `<li class="buy-row${cart ? " in-cart" : ""}${home ? " at-home" : ""}"><label><input type="checkbox" data-cart="${esc(r.item.k)}"${cart ? " checked" : ""}${home ? " disabled" : ""} aria-label="${esc(t("cartAria", itemName(r.item)))}">${name(r)}</label>
-    ${home ? `<span class="home-price"><s>≈&nbsp;${esc(fmtMoney(r.cost))}</s><span class="home-tag">${esc(t("atHomeTag"))}</span></span>` : `${cart ? `<span class="cart-tag">${esc(t("inCartTag"))}</span>` : ""}${price(r)}`}<button type="button" class="icon-btn" data-home="${esc(r.item.k)}" aria-pressed="${home}" aria-label="${esc(t("homeAria"))}" title="${esc(t("homeAria"))}">🏠</button></li>`;
+    const tick = atHomeStep ? `data-have="${esc(r.item.k)}"${home ? " checked" : ""} aria-label="${esc(t("haveAria", itemName(r.item)))}"`
+      : `data-cart="${esc(r.item.k)}"${cart ? " checked" : ""} aria-label="${esc(t("cartAria", itemName(r.item)))}"`;
+    return `<li class="buy-row${cart && !atHomeStep ? " in-cart" : ""}${home ? " at-home" : ""}"><label><input type="checkbox" ${tick}>${name(r)}</label>
+    ${home ? `<span class="home-price"><s>≈&nbsp;${esc(fmtMoney(r.cost))}</s><span class="home-tag">${esc(t("atHomeTag"))}</span></span>` : price(r)}</li>`;
   };
+  const visible = atHomeStep ? shown : shown.filter(r => !plan.home.includes(r.item.k));
   const groups = SECTIONS.map(sec => {
-    const list = shown.filter(r => r.item.sec === sec);
+    const list = visible.filter(r => r.item.sec === sec);
     return list.length ? `<p class="group-title">${esc(t("sec_" + sec))}</p><ul class="buy-list">${list.map(buyRow).join("")}</ul>` : "";
-  }).join("");
-  const pantryHTML = pantry.length ? `<p class="group-title">${esc(t("pantryTitle"))}</p><p class="note list-note">${esc(t("pantryNote"))}</p>
+  }).join("") || `<p class="hint">${esc(t("nothingToBuy"))}</p>`;
+  const pantryHTML = atHomeStep && pantry.length ? `<p class="group-title">${esc(t("pantryTitle"))}</p><p class="note list-note">${esc(t("pantryNote"))}</p>
     <ul class="buy-list">${pantry.map(r => `<li class="buy-row side at-home">${name(r)}<button type="button" class="icon-btn" data-buy="${esc(r.item.k)}" aria-label="${esc(t("buyAria"))}" title="${esc(t("buyAria"))}">＋</button></li>`).join("")}</ul>` : "";
   const total = sum(buying), got = sum(inCart), left = total - got;
   const atHome = sum(shown.filter(r => plan.home.includes(r.item.k)));
-  return `<div class="list-head"><h2 id="plan-list-title">${esc(t("listTitle"))}</h2><button type="button" class="soft-btn" data-act="copy">${esc(t("copyList"))}</button></div>
-    <p class="note list-note">${esc(t("listHint"))}</p>
+  const stepBtn = v => `<button type="button" data-list-step="${v}" aria-pressed="${step === v}">${esc(t("step_" + v))}</button>`;
+  return `<div class="list-head"><h2 id="plan-list-title">${esc(t("listTitle"))}</h2></div>
+    <div class="list-steps" role="group" aria-label="${esc(t("listTitle"))}">${stepBtn("home")}${stepBtn("buy")}</div>
+    <p class="note list-note">${esc(t("stepHint_" + step))}</p>
     ${groups}
     ${pantryHTML}
-    <div class="list-sum" aria-live="polite">
-      <p><span>${esc(t("sumAll"))}</span><b>≈&nbsp;${esc(fmtMoney(total + atHome))}</b></p>
-      <p><span>${esc(t("sumHome"))}</span><b>− ≈&nbsp;${esc(fmtMoney(atHome))}</b></p>
-      <p class="sum-left"><span>${esc(t("sumBuy"))}</span><b>≈&nbsp;${esc(fmtMoney(total))}</b></p>
-      <p class="sum-budget">${esc(t(total <= plan.budget ? "sumUnder" : "sumOver", { budget: fmtMoney(plan.budget), diff: fmtMoney(Math.abs(plan.budget - total)) }))}</p>
-      ${got ? `<p class="sum-cart">${esc(buying.length && !left ? t("allInCart") : t("sumCartLine", { got: fmtMoney(got), left: fmtMoney(left) }))}</p>` : ""}
-      <p class="note">${esc(t("priceHint"))}</p>
+    <p class="note">${esc(t("priceHint"))}</p>
+    <div class="pay-bar" aria-live="polite">
+      <p class="pay-main"><span>${esc(t("toPay"))}</span><b>≈&nbsp;${esc(fmtMoney(total))}</b></p>
+      <p class="pay-small">${esc(atHome ? t("payWhole", { all: fmtMoney(total + atHome), home: fmtMoney(atHome) }) : t("payNoHome"))}</p>
+      ${!atHomeStep && got ? `<p class="pay-small">${esc(buying.length && !left ? t("allInCart") : t("sumCartLine", { got: fmtMoney(got), left: fmtMoney(left) }))}</p>` : ""}
+      <button type="button" class="pick" ${atHomeStep ? `data-list-step="buy">${esc(t("goBuy"))}` : `data-act="copy">${esc(t("copyList"))}`}</button>
     </div>`;
 }
 function renderPlanResult() {
   const has = plan.slots.length > 0;
   // Keep the keyboard where it was when the list redraws
-  const f = document.activeElement, attr = f && f.dataset && ["cart", "home", "buy", "move", "open", "price", "add", "fill", "moreType"].find(a => f.dataset[a] !== undefined);
+  const f = document.activeElement, attr = f && f.dataset && ["cart", "have", "home", "buy", "move", "open", "price", "add", "fill", "moreType"].find(a => f.dataset[a] !== undefined);
   const again = attr ? `[data-${attr.replace(/[A-Z]/g, c => "-" + c.toLowerCase())}="${CSS.escape(f.dataset[attr])}"]` : null;
   $("plan-budget-tile").hidden = !has;
   $("plan-list").hidden = !has;
@@ -6973,6 +7026,11 @@ $("plan-view").addEventListener("click", e => {
     optCache = {}; savePlan(); renderPlanResult(); popPlan();
   } else if (d.act === "budget") { $("plan-budget").focus(); $("plan-budget").select(); }
   else if (d.act === "copy") copyPlanList();
+  else if (d.listStep) {
+    plan.listStep = d.listStep; savePlan(); renderPlanResult();
+    $("plan-list").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    document.querySelector(`.list-steps [data-list-step="${d.listStep}"]`).focus({ preventScroll: true });
+  }
   else if (d.remove !== undefined) removeMeal(Number(d.remove));
   else if (d.move !== undefined) {
     const i = Number(d.move);
@@ -6997,11 +7055,16 @@ $("plan-view").addEventListener("click", e => {
     const li = document.querySelector(`#plan-days [data-slot="${j}"]`);
     if (li) { li.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" }); li.querySelector("button").focus({ preventScroll: true }); }
   }
-  else if (d.home) { const on = !plan.home.includes(d.home); plan.home = toggleKey(plan.home, d.home, on); if (on) plan.cart = toggleKey(plan.cart, d.home, false); savePlan(); renderPlanResult(); }
   else if (d.buy) { plan.buy = toggleKey(plan.buy, d.buy, true); savePlan(); renderPlanResult(); }
   else if (d.price) { editingPrice = d.price; renderPlanResult(); }
 });
 $("plan-view").addEventListener("change", e => {
+  const have = e.target.closest("[data-have]");
+  if (have) {   // "I already have it": it leaves the sum, and the cart
+    plan.home = toggleKey(plan.home, have.dataset.have, have.checked);
+    if (have.checked) plan.cart = toggleKey(plan.cart, have.dataset.have, false);
+    savePlan(); renderPlanResult(); renderDock(); return;
+  }
   const box = e.target.closest("[data-cart]");
   if (!box) return;
   plan.cart = toggleKey(plan.cart, box.dataset.cart, box.checked);
