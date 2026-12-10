@@ -1,12 +1,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>FORKCAST</title>
+<title>Pick Meal</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="FORKCAST">
-<meta name="theme-color" content="#f8f2e6">
+<meta name="apple-mobile-web-app-title" content="Pick Meal">
+<meta name="theme-color" content="#fff5e8">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1513,6 +1513,8 @@
   .topbar .brand, .brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 900; letter-spacing: .02em; }
   .brand .logo { flex: none; width: 30px; height: 30px; }
   .brand .dot { display: none; }
+  .topbar .brand, .brand { text-transform: none; letter-spacing: -.03em; font-weight: 800; }
+  .brand .al { color: var(--accent-ink); }
   .nav-pill { border: 0; border-radius: 999px; background: var(--surface); box-shadow: var(--soft); }
   .topbar .nav-pill, .topbar .chip { height: 40px; min-width: 40px; justify-content: center; }
   .topbar .chip { border-radius: 999px; padding-inline: 12px; font-weight: 800; }
@@ -1672,7 +1674,7 @@
   <main>
     <section id="welcome" class="tile welcome" hidden>
       <div class="brand-row">
-        <span class="brand"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="3" y="6" width="17" height="22" rx="5" fill="#ffd166" transform="rotate(-12 11 17)"/><rect x="11" y="4" width="17" height="22" rx="5" fill="#ff5b3a"/><path d="M19.5 20s-4-2.4-5-4.8c-.7-1.7.3-3.5 2.2-3.5 1.1 0 1.9.6 2.3 1.4h1c.4-.8 1.2-1.4 2.3-1.4 1.9 0 2.9 1.8 2.2 3.5-1 2.4-5 4.8-5 4.8z" fill="#1c1a17"/></svg>Forkcast<span class="dot" aria-hidden="true">.</span></span>
+        <span class="brand"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="3" y="6" width="17" height="22" rx="5" fill="#ffd166" transform="rotate(-12 11 17)"/><rect x="11" y="4" width="17" height="22" rx="5" fill="#ff5b3a"/><path d="M19.5 20s-4-2.4-5-4.8c-.7-1.7.3-3.5 2.2-3.5 1.1 0 1.9.6 2.3 1.4h1c.4-.8 1.2-1.4 2.3-1.4 1.9 0 2.9 1.8 2.2 3.5-1 2.4-5 4.8-5 4.8z" fill="#1c1a17"/></svg><span>Pick Me<span class="al">al</span></span></span>
         <div class="chips" role="group" data-i18n-aria="ariaLang">
           <button class="chip" data-lang="en">EN</button>
           <button class="chip" data-lang="uk">УКР</button>
@@ -1716,7 +1718,7 @@
     </section>
 
     <header id="topbar" class="topbar">
-      <span class="brand"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="3" y="6" width="17" height="22" rx="5" fill="#ffd166" transform="rotate(-12 11 17)"/><rect x="11" y="4" width="17" height="22" rx="5" fill="#ff5b3a"/><path d="M19.5 20s-4-2.4-5-4.8c-.7-1.7.3-3.5 2.2-3.5 1.1 0 1.9.6 2.3 1.4h1c.4-.8 1.2-1.4 2.3-1.4 1.9 0 2.9 1.8 2.2 3.5-1 2.4-5 4.8-5 4.8z" fill="#1c1a17"/></svg>Forkcast<span class="dot" aria-hidden="true">.</span></span>
+      <span class="brand"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="3" y="6" width="17" height="22" rx="5" fill="#ffd166" transform="rotate(-12 11 17)"/><rect x="11" y="4" width="17" height="22" rx="5" fill="#ff5b3a"/><path d="M19.5 20s-4-2.4-5-4.8c-.7-1.7.3-3.5 2.2-3.5 1.1 0 1.9.6 2.3 1.4h1c.4-.8 1.2-1.4 2.3-1.4 1.9 0 2.9 1.8 2.2 3.5-1 2.4-5 4.8-5 4.8z" fill="#1c1a17"/></svg><span>Pick Me<span class="al">al</span></span></span>
       <div class="brand-right">
         <button id="open-cookbook" class="nav-pill" hidden><span aria-hidden="true">📖</span><span class="profile-word" data-i18n="cookbookWord"></span><span id="cb-badge" class="badge" aria-hidden="true" hidden></span></button>
         <button id="open-myplan" class="nav-pill" type="button" hidden><span aria-hidden="true">📅</span><span class="profile-word" data-i18n="myPlan"></span><b id="myplan-n"></b></button>
@@ -4888,7 +4890,7 @@ const ukCount = (n, one, few, many) => {   // 1 страва, 2–4 страви
 };
 const I18N = {
   en: {
-    welcomeTitle: "Welcome to FORKCAST", welcomeSub: "Your food forecast: plan the week’s meals and shopping within your budget.", signUp: "Sign up", signIn: "Sign in",
+    welcomeTitle: "Welcome to Pick Meal", welcomeSub: "Your food forecast: plan the week’s meals and shopping within your budget.", signUp: "Sign up", signIn: "Sign in",
     email: "Email", name: "Your name", country: "Country", chooseCountry: "Choose your country…", practiceNote: "Practice version: no password, and everything stays on this computer.", start: "Start",
     deviceNote: "Everything is saved only on this phone: no email, no password. Clearing your browser's data deletes your plan and cookbook.",
     deleteDevice: "Delete my data from this phone", onThisPhone: "Your profile lives on this phone.",
@@ -4962,7 +4964,7 @@ const I18N = {
     pantryTitle: "Probably at home", pantryNote: "Basics like salt and oil aren’t counted. Tap ＋ if you need to buy one.", homeTitle: "🏠 At home",
     homeAria: "I have this at home", unhomeAria: "Put back on the list", buyAria: "Add to the list", needLine: o => `need ${o.need} · buy ${o.packs}`,
     rareNote: x => `not always at ${x}`, priceAria: x => `Price per pack ${x}. Tap to change`, priceEditAria: c => `Price per pack, ${c}`,
-    priceHint: "Different price in the store? Tap it and fix it, and the sums change straight away. Your prices stay on this device.", copyList: "📋 Copy list", listHeader: "FORKCAST shopping list",
+    priceHint: "Different price in the store? Tap it and fix it, and the sums change straight away. Your prices stay on this device.", copyList: "📋 Copy list", listHeader: "Pick Meal shopping list",
     paidLabel: "Receipt total (optional)", paidLine: o => `Plan ≈ ${o.plan} · receipt ${o.paid}${o.less ? " 🎉" : ""}`,
     moreTitle: "🍽️ Other recipes", moreHint: "Drag a recipe onto any meal in your plan, or tap ＋ to choose where it goes.",
     moreFor: x => `Choose a meal for ${x}:`, placeHere: "Put it here", addWhere: "Put it instead of…", addToPlan: x => `Add ${x} to the plan`, emptySlot: "empty",
@@ -5007,7 +5009,7 @@ const I18N = {
     ariaLang: "Language", ariaType: "Meal time", ariaTime: "Time limit", ariaHide: "Hide this message", ariaCloseList: "Close shopping list", ariaClosePrefs: "Close my preferences"
   },
   uk: {
-    welcomeTitle: "Вітаємо у FORKCAST", welcomeSub: "Твій харчовий прогноз: страви й покупки на тиждень у межах бюджету.", signUp: "Зареєструватися", signIn: "Увійти",
+    welcomeTitle: "Вітаємо в Pick Meal", welcomeSub: "Твій харчовий прогноз: страви й покупки на тиждень у межах бюджету.", signUp: "Зареєструватися", signIn: "Увійти",
     email: "Електронна пошта", name: "Твоє ім’я", country: "Країна", chooseCountry: "Обери свою країну…", practiceNote: "Тренувальна версія: без пароля, і все залишається на цьому комп’ютері.", start: "Почати",
     deviceNote: "Усе зберігається лише на цьому телефоні: без пошти й пароля. Якщо очистити дані браузера, план і книга зникнуть.",
     deleteDevice: "Видалити мої дані з цього телефона", onThisPhone: "Твій профіль живе на цьому телефоні.",
@@ -5081,7 +5083,7 @@ const I18N = {
     pantryTitle: "Мабуть, уже є вдома", pantryNote: "Базове, як-от сіль і олію, не рахуємо. Натисни ＋, якщо треба купити.", homeTitle: "🏠 Є вдома",
     homeAria: "Це вже є вдома", unhomeAria: "Повернути до списку", buyAria: "Додати до списку", needLine: o => `треба ${o.need} · купити ${o.packs}`,
     rareNote: x => `не завжди є в ${x}`, priceAria: x => `Ціна за упаковку ${x}. Натисни, щоб змінити`, priceEditAria: c => `Ціна за упаковку, ${c}`,
-    priceHint: "У магазині інша ціна? Натисни на неї й виправ — суми одразу зміняться. Твої ціни зберігаються на цьому пристрої.", copyList: "📋 Скопіювати список", listHeader: "Список покупок FORKCAST",
+    priceHint: "У магазині інша ціна? Натисни на неї й виправ — суми одразу зміняться. Твої ціни зберігаються на цьому пристрої.", copyList: "📋 Скопіювати список", listHeader: "Список покупок Pick Meal",
     paidLabel: "Сума в чеку (необов’язково)", paidLine: o => `План ≈ ${o.plan} · чек ${o.paid}${o.less ? " 🎉" : ""}`,
     moreTitle: "🍽️ Інші рецепти", moreHint: "Перетягни рецепт на будь-яку страву в плані або натисни ＋, щоб обрати, куди його поставити.",
     moreFor: x => `Обери страву на ${x}:`, placeHere: "Поставити сюди", addWhere: "Поставити замість…", addToPlan: x => `Додати «${x}» у план`, emptySlot: "порожньо",
