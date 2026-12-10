@@ -1705,7 +1705,14 @@
   .bud-pm button:active { transform: scale(.86); }
   .mood-seg { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; margin-top: 14px; padding: 4px; border-radius: 16px; background: rgba(255, 255, 255, .45); }
   .mood-seg button { min-height: 40px; padding: 8px 2px; border: 0; border-radius: 12px; background: none; color: var(--on-color); font: inherit; font-size: .84rem; font-weight: 700; word-spacing: .3em; white-space: nowrap; cursor: pointer; transition: background .3s, box-shadow .3s, transform .2s var(--sp); }
-  .mood-seg button[aria-checked="true"] { background: #fff; box-shadow: 0 4px 10px -6px rgba(0, 0, 0, .4); }
+  /* one white pill slides under the chosen mode */
+  .mood-seg::before { content: ""; position: absolute; z-index: 0; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 16px) / 3); border-radius: 12px; background: #fff; box-shadow: 0 4px 10px -6px rgba(0, 0, 0, .4); transform: translateX(calc(var(--i, 1) * (100% + 4px))); transition: transform .5s cubic-bezier(.3, 1.25, .4, 1); }
+  .mood-seg button { position: relative; z-index: 1; }
+  .mood-seg button[aria-checked="true"] { background: none; }
+  .budget-card .mood-note { display: grid; }
+  .budget-card .mood-note > span { grid-area: 1 / 1; transition: opacity .3s ease; }
+  .budget-card .mood-note > .off { opacity: 0; visibility: hidden; transition: opacity .2s ease, visibility 0s .2s; }
+  @media (prefers-reduced-motion: reduce) { .mood-seg::before, .budget-card .mood-note > span { transition: none; } }
   .mood-seg button:active { transform: scale(.95); }
   .budget-card .mood-note { position: relative; z-index: 1; margin: 10px 2px 0; color: var(--on-color); font-size: .85rem; opacity: .85; }
   .plan-form .people { margin-top: -14px; }
@@ -7070,7 +7077,9 @@ function renderPlanForm() {
   renderWeekNote();
   $("mood-chips").innerHTML = MOODS.map(md =>
     `<button type="button" role="radio" data-mood="${md}" aria-checked="${plan.mood === md}" aria-pressed="${plan.mood === md}">${esc(t("mood_" + md))}</button>`).join("");
-  $("mood-note").textContent = t("moodNote_" + plan.mood);
+  // All three notes sit in one spot and only the chosen one shows, so the screen never jumps (Olena, 2026-12-10)
+  $("mood-note").innerHTML = MOODS.map(md => `<span${md === plan.mood ? "" : ' class="off" aria-hidden="true"'}>${esc(t("moodNote_" + md))}</span>`).join("");
+  $("mood-chips").style.setProperty("--i", MOODS.indexOf(plan.mood));
   $("city-tile").hidden = !me || !!me.city;
   $("day-chips").innerHTML = weekFrom(baseDate()).map(d => { const dt = dateOfDay(d), sv = savedOn(d);
     return `<button type="button" class="chip${sv ? " saved" : ""}" data-day="${d}" aria-pressed="${plan.days.includes(d)}" aria-label="${esc(longDate(dt))}${sv ? ", " + esc(t("agreedBadge")) : ""}">${esc(dayShort(d))}<small>${dt.getDate()}</small></button>`; }).join("");
