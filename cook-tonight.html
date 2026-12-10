@@ -1666,6 +1666,58 @@
   .toast { border: 0; border-radius: 999px; background: var(--ink); color: var(--bg); box-shadow: 0 14px 30px -14px rgba(0, 0, 0, .5); }
   .welcome { border-radius: 30px; }
 
+  /* ----- Home screen laid out like the "Pick Meal" prototype (Olena, 2026-12-10) ----- */
+  .topbar { padding-top: calc(10px + env(safe-area-inset-top, 0px)); }
+  /* the bar's cream reaches both screen edges, and a soft 16px fade under it keeps scrolled headings from being sliced off */
+  .topbar { box-shadow: none; clip-path: none; }
+  .topbar::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: -100vmax; right: -100vmax; background: var(--bg); pointer-events: none; }
+  .topbar::after { content: ""; position: absolute; top: 100%; left: -100vmax; right: -100vmax; height: 16px; background: linear-gradient(var(--bg), transparent); pointer-events: none; }
+  .plan-form { gap: 24px; }
+  .plan-form .hello { position: relative; padding-right: 104px; min-height: 84px; }
+  .plan-form .hello h1 { margin: 0; font-size: clamp(1.9rem, 7.4vw, 2.5rem); line-height: 1.02; letter-spacing: -.035em; text-wrap: balance; }
+  .plan-form .hello .sub { display: block; margin: 10px 0 0; color: var(--muted); font-size: 1rem; line-height: 1.35; }
+  .fan { position: absolute; right: 0; top: 0; width: 100px; height: 84px; }
+  .fan i { position: absolute; top: 10px; width: 50px; height: 64px; border-radius: 14px; display: grid; place-items: center; font-style: normal; font-size: 1.5rem; box-shadow: var(--soft); }
+  .fan i:nth-child(1) { left: 0; background: var(--peach); transform: rotate(-12deg); }
+  .fan i:nth-child(2) { left: 50px; background: var(--sky); transform: rotate(12deg); }
+  .fan i:nth-child(3) { left: 25px; top: 0; background: var(--mint); z-index: 1; }
+  .prefs-pill { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; margin-top: -8px; padding: 10px 16px; border: 0; border-radius: 999px; background: var(--surface); box-shadow: var(--soft); color: var(--ink); font: inherit; font-size: .9rem; font-weight: 600; word-spacing: .12em; text-align: left; cursor: pointer; transition: transform .25s var(--sp); }
+  .prefs-pill #plan-prefs { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .prefs-pill em { font-style: normal; color: var(--muted); }
+  .prefs-pill:active { transform: scale(.97); }
+  .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .sec-head .group-title { margin: 0; }
+  .sec-head + .stalls { margin-top: 10px; }
+  .sec-head .all-stores { all: unset; flex: none; padding: 6px 2px; font-size: .88rem; font-weight: 700; color: var(--muted); cursor: pointer; touch-action: manipulation; }
+  .sec-head .all-stores:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+  .budget-card { position: relative; overflow: hidden; margin-top: 10px; padding: 16px; border-radius: 26px; background: var(--butter); color: var(--on-color); box-shadow: var(--soft); }
+  .budget-card::after { content: ""; position: absolute; right: -34px; top: -34px; width: 124px; height: 124px; border-radius: 50%; background: rgba(255, 255, 255, .28); pointer-events: none; }
+  .bud-row { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .bud-amt { display: grid; gap: 2px; min-width: 0; flex: 1; }
+  .bud-amt small { font-size: .82rem; font-weight: 700; opacity: .78; }
+  .budget-card .money-input { display: flex; align-items: baseline; gap: 6px; }
+  .budget-card .money-input input { width: 100%; min-width: 0; max-width: 7ch; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--on-color); font: inherit; font-size: 2.2rem; font-weight: 800; letter-spacing: -.035em; line-height: 1.1; font-variant-numeric: tabular-nums; box-shadow: none; -moz-appearance: textfield; }
+  .budget-card .money-input input::-webkit-inner-spin-button, .budget-card .money-input input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+  .budget-card .money-input input:focus-visible { outline: 3px solid var(--on-color); outline-offset: 3px; }
+  .budget-card .money-input > span { position: static; transform: none; color: var(--on-color); font-size: 1.6rem; font-weight: 800; }
+  .bud-pm { display: flex; gap: 8px; flex: none; }
+  .bud-pm button { width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .72); color: var(--on-color); font: inherit; font-size: 1.3rem; font-weight: 800; cursor: pointer; transition: transform .2s var(--sp); }
+  .bud-pm button:active { transform: scale(.86); }
+  .mood-seg { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; margin-top: 14px; padding: 4px; border-radius: 16px; background: rgba(255, 255, 255, .45); }
+  .mood-seg button { min-height: 40px; padding: 8px 2px; border: 0; border-radius: 12px; background: none; color: var(--on-color); font: inherit; font-size: .84rem; font-weight: 700; word-spacing: .3em; white-space: nowrap; cursor: pointer; transition: background .3s, box-shadow .3s, transform .2s var(--sp); }
+  .mood-seg button[aria-checked="true"] { background: #fff; box-shadow: 0 4px 10px -6px rgba(0, 0, 0, .4); }
+  .mood-seg button:active { transform: scale(.95); }
+  .budget-card .mood-note { position: relative; z-index: 1; margin: 10px 2px 0; color: var(--on-color); font-size: .85rem; opacity: .85; }
+  .plan-form .people { margin-top: -14px; }
+  .plan-form .person { flex-wrap: nowrap; padding: 12px 14px 12px 16px; }
+  .person-t { display: grid; gap: 2px; min-width: 0; font-weight: 800; }
+  .person-t small { color: var(--muted); font-size: .8rem; font-weight: 500; }
+  .psheet-body { padding-top: 14px; -webkit-mask-image: linear-gradient(transparent 0, #000 14px); mask-image: linear-gradient(transparent 0, #000 14px); }   /* lists fade softly under a sheet's title */
+  .pcal { margin-bottom: 16px; }   /* the day buttons never touch the day card */
+  .plan-form .plan-types { grid-auto-rows: 1fr; align-items: stretch; }
+  .plan-form .plan-types .chip { height: 100%; }
+  .plan-form .form-end { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; }
+  @media (max-width: 360px) { .mood-seg button { font-size: .76rem; } .plan-form .hello { padding-right: 84px; } .fan { transform: scale(.85); transform-origin: top right; } }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   }
@@ -1787,23 +1839,33 @@
       </div>
       <div class="plan-layout">
         <form id="plan-form" class="tile t-head plan-form" novalidate>
-          <div>
+          <div class="hello">
+            <div class="fan" aria-hidden="true"><i>🥟</i><i>🥗</i><i>🥣</i></div>
             <h1 id="plan-title" tabindex="-1"></h1>
             <p class="sub" data-i18n="planSub"></p>
           </div>
+          <button type="button" id="plan-edit-prefs" class="prefs-pill" aria-haspopup="dialog"><span id="plan-prefs"></span><em aria-hidden="true">✎</em></button>
           <div class="span-switch" id="span-switch" role="radiogroup" data-i18n-aria="spanAria"></div>
           <div>
-            <p class="group-title" data-i18n="storeTitle"></p>
+            <div class="sec-head"><p class="group-title" data-i18n="storeTitle"></p><button type="button" class="all-stores" id="all-stores" data-pull="stores" aria-haspopup="dialog"></button></div>
             <div class="stalls" id="store-chips" role="group" data-i18n-aria="storeTitle"></div>
-            <button type="button" class="all-stores" id="all-stores" data-pull="stores" aria-haspopup="dialog"></button>
             <p class="store-line" id="price-date"></p>
           </div>
-          <label class="field"><span id="budget-label"></span>
-            <span class="money-input"><input id="plan-budget" type="number" inputmode="numeric" min="1" max="100000" step="50"><span aria-hidden="true" id="budget-cur">₴</span></span>
-          </label>
+          <div>
+            <p class="group-title" id="budget-label"></p>
+            <div class="budget-card">
+              <div class="bud-row">
+                <label class="bud-amt"><small data-i18n="budgetAsk"></small>
+                  <span class="money-input"><input id="plan-budget" type="number" inputmode="numeric" min="1" max="100000" step="50"><span aria-hidden="true" id="budget-cur">₴</span></span>
+                </label>
+                <div class="bud-pm"><button type="button" data-bud="-100" data-i18n-aria="budgetLess">−</button><button type="button" data-bud="100" data-i18n-aria="budgetMore">+</button></div>
+              </div>
+              <div class="mood-seg" id="mood-chips" role="radiogroup" data-i18n-aria="moodTitle"></div>
+              <p class="mood-note" id="mood-note"></p>
+            </div>
+          </div>
           <div class="people">
-            <div class="person"><span data-i18n="people"></span><span id="people-step"></span></div>
-            <p id="portions-line" class="note"></p>
+            <div class="person"><span class="person-t"><span data-i18n="people"></span><small id="portions-line"></small></span><span id="people-step"></span></div>
           </div>
           <div id="days-group">
             <p class="group-title" data-i18n="planDays"></p>
@@ -1814,24 +1876,15 @@
             <div class="chips plan-types" id="plan-type-chips" role="group" data-i18n-aria="planMeals"></div>
           </div>
           <div>
-            <p class="group-title" data-i18n="moodTitle"></p>
-            <div class="chips mood-chips" id="mood-chips" role="radiogroup" data-i18n-aria="moodTitle"></div>
-            <p class="note mood-note" id="mood-note"></p>
-          </div>
-          <div>
             <p class="group-title" data-i18n="thisWeek"></p>
             <div class="chips week-chips" id="week-chips" role="group" data-i18n-aria="thisWeek"></div>
             <p class="note week-note" id="week-note" hidden></p>
           </div>
-          <div>
-            <p class="group-title" data-i18n="myPrefs"></p>
-            <div class="prefs-line"><span id="plan-prefs"></span><button type="button" id="plan-edit-prefs" class="link-btn" aria-haspopup="dialog" data-i18n="edit"></button></div>
-          </div>
           <p id="plan-error" class="form-error" role="alert" hidden></p>
           <p class="note plan-live" id="plan-live" data-i18n="planLive" hidden></p>
           <div class="form-end">
-            <button class="pick" type="submit" id="make-plan" data-i18n="makePlan"></button>
             <button type="button" class="form-extra" id="start-over" data-act="start-over" data-i18n="startOver"></button>
+            <button class="pick" type="submit" id="make-plan" data-i18n="makePlan"></button>
           </div>
         </form>
         <div class="plan-main">
@@ -4938,8 +4991,8 @@ const I18N = {
     deckEndSub: "Shuffle the deck to see them again, or change the filters above.", shuffle: "🔀 Shuffle again", backDeck: "← Back to the deck",
     tabIng: "🧺 Ingredients", tabSteps: "📋 Steps", dockList: n => `🛒 List · ${n}`, ariaTabs: "Recipe parts",
     type_breakfast: "🥞 Breakfast", type_brunch: "🍳 Brunch", type_lunch: "🥗 Lunch", type_snack: "🍎 Snack & lunchbox", type_dinner: "🍝 Dinner", type_dessert: "🍰 Dessert", local: "Local dishes", ariaLocal: "Only dishes from your country", inspired: "Inspired by",
-    planTitle: name => name ? `Plan the week, <em>${esc(name)}</em>` : "Plan the <em>week</em>", planSub: "Set a budget and who’s eating. I’ll pick the meals and add up one shopping list.",
-    store: "ATB", priceDate: d => `prices are approximate (≈), as of ${d}`, budget: "Budget for the week", budgetDay: "Budget for today", planTitleDay: name => name ? `Plan today, <em>${esc(name)}</em>` : "Plan <em>today</em>", planMealsDay: "Meals today", people: "People",
+    planTitle: name => name ? `What are we eating this week, <em>${esc(name)}</em>?` : "What are we eating this <em>week</em>?", planSub: "Pick a shop, a budget and the days — I’ll make the menu and the shopping list.", budgetAsk: "How much to spend", budgetLess: "Less", budgetMore: "More",
+    store: "ATB", priceDate: d => `prices are approximate (≈), as of ${d}`, budget: "Budget for the week", budgetDay: "Budget for today", planTitleDay: name => name ? `What are we eating today, <em>${esc(name)}</em>?` : "What are we eating <em>today</em>?", planMealsDay: "Meals today", people: "People",
     portionsLine: n => `${n} ${n === 1 ? "portion" : "portions"} of every meal`, storeTitle: "Store", soon: "soon",
     store_atb: "ATB", store_silpo: "Silpo", store_fora: "Fora", store_novus: "Novus", store_varus: "Varus", store_auchan: "Auchan",
     store_lidl: "Lidl", store_albert: "Albert", store_kaufland: "Kaufland", store_penny: "Penny", store_billa: "Billa", store_tesco: "Tesco",
@@ -5057,8 +5110,8 @@ const I18N = {
     deckEndSub: "Перетасуй колоду, щоб побачити їх знову, або зміни фільтри вгорі.", shuffle: "🔀 Перетасувати", backDeck: "← Назад до колоди",
     tabIng: "🧺 Інгредієнти", tabSteps: "📋 Кроки", dockList: n => `🛒 Список · ${n}`, ariaTabs: "Частини рецепта",
     type_breakfast: "🥞 Сніданок", type_brunch: "🍳 Бранч", type_lunch: "🥗 Обід", type_snack: "🍎 Перекус і ланчбокс", type_dinner: "🍝 Вечеря", type_dessert: "🍰 Десерт", local: "Місцеві страви", ariaLocal: "Лише страви з твоєї країни", inspired: "За мотивами:",
-    planTitle: name => name ? `Плануємо тиждень, <em>${esc(name)}</em>` : "Плануємо <em>тиждень</em>", planSub: "Вкажи бюджет і хто їстиме. Я доберу страви й складу один список покупок.",
-    store: "АТБ", priceDate: d => `ціни орієнтовні (≈), станом на ${d}`, budget: "Бюджет на тиждень", budgetDay: "Бюджет на сьогодні", planTitleDay: name => name ? `Плануємо день, <em>${esc(name)}</em>` : "Плануємо <em>день</em>", planMealsDay: "Страви на сьогодні", people: "Скільки людей",
+    planTitle: name => name ? `Що їмо цього тижня, <em>${esc(name)}</em>?` : "Що їмо цього <em>тижня</em>?", planSub: "Обери магазин, бюджет і дні — я складу меню й список покупок.", budgetAsk: "Скільки хочеш витратити", budgetLess: "Менше", budgetMore: "Більше",
+    store: "АТБ", priceDate: d => `ціни орієнтовні (≈), станом на ${d}`, budget: "Бюджет на тиждень", budgetDay: "Бюджет на сьогодні", planTitleDay: name => name ? `Що їмо сьогодні, <em>${esc(name)}</em>?` : "Що їмо <em>сьогодні</em>?", planMealsDay: "Страви на сьогодні", people: "Скільки людей",
     portionsLine: n => `${n} ${ukCount(n, "порція", "порції", "порцій")} кожної страви`, storeTitle: "Магазин", soon: "скоро",
     store_atb: "АТБ", store_silpo: "Сільпо", store_fora: "Фора", store_novus: "Novus", store_varus: "Varus", store_auchan: "Ашан",
     store_lidl: "Lidl", store_albert: "Albert", store_kaufland: "Kaufland", store_penny: "Penny", store_billa: "Billa", store_tesco: "Tesco",
@@ -6956,7 +7009,7 @@ const stallHTML = (st, attrs, extra = "") => { const [a, b, d] = STORE_LOOK[st];
 function renderStalls() {
   const own = (plan.favs[countryCode()] || []).length;
   $("store-chips").innerHTML = myStores().map(st => stallHTML(st, `data-store="${st}" aria-pressed="${st === currentStore()}"`)).join("");
-  $("all-stores").innerHTML = `${ICON_UP}<span>${esc(own ? t("allStores", book().stores.length) : t("pickStores"))}</span>`;
+  $("all-stores").textContent = (own ? t("allStores", book().stores.length) : t("pickStores")) + " ›";
 }
 function storesHTML() {
   const own = plan.favs[countryCode()] || [];
@@ -6983,13 +7036,14 @@ function renderPlanForm() {
   $("price-date").textContent = t("priceDate", date.replace(/ /g, "\u00a0")) + (currentStore() === "metro" ? " · " + t("metroNote") : "");
   $("budget-cur").textContent = book().currency;   // "грудень 2026 р." stays on one line
   if (document.activeElement !== $("plan-budget")) $("plan-budget").value = plan.budget;
+  fitBudget();
   $("people-step").innerHTML = stepHTML("people", plan.people, 1, 10);
   $("portions-line").textContent = t("portionsLine", plan.people);
   $("week-chips").innerHTML = WEEK_OPTS.map(w =>
     `<button type="button" class="chip" data-week="${w}" aria-pressed="${plan.week.includes(w)}">${esc(t("wk_" + w))}</button>`).join("");
   renderWeekNote();
   $("mood-chips").innerHTML = MOODS.map(md =>
-    `<button type="button" class="chip" role="radio" data-mood="${md}" aria-checked="${plan.mood === md}" aria-pressed="${plan.mood === md}">${esc(t("mood_" + md))}</button>`).join("");
+    `<button type="button" role="radio" data-mood="${md}" aria-checked="${plan.mood === md}" aria-pressed="${plan.mood === md}">${esc(t("mood_" + md))}</button>`).join("");
   $("mood-note").textContent = t("moodNote_" + plan.mood);
   $("city-tile").hidden = !me || !!me.city;
   $("day-chips").innerHTML = weekFrom(baseDate()).map(d => { const dt = dateOfDay(d), sv = savedOn(d);
@@ -7561,6 +7615,8 @@ $("save-city").addEventListener("click", async () => {
 });
 $("plan-form").addEventListener("submit", e => { e.preventDefault(); newPlan(); });
 $("plan-edit-prefs").addEventListener("click", () => { renderPrefs(); openPanel("prefs", "close-prefs"); });
+function fitBudget() { const el = $("plan-budget"); el.style.width = (Math.max(2, String(el.value).length) * 0.9 + 0.3).toFixed(2) + "ch"; }   // the ₴ sits right after the number
+$("plan-budget").addEventListener("input", fitBudget);
 $("plan-budget").addEventListener("change", () => {
   const v = whole($("plan-budget").value, 1, 100000, null);
   if (!v) return;
@@ -7592,6 +7648,9 @@ $("plan-view").addEventListener("click", async e => {
     if (plan.days.length) replanKeep(true);
     const again = document.querySelector(`[data-day="${n}"]`);
     if (again) again.focus({ preventScroll: true });
+  } else if (d.bud) {   // − / + on the budget tile (prototype "Pick Meal", 2026-12-10)
+    plan.budget = Math.max(50, Math.min(100000, (whole($("plan-budget").value, 1, 100000, null) || plan.budget) + Number(d.bud)));
+    $("plan-budget").value = plan.budget; fitBudget(); savePlan(); planError(null); replanKeep();
   } else if (d.mood) {
     plan.mood = d.mood; savePlan(); renderPlanForm(); replanKeep();
     const again = document.querySelector(`[data-mood="${d.mood}"]`);
