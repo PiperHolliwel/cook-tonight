@@ -705,6 +705,19 @@
   .pg-src { margin: 4px 0 0; font-size: .8rem; font-style: italic; color: var(--muted); }
   .src-line a, .pg-src a { color: inherit; font-weight: 700; text-underline-offset: 2px; }
   .src-line { margin: 0; font-size: .82rem; font-weight: 600; font-style: italic; color: var(--on-color); }
+  .kb-btn { border: 1.5px solid var(--on-color); font: inherit; font-size: .8rem; font-weight: 700; cursor: pointer; box-shadow: 2px 2px 0 var(--on-color); transition: transform .2s var(--spring), box-shadow .2s; }
+  .kb-btn:active { transform: translate(2px, 2px); box-shadow: none; }
+  .kb-btn[aria-expanded="true"] span { display: inline-block; transform: rotate(90deg); }
+  .kbzv { margin-top: 12px; padding: 12px; border-radius: 18px; background: var(--paper); color: var(--on-color); border: 1.5px solid var(--on-color); }
+  .kb-bar { display: flex; height: 10px; border-radius: 99px; overflow: hidden; gap: 2px; margin-bottom: 10px; }
+  .kb-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .kb-grid div { display: grid; gap: 1px; padding: 8px 6px; border-radius: 12px; text-align: center; color: #211a16; }
+  .kb-grid span { font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+  .kb-grid b { font-size: 1.05rem; } .kb-grid small { font-size: .72rem; font-weight: 600; }
+  .kb-k { background: #f2e4c9; } .kb-p, .kb-bar .kb-p { background: #c9dcb4; } .kb-f, .kb-bar .kb-f { background: #f5d66e; } .kb-c, .kb-bar .kb-c { background: #c4d2f2; }
+  .kb-bar .kb-p { background: #5f9a4c; } .kb-bar .kb-f { background: #e3b52f; } .kb-bar .kb-c { background: #5b7fd1; }
+  .kb-note { margin: 8px 2px 0; font-size: .75rem; line-height: 1.35; }
+  .pnutri { margin: 2px 0 10px; font-size: .78rem; font-weight: 600; opacity: .85; }
   .pill { padding: 5px 11px; border-radius: 999px; background: var(--surface); color: var(--peach-ink); font-size: .8rem; font-weight: 700; }
   .contains-line { margin: 12px 0 0; font-size: .88rem; font-weight: 600; color: var(--sky-ink); }
 
@@ -870,7 +883,7 @@
     }
     .dock[hidden] { display: none; }
     .dock .soft-btn, .dock .pick { flex: 1 1 0; padding: 13px 12px; }
-    .dock .soft-btn, .dock .pick { white-space: nowrap; padding: 13px 8px; font-size: .95rem; }
+    .dock .soft-btn, .dock .pick { flex: 1 1 auto; white-space: nowrap; padding: 13px 6px; font-size: min(.95rem, 3.7vw); }
 
     .toast { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
     /* Recipe: tabs for ingredients and steps */
@@ -940,7 +953,8 @@
   .city-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
   .city-row select { min-width: 0; padding: 11px 14px; border: 2px solid var(--on-color); border-radius: 14px; background: var(--paper); color: var(--on-color); font: inherit; font-weight: 700; }
   .city-tile .pick { padding: 11px 22px; border-color: var(--on-color); box-shadow: 3px 3px 0 var(--on-color); }
-  .meal-view .meal-bar { justify-content: flex-start; }
+  .meal-view .meal-bar { justify-content: space-between; }
+  @media (max-width: 640px) { #bar-save { display: none; } }   /* phones have it in the bottom bar */
   /* Phone edition: no email, no sign-in, no sign-out */
   .device-brain #auth-tabs, .device-brain #email-field, .device-brain #sign-out { display: none; }
   .install-tip { display: flex; align-items: flex-start; gap: 12px; background: var(--butter); color: var(--on-color); }
@@ -1212,6 +1226,25 @@
   @media (max-height: 600px) { #sheet-stores .psheet-body { touch-action: pan-y; } }
   .chooser-top { flex: none; cursor: grab; touch-action: none; }
 
+  .day-chips .chip { position: relative; display: grid; justify-items: center; gap: 0; line-height: 1.15; border-radius: 16px; }
+  .day-chips .chip small { font-size: .74rem; font-weight: 600; }
+  .day-chips .chip.saved::after { content: "✓"; position: absolute; top: -6px; right: -3px; width: 18px; height: 18px; display: grid; place-items: center; border-radius: 50%; background: #2f6b2a; color: #fff; font-size: .68rem; font-weight: 900; }
+  .form-extra { min-height: 46px; padding: 10px 16px; border: 1px solid var(--glass-edge); border-radius: 999px; background: var(--glass); color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; }
+  .form-end { display: flex; gap: 10px; align-items: stretch; }
+  .form-end .pick { flex: 1 1 auto; min-width: 0; padding-inline: 12px; }
+  .form-end .form-extra { flex: none; white-space: nowrap; }
+  /* A question in the middle of the screen */
+  .ask { width: min(400px, calc(100% - 32px)); padding: 24px 22px 20px; border: 1px solid var(--glass-edge); border-radius: 28px; background: var(--surface); color: var(--ink); box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+  .ask::backdrop { background: rgba(20,16,14,.55); }
+  .ask[open] { animation: askIn .35s var(--spring); }
+  @keyframes askIn { from { opacity: 0; transform: translateY(24px) scale(.95); } }
+  .ask h2 { margin: 0 0 8px; font-size: 1.3rem; font-weight: 800; line-height: 1.2; letter-spacing: -.01em; }
+  .ask p { margin: 0 0 18px; line-height: 1.45; white-space: pre-line; }
+  .ask div { display: grid; gap: 10px; }
+  .ask .pick, .ask .soft-btn { width: 100%; padding: 12px 16px; }
+  .pday .unsave { justify-self: start; margin-top: 4px; padding: 8px 0 2px; border: 0; border-top: 1px solid var(--line-on-color); width: 100%; text-align: left; background: none; color: var(--on-color); font: inherit; font-size: .84rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .prow .warn { display: block; font-size: .78rem; font-weight: 700; }
+
   /* Full-screen sheets */
   .pscrim, .chooser-scrim { position: fixed; inset: 0; background: var(--backdrop); opacity: 0; pointer-events: none; transition: opacity .3s; z-index: 14; }
   .chooser-scrim { z-index: 16; }
@@ -1229,8 +1262,8 @@
   .round svg { display: block; }
   .psheet-body { flex: 1; min-height: 0; overflow: auto; padding: 4px 16px calc(24px + env(safe-area-inset-bottom, 0px)); display: grid; grid-auto-rows: max-content; gap: 14px; align-content: start; overscroll-behavior: contain; }
   .psheet-body > .tile { margin: 0; }
-  #sheet-shop .tile { border: 1px solid var(--glass-edge); box-shadow: none; }
-  #sheet-shop .plan-list { background: var(--glass); overflow: visible; }   /* visible: the pay bar sticks to the bottom of the sheet */
+  #sheet-shop .tile, #sheet-buy .tile { border: 1px solid var(--glass-edge); box-shadow: none; }
+  #sheet-shop .plan-list, #sheet-buy .plan-list { background: var(--glass); overflow: visible; }   /* visible: the pay bar sticks to the bottom of the sheet */
   .budget-tile .big.diff { font-size: clamp(1.6rem, 7vw, 2.1rem); line-height: 1.15; }
   .list-steps { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 10px 0 4px; padding: 4px; border-radius: 18px; background: var(--row); }
   .list-steps button { min-height: 46px; padding: 8px 6px; border: 0; border-radius: 14px; background: transparent; color: var(--ink); font: inherit; font-size: .92rem; font-weight: 800; cursor: pointer; }
@@ -1270,7 +1303,8 @@
   .pmeal b { font-weight: 700; font-size: 1rem; line-height: 1.2; overflow-wrap: anywhere; }
   .pmeal small { font-size: .74rem; font-weight: 500; opacity: .8; }
   .pmeal .ready { justify-self: start; }
-  .pmeal .other { grid-column: 2; justify-self: start; margin-top: 4px; border: 1.5px solid var(--on-color); background: var(--paper); color: var(--on-color); border-radius: 999px; padding: 6px 12px; font: inherit; font-size: .78rem; font-weight: 700; cursor: pointer; transition: transform .2s var(--spring); }
+  .pmeal .pbtns { grid-column: 2; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .pmeal .other { justify-self: start; border: 1.5px solid var(--on-color); background: var(--paper); color: var(--on-color); border-radius: 999px; padding: 6px 12px; font: inherit; font-size: .78rem; font-weight: 700; cursor: pointer; transition: transform .2s var(--spring); }
   .pmeal .other:active { transform: scale(.95); }
   .pfoot { margin-top: 6px; padding-top: 10px; border-top: 1px solid var(--line-on-color); display: grid; gap: 10px; }
   .psum { margin: 0; display: flex; justify-content: space-between; font-weight: 800; }
@@ -1416,7 +1450,7 @@
     <!-- A recipe from the plan: meal, time, steps, shopping list, ingredients, method -->
     <div id="app" class="app meal-view" hidden>
     <div class="stage">
-    <div id="meal-bar" class="meal-bar"><button class="soft-btn back-btn" id="back-deck" data-i18n="backPlan"></button></div>
+    <div id="meal-bar" class="meal-bar"><button class="soft-btn back-btn" id="back-deck" data-i18n="backPlan"></button><button class="pick" id="bar-save"></button></div>
     <section id="result" class="grid" aria-live="polite"></section>
     </div>
     <!-- Phone only: a bottom bar for the open recipe -->
@@ -1511,7 +1545,10 @@
           </div>
           <p id="plan-error" class="form-error" role="alert" hidden></p>
           <p class="note plan-live" id="plan-live" data-i18n="planLive" hidden></p>
-          <button class="pick" type="submit" id="make-plan" data-i18n="makePlan"></button>
+          <div class="form-end">
+            <button class="pick" type="submit" id="make-plan" data-i18n="makePlan"></button>
+            <button type="button" class="form-extra" id="start-over" data-act="start-over" data-i18n="startOver"></button>
+          </div>
         </form>
         <div class="plan-main">
           <div id="city-tile" class="tile city-tile" hidden>
@@ -1535,6 +1572,10 @@
         <div class="grab" data-grab><div class="psheet-head"><h2 id="st-myplan" data-i18n="myPlan"></h2><button type="button" class="round" data-close-sheet data-i18n-aria="collapse"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5.5 9.5 12 16l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
         <div class="psheet-body" id="myplan-body"></div>
       </section>
+      <section class="psheet" id="sheet-buy" role="dialog" aria-modal="true" aria-labelledby="st-buy" aria-hidden="true">
+        <div class="grab" data-grab><div class="psheet-head"><h2 id="st-buy" data-i18n="shopWord"></h2><button type="button" class="round" data-close-sheet data-i18n-aria="collapse"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5.5 9.5 12 16l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
+        <div class="psheet-body" id="buy-body"></div>
+      </section>
       <section class="psheet" id="sheet-stores" role="dialog" aria-modal="true" aria-labelledby="st-stores" aria-hidden="true" data-grab data-grab-all>
         <div class="grab"><div class="psheet-head"><h2 id="st-stores" data-i18n="storesTitle"></h2><button type="button" class="round" data-close-sheet data-i18n-aria="collapse"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5.5 9.5 12 16l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
         <div class="psheet-body" id="stores-body"></div>
@@ -1552,6 +1593,7 @@
     </section>
   </main>
 
+  <dialog id="ask" class="ask" aria-labelledby="ask-title"><h2 id="ask-title"></h2><p id="ask-text"></p><div id="ask-btns"></div></dialog>
   <div id="backdrop" class="backdrop"></div>
   <aside id="sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" aria-hidden="true">
     <div class="grabber" aria-hidden="true"></div>
@@ -1705,7 +1747,7 @@ const VEGAN = ["vegetarian", "vegan", "pescatarian"], VEGGIE = ["vegetarian", "p
 const STARTER_MEALS = [
   // ---------- Breakfast ----------
   { e: "🥞", name: "Fluffy Pancakes", d: "Golden stacks with berries and maple syrup.", t: 20,
-    type: "breakfast", tools: ["hob"], cuisine: "american", kcal: 610, diet: VEGGIE, contains: ["gluten", "dairy", "eggs"],
+    type: "breakfast", tools: ["hob"], cuisine: "american", kcal: 710, diet: VEGGIE, contains: ["gluten", "dairy", "eggs"],
     ing: [{ n: "Flour", q: "200 g" }, { n: "Eggs", q: "2" }, { n: "Milk", q: "250 ml" }, { n: "Baking powder", q: "2 tsp" },
       { n: "Butter", q: "20 g" }, { n: "Maple syrup", q: "4 tbsp" }, { n: "Berries", q: "a handful (100 g)" }],
     steps: ["Whisk the flour, baking powder and a pinch of salt.",
@@ -1721,7 +1763,7 @@ const STARTER_MEALS = [
       "Вилий тісто невеликими порціями. Переверни, коли з’являться бульбашки (приблизно 2 хв), і смаж ще 1 хв.",
       "Склади панкейки стосом і полий кленовим сиропом, зверху — ягоди."] } },
   { e: "🫐", name: "Overnight Oats with Berries", d: "Make it tonight, grab it tomorrow — creamy and no cooking.", t: 5,
-    type: "breakfast", tools: [], cuisine: "international", kcal: 360, diet: VEGAN, contains: ["gluten"],
+    type: "breakfast", tools: [], cuisine: "international", kcal: 340, diet: VEGAN, contains: ["gluten"],
     ing: [{ n: "Rolled oats", q: "100 g" }, { n: "Oat milk", q: "250 ml" }, { n: "Chia seeds", q: "1 tbsp" }, { n: "Maple syrup", q: "1 tbsp" },
       { n: "Berries", q: "150 g" }, { n: "Cinnamon", q: "a pinch" }],
     steps: ["Mix the oats, oat milk, chia seeds, maple syrup and cinnamon in a bowl or 2 jars.",
@@ -1735,7 +1777,7 @@ const STARTER_MEALS = [
       "Зранку добре перемішай і, якщо надто густо, додай трохи вівсяного молока.",
       "Виклади зверху ягоди та їж холодною."] } },
   { e: "🥑", name: "Avocado Toast with Chili & Lime", d: "Creamy, zesty and ready before the kettle boils.", t: 10,
-    type: "breakfast", tools: ["hob"], cuisine: "international", kcal: 380, diet: VEGAN, contains: ["gluten"],
+    type: "breakfast", tools: ["hob"], cuisine: "international", kcal: 350, diet: VEGAN, contains: ["gluten"],
     ing: [{ n: "Sourdough bread", q: "2 large slices" }, { n: "Avocado", q: "1 ripe" }, { n: "Lime", q: "½" }, { n: "Cherry tomatoes", q: "6" },
       { n: "Chili flakes", q: "a pinch" }, { n: "Olive oil", q: "1 tsp" }],
     steps: ["Toast the bread until golden and crisp.",
@@ -1749,7 +1791,7 @@ const STARTER_MEALS = [
       "Розріж томати чері навпіл.",
       "Намаж авокадо на тости, виклади зверху томати, посип пластівцями чилі й скропи оливковою олією."] } },
   { e: "🥣", name: "Honey Yogurt Parfait", d: "Layers of creamy yogurt, crunchy granola and fruit.", t: 5,
-    type: "breakfast", tools: [], cuisine: "international", kcal: 420, diet: VEGGIE, contains: ["dairy", "gluten", "nuts"],
+    type: "breakfast", tools: [], cuisine: "international", kcal: 440, diet: VEGGIE, contains: ["dairy", "gluten", "nuts"],
     ing: [{ n: "Greek yogurt", q: "300 g" }, { n: "Granola", q: "60 g" }, { n: "Honey", q: "2 tbsp" }, { n: "Strawberries", q: "150 g" },
       { n: "Banana", q: "1" }, { n: "Flaked almonds", q: "1 tbsp" }],
     steps: ["Hull and slice the strawberries and slice the banana.",
@@ -1763,7 +1805,7 @@ const STARTER_MEALS = [
       "Додай шар граноли та фруктів, потім повтори шари.",
       "Полий медом і посип мигдальними пластівцями."] } },
   { e: "🍅", name: "Herby Scrambled Eggs with Tomatoes", d: "Soft, buttery eggs with juicy pan-fried tomatoes.", t: 10,
-    type: "breakfast", tools: ["hob"], cuisine: "international", kcal: 380, diet: VEGGIE, contains: ["eggs", "dairy"],
+    type: "breakfast", tools: ["hob"], cuisine: "international", kcal: 280, diet: VEGGIE, contains: ["eggs", "dairy"],
     ing: [{ n: "Eggs", q: "5" }, { n: "Butter", q: "15 g" }, { n: "Milk", q: "2 tbsp" }, { n: "Cherry tomatoes", q: "150 g" },
       { n: "Baby spinach", q: "a handful (40 g)" }, { n: "Chives", q: "a few stalks" }],
     steps: ["Halve the tomatoes and fry them cut-side down in half the butter for 3 min, then move to plates.",
@@ -1779,7 +1821,7 @@ const STARTER_MEALS = [
       "Розтопи решту масла на слабкому вогні, влий яйця й повільно помішуй 2–3 хв, доки вони ледь схопляться й стануть кремовими.",
       "Виклади яйця поруч із томатами й посип нарізаною зеленою цибулею."] } },
   { e: "🥯", name: "Smoked Salmon Bagels", d: "Cream cheese, salmon and a squeeze of lemon — a classic.", t: 10,
-    type: "breakfast", tools: ["hob"], cuisine: "american", kcal: 470, diet: FISHY, contains: ["gluten", "dairy", "fish"],
+    type: "breakfast", tools: ["hob"], cuisine: "american", kcal: 440, diet: FISHY, contains: ["gluten", "dairy", "fish"],
     ing: [{ n: "Bagels", q: "2" }, { n: "Cream cheese", q: "60 g" }, { n: "Smoked salmon", q: "100 g" }, { n: "Red onion", q: "¼" },
       { n: "Capers", q: "1 tsp" }, { n: "Lemon", q: "½" }, { n: "Dill", q: "a few sprigs" }],
     steps: ["Slice the bagels in half and toast them.",
@@ -1793,7 +1835,7 @@ const STARTER_MEALS = [
       "Намаж вершковий сир на половинки бейглів.",
       "Виклади зверху копчений лосось, червону цибулю, каперси й кріп, а потім скропи лимонним соком."] } },
   { e: "🍌", name: "Peanut Butter Smoothie Bowl", d: "Thick, frosty and topped with crunchy seeds.", t: 10,
-    type: "breakfast", tools: ["blender"], cuisine: "international", kcal: 420, diet: VEGAN, contains: ["nuts", "soy"],
+    type: "breakfast", tools: ["blender"], cuisine: "international", kcal: 350, diet: VEGAN, contains: ["nuts", "soy"],
     ing: [{ n: "Frozen banana", q: "2" }, { n: "Frozen berries", q: "150 g" }, { n: "Peanut butter", q: "2 tbsp" }, { n: "Soy milk", q: "150 ml" },
       { n: "Kiwi", q: "1" }, { n: "Chia seeds", q: "1 tbsp" }, { n: "Pumpkin seeds", q: "1 tbsp" }],
     steps: ["Blend the frozen banana, berries, peanut butter and soy milk until thick and smooth, adding a splash more milk if needed.",
@@ -1809,7 +1851,7 @@ const STARTER_MEALS = [
 
   // ---------- Brunch ----------
   { e: "🫕", name: "Shakshuka with Feta", d: "Eggs poached in a spiced tomato and pepper sauce, perfect for mopping up with bread.", t: 35,
-    type: "brunch", tools: ["hob"], cuisine: "middle-eastern", kcal: 420, diet: VEGGIE, contains: ["eggs", "dairy"],
+    type: "brunch", tools: ["hob"], cuisine: "middle-eastern", kcal: 510, diet: VEGGIE, contains: ["eggs", "dairy"],
     ing: [{ n: "Olive oil", q: "2 tbsp" }, { n: "Onion", q: "1 medium" }, { n: "Red bell pepper", q: "1" }, { n: "Garlic", q: "2 cloves" },
       { n: "Ground cumin", q: "1 tsp" }, { n: "Smoked paprika", q: "1 tsp" }, { n: "Canned chopped tomatoes", q: "1 can (400 g)" },
       { n: "Eggs", q: "4" }, { n: "Feta cheese", q: "80 g" }],
@@ -1828,7 +1870,7 @@ const STARTER_MEALS = [
       "Зроби в соусі 4 заглибини, розбий у них яйця, накрий кришкою й готуй на слабкому вогні 6–8 хв, доки білки схопляться.",
       "Покриши зверху фету й подавай просто у сковорідці."] } },
   { e: "🍳", name: "Cheesy Omelette", d: "Fluffy eggs, melty cheese, done in a flash.", t: 10,
-    type: "brunch", tools: ["hob"], cuisine: "french", kcal: 480, diet: VEGGIE, contains: ["eggs", "dairy"],
+    type: "brunch", tools: ["hob"], cuisine: "french", kcal: 430, diet: VEGGIE, contains: ["eggs", "dairy"],
     ing: [{ n: "Eggs", q: "6" }, { n: "Cheese", q: "60 g" }, { n: "Butter", q: "20 g" }, { n: "Chives", q: "a few stalks" },
       { n: "Mushrooms", q: "100 g" }, { n: "Salt & pepper", q: "a pinch" }],
     steps: ["Slice the mushrooms and fry them in a little butter until golden. Set aside.",
@@ -1846,7 +1888,7 @@ const STARTER_MEALS = [
       "Коли омлет майже готовий, посип половину сиру, грибів і нарізаної зеленої цибулі на одну його половину.",
       "Склади омлет навпіл і перекинь на тарілку. Так само приготуй другий."] } },
   { e: "🥚", name: "Salmon & Spinach Frittata", d: "Fluffy oven-finished eggs with flaky salmon and greens.", t: 25,
-    type: "brunch", tools: ["hob", "oven"], cuisine: "italian", kcal: 430, diet: FISHY, contains: ["eggs", "fish", "dairy"],
+    type: "brunch", tools: ["hob", "oven"], cuisine: "italian", kcal: 450, diet: FISHY, contains: ["eggs", "fish", "dairy"],
     ing: [{ n: "Eggs", q: "6" }, { n: "Hot-smoked salmon", q: "120 g" }, { n: "Baby spinach", q: "80 g" }, { n: "Spring onions", q: "2" },
       { n: "Milk", q: "3 tbsp" }, { n: "Butter", q: "15 g" }, { n: "Lemon", q: "½" }],
     steps: ["Heat the grill (broiler) to high.",
@@ -1864,7 +1906,7 @@ const STARTER_MEALS = [
       "Постав сковорідку під гриль на 3–4 хв, доки фритата підніметься й підрум’яниться зверху.",
       "Наріж на трикутники й подавай із часточками лимона."] } },
   { e: "🍞", name: "French Toast with Berries", d: "Crisp, cinnamon-sweet slices with juicy berries.", t: 20,
-    type: "brunch", tools: ["hob"], cuisine: "french", kcal: 560, diet: VEGGIE, contains: ["gluten", "eggs", "dairy"],
+    type: "brunch", tools: ["hob"], cuisine: "french", kcal: 490, diet: VEGGIE, contains: ["gluten", "eggs", "dairy"],
     ing: [{ n: "Thick bread slices", q: "4" }, { n: "Eggs", q: "2" }, { n: "Milk", q: "120 ml" }, { n: "Cinnamon", q: "½ tsp" },
       { n: "Butter", q: "20 g" }, { n: "Berries", q: "150 g" }, { n: "Maple syrup", q: "2 tbsp" }],
     steps: ["Whisk the eggs, milk and cinnamon in a shallow dish.",
@@ -1878,7 +1920,7 @@ const STARTER_MEALS = [
       "Розтопи трохи масла на сковорідці на середньому вогні й смаж скибки по 2–3 хв з кожного боку до золотистого кольору.",
       "Подавай з ягодами й полий кленовим сиропом."] } },
   { e: "🌯", name: "Tofu Scramble Breakfast Burritos", d: "Turmeric-golden tofu, beans and salsa in a warm wrap.", t: 20,
-    type: "brunch", tools: ["hob"], cuisine: "mexican", kcal: 590, diet: VEGAN, contains: ["gluten", "soy"],
+    type: "brunch", tools: ["hob"], cuisine: "mexican", kcal: 640, diet: VEGAN, contains: ["gluten", "soy"],
     ing: [{ n: "Firm tofu", q: "200 g" }, { n: "Black beans", q: "½ can (200 g)" }, { n: "Large tortillas", q: "2" }, { n: "Turmeric", q: "½ tsp" },
       { n: "Baby spinach", q: "a handful (40 g)" }, { n: "Salsa", q: "4 tbsp" }, { n: "Avocado", q: "1" }, { n: "Olive oil", q: "1 tbsp" }],
     steps: ["Drain the tofu, pat it dry and crumble it into small pieces.",
@@ -1894,7 +1936,7 @@ const STARTER_MEALS = [
       "Прогрій тортильї на сухій сковорідці по кілька секунд з кожного боку.",
       "Виклади начинку з тофу, скибочки авокадо й сальсу, загорни боки й скрути буріто."] } },
   { e: "🍠", name: "Sweet Potato & Black Bean Hash", d: "Crispy cubes of sweet potato with smoky beans and lime.", t: 30,
-    type: "brunch", tools: ["hob"], cuisine: "mexican", kcal: 460, diet: VEGAN, contains: [],
+    type: "brunch", tools: ["hob"], cuisine: "mexican", kcal: 500, diet: VEGAN, contains: [],
     ing: [{ n: "Sweet potatoes", q: "2 medium (500 g)" }, { n: "Black beans", q: "½ can (200 g)" }, { n: "Red onion", q: "1" }, { n: "Bell pepper", q: "1" },
       { n: "Smoked paprika", q: "1 tsp" }, { n: "Olive oil", q: "2 tbsp" }, { n: "Lime", q: "1" }, { n: "Fresh coriander", q: "small handful" }],
     steps: ["Peel the sweet potatoes and cut them into 1.5 cm cubes. Dice the onion and pepper.",
@@ -1910,7 +1952,7 @@ const STARTER_MEALS = [
       "Додай квасолю без рідини, прогрій 2 хв і посоли.",
       "Скропи соком лайма й посип нарізаною кінзою."] } },
   { e: "🧀", name: "Halloumi & Avocado Brunch Plate", d: "Golden, squeaky halloumi with avocado and juicy tomatoes.", t: 15,
-    type: "brunch", tools: ["hob"], cuisine: "mediterranean", kcal: 560, diet: VEGGIE, contains: ["dairy"],
+    type: "brunch", tools: ["hob"], cuisine: "mediterranean", kcal: 590, diet: VEGGIE, contains: ["dairy"],
     ing: [{ n: "Halloumi", q: "1 block (225 g)" }, { n: "Avocado", q: "1" }, { n: "Cherry tomatoes", q: "150 g" }, { n: "Rocket", q: "40 g" },
       { n: "Lemon", q: "½" }, { n: "Olive oil", q: "1 tbsp" }, { n: "Chili flakes", q: "a pinch" }],
     steps: ["Cut the halloumi into 8 slices and halve the tomatoes.",
@@ -1928,7 +1970,7 @@ const STARTER_MEALS = [
 
   // ---------- Lunch ----------
   { e: "🥗", name: "Greek Salad & Pita", d: "Fresh, salty and bright.", t: 15,
-    type: "lunch", tools: ["hob"], cuisine: "greek", kcal: 480, diet: VEGGIE, contains: ["gluten", "dairy"],
+    type: "lunch", tools: ["hob"], cuisine: "greek", kcal: 690, diet: VEGGIE, contains: ["gluten", "dairy"],
     ing: [{ n: "Cucumber", q: "½" }, { n: "Tomatoes", q: "3" }, { n: "Red onion", q: "½" }, { n: "Feta", q: "150 g" },
       { n: "Olives", q: "a handful (60 g)" }, { n: "Olive oil", q: "3 tbsp" }, { n: "Oregano", q: "1 tsp dried" }, { n: "Pita bread", q: "2" }],
     steps: ["Cut the cucumber and tomatoes into chunks and thinly slice the red onion.",
@@ -1944,7 +1986,7 @@ const STARTER_MEALS = [
       "Прогрій піту на сухій сковорідці або в духовці 1–2 хв.",
       "Подавай разом і вмочай піту в соус від салату."] } },
   { e: "🍜", name: "Chicken Noodle Soup", d: "A warm hug in a bowl.", t: 35,
-    type: "lunch", tools: ["hob"], cuisine: "international", kcal: 420, diet: [], contains: ["gluten", "eggs"],
+    type: "lunch", tools: ["hob"], cuisine: "international", kcal: 450, diet: [], contains: ["gluten", "eggs"],
     ing: [{ n: "Chicken breast", q: "1 large (about 250 g)" }, { n: "Egg noodles", q: "100 g" }, { n: "Carrot", q: "2" }, { n: "Celery", q: "2 sticks" },
       { n: "Onion", q: "1" }, { n: "Chicken stock", q: "1 litre" }, { n: "Parsley", q: "small handful" }],
     steps: ["Chop the onion, carrot and celery and soften them in 1 tbsp oil for 5 min.",
@@ -1960,7 +2002,7 @@ const STARTER_MEALS = [
       "Додай у каструлю локшину й вари, як написано на упаковці.",
       "Поверни курку, посоли до смаку й посип нарізаною петрушкою."] } },
   { e: "🥘", name: "Chickpea & Spinach Stew", d: "Smoky, filling and meat-free.", t: 30,
-    type: "lunch", tools: ["hob"], cuisine: "mediterranean", kcal: 460, diet: VEGAN, contains: ["gluten"],
+    type: "lunch", tools: ["hob"], cuisine: "mediterranean", kcal: 550, diet: VEGAN, contains: ["gluten"],
     ing: [{ n: "Chickpeas", q: "1 can (400 g)" }, { n: "Spinach", q: "150 g" }, { n: "Canned tomatoes", q: "1 can (400 g)" }, { n: "Onion", q: "1" },
       { n: "Garlic", q: "2 cloves" }, { n: "Smoked paprika", q: "1 tsp" }, { n: "Crusty bread", q: "½ loaf" }],
     steps: ["Soften the chopped onion and garlic in 1 tbsp oil for 5 min.",
@@ -1976,7 +2018,7 @@ const STARTER_MEALS = [
       "Вмішай шпинат, доки він прив’яне, потім посоли й поперчи.",
       "Подавай у мисках із хрустким хлібом, щоб вмочати."] } },
   { e: "🥙", name: "Chicken Shawarma Rice Bowls", d: "Spiced, golden chicken over fluffy rice with cool yogurt sauce.", t: 35,
-    type: "lunch", tools: ["hob"], cuisine: "middle-eastern", kcal: 640, diet: [], contains: ["dairy"],
+    type: "lunch", tools: ["hob"], cuisine: "middle-eastern", kcal: 800, diet: [], contains: ["dairy"],
     ing: [{ n: "Boneless chicken thighs", q: "350 g" }, { n: "Shawarma or mixed Middle Eastern spice blend", q: "2 tsp" }, { n: "Olive oil", q: "2 tbsp" },
       { n: "Basmati rice", q: "150 g" }, { n: "Plain yogurt", q: "120 g" }, { n: "Lemon", q: "1" }, { n: "Tomatoes", q: "2 medium" }, { n: "Cucumber", q: "1 small" }],
     steps: ["Cut the chicken into bite-sized pieces and toss with the spice blend, 1 tbsp oil and the juice of half the lemon.",
@@ -1994,7 +2036,7 @@ const STARTER_MEALS = [
       "Наріж кубиками помідори й огірок.",
       "Розпуш рис, розклади у 2 миски й виклади зверху курку, овочі та йогуртовий соус."] } },
   { e: "🫘", name: "Smoky Chorizo & White Bean Skillet", d: "A hearty one-pan lunch with paprika-spiced sausage and tender beans.", t: 25,
-    type: "lunch", tools: ["hob"], cuisine: "spanish", kcal: 610, diet: [], contains: ["gluten"],
+    type: "lunch", tools: ["hob"], cuisine: "spanish", kcal: 830, diet: [], contains: ["gluten"],
     ing: [{ n: "Cooking chorizo", q: "150 g" }, { n: "Onion", q: "1" }, { n: "Garlic", q: "2 cloves" }, { n: "Canned cannellini beans", q: "1 can (400 g)" },
       { n: "Canned chopped tomatoes", q: "1 can (400 g)" }, { n: "Smoked paprika", q: "1 tsp" }, { n: "Baby spinach", q: "100 g" }, { n: "Crusty bread", q: "4 slices" }],
     steps: ["Slice the chorizo and dice the onion; mince the garlic.",
@@ -2012,7 +2054,7 @@ const STARTER_MEALS = [
       "Вмішай шпинат на 1–2 хв, доки він прив’яне.",
       "Подавай у мисках із хрустким хлібом."] } },
   { e: "🥪", name: "Chickpea Avocado Sandwiches", d: "Creamy smashed chickpeas and avocado with lemon and crunch.", t: 10,
-    type: "lunch", tools: [], cuisine: "international", kcal: 450, diet: VEGAN, contains: ["gluten"],
+    type: "lunch", tools: [], cuisine: "international", kcal: 600, diet: VEGAN, contains: ["gluten"],
     ing: [{ n: "Chickpeas", q: "1 can (400 g)" }, { n: "Avocado", q: "1 ripe" }, { n: "Lemon", q: "½" }, { n: "Wholemeal bread", q: "4 slices" },
       { n: "Cucumber", q: "¼" }, { n: "Spring onion", q: "1" }],
     steps: ["Drain and rinse the chickpeas, then mash them roughly in a bowl with a fork.",
@@ -2028,7 +2070,7 @@ const STARTER_MEALS = [
       "За бажанням підсмаж хліб і тонко наріж огірок.",
       "Намаж начинку на 2 скибки, виклади огірок, накрий рештою хліба й розріж навпіл."] } },
   { e: "🐟", name: "Tuna Niçoise Salad", d: "Tuna, eggs, potatoes and beans with a mustardy dressing.", t: 20,
-    type: "lunch", tools: ["hob"], cuisine: "french", kcal: 480, diet: FISHY, contains: ["eggs", "fish"],
+    type: "lunch", tools: ["hob"], cuisine: "french", kcal: 510, diet: FISHY, contains: ["eggs", "fish"],
     ing: [{ n: "Baby potatoes", q: "250 g" }, { n: "Green beans", q: "120 g" }, { n: "Eggs", q: "2" }, { n: "Canned tuna", q: "1 can (145 g)" },
       { n: "Cherry tomatoes", q: "150 g" }, { n: "Black olives", q: "a handful (40 g)" }, { n: "Olive oil", q: "3 tbsp" },
       { n: "Dijon mustard", q: "1 tsp" }, { n: "Red wine vinegar", q: "1 tbsp" }],
@@ -2047,7 +2089,7 @@ const STARTER_MEALS = [
 
   // ---------- Dinner ----------
   { e: "🍝", name: "Spaghetti Bolognese", d: "Rich tomato and beef sauce over pasta.", t: 40,
-    type: "dinner", tools: ["hob"], cuisine: "italian", kcal: 720, diet: [], contains: ["gluten", "dairy"],
+    type: "dinner", tools: ["hob"], cuisine: "italian", kcal: 860, diet: [], contains: ["gluten", "dairy"],
     ing: [{ n: "Spaghetti", q: "200 g" }, { n: "Minced beef", q: "250 g" }, { n: "Onion", q: "1" }, { n: "Garlic", q: "2 cloves" },
       { n: "Carrot", q: "1" }, { n: "Canned tomatoes", q: "1 can (400 g)" }, { n: "Tomato paste", q: "1 tbsp" }, { n: "Parmesan", q: "30 g" }],
     steps: ["Finely chop the onion, carrot and garlic.",
@@ -2065,7 +2107,7 @@ const STARTER_MEALS = [
       "Тим часом звари спагеті в підсоленому окропі до готовності (дивись час на упаковці) і злий воду.",
       "Перемішай пасту із соусом і посип тертим пармезаном."] } },
   { e: "🍛", name: "Chicken Curry", d: "Creamy, gently spiced and great with rice.", t: 35,
-    type: "dinner", tools: ["hob"], cuisine: "indian", kcal: 780, diet: [], contains: [],
+    type: "dinner", tools: ["hob"], cuisine: "indian", kcal: 1060, diet: [], contains: [],
     ing: [{ n: "Chicken thighs", q: "4 (about 400 g)" }, { n: "Onion", q: "1" }, { n: "Garlic", q: "2 cloves" }, { n: "Ginger", q: "thumb-size piece" },
       { n: "Tikka masala curry paste", q: "2 tbsp" }, { n: "Coconut milk", q: "1 can (400 ml)" }, { n: "Rice", q: "150 g" }, { n: "Fresh coriander", q: "small handful" }],
     steps: ["Cut the chicken into bite-size pieces. Chop the onion, garlic and ginger.",
@@ -2083,7 +2125,7 @@ const STARTER_MEALS = [
       "Влий кокосове молоко й туши 15 хв, доки курка повністю приготується.",
       "Подавай на рисі, посипавши кінзою."] } },
   { e: "🍲", name: "Coconut Sweet Potato Dal", d: "Creamy coconut and tender sweet potato in a gently spiced lentil bowl.", t: 35,
-    type: "dinner", tools: ["hob"], cuisine: "indian", kcal: 560, diet: VEGAN, contains: ["gluten"],
+    type: "dinner", tools: ["hob"], cuisine: "indian", kcal: 840, diet: VEGAN, contains: ["gluten"],
     ing: [{ n: "Red lentils", q: "120 g" }, { n: "Sweet potato", q: "1 medium (250 g)" }, { n: "Onion", q: "1 small" }, { n: "Garlic", q: "2 cloves" },
       { n: "Curry powder", q: "1 tbsp" }, { n: "Coconut milk", q: "1 can (400 ml)" }, { n: "Vegetable stock", q: "300 ml" },
       { n: "Fresh spinach", q: "60 g" }, { n: "Vegetable oil", q: "1 tbsp" }],
@@ -2102,7 +2144,7 @@ const STARTER_MEALS = [
       "Зменш вогонь і вари 20 хв, час від часу помішуючи, доки сочевиця й батат стануть м’якими.",
       "Вмішай шпинат на 2 хв, доки він прив’яне, і подавай у мисках."] } },
   { e: "🍄‍🟫", name: "Mushroom Risotto", d: "Slow-stirred, creamy and comforting.", t: 40,
-    type: "dinner", tools: ["hob"], cuisine: "italian", kcal: 620, diet: VEGGIE, contains: ["gluten", "dairy"],
+    type: "dinner", tools: ["hob"], cuisine: "italian", kcal: 570, diet: VEGGIE, contains: ["gluten", "dairy"],
     ing: [{ n: "Arborio rice", q: "150 g" }, { n: "Mushrooms", q: "200 g" }, { n: "Onion", q: "1" }, { n: "Garlic", q: "1 clove" },
       { n: "Vegetable stock", q: "750 ml" }, { n: "White wine", q: "100 ml" }, { n: "Parmesan or vegetarian hard cheese", q: "40 g" }, { n: "Butter", q: "30 g" }],
     steps: ["Keep the stock warm in a small pot.",
@@ -2120,7 +2162,7 @@ const STARTER_MEALS = [
       "Додавай бульйон по одному черпаку, помішуючи й чекаючи, доки кожна порція вбереться, — приблизно 18–20 хв, доки рис стане кремовим і м’яким.",
       "Вмішай гриби, тертий сир і решту масла. Дай постояти 2 хв і подавай."] } },
   { e: "🍤", name: "Garlic Butter Shrimp Pasta", d: "Fancy-tasting but super quick.", t: 20,
-    type: "dinner", tools: ["hob"], cuisine: "italian", kcal: 650, diet: FISHY, contains: ["gluten", "dairy", "shellfish"],
+    type: "dinner", tools: ["hob"], cuisine: "italian", kcal: 680, diet: FISHY, contains: ["gluten", "dairy", "shellfish"],
     ing: [{ n: "Linguine", q: "200 g" }, { n: "Shrimp", q: "250 g raw, peeled" }, { n: "Garlic", q: "3 cloves" }, { n: "Butter", q: "40 g" },
       { n: "Lemon", q: "1" }, { n: "Chili flakes", q: "½ tsp" }, { n: "Parsley", q: "small handful" }],
     steps: ["Cook the linguine and save a cup of the pasta water before draining.",
@@ -2136,7 +2178,7 @@ const STARTER_MEALS = [
       "Додай пасту, сік лимона й трохи води з-під пасти. Перемішуй, доки все заблищить.",
       "Посип нарізаною петрушкою й трохи лимонною цедрою."] } },
   { e: "🥦", name: "Veggie Stir-Fry", d: "Crunchy vegetables and rice noodles in a sticky soy glaze.", t: 15,
-    type: "dinner", tools: ["hob"], cuisine: "asian", kcal: 450, diet: VEGAN, contains: ["gluten", "soy"],
+    type: "dinner", tools: ["hob"], cuisine: "asian", kcal: 410, diet: VEGAN, contains: ["gluten", "soy"],
     ing: [{ n: "Broccoli", q: "1 small head" }, { n: "Bell pepper", q: "1" }, { n: "Carrot", q: "1" }, { n: "Snap peas", q: "100 g" },
       { n: "Soy sauce", q: "3 tbsp" }, { n: "Garlic", q: "2 cloves" }, { n: "Ginger", q: "thumb-size piece" }, { n: "Rice noodles", q: "150 g" }],
     steps: ["Soak or cook the rice noodles following the pack, then drain.",
@@ -2152,7 +2194,7 @@ const STARTER_MEALS = [
       "Додай перець, цукровий горошок, часник та імбир і готуй ще 2 хв.",
       "Додай локшину й соєвий соус. Перемішуй 1–2 хв, доки все заблищить, і подавай гарячим."] } },
   { e: "🥟", name: "Pan-Fried Dumplings", d: "Crispy bottoms with a dipping sauce.", t: 15,
-    type: "dinner", tools: ["hob"], cuisine: "asian", kcal: 470, diet: VEGGIE, contains: ["gluten", "soy", "sesame"],
+    type: "dinner", tools: ["hob"], cuisine: "asian", kcal: 420, diet: VEGGIE, contains: ["gluten", "soy", "sesame"],
     ing: [{ n: "Frozen vegetable dumplings", q: "16–20" }, { n: "Soy sauce", q: "3 tbsp" }, { n: "Rice vinegar", q: "1 tbsp" }, { n: "Spring onion", q: "1" },
       { n: "Sesame oil", q: "1 tsp" }, { n: "Chili oil", q: "1 tsp, to taste" }],
     steps: ["Mix the soy sauce, rice vinegar, sesame oil and chili oil for the dip.",
@@ -2169,7 +2211,7 @@ const STARTER_MEALS = [
       "Посип нарізаною зеленою цибулею й подавай із соусом."] } },
   // ---------- Snack & lunchbox (kid-friendly) ----------
   { e: "🍎", name: "Apple & Peanut Butter Slices", d: "Crunchy, sweet and ready in five minutes.", t: 5,
-    type: "snack", tools: [], cuisine: "american", kcal: 290, diet: VEGAN, contains: ["nuts"],
+    type: "snack", tools: [], cuisine: "american", kcal: 330, diet: VEGAN, contains: ["nuts"],
     ing: [{ n: "Apples", q: "2" }, { n: "Peanut butter", q: "3 tbsp" }, { n: "Lemon juice", q: "1 tsp" }, { n: "Sunflower seeds", q: "20 g" },
       { n: "Raisins", q: "20 g" }, { n: "Ground cinnamon", q: "a pinch" }],
     steps: ["Core the apples and cut them into 1 cm rings or slices.",
@@ -2186,7 +2228,7 @@ const STARTER_MEALS = [
         "Посип соняшниковим насінням, родзинками й дрібкою кориці.",
         "Склади в ланчбокс або їж одразу."] } },
   { e: "🌯", name: "Hummus Veggie Pinwheels", d: "Rolled-up wraps cut into bite-size swirls.", t: 10,
-    type: "snack", tools: [], cuisine: "middle-eastern", kcal: 380, diet: VEGAN, contains: ["gluten", "sesame"],
+    type: "snack", tools: [], cuisine: "middle-eastern", kcal: 320, diet: VEGAN, contains: ["gluten", "sesame"],
     ing: [{ n: "Large flour tortillas", q: "2" }, { n: "Hummus", q: "120 g" }, { n: "Carrot", q: "1" }, { n: "Cucumber", q: "½" },
       { n: "Red pepper", q: "½" }, { n: "Baby spinach", q: "a handful (30 g)" }],
     steps: ["Grate the carrot and cut the cucumber and pepper into thin strips.",
@@ -2203,7 +2245,7 @@ const STARTER_MEALS = [
         "Щільно згорни рулетом, починаючи з боку начинки.",
         "Наріж кожен рулет шматочками по 3 см і склади зрізом догори."] } },
   { e: "🧀", name: "Ham & Cheese Cracker Box", d: "A build-your-own lunchbox kids love.", t: 10,
-    type: "snack", tools: [], cuisine: "international", kcal: 460, diet: [], contains: ["gluten", "dairy"],
+    type: "snack", tools: [], cuisine: "international", kcal: 500, diet: [], contains: ["gluten", "dairy"],
     ing: [{ n: "Wholegrain crackers", q: "12" }, { n: "Cheddar", q: "80 g" }, { n: "Ham", q: "4 slices (80 g)" }, { n: "Cherry tomatoes", q: "8" },
       { n: "Cucumber", q: "½" }, { n: "Grapes", q: "150 g" }],
     steps: ["Cut the cheddar into squares about the size of the crackers.",
@@ -2220,7 +2262,7 @@ const STARTER_MEALS = [
         "Розклади все по відділеннях двох ланчбоксів.",
         "Тримай у холодильнику, доки не час виходити."] } },
   { e: "🧁", name: "Mini Egg & Veggie Muffins", d: "Fluffy, savoury and easy to pack.", t: 25,
-    type: "snack", tools: ["oven"], cuisine: "international", kcal: 250, diet: VEGGIE, contains: ["eggs", "dairy"],
+    type: "snack", tools: ["oven"], cuisine: "international", kcal: 290, diet: VEGGIE, contains: ["eggs", "dairy"],
     ing: [{ n: "Eggs", q: "4" }, { n: "Milk", q: "3 tbsp" }, { n: "Grated cheddar", q: "40 g" }, { n: "Red pepper", q: "½" },
       { n: "Baby spinach", q: "a handful (30 g)" }, { n: "Spring onion", q: "1" }, { n: "Sunflower oil", q: "1 tsp" }, { n: "Salt", q: "a pinch" }],
     steps: ["Heat the oven to 190 °C and brush a 6-hole muffin tin with the oil.",
@@ -2239,7 +2281,7 @@ const STARTER_MEALS = [
         "Випікай 15–18 хв, доки яйця схопляться й ледь зарум’яняться.",
         "Остуди 5 хв, а тоді обережно відокрем кожен мафін ножем."] } },
   { e: "🍪", name: "Banana Oat Cookies", d: "Soft and naturally sweet, with no sugar added.", t: 25,
-    type: "snack", tools: ["oven"], cuisine: "international", kcal: 300, diet: VEGAN, contains: ["gluten"],
+    type: "snack", tools: ["oven"], cuisine: "international", kcal: 340, diet: VEGAN, contains: ["gluten"],
     ing: [{ n: "Ripe bananas", q: "2" }, { n: "Rolled oats", q: "100 g" }, { n: "Raisins", q: "30 g" }, { n: "Ground cinnamon", q: "½ tsp" },
       { n: "Salt", q: "a pinch" }],
     steps: ["Heat the oven to 180 °C and line a baking tray with baking paper.",
@@ -2258,7 +2300,7 @@ const STARTER_MEALS = [
         "Випікай 15 хв, доки краї стануть золотистими.",
         "Залиш на деку на 5 хв, щоб печиво застигло."] } },
   { e: "🥕", name: "Veggie Sticks with Tzatziki", d: "Cool, garlicky dip with crunchy vegetables.", t: 10,
-    type: "snack", tools: [], cuisine: "greek", kcal: 190, diet: VEGGIE, contains: ["dairy"],
+    type: "snack", tools: [], cuisine: "greek", kcal: 150, diet: VEGGIE, contains: ["dairy"],
     ing: [{ n: "Greek yogurt", q: "150 g" }, { n: "Cucumber", q: "1" }, { n: "Carrots", q: "2" }, { n: "Red pepper", q: "1" },
       { n: "Garlic", q: "1 small clove" }, { n: "Dill", q: "a few sprigs" }, { n: "Lemon juice", q: "1 tsp" }, { n: "Salt", q: "a pinch" }],
     steps: ["Grate a third of the cucumber and squeeze out the water.",
@@ -2273,7 +2315,7 @@ const STARTER_MEALS = [
         "Решту огірка, моркву й перець наріж паличками.",
         "Розклади соус у маленькі баночки й додай до них палички."] } },
   { e: "🫘", name: "Crunchy Roasted Chickpeas", d: "A salty, crunchy snack straight from the oven.", t: 35,
-    type: "snack", tools: ["oven"], cuisine: "middle-eastern", kcal: 280, diet: VEGAN, contains: [],
+    type: "snack", tools: ["oven"], cuisine: "middle-eastern", kcal: 350, diet: VEGAN, contains: [],
     ing: [{ n: "Chickpeas", q: "1 can (400 g)" }, { n: "Olive oil", q: "1 tbsp" }, { n: "Smoked paprika", q: "1 tsp" }, { n: "Ground cumin", q: "½ tsp" },
       { n: "Salt", q: "½ tsp" }],
     steps: ["Heat the oven to 200 °C.",
@@ -2291,7 +2333,7 @@ const STARTER_MEALS = [
         "Дай охолонути на деку — так нут стане ще хрусткішим."] } },
   // ---------- Dessert ----------
   { e: "🍫", name: "Chocolate Mug Cakes", d: "Warm, gooey chocolate cake in two minutes.", t: 10,
-    type: "dessert", tools: ["microwave"], cuisine: "american", kcal: 460, diet: VEGGIE, contains: ["gluten", "dairy", "eggs", "soy"],
+    type: "dessert", tools: ["microwave"], cuisine: "american", kcal: 420, diet: VEGGIE, contains: ["gluten", "dairy", "eggs", "soy"],
     ing: [{ n: "Plain flour", q: "50 g" }, { n: "Cocoa powder", q: "2 tbsp" }, { n: "Sugar", q: "3 tbsp" }, { n: "Baking powder", q: "½ tsp" },
       { n: "Egg", q: "1" }, { n: "Milk", q: "4 tbsp" }, { n: "Butter, melted", q: "30 g" }, { n: "Dark chocolate chips", q: "20 g" }],
     steps: ["Mix the flour, cocoa, sugar and baking powder and divide between 2 large mugs.",
@@ -2308,7 +2350,7 @@ const STARTER_MEALS = [
         "Готуй кожну чашку окремо в мікрохвильовці 70–90 с на 800 Вт, доки кекс підніметься, але всередині залишиться трохи тягучим.",
         "Дай постояти 1 хв перед тим, як їсти, — кекси дуже гарячі."] } },
   { e: "🍏", name: "Apple Crumble", d: "Soft cinnamon apples under a buttery crunch.", t: 45,
-    type: "dessert", tools: ["oven"], cuisine: "british", kcal: 520, diet: VEGGIE, contains: ["gluten", "dairy"],
+    type: "dessert", tools: ["oven"], cuisine: "british", kcal: 640, diet: VEGGIE, contains: ["gluten", "dairy"],
     ing: [{ n: "Apples", q: "3" }, { n: "Sugar", q: "1 tbsp" }, { n: "Ground cinnamon", q: "1 tsp" }, { n: "Lemon juice", q: "1 tsp" },
       { n: "Plain flour", q: "80 g" }, { n: "Cold butter", q: "50 g" }, { n: "Rolled oats", q: "30 g" }, { n: "Brown sugar", q: "40 g" }],
     steps: ["Heat the oven to 190 °C.",
@@ -2327,7 +2369,7 @@ const STARTER_MEALS = [
         "Випікай 30–35 хв, доки верх зарум’яниться, а сік почне булькати.",
         "Дай постояти 5 хв перед подаванням."] } },
   { e: "🥮", name: "Syrnyky with Sour Cream", d: "Golden Ukrainian cottage cheese pancakes.", t: 25,
-    type: "dessert", tools: ["hob"], cuisine: "ukrainian", kcal: 480, diet: VEGGIE, contains: ["dairy", "eggs", "gluten"],
+    type: "dessert", tools: ["hob"], cuisine: "ukrainian", kcal: 560, diet: VEGGIE, contains: ["dairy", "eggs", "gluten"],
     ing: [{ n: "Cottage cheese", q: "300 g" }, { n: "Egg", q: "1" }, { n: "Sugar", q: "2 tbsp" }, { n: "Vanilla sugar", q: "1 tsp" },
       { n: "Plain flour", q: "5 tbsp (40 g)" }, { n: "Salt", q: "a pinch" }, { n: "Sunflower oil", q: "2 tbsp" }, { n: "Sour cream", q: "4 tbsp" }],
     steps: ["Mash the cottage cheese with a fork until there are no big lumps.",
@@ -2344,7 +2386,7 @@ const STARTER_MEALS = [
         "Смаж на олії на середньому вогні по 3–4 хв з кожного боку до золотистого кольору.",
         "Подавай теплими зі сметаною."] } },
   { e: "🍓", name: "Strawberry Eton Mess", d: "Strawberries, cream and crunchy meringue — a British classic.", t: 10,
-    type: "dessert", tools: [], cuisine: "british", kcal: 420, diet: VEGGIE, contains: ["dairy", "eggs"],
+    type: "dessert", tools: [], cuisine: "british", kcal: 360, diet: VEGGIE, contains: ["dairy", "eggs"],
     ing: [{ n: "Strawberries", q: "250 g" }, { n: "Double cream", q: "150 ml" }, { n: "Meringue nests", q: "2 (30 g)" }, { n: "Icing sugar", q: "1 tbsp" },
       { n: "Vanilla extract", q: "½ tsp" }, { n: "Fresh mint", q: "a few sprigs" }],
     steps: ["Hull and quarter the strawberries, then mash a third of them with the icing sugar.",
@@ -2361,7 +2403,7 @@ const STARTER_MEALS = [
         "Обережно перемішай вершки, безе, розім’яту й цілу полуницю.",
         "Розклади по склянках, прикрась листочками м’яти й подавай одразу."] } },
   { e: "🍌", name: "Chocolate Banana Nice Cream", d: "Creamy “ice cream” made from frozen bananas.", t: 10,
-    type: "dessert", tools: ["blender"], cuisine: "international", kcal: 280, diet: VEGAN, contains: ["nuts"],
+    type: "dessert", tools: ["blender"], cuisine: "international", kcal: 270, diet: VEGAN, contains: ["nuts"],
     ing: [{ n: "Frozen sliced ripe bananas", q: "3" }, { n: "Cocoa powder", q: "1 tbsp" }, { n: "Peanut butter", q: "1 tbsp" }, { n: "Coconut milk", q: "3 tbsp" },
       { n: "Raspberries", q: "50 g" }],
     steps: ["Let the frozen banana slices sit for 2 min to soften slightly.",
@@ -2378,7 +2420,7 @@ const STARTER_MEALS = [
         "Подавай одразу або заморозь на 30 хв, щоб було щільніше.",
         "Прикрась малиною."] } },
   { e: "🍚", name: "Creamy Rice Pudding", d: "Slow-simmered, vanilla-scented and cosy.", t: 40,
-    type: "dessert", tools: ["hob"], cuisine: "british", kcal: 430, diet: VEGGIE, contains: ["dairy"],
+    type: "dessert", tools: ["hob"], cuisine: "british", kcal: 450, diet: VEGGIE, contains: ["dairy"],
     ing: [{ n: "Pudding rice", q: "80 g" }, { n: "Whole milk", q: "600 ml" }, { n: "Sugar", q: "2 tbsp" }, { n: "Butter", q: "10 g" },
       { n: "Vanilla extract", q: "1 tsp" }, { n: "Raisins", q: "30 g" }, { n: "Ground cinnamon", q: "a pinch" }],
     steps: ["Rinse the rice in a sieve.",
@@ -2395,7 +2437,7 @@ const STARTER_MEALS = [
         "За 5 хв до готовності додай ваніль і родзинки.",
         "Подавай теплим, посипавши дрібкою кориці."] } },
   { e: "🍐", name: "Baked Pears with Honey & Walnuts", d: "Soft, warm pears with a crunchy, sticky top.", t: 30,
-    type: "dessert", tools: ["oven"], cuisine: "international", kcal: 330, diet: VEGGIE, contains: ["nuts", "dairy"],
+    type: "dessert", tools: ["oven"], cuisine: "international", kcal: 340, diet: VEGGIE, contains: ["nuts", "dairy"],
     ing: [{ n: "Pears", q: "2" }, { n: "Walnuts", q: "30 g" }, { n: "Honey", q: "2 tbsp" }, { n: "Ground cinnamon", q: "½ tsp" },
       { n: "Butter", q: "10 g" }, { n: "Greek yogurt", q: "4 tbsp" }],
     steps: ["Heat the oven to 190 °C.",
@@ -2415,7 +2457,7 @@ const STARTER_MEALS = [
   // ===== Local dishes: Ukraine (country "UA") — famous dishes + everyday meals from Ukrainian shops =====
   // ---------- Ukraine: breakfast ----------
   { e: "🥣", name: "Kasha Zozulia (Millet Porridge with Poppy Seeds)", d: "Creamy millet cooked in milk with poppy seeds, egg and butter — an old village breakfast.", t: 60,
-    type: "breakfast", tools: ["hob"], cuisine: "ukrainian", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/samobutnya-ukrayinska-strava-avtentychna-kasha-zozulya/", kcal: 750, diet: VEGGIE, contains: ["dairy", "eggs"],
+    type: "breakfast", tools: ["hob"], cuisine: "ukrainian", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/samobutnya-ukrayinska-strava-avtentychna-kasha-zozulya/", kcal: 770, diet: VEGGIE, contains: ["dairy", "eggs"],
     ing: [{ n: "Millet", q: "150 g" }, { n: "Milk", q: "500 ml" }, { n: "Poppy seeds", q: "40 g" }, { n: "Eggs", q: "1" },
       { n: "Sugar", q: "3 tbsp" }, { n: "Butter", q: "40 g" }, { n: "Salt", q: "1 pinch" }],
     steps: ["Pour boiling water over the poppy seeds and leave them for 30 min.",
@@ -2434,7 +2476,7 @@ const STARTER_MEALS = [
         "Збий яйце з цукром і вмішай у кашу разом із половиною масла. Накрий кришкою й томи на найменшому вогні 15 хв, час від часу помішуючи.",
         "Вмішай решту масла й подавай теплою."] } },
   { e: "🥔", name: "Deruny (Potato Pancakes)", d: "Crispy grated-potato pancakes with cool sour cream.", t: 35,
-    type: "dinner", tools: ["hob"], cuisine: "ukrainian", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/kartoplyani-deruny-u-blenderi-reczept-vid-yevgena-klopotenka/", kcal: 540, diet: VEGGIE, contains: ["gluten", "dairy", "eggs"],
+    type: "dinner", tools: ["hob"], cuisine: "ukrainian", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/kartoplyani-deruny-u-blenderi-reczept-vid-yevgena-klopotenka/", kcal: 680, diet: VEGGIE, contains: ["gluten", "dairy", "eggs"],
     ing: [{ n: "Potatoes", q: "600 g" }, { n: "Onion", q: "1" }, { n: "Eggs", q: "1" }, { n: "Wheat flour", q: "2 tbsp" },
       { n: "Salt", q: "1 tsp" }, { n: "Black pepper", q: "1 pinch" }, { n: "Sunflower oil", q: "4 tbsp" }, { n: "Sour cream", q: "100 g" }],
     steps: ["Peel the potatoes and the onion and grate both on the fine side of a grater.",
@@ -2453,7 +2495,7 @@ const STARTER_MEALS = [
         "Викладай ложкою невеликі пласкі деруни й смаж по 3–4 хв з кожного боку до насиченого золотистого кольору. Для другої партії долий решту олії.",
         "Виклади на паперовий рушник і подавай гарячими зі сметаною."] } },
   { e: "🫓", name: "Nalysnyky (Crepes with Sweet Cottage Cheese)", d: "Thin crepes rolled around sweet tvorog and baked until golden.", t: 50,
-    type: "breakfast", tools: ["hob", "oven"], cuisine: "ukrainian", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/ukrayinska-lyubov-nalysnyky-z-syrom-vid-yevgena-klopotenka/", kcal: 800, diet: VEGGIE, contains: ["gluten", "dairy", "eggs"],
+    type: "breakfast", tools: ["hob", "oven"], cuisine: "ukrainian", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/ukrayinska-lyubov-nalysnyky-z-syrom-vid-yevgena-klopotenka/", kcal: 890, diet: VEGGIE, contains: ["gluten", "dairy", "eggs"],
     ing: [{ n: "Milk", q: "300 ml" }, { n: "Eggs", q: "2" }, { n: "Wheat flour", q: "120 g" }, { n: "Sugar", q: "2 tbsp" },
       { n: "Sunflower oil", q: "2 tbsp" }, { n: "Salt", q: "1 pinch" }, { n: "Cottage cheese (tvorog)", q: "300 g" }, { n: "Butter", q: "20 g" },
       { n: "Sour cream", q: "80 g" }],
@@ -2475,7 +2517,7 @@ const STARTER_MEALS = [
         "Подавай теплими зі сметаною."] } },
   // ---------- Ukraine: brunch ----------
   { e: "🥒", name: "Kabachkovi Oladky (Zucchini Fritters)", d: "Soft, garlicky zucchini fritters with dill and sour cream.", t: 35,
-    type: "brunch", tools: ["hob"], cuisine: "ukrainian", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/oladky-z-kabachkiv-iz-jogurtovym-sousom/", kcal: 540, diet: VEGGIE, contains: ["gluten", "dairy", "eggs"],
+    type: "brunch", tools: ["hob"], cuisine: "ukrainian", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/oladky-z-kabachkiv-iz-jogurtovym-sousom/", kcal: 620, diet: VEGGIE, contains: ["gluten", "dairy", "eggs"],
     ing: [{ n: "Zucchini", q: "500 g" }, { n: "Eggs", q: "2" }, { n: "Wheat flour", q: "80 g" }, { n: "Garlic", q: "2 cloves" },
       { n: "Dill", q: "15 g" }, { n: "Salt", q: "1 tsp" }, { n: "Sunflower oil", q: "4 tbsp" }, { n: "Sour cream", q: "100 g" }],
     steps: ["Grate the zucchini coarsely, mix with the salt and leave for 10 min.",
@@ -2494,7 +2536,7 @@ const STARTER_MEALS = [
         "Викладай ложкою невеликі оладки й смаж по 3 хв з кожного боку до золотистого кольору. Для другої партії долий решту олії.",
         "Подавай теплими зі сметаною."] } },
   { e: "🌽", name: "Banosh (Hutsul Cornmeal with Brynza and Mushrooms)", d: "Creamy Carpathian cornmeal topped with salty brynza and fried mushrooms.", t: 35,
-    type: "brunch", tools: ["hob"], cuisine: "ukrainian", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/avtentychnyj-karpatskyj-banosh-na-smetani/", kcal: 740, diet: VEGGIE, contains: ["dairy"],
+    type: "brunch", tools: ["hob"], cuisine: "ukrainian", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/avtentychnyj-karpatskyj-banosh-na-smetani/", kcal: 700, diet: VEGGIE, contains: ["dairy"],
     ing: [{ n: "Sour cream", q: "200 g" }, { n: "Milk", q: "300 ml" }, { n: "Cornmeal", q: "120 g" }, { n: "Salt", q: "½ tsp" },
       { n: "Mushrooms (champignons)", q: "200 g" }, { n: "Onion", q: "1" }, { n: "Butter", q: "20 g" }, { n: "Brynza (sheep cheese)", q: "100 g" }],
     steps: ["Bring the sour cream, milk and salt to a gentle boil in a heavy pan over medium heat.",
@@ -2511,7 +2553,7 @@ const STARTER_MEALS = [
         "Тим часом наріж печериці й цибулю. Обсмаж їх на маслі на вогні вище середнього 8–10 хв до золотистого кольору.",
         "Виклади банош на тарілки, покриши зверху бринзу й додай гриби."] } },
   { e: "🐟", name: "Kanapky (Rye Toasts with Herring, Egg and Green Onion)", d: "Little open sandwiches with buttery rye, salty herring and egg.", t: 20,
-    type: "brunch", tools: ["hob"], cuisine: "ukrainian", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/kanapky-z-oseledczem-ta-girchyczeyu-za-reczeptom-yevgena-klopotenka/", kcal: 550, diet: FISHY, contains: ["gluten", "dairy", "eggs", "fish"],
+    type: "brunch", tools: ["hob"], cuisine: "ukrainian", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/kanapky-z-oseledczem-ta-girchyczeyu-za-reczeptom-yevgena-klopotenka/", kcal: 600, diet: FISHY, contains: ["gluten", "dairy", "eggs", "fish"],
     ing: [{ n: "Rye bread", q: "4 slices (160 g)" }, { n: "Butter", q: "30 g" }, { n: "Herring fillet (salted fish)", q: "150 g" }, { n: "Eggs", q: "2" },
       { n: "Green onions", q: "3 stalks" }, { n: "Black pepper", q: "1 pinch" }],
     steps: ["Boil the eggs for 10 min, cool them in cold water, peel and slice into rounds.",
@@ -2529,7 +2571,7 @@ const STARTER_MEALS = [
         "Виклади на кожну грінку яйце, потім оселедець, посип зеленою цибулею й дрібкою перцю та подавай."] } },
   // ---------- Ukraine: lunch ----------
   { e: "🍲", name: "Red Borscht (Beet Soup)", d: "Ukraine's famous ruby soup — slow, deep and even better the next day.", t: 120,
-    type: "lunch", tools: ["hob"], cuisine: "ukrainian", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/ukrainskij-borshh-na-svinaychuh-rebrah/", kcal: 560, diet: [], contains: ["dairy"],
+    type: "lunch", tools: ["hob"], cuisine: "ukrainian", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/ukrainskij-borshh-na-svinaychuh-rebrah/", kcal: 820, diet: [], contains: ["dairy"],
     ing: [{ n: "Pork ribs", q: "400 g" }, { n: "Beetroot", q: "1 (250 g)" }, { n: "Potatoes", q: "2 (250 g)" }, { n: "White cabbage", q: "200 g" },
       { n: "Carrot", q: "1" }, { n: "Onion", q: "1" }, { n: "Tomato paste", q: "1 tbsp" }, { n: "Garlic", q: "2 cloves" },
       { n: "Sunflower oil", q: "2 tbsp" }, { n: "Sour cream", q: "4 tbsp" }],
@@ -2550,7 +2592,7 @@ const STARTER_MEALS = [
         "Додай засмажку з буряком, розчавлений часник і близько 1 ч. л. солі, тоді скуштуй. Повари 5 хв, вимкни вогонь і дай борщу настоятися 15 хв.",
         "Подавай гарячим із ложкою сметани."] } },
   { e: "🥬", name: "Green Borscht (Sorrel Soup)", d: "A tangy spring soup with sorrel, dill and boiled egg.", t: 40,
-    type: "lunch", tools: ["hob"], cuisine: "ukrainian", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/zelenyj-borshh-klasychnyj-reczept-vid-yevgena-klopotenka/", kcal: 380, diet: VEGGIE, contains: ["eggs", "dairy"],
+    type: "lunch", tools: ["hob"], cuisine: "ukrainian", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/zelenyj-borshh-klasychnyj-reczept-vid-yevgena-klopotenka/", kcal: 440, diet: VEGGIE, contains: ["eggs", "dairy"],
     ing: [{ n: "Sorrel (fresh, frozen or jarred)", q: "150 g" }, { n: "Potatoes", q: "3 (350 g)" }, { n: "Carrot", q: "1" }, { n: "Onion", q: "1" },
       { n: "Eggs", q: "3" }, { n: "Dill", q: "20 g" }, { n: "Sunflower oil", q: "1 tbsp" }, { n: "Salt", q: "1 tsp" }, { n: "Sour cream", q: "3 tbsp" }],
     steps: ["Boil the eggs for 10 min, cool them in cold water and peel.",
@@ -2569,7 +2611,7 @@ const STARTER_MEALS = [
         "Поріж 2 яйця, вмішай у борщ, посоли й скуштуй.",
         "Подавай із половинками третього яйця та ложкою сметани."] } },
   { e: "🥗", name: "Vinegret (Beet & Pickle Salad)", d: "A bright, tangy winter salad of beets, pickles and sauerkraut.", t: 90,
-    type: "lunch", tools: ["hob"], cuisine: "ukrainian", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/klasychnyj-reczept-vinegretu-gotuyemo-z-kvasoleyu-ta-zapravkoyu-z-vynnogo-ocztu/", kcal: 450, diet: VEGAN, contains: [],
+    type: "lunch", tools: ["hob"], cuisine: "ukrainian", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/klasychnyj-reczept-vinegretu-gotuyemo-z-kvasoleyu-ta-zapravkoyu-z-vynnogo-ocztu/", kcal: 460, diet: VEGAN, contains: [],
     ing: [{ n: "Beetroot", q: "1 (300 g)" }, { n: "Potatoes", q: "2 (250 g)" }, { n: "Carrot", q: "1" }, { n: "Pickled cucumbers", q: "2 (150 g)" },
       { n: "Sauerkraut", q: "150 g" }, { n: "Canned green peas", q: "150 g" }, { n: "Red onion", q: "½" }, { n: "Unrefined sunflower oil", q: "3 tbsp" },
       { n: "Salt", q: "1 pinch" }],
@@ -2589,7 +2631,7 @@ const STARTER_MEALS = [
         "Змішай усе з рештою олії та сіллю. Дай постояти 10 хв перед подачею."] } },
   // ---------- Ukraine: snack & lunchbox ----------
   { e: "🥕", name: "Morkvyani Oladky (Carrot Fritters)", d: "Fluffy kefir pancakes made with sweet carrot purée — just as good cold in a lunchbox.", t: 65,
-    type: "snack", tools: ["hob"], cuisine: "ukrainian", country: "UA", src: "Slava Johnson (klopotenko.com)", url: "https://klopotenko.com/z-ameryky-z-lyubovyu-pyshni-morkvyani-oladky-za-reczeptom-slavy-dzhonson/", kcal: 560, diet: VEGGIE, contains: ["gluten", "eggs", "dairy"],
+    type: "snack", tools: ["hob"], cuisine: "ukrainian", country: "UA", src: "Slava Johnson (klopotenko.com)", url: "https://klopotenko.com/z-ameryky-z-lyubovyu-pyshni-morkvyani-oladky-za-reczeptom-slavy-dzhonson/", kcal: 660, diet: VEGGIE, contains: ["gluten", "eggs", "dairy"],
     ing: [{ n: "Carrots", q: "2 (250 g)" }, { n: "Kefir", q: "100 ml" }, { n: "Eggs", q: "1" }, { n: "Wheat flour", q: "100 g" },
       { n: "Sugar", q: "1 tbsp" }, { n: "Baking soda", q: "¼ tsp" }, { n: "Ground cinnamon", q: "½ tsp" }, { n: "Salt", q: "1 pinch" },
       { n: "Sunflower oil", q: "4 tbsp" }, { n: "Sour cream", q: "4 tbsp" }],
@@ -2610,7 +2652,7 @@ const STARTER_MEALS = [
         "Розігрій 2 ст. л. олії на сковорідці на середньому вогні. Викладай ложкою невеликі оладки й смаж приблизно по 2 хв з кожного боку: перевертай, коли з’являться бульбашки, і смаж до золотистого кольору. Для другої партії долий решту олії.",
         "Виклади на паперовий рушник і подавай теплими чи холодними зі сметаною."] } },
   { e: "🫑", name: "Roasted Peppers with Brynza (and Rye Bread)", d: "Soft, smoky roasted peppers with salty sheep cheese and herbs — bread packed on the side.", t: 50,
-    type: "snack", tools: ["oven"], cuisine: "ukrainian", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/bilshe-nizh-salat-zakuska-z-perczyu-i-brynzy-vid-yevgena-klopotenka/", kcal: 530, diet: VEGGIE, contains: ["gluten", "dairy"],
+    type: "snack", tools: ["oven"], cuisine: "ukrainian", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/bilshe-nizh-salat-zakuska-z-perczyu-i-brynzy-vid-yevgena-klopotenka/", kcal: 560, diet: VEGGIE, contains: ["gluten", "dairy"],
     ing: [{ n: "Sweet peppers", q: "3 (450 g)" }, { n: "Brynza (sheep cheese)", q: "120 g" }, { n: "Dill", q: "10 g" }, { n: "Parsley", q: "10 g" },
       { n: "Sunflower oil", q: "2 tbsp" }, { n: "Black pepper", q: "1 pinch" }, { n: "Rye bread", q: "4 slices (160 g)" }],
     steps: ["Heat the oven to 200°C. Put the whole peppers on a lined tray and roast for 30 min, turning once, until soft and charred in places.",
@@ -2627,7 +2669,7 @@ const STARTER_MEALS = [
         "Дрібно поріж кріп і петрушку. Виклади перець у ланчбокс, покриши зверху бринзу й посип зеленню.",
         "Полий олією й поперчи. Хліб поклади окремо, щоб він лишився хрустким."] } },
   { e: "🍎", name: "Baked Apples with Cottage Cheese", d: "Soft, warm apples filled with sweet tvorog and raisins.", t: 35,
-    type: "snack", tools: ["oven"], cuisine: "ukrainian", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/zapecheni-yabluka-z-sirom-zgushhenim-molokom-i-gorihami/", kcal: 370, diet: VEGGIE, contains: ["dairy", "eggs"],
+    type: "snack", tools: ["oven"], cuisine: "ukrainian", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/zapecheni-yabluka-z-sirom-zgushhenim-molokom-i-gorihami/", kcal: 390, diet: VEGGIE, contains: ["dairy", "eggs"],
     ing: [{ n: "Apples", q: "4" }, { n: "Cottage cheese (tvorog)", q: "150 g" }, { n: "Eggs", q: "1 yolk" }, { n: "Sugar", q: "1 tbsp" },
       { n: "Raisins", q: "30 g" }, { n: "Cinnamon", q: "1 pinch" }],
     steps: ["Heat the oven to 180°C.",
@@ -2645,7 +2687,7 @@ const STARTER_MEALS = [
         "Запікай 20–25 хв, доки яблука не стануть м’якими. Їж теплими або остуди й поклади в ланчбокс."] } },
   // ---------- Ukraine: dinner ----------
   { e: "🥬", name: "Holubtsi (Cabbage Rolls with Pork & Rice)", d: "Soft cabbage leaves wrapped round pork and rice, slowly stewed in tomato.", t: 100,
-    type: "dinner", tools: ["hob"], cuisine: "ukrainian", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/zi-svynynoyu-ta-paprykoyu-golubczi-po-zakarpatsky-vid-yevgena-klopotenka/", kcal: 760, diet: [], contains: ["dairy"],
+    type: "dinner", tools: ["hob"], cuisine: "ukrainian", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/zi-svynynoyu-ta-paprykoyu-golubczi-po-zakarpatsky-vid-yevgena-klopotenka/", kcal: 920, diet: [], contains: ["dairy"],
     ing: [{ n: "White cabbage", q: "1 head (1 kg)" }, { n: "Pork mince", q: "300 g" }, { n: "Rice", q: "80 g" }, { n: "Onion", q: "1" },
       { n: "Carrot", q: "1" }, { n: "Tomato paste", q: "2 tbsp" }, { n: "Sunflower oil", q: "2 tbsp" }, { n: "Water", q: "400 ml" },
       { n: "Bay leaves", q: "2" }, { n: "Sour cream", q: "4 tbsp" }],
@@ -2666,7 +2708,7 @@ const STARTER_MEALS = [
       "Склади голубці в каструлю швом донизу. Розведи томатну пасту у воді з рештою засмажки, залий, додай лавровий лист і туши під кришкою на малому вогні 50 хв.",
       "Подавай гарячими з ложкою сметани."] } },
   { e: "🍖", name: "Kotlety with Mashed Potatoes (Homestyle Meat Patties)", d: "Juicy pan-fried patties with buttery mash, just like at home.", t: 50,
-    type: "dinner", tools: ["hob"], cuisine: "ukrainian", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/myasni-kotlety-v-aerogryli-prostyj-reczept-vid-yevgena-klopotenka/", kcal: 880, diet: [], contains: ["gluten", "dairy", "eggs"],
+    type: "dinner", tools: ["hob"], cuisine: "ukrainian", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/myasni-kotlety-v-aerogryli-prostyj-reczept-vid-yevgena-klopotenka/", kcal: 1100, diet: [], contains: ["gluten", "dairy", "eggs"],
     ing: [{ n: "Pork and beef mince", q: "300 g" }, { n: "White bread", q: "1 slice (40 g)" }, { n: "Milk", q: "150 ml" }, { n: "Onion", q: "1" },
       { n: "Garlic", q: "1 clove" }, { n: "Eggs", q: "1" }, { n: "Wheat flour", q: "2 tbsp" }, { n: "Potatoes", q: "600 g" },
       { n: "Butter", q: "20 g" }, { n: "Sunflower oil", q: "3 tbsp" }],
@@ -2685,7 +2727,7 @@ const STARTER_MEALS = [
       "Накрий сковорідку кришкою, зменш вогонь до малого й готуй ще 5 хв, доки котлети не просмажаться.",
       "Злий воду з картоплі, додай масло й решту теплого молока та розтовчи в пюре. Подавай із котлетами."] } },
   { e: "🥟", name: "Varenyky with Potatoes & Fried Onion (Dumplings)", d: "Soft boiled dumplings with potato filling, golden onions and sour cream.", t: 75,
-    type: "dinner", tools: ["hob"], cuisine: "ukrainian", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/klasychni-varenyky-z-kartopleyu-za-reczeptom-yevgena-klopotenka/", kcal: 840, diet: VEGGIE, contains: ["gluten", "dairy"],
+    type: "dinner", tools: ["hob"], cuisine: "ukrainian", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/klasychni-varenyky-z-kartopleyu-za-reczeptom-yevgena-klopotenka/", kcal: 920, diet: VEGGIE, contains: ["gluten", "dairy"],
     ing: [{ n: "Wheat flour", q: "200 g" }, { n: "Water", q: "100 ml" }, { n: "Sunflower oil", q: "3 tbsp" }, { n: "Potatoes", q: "400 g" },
       { n: "Onions", q: "2" }, { n: "Butter", q: "20 g" }, { n: "Salt", q: "1 tsp" }, { n: "Sour cream", q: "4 tbsp" }],
     steps: ["Mix the flour with a pinch of the salt, the water and 1 tbsp of the oil. Knead for 5 min into a smooth, soft dough, cover and rest for 30 min.",
@@ -2704,7 +2746,7 @@ const STARTER_MEALS = [
       "Вийми шумівкою, полий рештою засмажки й подавай зі сметаною."] } },
   // ---------- Ukraine: dessert ----------
   { e: "🍒", name: "Varenyky with Cherries (Sweet Dumplings)", d: "Tender dumplings bursting with sweet-sour cherries, with sour cream.", t: 70,
-    type: "dessert", tools: ["hob"], cuisine: "ukrainian", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/en/sour-cherry-dumplings/", kcal: 630, diet: VEGGIE, contains: ["gluten", "eggs", "dairy"],
+    type: "dessert", tools: ["hob"], cuisine: "ukrainian", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/en/sour-cherry-dumplings/", kcal: 700, diet: VEGGIE, contains: ["gluten", "eggs", "dairy"],
     ing: [{ n: "Wheat flour", q: "200 g" }, { n: "Water", q: "90 ml" }, { n: "Eggs", q: "1" }, { n: "Pitted cherries (frozen)", q: "300 g" },
       { n: "Sugar", q: "4 tbsp" }, { n: "Potato starch", q: "1 tbsp" }, { n: "Salt", q: "1 pinch" }, { n: "Sour cream", q: "4 tbsp" }],
     steps: ["Thaw the cherries in a sieve over a bowl for 20 min, so the juice drains off. Keep the juice.",
@@ -2722,7 +2764,7 @@ const STARTER_MEALS = [
       "Вари партіями у великій кількості води. Коли спливуть, вари ще 3 хв і вийми шумівкою.",
       "Прогрій вишневий сік з останньою 1 ст. л. цукру 2 хв. Полий ним вареники й подавай зі сметаною."] } },
   { e: "🥧", name: "Sharlotka (Fluffy Apple Sponge Cake)", d: "A light, airy sponge packed with juicy apples and a hint of cinnamon.", t: 60,
-    type: "dessert", tools: ["oven"], cuisine: "ukrainian", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/sharlotka-prostuj-retsept/", kcal: 490, diet: VEGGIE, contains: ["gluten", "eggs", "dairy"],
+    type: "dessert", tools: ["oven"], cuisine: "ukrainian", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/sharlotka-prostuj-retsept/", kcal: 500, diet: VEGGIE, contains: ["gluten", "eggs", "dairy"],
     ing: [{ n: "Eggs", q: "2" }, { n: "Sugar", q: "80 g" }, { n: "Wheat flour", q: "80 g" }, { n: "Baking powder", q: "½ tsp" },
       { n: "Apples", q: "2 (300 g)" }, { n: "Cinnamon", q: "½ tsp" }, { n: "Butter", q: "10 g" }],
     steps: ["Heat the oven to 180°C. Grease a small round tin (18 cm) with the butter.",
@@ -2740,7 +2782,7 @@ const STARTER_MEALS = [
       "Вилий тісто на яблука й випікай 30–35 хв, доки шарлотка зарум’яниться, а шпажка виходитиме сухою.",
       "Дай охолонути у формі 10 хв, тоді вийми й наріж."] } },
   { e: "🍰", name: "Syrna Zapikanka (Baked Cottage Cheese Pudding)", d: "A soft, creamy tvorog bake with raisins — a childhood favourite.", t: 75,
-    type: "dessert", tools: ["hob", "oven", "blender"], cuisine: "ukrainian", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/syrna-zapikanka-v-duhov/", kcal: 600, diet: VEGGIE, contains: ["dairy", "eggs", "gluten"],
+    type: "dessert", tools: ["hob", "oven", "blender"], cuisine: "ukrainian", country: "UA", src: "Ievgen Klopotenko (klopotenko.com)", url: "https://klopotenko.com/syrna-zapikanka-v-duhov/", kcal: 610, diet: VEGGIE, contains: ["dairy", "eggs", "gluten"],
     ing: [{ n: "Cottage cheese (tvorog)", q: "400 g" }, { n: "Eggs", q: "2" }, { n: "Sugar", q: "3 tbsp" }, { n: "Semolina (wheat)", q: "2 tbsp" },
       { n: "Sour cream", q: "3 tbsp" }, { n: "Raisins", q: "40 g" }, { n: "Vanilla sugar", q: "1 tsp" }, { n: "Butter", q: "10 g" }],
     steps: ["Pour boiling water over the raisins and leave for 10 min, then drain. Heat the oven to 180°C.",
@@ -2760,7 +2802,7 @@ const STARTER_MEALS = [
 
   // ===== Everyday Ukrainian home meals (country "UA"): cheap, simple, from АТБ shelves (Olena, 2026-12-03) =====
   { e: "🥣", name: "Hrechka (Buckwheat Porridge with Hot Milk)", d: "Fluffy buckwheat with butter and hot milk — the breakfast every Ukrainian grew up on.", t: 25,
-    type: "breakfast", tools: ["hob"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 380, diet: VEGGIE, contains: ["dairy"],
+    type: "breakfast", tools: ["hob"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 390, diet: VEGGIE, contains: ["dairy"],
     ing: [{ n: "Buckwheat", q: "120 g" }, { n: "Water", q: "300 ml" }, { n: "Milk", q: "300 ml" }, { n: "Butter", q: "20 g" },
       { n: "Sugar", q: "1 tbsp" }, { n: "Salt", q: "1 pinch" }],
     steps: ["Rinse the buckwheat in a sieve under cold water until the water runs clear.",
@@ -2794,7 +2836,7 @@ const STARTER_MEALS = [
         "Зніми з вогню, додай масло, накрий кришкою на 2 хв, тоді перемішай і подавай."] } },
 
   { e: "🍎", name: "Vivsianka (Oat Porridge with Apple & Cinnamon)", d: "Warm oats with soft apple, cinnamon and a little butter.", t: 15,
-    type: "breakfast", tools: ["hob"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 360, diet: VEGGIE, contains: ["gluten", "dairy"],
+    type: "breakfast", tools: ["hob"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 370, diet: VEGGIE, contains: ["gluten", "dairy"],
     ing: [{ n: "Rolled oats", q: "100 g" }, { n: "Water", q: "250 ml" }, { n: "Milk", q: "250 ml" }, { n: "Apples", q: "1 (180 g)" },
       { n: "Sugar", q: "1 tbsp" }, { n: "Cinnamon", q: "½ tsp" }, { n: "Butter", q: "10 g" }, { n: "Salt", q: "1 pinch" }],
     steps: ["Core the apple and cut it into small cubes.",
@@ -2812,7 +2854,7 @@ const STARTER_MEALS = [
         "Зніми з вогню, поклади масло й подавай."] } },
 
   { e: "🧀", name: "Hot Cheese & Tomato Sandwiches (Pan-Toasted)", d: "Buttered white bread with melted cheese and tomato, made in a pan under a lid.", t: 15,
-    type: "breakfast", tools: ["hob"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 370, diet: VEGGIE, contains: ["gluten", "dairy"],
+    type: "breakfast", tools: ["hob"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 350, diet: VEGGIE, contains: ["gluten", "dairy"],
     ing: [{ n: "White bread", q: "4 slices (120 g)" }, { n: "Butter", q: "20 g" }, { n: "Cheese", q: "60 g" }, { n: "Tomatoes", q: "1 (120 g)" },
       { n: "Black pepper", q: "1 pinch" }],
     steps: ["Spread the bread thinly with the butter.",
@@ -2830,7 +2872,7 @@ const STARTER_MEALS = [
         "Подавай гарячими."] } },
 
   { e: "🥄", name: "Syr zi Smetanoiu (Cottage Cheese with Sour Cream & Raisins)", d: "Sweet cottage cheese with sour cream and raisins — no cooking, ten minutes.", t: 10,
-    type: "breakfast", tools: ["hob"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 380, diet: VEGGIE, contains: ["dairy"],
+    type: "breakfast", tools: ["hob"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 370, diet: VEGGIE, contains: ["dairy"],
     ing: [{ n: "Raisins", q: "30 g" }, { n: "Cottage cheese (tvorog)", q: "300 g" }, { n: "Sugar", q: "2 tbsp" }, { n: "Vanilla sugar", q: "1 tsp" },
       { n: "Sour cream", q: "100 g" }],
     steps: ["Cover the raisins with boiling water for 5 min, then drain them.",
@@ -2846,7 +2888,7 @@ const STARTER_MEALS = [
         "Вмішай родзинки й подавай."] } },
 
   { e: "🍳", name: "Yaiechnia (Fried Eggs with Onion & Tomato on Rye)", d: "Eggs fried over soft onion and tomato, with rye bread and dill.", t: 15,
-    type: "brunch", tools: ["hob"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 385, diet: VEGGIE, contains: ["eggs", "gluten"],
+    type: "brunch", tools: ["hob"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 420, diet: VEGGIE, contains: ["eggs", "gluten"],
     ing: [{ n: "Onion", q: "1 (100 g)" }, { n: "Tomatoes", q: "2 (240 g)" }, { n: "Sunflower oil", q: "1 tbsp" }, { n: "Eggs", q: "4" },
       { n: "Salt", q: "1 pinch" }, { n: "Black pepper", q: "1 pinch" }, { n: "Dill", q: "5 g" }, { n: "Rye bread", q: "4 slices (120 g)" }],
     steps: ["Cut the onion into half rings and the tomatoes into slices.",
@@ -2864,7 +2906,7 @@ const STARTER_MEALS = [
         "Посічи кріп, посип зверху й подавай із житнім хлібом."] } },
 
   { e: "🥔", name: "Kartopliani Zrazy (Potato Patties Filled with Egg & Green Onion)", d: "Golden mashed-potato patties with a boiled egg and green onion filling, served with sour cream.", t: 60,
-    type: "brunch", tools: ["hob"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 690, diet: VEGGIE, contains: ["eggs", "gluten", "dairy"],
+    type: "brunch", tools: ["hob"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 790, diet: VEGGIE, contains: ["eggs", "gluten", "dairy"],
     ing: [{ n: "Potatoes", q: "600 g" }, { n: "Salt", q: "1 tsp" }, { n: "Eggs", q: "3" }, { n: "Green onions", q: "30 g" },
       { n: "Black pepper", q: "1 pinch" }, { n: "Wheat flour", q: "60 g" }, { n: "Sunflower oil", q: "4 tbsp" }, { n: "Sour cream", q: "80 g" }],
     steps: ["Peel the potatoes, cut them into chunks and boil them in salted water for 20 min, until soft. Drain and mash, then let cool for 10 min.",
@@ -2884,7 +2926,7 @@ const STARTER_MEALS = [
         "Подавай гарячими зі сметаною."] } },
 
   { e: "🍳", name: "Pyshnyi Omlet (Fluffy Milk Omelette with Green Onion)", d: "A tall, soft omelette of eggs and milk cooked slowly under a lid, with green onion and bread.", t: 15,
-    type: "brunch", tools: ["hob"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 320, diet: VEGGIE, contains: ["eggs", "dairy", "gluten"],
+    type: "brunch", tools: ["hob"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 330, diet: VEGGIE, contains: ["eggs", "dairy", "gluten"],
     ing: [{ n: "Eggs", q: "4" }, { n: "Milk", q: "120 ml" }, { n: "Salt", q: "1 pinch" }, { n: "Black pepper", q: "1 pinch" },
       { n: "Butter", q: "15 g" }, { n: "Green onions", q: "20 g" }, { n: "White bread", q: "2 slices (60 g)" }],
     steps: ["Whisk the eggs with the milk, the salt and the black pepper for 1 min, just until smooth.",
@@ -2900,7 +2942,7 @@ const STARTER_MEALS = [
         "Посічи зелену цибулю, посип зверху й одразу подавай із хлібом."] } },
 
   { e: "🥔", name: "Smazhena Kartoplia (Pan-Fried Potatoes with Onion)", d: "Golden fried potatoes with onion and dill, with a pickle on the side.", t: 35,
-    type: "brunch", tools: ["hob"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 560, diet: VEGAN, contains: [],
+    type: "brunch", tools: ["hob"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 600, diet: VEGAN, contains: [],
     ing: [{ n: "Potatoes", q: "800 g" }, { n: "Onion", q: "1 (100 g)" }, { n: "Sunflower oil", q: "4 tbsp" }, { n: "Salt", q: "½ tsp" },
       { n: "Black pepper", q: "1 pinch" }, { n: "Dill", q: "10 g" }, { n: "Pickled cucumbers", q: "2 (150 g)" }],
     steps: ["Peel the potatoes, cut them into thin sticks and pat them dry with a towel.",
@@ -2934,7 +2976,7 @@ const STARTER_MEALS = [
         "Дай постояти 5 хв, щоб смаки поєдналися, і подавай або поклади в ланчбокс."] } },
 
   { e: "🍞", name: "Hrinky (Rye Bread Fried with Garlic)", d: "Crunchy fried rye bread sticks rubbed with garlic — a cheap, salty snack.", t: 15,
-    type: "snack", tools: ["hob"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 450, diet: VEGAN, contains: ["gluten"],
+    type: "snack", tools: ["hob"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 600, diet: VEGAN, contains: ["gluten"],
     ing: [{ n: "Rye bread", q: "250 g" }, { n: "Sunflower oil", q: "4 tbsp" }, { n: "Garlic", q: "3 cloves" }, { n: "Salt", q: "½ tsp" },
       { n: "Dill", q: "10 g" }],
     steps: ["Cut the bread into sticks about 1.5 cm thick.",
@@ -2952,7 +2994,7 @@ const STARTER_MEALS = [
         "Їж теплими або остуди й візьми з собою."] } },
 
   { e: "🥗", name: "Vitaminnyi Salat (Cabbage & Carrot Slaw)", d: "Crunchy fresh cabbage and carrot with a splash of vinegar and sunflower oil — keeps well in a lunchbox.", t: 15,
-    type: "snack", tools: [], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 200, diet: VEGAN, contains: [],
+    type: "snack", tools: [], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 220, diet: VEGAN, contains: [],
     ing: [{ n: "White cabbage", q: "400 g" }, { n: "Salt", q: "½ tsp" }, { n: "Carrot", q: "1 (100 g)" }, { n: "Sugar", q: "1 tsp" },
       { n: "Table vinegar", q: "1 tsp" }, { n: "Unrefined sunflower oil", q: "2 tbsp" }, { n: "Dill", q: "10 g" }],
     steps: ["Shred the cabbage very thinly, sprinkle with the salt and squeeze it with your hands for 1 min, until it gives juice.",
@@ -2968,7 +3010,7 @@ const STARTER_MEALS = [
         "Полий олією, додай посічений кріп, перемішай і дай постояти 5 хв перед подачею."] } },
 
   { e: "🥔", name: "Kartoplia v Mundyrakh (Jacket Potatoes with Sunflower Oil & Sauerkraut)", d: "Potatoes boiled in their skins with fragrant sunflower oil, onion and sauerkraut.", t: 35,
-    type: "snack", tools: ["hob"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 300, diet: VEGAN, contains: [],
+    type: "snack", tools: ["hob"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 370, diet: VEGAN, contains: [],
     ing: [{ n: "Potatoes", q: "500 g" }, { n: "Salt", q: "1 tsp" }, { n: "Onion", q: "1 (100 g)" }, { n: "Garlic", q: "1 clove" },
       { n: "Unrefined sunflower oil", q: "2 tbsp" }, { n: "Dill", q: "10 g" }, { n: "Sauerkraut", q: "200 g" }],
     steps: ["Scrub the potatoes well, cover them with cold water in a pan, add the salt and bring to the boil.",
@@ -2986,7 +3028,7 @@ const STARTER_MEALS = [
         "Посип цибулею, часником і кропом та подавай із квашеною капустою."] } },
 
   { e: "🫛", name: "Pea Soup with Croutons", d: "Thick, warming and very cheap, with crunchy bread on top.", t: 80,
-    type: "lunch", tools: ["hob"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 600, diet: VEGAN, contains: ["gluten"],
+    type: "lunch", tools: ["hob"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 630, diet: VEGAN, contains: ["gluten"],
     ing: [{ n: "Split peas", q: "150 g" }, { n: "Water", q: "1500 ml" }, { n: "Potatoes", q: "300 g" }, { n: "Onion", q: "1" },
       { n: "Carrot", q: "1" }, { n: "Sunflower oil", q: "2 tbsp" }, { n: "Bay leaves", q: "2" }, { n: "Salt", q: "1 tsp" },
       { n: "Black pepper", q: "1 pinch" }, { n: "Rye bread", q: "2 slices (60 g)" }],
@@ -3008,7 +3050,7 @@ const STARTER_MEALS = [
         "Наріж хліб кубиками й підсуш на сухій сковорідці на середньому вогні 4–5 хв, а тоді посип ними суп."] } },
 
   { e: "🥬", name: "Kapusniak (Sauerkraut & Millet Soup)", d: "Tangy, hearty village soup with a spoon of sour cream.", t: 55,
-    type: "lunch", tools: ["hob"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 430, diet: VEGGIE, contains: ["dairy"],
+    type: "lunch", tools: ["hob"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 450, diet: VEGGIE, contains: ["dairy"],
     ing: [{ n: "Water", q: "1200 ml" }, { n: "Potatoes", q: "300 g" }, { n: "Millet", q: "40 g" }, { n: "Sauerkraut", q: "300 g" },
       { n: "Onion", q: "1" }, { n: "Carrot", q: "1" }, { n: "Sunflower oil", q: "2 tbsp" }, { n: "Tomato paste", q: "1 tbsp" },
       { n: "Salt", q: "½ tsp" }, { n: "Sour cream", q: "60 g" }],
@@ -3030,7 +3072,7 @@ const STARTER_MEALS = [
         "Вимкни вогонь, дай настоятися 5 хв і подавай зі сметаною в кожній тарілці."] } },
 
   { e: "🍲", name: "Meatball Soup (Sup z Frykadelkamy)", d: "Light, clear soup with little pork meatballs, potatoes and dill.", t: 45,
-    type: "lunch", tools: ["hob"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 560, diet: [], contains: [],
+    type: "lunch", tools: ["hob"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 590, diet: [], contains: [],
     ing: [{ n: "Pork mince", q: "250 g" }, { n: "Onion", q: "2" }, { n: "Salt", q: "1 tsp" }, { n: "Black pepper", q: "1 pinch" },
       { n: "Water", q: "1200 ml" }, { n: "Potatoes", q: "300 g" }, { n: "Carrot", q: "1" }, { n: "Sunflower oil", q: "1 tbsp" },
       { n: "Bay leaves", q: "1" }, { n: "Dill", q: "10 g" }],
@@ -3052,7 +3094,7 @@ const STARTER_MEALS = [
         "Посічи кріп, додай у суп, вимкни вогонь і подавай."] } },
 
   { e: "🥕", name: "Buckwheat with Fried Onion & Carrot", d: "Fluffy buckwheat with sweet golden onion, a true everyday lunch.", t: 30,
-    type: "lunch", tools: ["hob"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 580, diet: VEGAN, contains: [],
+    type: "lunch", tools: ["hob"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 600, diet: VEGAN, contains: [],
     ing: [{ n: "Buckwheat", q: "200 g" }, { n: "Water", q: "400 ml" }, { n: "Salt", q: "1 tsp" }, { n: "Onion", q: "1" },
       { n: "Carrot", q: "1" }, { n: "Sunflower oil", q: "3 tbsp" }, { n: "Black pepper", q: "1 pinch" }, { n: "Pickled cucumbers", q: "2 (160 g)" }],
     steps: ["Rinse the buckwheat, put it in a pot with the water and half the salt and bring to the boil.",
@@ -3070,7 +3112,7 @@ const STARTER_MEALS = [
         "Подавай із квашеними огірками, нарізаними четвертинками."] } },
 
   { e: "🍝", name: "Pasta with Fried Onion & Butter", d: "The budget classic: pasta, sweet golden onion, butter and pepper.", t: 20,
-    type: "dinner", tools: ["hob"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 690, diet: VEGGIE, contains: ["gluten", "dairy"],
+    type: "dinner", tools: ["hob"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 740, diet: VEGGIE, contains: ["gluten", "dairy"],
     ing: [{ n: "Water", q: "2000 ml" }, { n: "Salt", q: "2 tsp" }, { n: "Pasta", q: "250 g" }, { n: "Onion", q: "2" },
       { n: "Sunflower oil", q: "1 tbsp" }, { n: "Butter", q: "40 g" }, { n: "Black pepper", q: "½ tsp" }],
     steps: ["Bring the water to the boil with 1½ tsp of the salt.",
@@ -3088,7 +3130,7 @@ const STARTER_MEALS = [
         "Переклади макарони на сковорідку до цибулі, додай решту масла, решту солі, перець і відвар та перемішуй 1 хв. Подавай гарячими."] } },
 
   { e: "🥔", name: "Braised Cabbage with Potatoes", d: "Soft, tangy stewed cabbage with tomato and potatoes, all in one pot.", t: 55,
-    type: "dinner", tools: ["hob"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 470, diet: VEGAN, contains: [],
+    type: "dinner", tools: ["hob"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 490, diet: VEGAN, contains: [],
     ing: [{ n: "Onion", q: "1" }, { n: "Carrot", q: "1" }, { n: "Sunflower oil", q: "3 tbsp" }, { n: "White cabbage", q: "600 g" },
       { n: "Potatoes", q: "400 g" }, { n: "Tomato paste", q: "2 tbsp" }, { n: "Water", q: "200 ml" }, { n: "Bay leaves", q: "2" },
       { n: "Salt", q: "1 tsp" }, { n: "Black pepper", q: "1 pinch" }],
@@ -3108,7 +3150,7 @@ const STARTER_MEALS = [
         "Накрий кришкою й туши на малому вогні 25–30 хв, час від часу помішуючи, доки картопля не стане м’якою. Вийми лавровий лист і подавай."] } },
 
   { e: "🍗", name: "Oven-Baked Chicken Thighs with Potatoes", d: "Crispy garlicky chicken and golden potatoes from one tray.", t: 65,
-    type: "dinner", tools: ["oven"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 880, diet: [], contains: [],
+    type: "dinner", tools: ["oven"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 890, diet: [], contains: [],
     ing: [{ n: "Chicken thighs", q: "4 (600 g)" }, { n: "Garlic", q: "3 cloves" }, { n: "Salt", q: "1½ tsp" }, { n: "Black pepper", q: "½ tsp" },
       { n: "Sunflower oil", q: "2 tbsp" }, { n: "Potatoes", q: "600 g" }, { n: "Onion", q: "1" }, { n: "Dill", q: "10 g" }],
     steps: ["Heat the oven to 200 °C. Crush the garlic and rub the chicken with it, half the salt, the pepper and 1 tbsp of the oil.",
@@ -3126,7 +3168,7 @@ const STARTER_MEALS = [
         "Посічи кріп, посип ним страву й подавай."] } },
 
   { e: "🥞", name: "Kefir Oladky (Fluffy Little Pancakes)", d: "Thick, puffy pancakes on kefir, with a spoon of sour cream.", t: 30,
-    type: "dessert", tools: ["hob"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 750, diet: VEGGIE, contains: ["gluten", "dairy", "eggs"],
+    type: "dessert", tools: ["hob"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 870, diet: VEGGIE, contains: ["gluten", "dairy", "eggs"],
     ing: [{ n: "Kefir", q: "300 ml" }, { n: "Eggs", q: "1" }, { n: "Sugar", q: "2 tbsp" }, { n: "Salt", q: "1 pinch" },
       { n: "Baking soda", q: "½ tsp" }, { n: "Wheat flour", q: "200 g" }, { n: "Sunflower oil", q: "4 tbsp" }, { n: "Sour cream", q: "80 g" }],
     steps: ["Warm the kefir in a small pan on low heat for 1–2 min until just warm, not hot.",
@@ -3144,7 +3186,7 @@ const STARTER_MEALS = [
         "Смаж по 2–3 хв з кожного боку до золотистого кольору, доливаючи олію за потреби. Подавай теплими зі сметаною."] } },
 
   { e: "🍰", name: "Mannyk (Semolina Kefir Cake)", d: "Soft, moist little cake made from semolina and kefir.", t: 80,
-    type: "dessert", tools: ["oven"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 720, diet: VEGGIE, contains: ["gluten", "dairy", "eggs"],
+    type: "dessert", tools: ["oven"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 780, diet: VEGGIE, contains: ["gluten", "dairy", "eggs"],
     ing: [{ n: "Semolina (wheat)", q: "120 g" }, { n: "Kefir", q: "200 ml" }, { n: "Eggs", q: "1" }, { n: "Sugar", q: "80 g" },
       { n: "Vanilla sugar", q: "1 sachet (10 g)" }, { n: "Sunflower oil", q: "3 tbsp" }, { n: "Wheat flour", q: "30 g" }, { n: "Baking soda", q: "¼ tsp" },
       { n: "Butter", q: "10 g" }],
@@ -3164,7 +3206,7 @@ const STARTER_MEALS = [
         "Вилий тісто у форму й випікай 30–35 хв, доки манник не зарум’яниться, а зубочистка не виходитиме сухою. Дай охолонути 10 хв, перш ніж різати."] } },
 
   { e: "🥟", name: "Lazy Varenyky (Sweet Cottage Cheese Dumplings)", d: "Quick little cottage cheese dumplings with butter and sour cream.", t: 30,
-    type: "dessert", tools: ["hob"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 690, diet: VEGGIE, contains: ["gluten", "dairy", "eggs"],
+    type: "dessert", tools: ["hob"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 700, diet: VEGGIE, contains: ["gluten", "dairy", "eggs"],
     ing: [{ n: "Cottage cheese (tvorog)", q: "400 g" }, { n: "Eggs", q: "1" }, { n: "Sugar", q: "2 tbsp" }, { n: "Salt", q: "1 pinch" },
       { n: "Wheat flour", q: "120 g" }, { n: "Water", q: "2000 ml" }, { n: "Butter", q: "20 g" }, { n: "Sour cream", q: "80 g" }],
     steps: ["Mash the cottage cheese with a fork until there are no big lumps, then mix in the egg, sugar and salt.",
@@ -3202,7 +3244,7 @@ const STARTER_MEALS = [
         "Випікай 12–15 хв до золотистих країв. Дай печиву охолонути на деку 5 хв — остигаючи, воно затвердне."] } },
 // Round 1 (2026-12-04): 33 cheap, quick, vegan and no-cook lunches and dinners, checked
 { e: "🍲", name: "Buckwheat with Chicken Liver in Sour Cream", d: "Soft liver in a creamy onion sauce over fluffy buckwheat — cheap and filling.", t: 35,
-  type: "dinner", tools: ["hob"], cuisine: "ukrainian", country: "UA", src: "Ukrainian home cooking", kcal: 680, diet: [], contains: ["dairy"],
+  type: "dinner", tools: ["hob"], cuisine: "ukrainian", country: "UA", src: "Ukrainian home cooking", kcal: 740, diet: [], contains: ["dairy"],
   ing: [{ n: "Buckwheat", q: "160 g" }, { n: "Water", q: "320 ml" }, { n: "Chicken liver", q: "350 g" }, { n: "Onion", q: "1 (150 g)" },
     { n: "Carrot", q: "1 (100 g)" }, { n: "Sunflower oil", q: "2 tbsp" }, { n: "Sour cream", q: "100 g" }, { n: "Salt", q: "1 tsp" }, { n: "Black pepper", q: "1 pinch" }],
   steps: ["Rinse the buckwheat, put it in a pot with the water and a pinch of the salt and bring to the boil. Cover, turn the heat to low and cook for 15 min until the water is gone.",
@@ -3221,7 +3263,7 @@ const STARTER_MEALS = [
       "Вмішай сметану й 3 ст. л. води, зменш вогонь до малого й туши 5 хв, доки печінка не просмажиться. Посоли й поперчи рештою солі та перцем.",
       "Подавай печінку із соусом на гречці."] } },
 { e: "🍝", name: "Makarony po-flotsky (Pasta with Fried Pork Mince & Onion)", d: "The classic weeknight pasta tossed with crispy mince and sweet onion.", t: 25,
-  type: "dinner", tools: ["hob"], cuisine: "ukrainian", country: "UA", src: "Ukrainian home cooking", kcal: 880, diet: [], contains: ["gluten"],
+  type: "dinner", tools: ["hob"], cuisine: "ukrainian", country: "UA", src: "Ukrainian home cooking", kcal: 960, diet: [], contains: ["gluten"],
   ing: [{ n: "Pasta", q: "250 g" }, { n: "Pork mince", q: "300 g" }, { n: "Onion", q: "1 (150 g)" }, { n: "Sunflower oil", q: "1 tbsp" },
     { n: "Tomato paste", q: "1 tbsp" }, { n: "Salt", q: "1 tsp" }, { n: "Black pepper", q: "1 pinch" }, { n: "Parsley", q: "10 g" }],
   steps: ["Bring a large pot of salted water to the boil and cook the pasta for 8–10 min (as on the pack). Keep 4 tbsp of the pasta water, then drain.",
@@ -3240,7 +3282,7 @@ const STARTER_MEALS = [
       "Переклади макарони в сковорідку разом із залишеною водою й перемішуй на малому вогні 2 хв.",
       "Наріж петрушку й посип зверху перед подаванням."] } },
 { e: "🍄‍🟫", name: "Potatoes Stewed with Mushrooms & Onion", d: "Soft potatoes and champignons braised with onion and dill, one pot.", t: 40,
-  type: "dinner", tools: ["hob"], cuisine: "ukrainian", country: "UA", src: "Ukrainian home cooking", kcal: 450, diet: VEGAN, contains: [],
+  type: "dinner", tools: ["hob"], cuisine: "ukrainian", country: "UA", src: "Ukrainian home cooking", kcal: 540, diet: VEGAN, contains: [],
   ing: [{ n: "Potatoes", q: "700 g" }, { n: "Mushrooms (champignons)", q: "300 g" }, { n: "Onion", q: "1 (150 g)" }, { n: "Garlic", q: "2 cloves" },
     { n: "Sunflower oil", q: "3 tbsp" }, { n: "Water", q: "250 ml" }, { n: "Bay leaves", q: "1" }, { n: "Salt", q: "1 tsp" }, { n: "Dill", q: "10 g" }],
   steps: ["Peel the potatoes and cut them into chunks of about 3 cm. Slice the mushrooms and chop the onion.",
@@ -3257,8 +3299,8 @@ const STARTER_MEALS = [
       "Додай картоплю, воду, лавровий лист і сіль. Доведи до кипіння, накрий кришкою й туши на малому вогні 20 хв, доки картопля не стане м’якою.",
       "Розчави часник, наріж кріп і вмішай обидва. Залиш під кришкою на 2 хв, вийми лавровий лист і подавай."] } },
 { e: "🫘", name: "Stewed Red Beans in Tomato with Rye Bread", d: "Beans simmered with onion, carrot and garlic in a thick tomato sauce.", t: 25,
-  type: "dinner", tools: ["hob"], cuisine: "ukrainian", country: "UA", src: "Ukrainian home cooking", kcal: 520, diet: VEGAN, contains: ["gluten"],
-  ing: [{ n: "Canned red kidney beans", q: "2 cans (800 g)" }, { n: "Onion", q: "1 (150 g)" }, { n: "Carrot", q: "1 (100 g)" }, { n: "Garlic", q: "2 cloves" },
+  type: "dinner", tools: ["hob"], cuisine: "ukrainian", country: "UA", src: "Ukrainian home cooking", kcal: 820, diet: VEGAN, contains: ["gluten"],
+  ing: [{ n: "Canned red kidney beans", q: "2 cans (400 g each)" }, { n: "Onion", q: "1 (150 g)" }, { n: "Carrot", q: "1 (100 g)" }, { n: "Garlic", q: "2 cloves" },
     { n: "Tomato paste", q: "2 tbsp" }, { n: "Sunflower oil", q: "2 tbsp" }, { n: "Water", q: "150 ml" }, { n: "Salt", q: "½ tsp" }, { n: "Parsley", q: "10 g" }, { n: "Rye bread", q: "150 g" }],
   steps: ["Drain the beans and rinse them. Chop the onion and grate the carrot.",
     "Fry the onion and carrot in the oil in a pan on medium heat for 7–8 min until soft and golden.",
@@ -3266,7 +3308,7 @@ const STARTER_MEALS = [
     "Simmer on low heat for 10 min, stirring now and then, until the sauce is thick. Crush 1 garlic clove into the beans.",
     "Chop the parsley and sprinkle it on top. Rub the rye bread with the other garlic clove and serve it on the side."],
   uk: { name: "Тушкована квасоля в томаті з житнім хлібом", d: "Квасоля, тушкована з цибулею, морквою й часником у густому томатному соусі.",
-    ing: [{ n: "Квасоля червона консервована", q: "2 банки (800 г)" }, { n: "Цибуля", q: "1 шт. (150 г)" }, { n: "Морква", q: "1 шт. (100 г)" }, { n: "Часник", q: "2 зубчики" },
+    ing: [{ n: "Квасоля червона консервована", q: "2 банки (по 400 г)" }, { n: "Цибуля", q: "1 шт. (150 г)" }, { n: "Морква", q: "1 шт. (100 г)" }, { n: "Часник", q: "2 зубчики" },
       { n: "Томатна паста", q: "2 ст. л." }, { n: "Олія соняшникова", q: "2 ст. л." }, { n: "Вода", q: "150 мл" }, { n: "Сіль", q: "½ ч. л." }, { n: "Петрушка", q: "10 г" }, { n: "Хліб житній", q: "150 г" }],
     steps: ["Злий рідину з квасолі й промий її. Наріж цибулю, натри моркву.",
       "Обсмаж цибулю й моркву на олії в сковорідці на середньому вогні 7–8 хв до м’якості й золотистого кольору.",
@@ -3274,7 +3316,7 @@ const STARTER_MEALS = [
       "Туши на малому вогні 10 хв, час від часу помішуючи, доки соус не загусне. Видави в квасолю 1 зубчик часнику.",
       "Наріж петрушку й посип зверху. Натри житній хліб другим зубчиком часнику й подавай поруч."] } },
 { e: "🥗", name: "Red Bean Salad with Pickles & Rye Bread", d: "A no-cook, crunchy bean salad with pickles and fragrant sunflower oil.", t: 15,
-  type: "dinner", tools: [], cuisine: "ukrainian", country: "UA", src: "Ukrainian home cooking", kcal: 510, diet: VEGAN, contains: ["gluten"],
+  type: "dinner", tools: [], cuisine: "ukrainian", country: "UA", src: "Ukrainian home cooking", kcal: 700, diet: VEGAN, contains: ["gluten"],
   ing: [{ n: "Canned red kidney beans", q: "1 can (400 g)" }, { n: "Pickled cucumbers", q: "3 (200 g)" }, { n: "Red onion", q: "1 (100 g)" }, { n: "Canned green peas", q: "½ can (200 g)" },
     { n: "Green onions", q: "20 g" }, { n: "Unrefined sunflower oil", q: "2 tbsp" }, { n: "Black pepper", q: "1 pinch" }, { n: "Rye bread", q: "200 g" }],
   steps: ["Drain the beans and the peas and rinse the beans. Put both in a bowl.",
@@ -3291,7 +3333,7 @@ const STARTER_MEALS = [
       "Полий олією, поперчи й обережно перемішай. Скуштуй — огірки солоні, тож сіль зазвичай не потрібна.",
       "Залиш на 5 хв, щоб цибуля трохи пом’якшала, і подавай зі скибочками житнього хліба."] } },
 { e: "🐟", name: "Herring with Boiled Potatoes, Onion & Dill", d: "The beloved simple supper: warm potatoes, salty herring, onion and oil.", t: 30,
-  type: "dinner", tools: ["hob"], cuisine: "ukrainian", country: "UA", src: "Ukrainian home cooking", kcal: 560, diet: FISHY, contains: ["fish"],
+  type: "dinner", tools: ["hob"], cuisine: "ukrainian", country: "UA", src: "Ukrainian home cooking", kcal: 580, diet: FISHY, contains: ["fish"],
   ing: [{ n: "Potatoes", q: "600 g" }, { n: "Herring fillet (salted fish)", q: "150 g" }, { n: "Red onion", q: "1 (100 g)" }, { n: "Unrefined sunflower oil", q: "2 tbsp" },
     { n: "Table vinegar", q: "1 tsp" }, { n: "Dill", q: "10 g" }, { n: "Salt", q: "1 tsp" }],
   steps: ["Peel the potatoes, cut big ones in half and put them in a pot. Cover with water, add the salt and bring to the boil.",
@@ -3308,7 +3350,7 @@ const STARTER_MEALS = [
       "Наріж оселедець шматочками по 2 см, а кріп — дрібно.",
       "Виклади гарячу картоплю на тарілки, полий олією й посип кропом. Поруч поклади оселедець і кільця цибулі."] } },
 { e: "🐠", name: "Pollock Braised with Carrot & Onion, with Mash", d: "Tender white fish under a sweet carrot-tomato topping, with soft mashed potatoes.", t: 45,
-  type: "dinner", tools: ["hob"], cuisine: "ukrainian", country: "UA", src: "Ukrainian home cooking", kcal: 680, diet: FISHY, contains: ["fish", "gluten"],
+  type: "dinner", tools: ["hob"], cuisine: "ukrainian", country: "UA", src: "Ukrainian home cooking", kcal: 760, diet: FISHY, contains: ["fish", "gluten"],
   ing: [{ n: "Pollock fillet", q: "400 g" }, { n: "Flour", q: "2 tbsp" }, { n: "Carrots", q: "2 (200 g)" }, { n: "Onion", q: "1 (150 g)" },
     { n: "Tomato paste", q: "2 tbsp" }, { n: "Sunflower oil", q: "4 tbsp" }, { n: "Water", q: "200 ml" }, { n: "Bay leaves", q: "1" }, { n: "Salt", q: "1½ tsp" }, { n: "Potatoes", q: "600 g" }],
   steps: ["Peel the potatoes, cut them in halves and boil in salted water (½ tsp salt) on medium heat for 20 min until soft.",
@@ -3327,7 +3369,7 @@ const STARTER_MEALS = [
       "Виклади рибу на овочі, накрий кришкою й туши на малому вогні 10 хв, доки риба не почне легко розділятися на шматочки.",
       "Злий воду з картоплі, розімни її з 3 ст. л. відвару й подавай з рибою та овочами."] } },
 { e: "🍛", name: "Plov with Chicken (One-Pot Rice Pilaf)", d: "Golden rice with chicken, lots of carrot and a whole head of garlic.", t: 55,
-  type: "dinner", tools: ["hob"], cuisine: "ukrainian", country: "UA", src: "Ukrainian home cooking", kcal: 950, diet: [], contains: [],
+  type: "dinner", tools: ["hob"], cuisine: "ukrainian", country: "UA", src: "Ukrainian home cooking", kcal: 1100, diet: [], contains: [],
   ing: [{ n: "Boneless chicken thighs", q: "400 g" }, { n: "Rice", q: "200 g" }, { n: "Carrots", q: "2 (250 g)" }, { n: "Onion", q: "1 (150 g)" },
     { n: "Garlic", q: "1 head (40 g)" }, { n: "Ground cumin", q: "1 tsp" }, { n: "Turmeric", q: "½ tsp" }, { n: "Sunflower oil", q: "4 tbsp" }, { n: "Water", q: "450 ml" }, { n: "Salt", q: "1½ tsp" }],
   steps: ["Cut the chicken into 3 cm pieces, the onion into half-rings and the carrots into thin sticks. Rinse the rice until the water runs clear.",
@@ -3346,7 +3388,7 @@ const STARTER_MEALS = [
       "Розрівняй рис зверху, не перемішуючи, і встроми в центр цілу головку часнику. Накрий кришкою й вари на малому вогні 20 хв, доки вода не вбереться.",
       "Вимкни вогонь, залиш під кришкою на 10 хв, потім обережно перемішай і подавай."] } },
 { e: "🥘", name: "Vegetable Ragout with Zucchini & Potatoes", d: "A thrifty one-pot stew of potatoes, zucchini and carrot in tomato.", t: 40,
-  type: "dinner", tools: ["hob"], cuisine: "ukrainian", country: "UA", src: "Ukrainian home cooking", kcal: 380, diet: VEGAN, contains: [],
+  type: "dinner", tools: ["hob"], cuisine: "ukrainian", country: "UA", src: "Ukrainian home cooking", kcal: 450, diet: VEGAN, contains: [],
   ing: [{ n: "Potatoes", q: "400 g" }, { n: "Zucchini", q: "1 (300 g)" }, { n: "Carrot", q: "1 (100 g)" }, { n: "Onion", q: "1 (150 g)" },
     { n: "Garlic", q: "2 cloves" }, { n: "Tomato paste", q: "2 tbsp" }, { n: "Sunflower oil", q: "3 tbsp" }, { n: "Water", q: "250 ml" }, { n: "Salt", q: "1 tsp" }, { n: "Dill", q: "10 g" }],
   steps: ["Peel the potatoes and cut them and the zucchini into 2 cm cubes. Chop the onion and grate the carrot.",
@@ -3384,7 +3426,7 @@ const STARTER_MEALS = [
       "Вийми їх шумівкою просто в сковорідку з цибулею й добре перемішай.",
       "Подавай зі сметаною й нарізаним кропом."] } },
 { e: "🧄", name: "Cottage Cheese with Garlic & Dill on Rye, with Cucumbers", d: "A no-cook light supper: garlicky herb cheese spread on dark bread.", t: 10,
-  type: "dinner", tools: [], cuisine: "ukrainian", country: "UA", src: "Ukrainian home cooking", kcal: 480, diet: VEGGIE, contains: ["dairy", "gluten"],
+  type: "dinner", tools: [], cuisine: "ukrainian", country: "UA", src: "Ukrainian home cooking", kcal: 520, diet: VEGGIE, contains: ["dairy", "gluten"],
   ing: [{ n: "Cottage cheese", q: "300 g" }, { n: "Sour cream", q: "60 g" }, { n: "Garlic", q: "2 cloves" }, { n: "Dill", q: "15 g" },
     { n: "Green onions", q: "20 g" }, { n: "Salt", q: "½ tsp" }, { n: "Rye bread", q: "200 g" }, { n: "Cucumber", q: "1 (200 g)" }],
   steps: ["Put the cottage cheese and sour cream in a bowl and mash with a fork until creamy.",
@@ -3399,7 +3441,7 @@ const STARTER_MEALS = [
       "Наріж житній хліб і огірок скибочками.",
       "Щедро намаж сир на хліб, виклади зверху скибочки огірка, а решту огірка подай поруч."] } },
 { e: "🍗", name: "Chakhokhbili (Georgian Chicken in Tomatoes)", d: "Tender chicken slowly stewed with onions, tomatoes and lots of coriander.", t: 60,
-    type: "dinner", tools: ["hob"], cuisine: "georgian", kcal: 650, diet: [], contains: [],
+    type: "dinner", tools: ["hob"], cuisine: "georgian", kcal: 690, diet: [], contains: [],
     ing: [{ n: "Chicken thighs", q: "700 g" }, { n: "Onions", q: "2 (300 g)" }, { n: "Tomatoes", q: "500 g" }, { n: "Tomato paste", q: "1 tbsp" },
       { n: "Garlic", q: "3 cloves" }, { n: "Fresh coriander", q: "20 g" }, { n: "Chili flakes", q: "½ tsp" }, { n: "Salt", q: "1 tsp" }],
     steps: ["Put the chicken thighs skin-side down in a dry deep frying pan and brown them over medium-high heat for 8–10 min, then turn and brown for 3 min more. The skin gives enough fat, so no oil is needed.",
@@ -3416,7 +3458,7 @@ const STARTER_MEALS = [
         "Поверни курку, додай сіль і пластівці чилі, накрий кришкою й туши на слабкому вогні 30 хв, один раз перевернувши шматки, доки курка не приготується, а соус не загусне.",
         "Розчави часник і поріж кінзу. Вмішай обидва, вимкни вогонь і залиш під кришкою на 5 хв перед подачею."] } },
 { e: "🍚", name: "Egg Fried Rice", d: "Quick, savoury and a great way to use cold rice.", t: 35,
-    type: "dinner", tools: ["hob"], cuisine: "asian", kcal: 560, diet: VEGGIE, contains: ["eggs", "soy", "gluten"],
+    type: "dinner", tools: ["hob"], cuisine: "asian", kcal: 590, diet: VEGGIE, contains: ["eggs", "soy", "gluten"],
     ing: [{ n: "Rice", q: "150 g" }, { n: "Eggs", q: "3" }, { n: "Carrot", q: "1 (80 g)" }, { n: "Canned green peas", q: "100 g" },
       { n: "Green onions", q: "30 g" }, { n: "Garlic", q: "2 cloves" }, { n: "Soy sauce", q: "2 tbsp" }, { n: "Sunflower oil", q: "2 tbsp" }],
     steps: ["Rinse the rice, add 300 ml water and bring to a boil. Cover and cook on low heat for 12 min, then spread it on a plate to cool for 10 min (yesterday's cold rice is even better).",
@@ -3435,7 +3477,7 @@ const STARTER_MEALS = [
         "Додай рис і горошок і смаж на сильному вогні, помішуючи, 4–5 хв, доки рис не прогріється й не почне потріскувати.",
         "Влий соєвий соус, поверни яйця, розламуючи їх на шматочки, смаж ще 1 хв і посип зеленою цибулею."] } },
 { e: "🍝", name: "Spaghetti Aglio e Olio", d: "Garlic, olive oil and a little chili: Italy's midnight pasta.", t: 15,
-    type: "dinner", tools: ["hob"], cuisine: "italian", kcal: 600, diet: VEGAN, contains: ["gluten"],
+    type: "dinner", tools: ["hob"], cuisine: "italian", kcal: 660, diet: VEGAN, contains: ["gluten"],
     ing: [{ n: "Spaghetti", q: "200 g" }, { n: "Garlic", q: "4 cloves" }, { n: "Olive oil", q: "4 tbsp" }, { n: "Chili flakes", q: "½ tsp" },
       { n: "Parsley", q: "15 g" }, { n: "Salt", q: "1 tbsp" }],
     steps: ["Bring 2 litres of water with the salt to a boil and cook the spaghetti 1 min less than the packet says (about 8–9 min).",
@@ -3452,7 +3494,7 @@ const STARTER_MEALS = [
         "Влий у сковорідку 100 мл води з-під пасти, потім переклади спагеті щипцями просто туди.",
         "Перемішуй на середньому вогні 1–2 хв, доки соус не стане глянцевим і не обгорне пасту. Вмішай петрушку й одразу подавай."] } },
 { e: "🐟", name: "Tuna & White Bean Salad", d: "An Italian no-cook classic: creamy beans, tuna and a sharp lemon dressing.", t: 15,
-    type: "dinner", tools: [], cuisine: "italian", kcal: 620, diet: FISHY, contains: ["fish", "gluten"],
+    type: "dinner", tools: [], cuisine: "italian", kcal: 700, diet: FISHY, contains: ["fish", "gluten"],
     ing: [{ n: "Canned tuna", q: "1 can (160 g)" }, { n: "Canned cannellini beans", q: "1 can (400 g)" }, { n: "Red onion", q: "½ (60 g)" }, { n: "Tomatoes", q: "2 (200 g)" },
       { n: "Parsley", q: "15 g" }, { n: "Lemon", q: "½" }, { n: "Olive oil", q: "3 tbsp" }, { n: "Salt & pepper", q: "½ tsp" }, { n: "Crusty bread", q: "4 slices (120 g)" }],
     steps: ["Slice the red onion very thinly, cover it with cold water for 5 min to soften its bite, then drain.",
@@ -3471,7 +3513,7 @@ const STARTER_MEALS = [
         "Додай квасолю, цибулю, помідори й петрушку, перемішай, а потім обережно вмішай тунець, щоб він лишився шматочками.",
         "Подавай із хрустким хлібом, щоб вимочити заправку."] } },
 { e: "🥑", name: "Black Bean & Avocado Salad Bowls", d: "A bright Mexican-style bowl with lime and coriander, no cooking at all.", t: 15,
-    type: "dinner", tools: [], cuisine: "mexican", kcal: 440, diet: VEGAN, contains: [],
+    type: "dinner", tools: [], cuisine: "mexican", kcal: 520, diet: VEGAN, contains: [],
     ing: [{ n: "Black beans", q: "1 can (400 g)" }, { n: "Avocado", q: "1" }, { n: "Tomatoes", q: "2 (200 g)" }, { n: "Bell pepper", q: "1 (150 g)" },
       { n: "Red onion", q: "½ (60 g)" }, { n: "Fresh coriander", q: "15 g" }, { n: "Lime", q: "1" }, { n: "Olive oil", q: "2 tbsp" },
       { n: "Ground cumin", q: "½ tsp" }, { n: "Salt", q: "½ tsp" }],
@@ -3490,7 +3532,7 @@ const STARTER_MEALS = [
         "У великій мисці збий сік лайма з оливковою олією, зірою й сіллю.",
         "Додай квасолю, овочі й кінзу й обережно перемішай, щоб авокадо не втратило форму. Залиш на 5 хв, щоб смаки поєдналися, і розклади по мисках."] } },
 { e: "🥙", name: "Turkish Köfte in Pita with Garlic Yogurt", d: "Juicy cumin-spiced beef patties with tomatoes and cool garlic yogurt.", t: 30,
-    type: "dinner", tools: ["hob"], cuisine: "middle-eastern", kcal: 750, diet: [], contains: ["gluten", "dairy"],
+    type: "dinner", tools: ["hob"], cuisine: "middle-eastern", kcal: 860, diet: [], contains: ["gluten", "dairy"],
     ing: [{ n: "Minced beef", q: "400 g" }, { n: "Onion", q: "1 small (80 g)" }, { n: "Parsley", q: "20 g" }, { n: "Ground cumin", q: "1 tsp" },
       { n: "Salt", q: "1 tsp" }, { n: "Sunflower oil", q: "1 tbsp" }, { n: "Plain yogurt", q: "150 g" }, { n: "Garlic", q: "1 clove" },
       { n: "Tomatoes", q: "2 (200 g)" }, { n: "Pita bread", q: "2" }],
@@ -3509,7 +3551,7 @@ const STARTER_MEALS = [
         "Тим часом видави часник у йогурт, додай решту солі, наріж помідори скибочками й обірви листочки з решти петрушки.",
         "Підігрій піти на сковорідці по 30 секунд з кожного боку й наповни їх кюфте, помідорами, листям петрушки й часниковим йогуртом."] } },
 { e: "🥣", name: "Mercimek (Turkish Red Lentil Soup)", d: "Silky, warming and very cheap, with a sizzle of chili oil on top.", t: 35,
-    type: "lunch", tools: ["hob"], cuisine: "middle-eastern", kcal: 420, diet: VEGAN, contains: [],
+    type: "lunch", tools: ["hob"], cuisine: "middle-eastern", kcal: 460, diet: VEGAN, contains: [],
     ing: [{ n: "Red lentils", q: "150 g" }, { n: "Onion", q: "1 (120 g)" }, { n: "Carrot", q: "1 (80 g)" }, { n: "Tomato paste", q: "1 tbsp" },
       { n: "Water", q: "1 litre" }, { n: "Ground cumin", q: "1 tsp" }, { n: "Sunflower oil", q: "2 tbsp" }, { n: "Chili flakes", q: "½ tsp" },
       { n: "Lemon", q: "½" }, { n: "Salt", q: "1 tsp" }],
@@ -3530,7 +3572,7 @@ const STARTER_MEALS = [
         "Енергійно збивай віночком 1 хв, доки суп не стане однорідним, і посоли.",
         "Підігрій решту олії з пластівцями чилі в маленькій сковорідці 30 секунд, полий нею суп у тарілках і подавай із часточками лимона."] } },
 { e: "🫘", name: "Pasta e Fagioli (Italian Bean & Pasta Soup)", d: "A thick, cosy Italian soup of beans, tomatoes and little pasta.", t: 40,
-    type: "lunch", tools: ["hob"], cuisine: "italian", kcal: 520, diet: VEGAN, contains: ["gluten"],
+    type: "lunch", tools: ["hob"], cuisine: "italian", kcal: 640, diet: VEGAN, contains: ["gluten"],
     ing: [{ n: "Onion", q: "1 (120 g)" }, { n: "Carrot", q: "1 (80 g)" }, { n: "Celery", q: "1 stalk (60 g)" }, { n: "Garlic", q: "2 cloves" },
       { n: "Olive oil", q: "2 tbsp" }, { n: "Oregano", q: "1 tsp" }, { n: "Canned tomatoes", q: "1 can (400 g)" }, { n: "Canned cannellini beans", q: "1 can (400 g)" },
       { n: "Vegetable stock", q: "700 ml" }, { n: "Pasta", q: "100 g" }],
@@ -3549,7 +3591,7 @@ const STARTER_MEALS = [
         "Набери черпак квасолі, розімни виделкою й поверни в суп, щоб він загус.",
         "Додай макарони й вари 10–12 хв, часто помішуючи, щоб не прилипали, доки вони не стануть м’якими, а суп густим. Дай постояти 2 хв перед подачею."] } },
 { e: "🍳", name: "Oyakodon (Japanese Chicken & Egg Rice Bowl)", d: "Sweet-savoury chicken and soft egg on fluffy rice, Japanese home comfort.", t: 30,
-    type: "lunch", tools: ["hob"], cuisine: "asian", kcal: 650, diet: [], contains: ["eggs", "soy", "gluten"],
+    type: "lunch", tools: ["hob"], cuisine: "asian", kcal: 680, diet: [], contains: ["eggs", "soy", "gluten"],
     ing: [{ n: "Rice", q: "150 g" }, { n: "Boneless chicken thighs", q: "250 g" }, { n: "Onion", q: "1 (120 g)" }, { n: "Eggs", q: "3" },
       { n: "Soy sauce", q: "2 tbsp" }, { n: "Sugar", q: "1 tbsp" }, { n: "Chicken stock", q: "150 ml" }, { n: "Green onions", q: "20 g" }],
     steps: ["Rinse the rice, add 300 ml water and bring to a boil. Cover and cook on low heat for 12 min, then leave covered for 5 min.",
@@ -3568,7 +3610,7 @@ const STARTER_MEALS = [
         "Злегка збий яйця (смужки білка — це нормально), влий їх по колу, накрий кришкою й готуй на слабкому вогні 1–2 хв, доки вони ледь схопляться, але лишаться м’якими.",
         "Розклади рис по мисках, зверху виклади курку з яйцем і соусом та посип нарізаною зеленою цибулею."] } },
 { e: "🥗", name: "Georgian Tomato & Cucumber Salad with Walnuts", d: "Juicy summer vegetables in a garlicky walnut dressing, with bread on the side.", t: 15,
-    type: "lunch", tools: [], cuisine: "georgian", kcal: 540, diet: VEGAN, contains: ["nuts", "gluten"],
+    type: "lunch", tools: [], cuisine: "georgian", kcal: 570, diet: VEGAN, contains: ["nuts", "gluten"],
     ing: [{ n: "Tomatoes", q: "400 g" }, { n: "Cucumber", q: "2 (300 g)" }, { n: "Red onion", q: "½ (60 g)" }, { n: "Walnuts", q: "60 g" },
       { n: "Garlic", q: "1 clove" }, { n: "Fresh coriander", q: "20 g" }, { n: "Red wine vinegar", q: "1 tbsp" }, { n: "Unrefined sunflower oil", q: "2 tbsp" },
       { n: "Salt", q: "½ tsp" }, { n: "Crusty bread", q: "4 slices (120 g)" }],
@@ -3587,7 +3629,7 @@ const STARTER_MEALS = [
         "Виклади овочі в миску, полий нерафінованою соняшниковою олією, додай горіхову пасту й кінзу та перемішай перед самою подачею.",
         "Подавай із хрустким хлібом, щоб вимочити сік."] } },
 { e: "🌶️", name: "Chili sin Carne with Rice", d: "Smoky, gently spicy black bean chili, no meat needed.", t: 30,
-    type: "lunch", tools: ["hob"], cuisine: "mexican", kcal: 500, diet: VEGAN, contains: [],
+    type: "lunch", tools: ["hob"], cuisine: "mexican", kcal: 560, diet: VEGAN, contains: [],
     ing: [{ n: "Rice", q: "120 g" }, { n: "Onion", q: "1 (120 g)" }, { n: "Bell pepper", q: "1 (150 g)" }, { n: "Sunflower oil", q: "1 tbsp" },
       { n: "Ground cumin", q: "1 tsp" }, { n: "Smoked paprika", q: "1 tsp" }, { n: "Chili flakes", q: "½ tsp" }, { n: "Black beans", q: "1 can (400 g)" },
       { n: "Canned tomatoes", q: "1 can (400 g)" }, { n: "Salt", q: "½ tsp" }],
@@ -3606,7 +3648,7 @@ const STARTER_MEALS = [
         "Додай томати, квасолю без рідини й 100 мл води та туши без кришки на слабкому вогні 15 хв, час від часу помішуючи, доки не загусне. Розімни кілька квасолин об стінку каструлі, щоб чилі став густішим, і посоли.",
         "Подавай чилі на рисі."] } },
 { e: "🍅", name: "Chinese Tomato & Egg Stir-Fry with Rice", d: "China's favourite home dish: soft eggs in a sweet-sour tomato sauce.", t: 25,
-    type: "lunch", tools: ["hob"], cuisine: "asian", kcal: 530, diet: VEGGIE, contains: ["eggs"],
+    type: "lunch", tools: ["hob"], cuisine: "asian", kcal: 570, diet: VEGGIE, contains: ["eggs"],
     ing: [{ n: "Rice", q: "150 g" }, { n: "Eggs", q: "3" }, { n: "Tomatoes", q: "3 (300 g)" }, { n: "Green onions", q: "20 g" },
       { n: "Garlic", q: "1 clove" }, { n: "Tomato paste", q: "1 tsp" }, { n: "Sugar", q: "1 tsp" }, { n: "Salt", q: "½ tsp" }, { n: "Sunflower oil", q: "2 tbsp" }],
     steps: ["Rinse the rice, add 300 ml water and bring to a boil. Cover and cook on low heat for 12 min, then leave covered for 5 min.",
@@ -3623,7 +3665,7 @@ const STARTER_MEALS = [
         "Додай решту олії й обсмаж часник 30 секунд. Додай помідори, томатну пасту, цукор, решту солі й 50 мл води та готуй 3–4 хв, доки помідори не розм’якнуть у соус.",
         "Поверни яйця, обережно перемішай 30 секунд, посип зеленою цибулею й подавай на рисі."] } },
 { e: "🥒", name: "Rozsolnyk (Pickle & Rice Soup)", d: "Sour-salty, warming soup with pickles, potatoes and rice.", t: 45,
-    type: "lunch", tools: ["hob"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 340, diet: VEGAN, contains: [],
+    type: "lunch", tools: ["hob"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 420, diet: VEGAN, contains: [],
     ing: [{ n: "Water", q: "1200 ml" }, { n: "Potatoes", q: "300 g" }, { n: "Rice", q: "60 g" }, { n: "Pickled cucumbers", q: "3 (200 g)" },
       { n: "Onion", q: "1" }, { n: "Carrot", q: "1" }, { n: "Sunflower oil", q: "2 tbsp" }, { n: "Bay leaves", q: "2" },
       { n: "Salt", q: "½ tsp" }, { n: "Dill", q: "10 g" }],
@@ -3644,7 +3686,7 @@ const STARTER_MEALS = [
         "Переклади засмажку в суп, посоли (спершу скуштуй, огірки солоні) і вари на малому вогні 10 хв.",
         "Посікай кріп, посип ним суп і дай настоятися 5 хв перед подачею."] } },
 { e: "🍲", name: "Yushka with Halushky (Chicken Soup with Little Dumplings)", d: "Clear, golden chicken broth with soft spoon dumplings.", t: 60,
-    type: "lunch", tools: ["hob"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 520, diet: [], contains: ["gluten", "eggs"],
+    type: "lunch", tools: ["hob"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 650, diet: [], contains: ["gluten", "eggs"],
     ing: [{ n: "Chicken thighs", q: "2 (400 g)" }, { n: "Water", q: "1500 ml" }, { n: "Potatoes", q: "250 g" }, { n: "Onion", q: "1" },
       { n: "Carrot", q: "1" }, { n: "Flour", q: "80 g" }, { n: "Egg", q: "1" }, { n: "Salt", q: "1 tsp" },
       { n: "Black pepper", q: "1 pinch" }, { n: "Dill", q: "10 g" }],
@@ -3665,7 +3707,7 @@ const STARTER_MEALS = [
         "Набирай тісто мокрою чайною ложкою й опускай невеликими шматочками в суп, що кипить. Вари 6–7 хв, доки галушки не спливуть і не зваряться.",
         "Вийми цибулю, поперчи, додай посічений кріп і подавай гарячим."] } },
 { e: "🍄‍🟫", name: "Buckwheat Soup with Mushrooms", d: "Earthy, filling soup that tastes like a Ukrainian kitchen.", t: 40,
-    type: "lunch", tools: ["hob"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 360, diet: VEGAN, contains: [],
+    type: "lunch", tools: ["hob"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 410, diet: VEGAN, contains: [],
     ing: [{ n: "Water", q: "1200 ml" }, { n: "Buckwheat", q: "60 g" }, { n: "Potatoes", q: "250 g" }, { n: "Mushrooms", q: "200 g" },
       { n: "Onion", q: "1" }, { n: "Carrot", q: "1" }, { n: "Sunflower oil", q: "2 tbsp" }, { n: "Bay leaves", q: "1" },
       { n: "Salt", q: "1 tsp" }, { n: "Dill", q: "10 g" }],
@@ -3686,7 +3728,7 @@ const STARTER_MEALS = [
         "Переклади засмажку в суп, посоли й вари на малому вогні 5 хв.",
         "Посип посіченим кропом і подавай."] } },
 { e: "🫘", name: "Kvasolevyi Sup (White Bean Soup)", d: "Thick, cosy bean soup with a hint of garlic.", t: 35,
-    type: "lunch", tools: ["hob"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 420, diet: VEGAN, contains: [],
+    type: "lunch", tools: ["hob"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 520, diet: VEGAN, contains: [],
     ing: [{ n: "Water", q: "1000 ml" }, { n: "Canned cannellini beans", q: "1 can (400 g)" }, { n: "Potatoes", q: "300 g" }, { n: "Onion", q: "1" },
       { n: "Carrot", q: "1" }, { n: "Tomato paste", q: "1 tbsp" }, { n: "Garlic", q: "2 cloves" }, { n: "Sunflower oil", q: "2 tbsp" },
       { n: "Salt", q: "1 tsp" }, { n: "Parsley", q: "10 g" }],
@@ -3707,7 +3749,7 @@ const STARTER_MEALS = [
         "Розтовчи кілька ложок квасолі об стінку каструлі, щоб суп загус.",
         "Додай видавлений часник і посічену петрушку, вимкни вогонь і дай постояти 3 хв перед подаванням."] } },
 { e: "🥗", name: "Summer Salad with Brynza (and Rye Bread)", d: "Crunchy cucumbers and tomatoes in sour cream, salty brynza on the side.", t: 15,
-    type: "lunch", tools: [], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 380, diet: VEGGIE, contains: ["dairy", "gluten"],
+    type: "lunch", tools: [], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 420, diet: VEGGIE, contains: ["dairy", "gluten"],
     ing: [{ n: "Cucumber", q: "2 (300 g)" }, { n: "Tomatoes", q: "3 (300 g)" }, { n: "Green onions", q: "20 g" }, { n: "Dill", q: "10 g" },
       { n: "Sour cream", q: "100 g" }, { n: "Salt", q: "½ tsp" }, { n: "Brynza (sheep cheese)", q: "100 g" }, { n: "Rye bread", q: "4 slices (120 g)" }],
     steps: ["Wash the cucumbers and tomatoes, cut the cucumbers into half-moons and the tomatoes into wedges.",
@@ -3724,7 +3766,7 @@ const STARTER_MEALS = [
         "Заправ сметаною й перемішай просто перед подачею, щоб салат лишився хрустким.",
         "Наріж бринзу скибочками й подавай поруч із салатом і житнім хлібом."] } },
 { e: "🫜", name: "Beet Salad with Garlic & Walnuts (on Rye)", d: "Sweet beetroot, a kick of garlic and crunchy walnuts.", t: 65,
-    type: "lunch", tools: ["hob"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 430, diet: VEGGIE, contains: ["nuts", "dairy", "gluten"],
+    type: "lunch", tools: ["hob"], country: "UA", src: "Ukrainian home cooking", cuisine: "ukrainian", kcal: 440, diet: VEGGIE, contains: ["nuts", "dairy", "gluten"],
     ing: [{ n: "Beetroot", q: "2 (400 g)" }, { n: "Water", q: "1500 ml" }, { n: "Garlic", q: "2 cloves" }, { n: "Walnuts", q: "40 g" },
       { n: "Sour cream", q: "80 g" }, { n: "Salt", q: "½ tsp" }, { n: "Parsley", q: "10 g" }, { n: "Rye bread", q: "4 slices (120 g)" }],
     steps: ["Wash the beetroots, put them whole in a pot with the water, bring to the boil and simmer on medium heat for 50 min, until a knife slides in easily.",
@@ -3741,7 +3783,7 @@ const STARTER_MEALS = [
         "Змішай буряк із часником, горіхами, сметаною й сіллю.",
         "Посип посіченою петрушкою й подавай із житнім хлібом."] } },
 { e: "🍅", name: "Tomato Soup with Grilled Cheese", d: "Smooth tomato soup with a crispy, melty cheese toastie for dipping.", t: 30,
-    type: "lunch", tools: ["hob", "blender"], cuisine: "american", kcal: 610, diet: VEGGIE, contains: ["gluten", "dairy"],
+    type: "lunch", tools: ["hob", "blender"], cuisine: "american", kcal: 560, diet: VEGGIE, contains: ["gluten", "dairy"],
     ing: [{ n: "Canned chopped tomatoes", q: "1 can (400 g)" }, { n: "Tomatoes", q: "3 (300 g)" }, { n: "Onion", q: "1" }, { n: "Garlic", q: "2 cloves" },
       { n: "Vegetable stock", q: "300 ml" }, { n: "Sugar", q: "1 tsp" }, { n: "Butter", q: "30 g" }, { n: "White bread", q: "4 slices (120 g)" },
       { n: "Cheddar", q: "80 g" }],
@@ -3762,7 +3804,7 @@ const STARTER_MEALS = [
         "Збий суп блендером до гладкості.",
         "Наріж сендвічі смужками й подавай із гарячим супом."] } },
 { e: "🥗", name: "Chicken Caesar-Style Salad with Rocket", d: "Juicy chicken, crunchy croutons and a light yogurt Caesar dressing.", t: 25,
-    type: "lunch", tools: ["hob"], cuisine: "international", kcal: 560, diet: [], contains: ["gluten", "dairy"],
+    type: "lunch", tools: ["hob"], cuisine: "international", kcal: 530, diet: [], contains: ["gluten", "dairy"],
     ing: [{ n: "Chicken breast", q: "1 (250 g)" }, { n: "Crusty bread", q: "100 g" }, { n: "Olive oil", q: "2 tbsp" }, { n: "Rocket", q: "100 g" },
       { n: "Greek yogurt", q: "60 g" }, { n: "Dijon mustard", q: "1 tsp" }, { n: "Lemon", q: "½" }, { n: "Garlic", q: "1 clove" },
       { n: "Parmesan", q: "30 g" }, { n: "Salt", q: "½ tsp" }],
@@ -3781,7 +3823,7 @@ const STARTER_MEALS = [
         "Для заправки змішай йогурт, гірчицю, сік половинки лимона, розчавлений часник і половину дрібно натертого пармезану.",
         "Перемішай рукколу із заправкою, виклади зверху курку й грінки та настружи решту пармезану."] } },
 { e: "🍜", name: "Ginger Tofu & Rice Noodle Soup", d: "Light, fragrant broth with ginger, tofu and soft noodles.", t: 25,
-    type: "lunch", tools: ["hob"], cuisine: "asian", kcal: 340, diet: VEGAN, contains: ["soy", "gluten", "sesame"],
+    type: "lunch", tools: ["hob"], cuisine: "asian", kcal: 370, diet: VEGAN, contains: ["soy", "gluten", "sesame"],
     ing: [{ n: "Vegetable stock", q: "1000 ml" }, { n: "Ginger", q: "20 g" }, { n: "Garlic", q: "2 cloves" }, { n: "Firm tofu", q: "150 g" },
       { n: "Rice noodles", q: "100 g" }, { n: "Baby spinach", q: "60 g" }, { n: "Soy sauce", q: "2 tbsp" }, { n: "Green onions", q: "20 g" },
       { n: "Sesame oil", q: "1 tsp" }],
@@ -3800,7 +3842,7 @@ const STARTER_MEALS = [
         "Вмішай шпинат на 1 хв, доки не зів’яне.",
         "Розлий по мисках, посип нарізаною зеленою цибулею й збризни кунжутною олією."] } },
 { e: "🌮", name: "Chicken & Black Bean Quesadillas", d: "Crispy tortillas with melty cheese, chicken, beans and salsa.", t: 25,
-    type: "lunch", tools: ["hob"], cuisine: "mexican", kcal: 950, diet: [], contains: ["gluten", "dairy"],
+    type: "lunch", tools: ["hob"], cuisine: "mexican", kcal: 920, diet: [], contains: ["gluten", "dairy"],
     ing: [{ n: "Boneless chicken thighs", q: "200 g" }, { n: "Smoked paprika", q: "1 tsp" }, { n: "Sunflower oil", q: "1 tbsp" }, { n: "Black beans", q: "200 g" },
       { n: "Large flour tortillas", q: "4" }, { n: "Grated cheddar", q: "100 g" }, { n: "Salsa", q: "100 g" }, { n: "Salt", q: "½ tsp" }],
     steps: ["Cut the chicken into small strips, toss with the paprika and salt and fry in the oil in a frying pan on medium-high heat for 6–7 min until cooked through.",
@@ -4505,6 +4547,50 @@ function amountIn(item, q, k = 1) {
   if (item.unit === "pc") return count * size * k;
   return item.piece ? count * size * item.piece * k : NaN;
 }
+// Nutrition per 100 g (or 100 ml) as bought: [kcal, protein, fat, carbs] — approximate, from common food tables
+// (bone-in ribs and chicken thighs count only what you eat). A recipe's calories and КБЖВ are added up from these
+// with plain code, never AI; the finish-line gate checks every product has a line and every recipe's kcal matches.
+const NUTRITION = {
+  apples: [52, 0.3, 0.2, 14], avocado: [160, 2, 15, 9], baby_potatoes: [70, 1.7, 0.1, 15.5], bananas: [89, 1.1, 0.3, 23], beetroot: [43, 1.6, 0.2, 9.6], broccoli: [34, 2.8, 0.4, 7],
+  carrots: [41, 0.9, 0.2, 9.6], celery: [16, 0.7, 0.2, 3], mushrooms: [22, 3.1, 0.3, 3.3], cherry_tomatoes: [18, 0.9, 0.2, 3.9], coriander: [23, 2.1, 0.5, 3.7], cucumbers: [15, 0.7, 0.1, 3.6],
+  dill: [43, 3.5, 1.1, 7], mint: [70, 3.8, 0.9, 15], spinach: [23, 2.9, 0.4, 3.6], garlic: [149, 6.4, 0.5, 33], ginger: [80, 1.8, 0.8, 18], grapes: [69, 0.7, 0.2, 18],
+  green_onion: [32, 1.8, 0.2, 7.3], kiwi: [61, 1.1, 0.5, 15], lemons: [29, 1.1, 0.3, 9.3], lime: [30, 0.7, 0.2, 10.5], onions: [40, 1.1, 0.1, 9.3], parsley: [36, 3, 0.8, 6.3],
+  pears: [57, 0.4, 0.1, 15], potatoes: [77, 2, 0.1, 17], raspberries: [52, 1.2, 0.7, 12], red_onion: [40, 1.1, 0.1, 9.3], rocket: [25, 2.6, 0.7, 3.7], strawberries: [32, 0.7, 0.3, 7.7],
+  snap_peas: [42, 2.8, 0.2, 7.6], bell_pepper: [26, 1, 0.3, 6], sweet_potato: [86, 1.6, 0.1, 20], tomatoes: [18, 0.9, 0.2, 3.9], cabbage: [25, 1.3, 0.1, 5.8], zucchini: [17, 1.2, 0.3, 3.1],
+  brynza: [260, 17.9, 20.1, 0.4], butter: [745, 0.5, 82, 0.8], cheddar: [403, 25, 33, 1.3], cottage_cheese: [121, 17, 5, 1.8], cream_33: [322, 2.2, 33, 3], cream_cheese: [342, 6, 34, 4],
+  eggs: [143, 12.6, 9.5, 0.7], feta: [264, 14, 21, 4], tofu: [144, 15.8, 8.7, 2.8], greek_yogurt: [97, 9, 5, 4], halloumi: [321, 21, 25, 2], hard_cheese: [356, 25, 27, 2.2],
+  kefir: [50, 2.9, 2.5, 4], milk: [52, 2.9, 2.5, 4.7], oat_milk: [46, 1, 1.5, 6.7], parmesan: [392, 35.8, 25.8, 3.2], plain_yogurt: [61, 3.5, 3.3, 4.7], sour_cream: [158, 2.8, 15, 3.2],
+  soy_milk: [43, 3.3, 1.8, 3], minced_beef: [254, 17.2, 20, 0], chicken_breast: [120, 22.5, 2.6, 0], chicken_thigh_fillet: [177, 19, 11, 0], chicken_thighs: [160, 13, 12, 0], chorizo: [455, 24, 38, 2],
+  herring: [260, 16, 21.5, 0.5], hot_smoked_salmon: [200, 23, 12, 0], smoked_salmon: [200, 21, 13, 0], mince_pork_beef: [263, 17, 22, 0], mince_pork: [263, 16.9, 21.2, 0], pork_ribs: [190, 11, 16, 0],
+  ham: [145, 17, 7.5, 1.5], bagels: [257, 10, 1.6, 50], baguette: [270, 8.8, 1.8, 54], pita: [275, 9.1, 1.2, 55.7], rye_bread: [259, 8.5, 3.3, 48], white_loaf: [265, 8.9, 3.2, 49],
+  sourdough: [289, 11.8, 1.8, 56], tortillas: [306, 8.4, 8, 50], wholemeal_bread: [247, 13, 3.4, 41], crackers: [440, 9, 15, 68], arborio: [350, 6.5, 0.6, 79], basmati: [350, 8, 0.7, 78],
+  cornmeal: [337, 8.3, 1.2, 71], egg_noodles: [384, 14, 4.4, 71], granola: [471, 10, 20, 64], linguine: [371, 13, 1.5, 75], rice: [360, 6.7, 0.7, 79], millet: [342, 11.5, 3.3, 69],
+  red_lentils: [358, 24, 1.5, 60], rice_noodles: [364, 6, 0.6, 80], oats: [379, 13, 6.5, 67], round_rice: [360, 6.7, 0.7, 79], semolina: [360, 10.3, 1, 73], spaghetti: [371, 13, 1.5, 75],
+  flour: [364, 10.3, 1.1, 76], black_beans: [91, 6, 0.3, 16], capers: [23, 2.4, 0.9, 4.9], chicken_stock: [6, 0.4, 0.3, 0.5], chickpeas: [139, 7, 2.6, 21], canned_tomatoes: [24, 1.2, 0.2, 4],
+  coconut_milk: [197, 2, 21, 3], dijon: [66, 4.4, 4, 5.8], white_wine: [82, 0.1, 0, 2.6], green_peas: [60, 3.9, 0.3, 9.8], hummus: [166, 7.9, 9.6, 14], peanut_butter: [588, 25, 50, 20],
+  pickles: [12, 0.3, 0.2, 2], black_olives: [116, 0.8, 10.7, 6], green_olives: [145, 1, 15, 3.8], salsa: [36, 1.5, 0.2, 7], sauerkraut: [19, 0.9, 0.1, 4.3], sorrel: [22, 2, 0.7, 3.2],
+  soy_sauce: [53, 8.1, 0.6, 4.9], tikka_paste: [220, 3, 17, 13], tomato_paste: [82, 4.3, 0.5, 16.7], tuna: [116, 25.5, 1, 0], veg_stock: [5, 0.2, 0.2, 0.6], white_beans: [100, 6.7, 0.3, 17],
+  green_beans: [31, 1.8, 0.2, 7], frozen_berries: [48, 0.8, 0.3, 11], shrimp: [99, 24, 0.3, 0.2], frozen_cherries: [63, 1.1, 0.2, 16], veg_dumplings: [200, 5, 4, 36], baking_powder: [53, 0, 0, 28],
+  baking_soda: [0, 0, 0, 0], brown_sugar: [380, 0, 0, 98], chia: [486, 17, 31, 42], cocoa: [228, 20, 14, 58], dark_chocolate: [546, 5, 31, 61], flaked_almonds: [579, 21, 50, 22],
+  honey: [304, 0.3, 0, 82], icing_sugar: [389, 0, 0, 100], maple_syrup: [260, 0, 0.1, 67], meringue: [390, 4.5, 0, 93], poppy_seeds: [525, 18, 42, 28], potato_starch: [330, 0.1, 0.1, 82],
+  pumpkin_seeds: [559, 30, 49, 11], raisins: [299, 3.1, 0.5, 79], sunflower_seeds: [584, 21, 51, 20], vanilla_extract: [288, 0.1, 0.1, 12.7], vanilla_sugar: [395, 0, 0, 99], walnuts: [654, 15, 65, 14],
+  sugar: [400, 0, 0, 100], bay_leaves: [313, 7.6, 8.4, 75], chili_flakes: [318, 12, 17, 57], chili_oil: [884, 0, 100, 0], curry: [325, 14, 14, 56], oregano: [265, 9, 4.3, 69],
+  olive_oil: [884, 0, 100, 0], black_pepper: [251, 10, 3.3, 64], cinnamon: [247, 4, 1.2, 81], cumin: [375, 18, 22, 44], turmeric: [312, 9.7, 3.3, 67], red_wine_vinegar: [19, 0, 0, 0.3],
+  sunflower_oil: [884, 0, 100, 0], rice_vinegar: [18, 0, 0, 0.8], salt: [0, 0, 0, 0], sesame_oil: [884, 0, 100, 0], shawarma_spice: [300, 10, 8, 55], smoked_paprika: [282, 14, 13, 54],
+  sunflower_oil_unref: [884, 0, 100, 0], buckwheat: [343, 13.3, 3.4, 71.5], table_vinegar: [12, 0, 0, 0], split_peas: [341, 24.5, 1.2, 60], pasta: [371, 13, 1.5, 75], chicken_liver: [119, 16.9, 4.8, 0.7],
+  pollock_fillet: [72, 16, 0.9, 0], red_beans: [105, 7, 0.5, 18]
+};
+// One portion (recipes serve 2): { kcal, p, f, c } in kcal and grams
+function nutritionOf(m) {
+  const t = [0, 0, 0, 0];
+  for (const i of m.ing) {
+    const item = priceItemFor(i.n), n = item && NUTRITION[item.k];
+    if (!n) continue;
+    const a = amountIn(item, i.q, .5), g = item.unit === "pc" ? a * (item.piece || 0) : a;
+    if (g > 0) n.forEach((v, j) => { t[j] += g / 100 * v; });
+  }
+  return { kcal: t[0], p: t[1], f: t[2], c: t[3] };
+}
 // PRICES-END
 const slug =s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -4538,7 +4624,7 @@ const I18N = {
     myPlanSub: n => `${n} agreed days`, myPlanNone: "empty for now", editProfile: "Edit profile", editProfileSub: "name, city, sign out", whatIEat: "What I eat", whatIEatSub: "diet, allergies, dislikes, kitchen",
     folderTap: "Tap a folder to open it.", folderEmpty: "Nothing here yet. Save a recipe and it lands in this folder.", closeFolder: "Close the folder",
     folder_breakfast: "Breakfasts", folder_brunch: "Brunches", folder_lunch: "Lunches", folder_snack: "Snacks", folder_dinner: "Dinners", folder_dessert: "Desserts",
-    collapse: "Collapse", remake: "Make a new plan", showRecipes: "Show recipes",
+    collapse: "Collapse", remake: "New plan", showRecipes: "Show recipes",
     planLive: "Change anything above: the recipes and the shopping list below update at once. Agreed days stay unless a dish no longer fits.",
     cookbookWord: "My recipes", cookedQ: "📂 Like this recipe?", cookedBtn: "📂 Save to my recipes", inCookbook: "✓ In my recipes",
     timesCooked: n => `Cooked ${n}×`, rateBtn: "✎ Rate & note", cookedAgain: "Cooked again", removeCb: "Remove from cookbook", removeConfirm: "Tap again to remove",
@@ -4599,8 +4685,14 @@ const I18N = {
     moreTitle: "🍽️ Other recipes", moreHint: "Drag a recipe onto any meal in your plan, or tap ＋ to choose where it goes.",
     moreFor: x => `Choose a meal for ${x}:`, placeHere: "Put it here", addWhere: "Put it instead of…", addToPlan: x => `Add ${x} to the plan`, emptySlot: "empty",
     extraCost: x => `+≈ ${x}`, noMore: "No other recipes fit your preferences for this meal time yet.", moreShow: n => `Show more (${n})`, cancel: "Cancel",
-    moveAria: x => `Move ${x}`, removeAria: x => `Take ${x} out of the plan`, removedToast: x => `${x} is back in Other recipes`,
-    removedSlot: "Empty. Drag a recipe here, or tap Add.", moveHint: "Now tap the meal or place where it should go", listHint: "🏠 = you already have it: it's crossed out and not counted. In the store, tick the circle as things go into your cart.",
+    moveAria: x => `Move ${x}`, removeAria: x => `Take ${x} out of the plan`, removedToast: x => `${x} removed. You can add another recipe there.`,
+    removedSlot: "Empty for now", addRecipe: "＋ Add a recipe", removeDish: "✕ Remove", moveHint: "Now tap the meal or place where it should go", listHint: "🏠 = you already have it: it's crossed out and not counted. In the store, tick the circle as things go into your cart.",
+    startOver: "↺ Start over", savedShop: x => `Shopping list · ≈\u00a0${x}`, removeDay: "Remove this day", noLongerFits: "doesn't fit what you eat now",
+    askChange: d => `Change your plan for ${d}?`, askChangeText: x => `Already saved: ${x}. It stays until you agree to the new dishes.`, askChangeYes: "Yes, change it", askChangeNo: "No, keep it",
+    askBusy: "Some days already have a plan", askBusyText: x => `${x}. Pick new dishes for them too? The saved ones stay until you agree to the new ones.`, askOthers: "Only plan the other days",
+    askRemove: d => `Remove ${d} from your plan?`, askRemoveText: "Its dishes and groceries leave 📅 My plan.", askRemoveYes: "Remove",
+    askOver: "Start over?", askOverText: "Dishes you haven't agreed to will disappear.", savedStay: "Your saved days stay in 📅 My plan.", askOverYes: "Start over",
+    askClose: "Close Recipes and Shopping?", askCloseSaved: "You can open your agreed days any time in 📅 My plan, with the recipes and the shopping list.", askCloseUnsaved: "Dishes you haven't agreed to will disappear.", askCloseYes: "Close", askCloseNo: "Keep them",
     pickStores: "Pick your 3 shops", allStores: n => `All ${n} shops`, storesTitle: "My 3 shops", storesHint: "Star up to 3 shops near you, the ones you go to most. They stay on the main screen.", storesDone: n => n ? `Done · ${n} of 3` : "Done", storesFull: "That's 3 already. Tap a starred shop to free a place.",
     step_home: "1. At home", step_buy: "2. To buy", stepHint_home: "Tick what you already have. It's crossed out and you don't pay for it.", stepHint_buy: "Only what you need to buy. Tick things as they go into your cart.",
     haveAria: x => `I already have ${x}`, toPay: "To pay", payWhole: o => `All the food ≈ ${o.all}, you already have ≈ ${o.home}`, payNoHome: "All the food for these meals", goBuy: "Show only what to buy", nothingToBuy: "You have everything already 🎉",
@@ -4620,7 +4712,7 @@ const I18N = {
     diet_vegetarian: "🥕 Vegetarian", diet_vegan: "🌱 Vegan", diet_pescatarian: "🐟 Pescatarian", diet_light: "🪶 Light (under ~500 kcal)",
     avoid_gluten: "🌾 Gluten", avoid_dairy: "🥛 Dairy (lactose)", avoid_nuts: "🥜 Nuts & peanuts", avoid_eggs: "🥚 Eggs", avoid_fish: "🐟 Fish", avoid_shellfish: "🦐 Shellfish", avoid_soy: "🫘 Soy", avoid_sesame: "🌰 Sesame",
     a_gluten: "gluten", a_dairy: "dairy", a_nuts: "nuts", a_eggs: "eggs", a_fish: "fish", a_shellfish: "shellfish", a_soy: "soy", a_sesame: "sesame",
-    glutenFree: "Gluten-free", kcal: "kcal", newBadge: "✨ New this week", pickLabel: type => `${type} pick`,
+    glutenFree: "Gluten-free", kcal: "kcal", kbzv: "Nutrition", gram: "g", kb_k: "Calories", kb_p: "Protein", kb_f: "Fat", kb_c: "Carbs", kbNote: "For 1 portion, worked out from the ingredients. Approximate: brands and cooking change it a little.", dayNutri: o => `Per person: ≈ ${o.k} kcal · protein ${o.p} g · fat ${o.f} g · carbs ${o.c} g`, newBadge: "✨ New this week", pickLabel: type => `${type} pick`,
     readyIn: "⏱ Ready in", method: "👩‍🍳 Method", steps: n => "steps", shopping: "🛒 Shopping list", toBuy: "to buy", tap: "Tap to tick off what you already have",
     need: "🧺 You'll need", portions: "Portions", ariaServings: "Portions", fewerServings: "Fewer portions", moreServings: "More portions", contains: "Contains: ", freeFrom: "Free from gluten, dairy, nuts, eggs, fish, shellfish, soy and sesame",
     stepByStep: "📋 Step by step", showAll: n => `Show all ${n} steps`, showLess: "Show less",
@@ -4651,7 +4743,7 @@ const I18N = {
     myPlanSub: n => `погоджених днів: ${n}`, myPlanNone: "поки порожньо", editProfile: "Змінити профіль", editProfileSub: "імʼя, місто, вихід", whatIEat: "Що я їм", whatIEatSub: "раціон, алергії, що не любиш, кухня",
     folderTap: "Торкнись теки, щоб відкрити.", folderEmpty: "Тут ще порожньо. Збережи рецепт — і він ляже в цю теку.", closeFolder: "Закрити теку",
     folder_breakfast: "Сніданки", folder_brunch: "Бранчі", folder_lunch: "Обіди", folder_snack: "Перекуси", folder_dinner: "Вечері", folder_dessert: "Десерти",
-    collapse: "Згорнути", remake: "Скласти план заново", showRecipes: "Показати рецепти",
+    collapse: "Згорнути", remake: "Новий план", showRecipes: "Показати рецепти",
     planLive: "Змінюй що завгодно вгорі — рецепти й покупки внизу оновлюються одразу. Погоджені дні лишаються, хіба що страва більше не підходить.",
     cookbookWord: "Мої рецепти", cookedQ: "📂 Сподобався рецепт?", cookedBtn: "📂 Зберегти в мої рецепти", inCookbook: "✓ У моїх рецептах",
     timesCooked: n => `Приготовано ${n}×`, rateBtn: "✎ Оцінка й нотатка", cookedAgain: "Приготовано ще раз", removeCb: "Прибрати з книги", removeConfirm: "Натисни ще раз, щоб прибрати",
@@ -4712,8 +4804,14 @@ const I18N = {
     moreTitle: "🍽️ Інші рецепти", moreHint: "Перетягни рецепт на будь-яку страву в плані або натисни ＋, щоб обрати, куди його поставити.",
     moreFor: x => `Обери страву на ${x}:`, placeHere: "Поставити сюди", addWhere: "Поставити замість…", addToPlan: x => `Додати «${x}» у план`, emptySlot: "порожньо",
     extraCost: x => `+≈ ${x}`, noMore: "Інших рецептів під твої вподобання на цей прийом їжі поки немає.", moreShow: n => `Показати ще (${n})`, cancel: "Скасувати",
-    moveAria: x => `Перемістити «${x}»`, removeAria: x => `Прибрати «${x}» з плану`, removedToast: x => `«${x}» повернулася в Інші рецепти`,
-    removedSlot: "Порожньо. Перетягни сюди рецепт або натисни «Додати».", moveHint: "Тепер натисни на страву чи місце, куди її поставити", listHint: "🏠 — це в тебе вже є: закреслюється й не рахується. У магазині відмічай кружечок, коли кладеш продукт у кошик.",
+    moveAria: x => `Перемістити «${x}»`, removeAria: x => `Прибрати «${x}» з плану`, removedToast: x => `«${x}» прибрано. Туди можна додати інший рецепт.`,
+    removedSlot: "Поки порожньо", addRecipe: "＋ Додати рецепт", removeDish: "✕ Прибрати", moveHint: "Тепер натисни на страву чи місце, куди її поставити", listHint: "🏠 — це в тебе вже є: закреслюється й не рахується. У магазині відмічай кружечок, коли кладеш продукт у кошик.",
+    startOver: "↺ Спочатку", savedShop: x => `Список покупок · ≈\u00a0${x}`, removeDay: "Прибрати цей день", noLongerFits: "уже не підходить до того, що ти їси",
+    askChange: d => `Змінити план на ${d.replace(/^(серед|п[ʼ’']ятниц|субот|неділ)(а|я)/, (_, a, b) => a + (b === "а" ? "у" : "ю"))}?`, askChangeText: x => `Уже збережено: ${x}. Ці страви лишаться, доки не погодиш нові.`, askChangeYes: "Так, змінити", askChangeNo: "Ні, залишити",
+    askBusy: "На деякі дні вже є план", askBusyText: x => `${x}. Підібрати нові страви й для них? Збережені лишаться, доки не погодиш нові.`, askOthers: "Лише інші дні",
+    askRemove: d => `Прибрати ${d.replace(/^(серед|п[ʼ’']ятниц|субот|неділ)(а|я)/, (_, a, b) => a + (b === "а" ? "у" : "ю"))} з плану?`, askRemoveText: "Страви й продукти цього дня зникнуть із «📅 Мій план».", askRemoveYes: "Прибрати",
+    askOver: "Почати спочатку?", askOverText: "Непогоджені страви зникнуть.", savedStay: "Збережені дні лишаться в «📅 Мій план».", askOverYes: "Почати спочатку",
+    askClose: "Закрити рецепти й покупки?", askCloseSaved: "Погоджені дні завжди можна відкрити в «📅 Мій план»: там рецепти й список покупок.", askCloseUnsaved: "Непогоджені страви зникнуть.", askCloseYes: "Закрити", askCloseNo: "Залишити",
     pickStores: "Обери свої 3 магазини", allStores: n => `Усі магазини (${n})`, storesTitle: "Мої 3 магазини", storesHint: "Познач зірочкою до 3 магазинів поруч, куди ходиш найчастіше. Вони завжди будуть на головному екрані.", storesDone: n => n ? `Готово · ${n} з 3` : "Готово", storesFull: "Уже 3 магазини. Торкнись позначеного, щоб звільнити місце.",
     step_home: "1. Що є вдома", step_buy: "2. Що купити", stepHint_home: "Познач те, що вже маєш. Воно закреслиться, і платити за нього не треба.", stepHint_buy: "Тут лише те, що треба купити. Познач продукт, коли кладеш його в кошик.",
     haveAria: x => `${x} — вже маю`, toPay: "До сплати", payWhole: o => `Усі продукти ≈ ${o.all}, з них уже маєш ≈ ${o.home}`, payNoHome: "Усі продукти для цих страв", goBuy: "Показати лише те, що купити", nothingToBuy: "Усе вже є вдома 🎉",
@@ -4733,7 +4831,7 @@ const I18N = {
     diet_vegetarian: "🥕 Вегетаріанське", diet_vegan: "🌱 Веганське", diet_pescatarian: "🐟 Пескатаріанське", diet_light: "🪶 Легке (до ~500 ккал)",
     avoid_gluten: "🌾 Глютен", avoid_dairy: "🥛 Молочне (лактоза)", avoid_nuts: "🥜 Горіхи й арахіс", avoid_eggs: "🥚 Яйця", avoid_fish: "🐟 Риба", avoid_shellfish: "🦐 Морепродукти", avoid_soy: "🫘 Соя", avoid_sesame: "🌰 Кунжут",
     a_gluten: "глютен", a_dairy: "молочне", a_nuts: "горіхи", a_eggs: "яйця", a_fish: "риба", a_shellfish: "морепродукти", a_soy: "соя", a_sesame: "кунжут",
-    glutenFree: "Без глютену", kcal: "ккал", newBadge: "✨ Нове цього тижня", pickLabel: type => `Вибір на ${UK_MEAL[type]}`,
+    glutenFree: "Без глютену", kcal: "ккал", kbzv: "КБЖВ", gram: "г", kb_k: "Калорії", kb_p: "Білки", kb_f: "Жири", kb_c: "Вуглеводи", kbNote: "На 1 порцію, пораховано з інгредієнтів. Приблизно: марка продуктів і спосіб готування трохи змінюють цифри.", dayNutri: o => `На людину: ≈ ${o.k} ккал · Б ${o.p} г · Ж ${o.f} г · В ${o.c} г`, newBadge: "✨ Нове цього тижня", pickLabel: type => `Вибір на ${UK_MEAL[type]}`,
     readyIn: "⏱ Готово за", method: "👩‍🍳 Приготування", steps: n => ukCount(n, "крок", "кроки", "кроків"), shopping: "🛒 Список покупок", toBuy: "купити", tap: "Натисни, щоб позначити, що вже є",
     need: "🧺 Знадобиться", portions: "Порції", ariaServings: "Порції", fewerServings: "Менше порцій", moreServings: "Більше порцій", contains: "Містить: ", freeFrom: "Без глютену, молочного, горіхів, яєць, риби, морепродуктів, сої та кунжуту",
     stepByStep: "📋 Крок за кроком", showAll: n => `Показати всі кроки (${n})`, showLess: "Згорнути",
@@ -5014,8 +5112,19 @@ function pillsHTML(m) {
   else if (d.includes("vegetarian")) pills.push(t("diet_vegetarian"));
   else if (d.includes("pescatarian")) pills.push(t("diet_pescatarian"));
   if (Array.isArray(m.contains) && !m.contains.includes("gluten")) pills.push(t("glutenFree"));
-  if (m.kcal) pills.push(`~${Math.round(m.kcal / 10) * 10} ${t("kcal")}`);
-  return pills.length ? `<div class="pills">${pills.map(x => `<span class="pill">${esc(x)}</span>`).join("")}</div>` : "";
+  const kb = m.kcal && m.ing ? `<button type="button" class="pill kb-btn" data-kbzv aria-expanded="false" aria-controls="kbzv">~${Math.round(m.kcal / 10) * 10} ${esc(t("kcal"))} · ${esc(t("kbzv"))} <span aria-hidden="true">›</span></button>` : "";
+  if (m.kcal && !kb) pills.push(`~${Math.round(m.kcal / 10) * 10} ${t("kcal")}`);
+  return pills.length || kb ? `<div class="pills">${pills.map(x => `<span class="pill">${esc(x)}</span>`).join("")}${kb}</div>${kb ? kbzvHTML(m) : ""}` : "";
+}
+// КБЖВ for one portion, added up from the ingredients (NUTRITION); opens from the calories pill
+const gr = v => Math.round(v) + "\u00a0" + t("gram");
+function kbzvHTML(m) {
+  const n = nutritionOf(m), e = n.p * 4 + n.f * 9 + n.c * 4 || 1, pc = v => Math.round(v / e * 100);
+  const part = (k, v, kc) => `<div class="kb-${k}"><span>${esc(t("kb_" + k))}</span><b>${esc(gr(v))}</b><small>${pc(kc)}%</small></div>`;
+  return `<div class="kbzv" id="kbzv" hidden>
+    <div class="kb-bar" aria-hidden="true"><i class="kb-p" style="flex:${pc(n.p * 4)}"></i><i class="kb-f" style="flex:${pc(n.f * 9)}"></i><i class="kb-c" style="flex:${pc(n.c * 4)}"></i></div>
+    <div class="kb-grid"><div class="kb-k"><span>${esc(t("kb_k"))}</span><b>${Math.round(n.kcal)}</b><small>${esc(t("kcal"))}</small></div>${part("p", n.p, n.p * 4)}${part("f", n.f, n.f * 9)}${part("c", n.c, n.c * 4)}</div>
+    <p class="kb-note">${esc(t("kbNote"))}</p></div>`;
 }
 
 function needTileHTML(m) {
@@ -5074,13 +5183,18 @@ function renderDock() {
   $("meal-dock").hidden = !m;
   if (!m) return;
   $("dock-list").textContent = t("dockList", toBuyCount(m));
-  $("dock-cooked").hidden = !me;
-  $("dock-cooked").disabled = false;
-  if (me) $("dock-cooked").textContent = isCooked(m.id) ? t("rateBtn") : t("cookedBtn");
+  for (const id of ["dock-cooked", "bar-save"]) {   // the same button: in the phone's bottom bar, and at the top on bigger screens
+    $(id).hidden = !me;
+    $(id).disabled = false;
+    if (me) $(id).textContent = isCooked(m.id) ? t("rateBtn") : t("cookedBtn");
+  }
 }
 $("dock-list").addEventListener("click", () => { openSheet(current); });
-$("dock-cooked").addEventListener("click", ev => { if (isCooked(current.id)) openRate(); else markCooked(ev); });
+["dock-cooked", "bar-save"].forEach(id => $(id).addEventListener("click", ev => { if (isCooked(current.id)) openRate(); else markCooked(ev); }));
 $("result").addEventListener("click", e => {
+  const k = e.target.closest("[data-kbzv]");
+  if (k) { const box = $("kbzv"), open = box.hidden; box.hidden = !open; k.setAttribute("aria-expanded", open);
+    if (open && !reduceMotion) box.animate([{ opacity: 0, transform: "translateY(-8px)" }, { opacity: 1, transform: "none" }], { duration: 380, easing: SPRING }); return; }
   const b = e.target.closest("[data-tab]");
   if (!b) return;
   $("result").dataset.tab = b.dataset.tab;
@@ -6276,6 +6390,8 @@ function loadPlan() {
     agreed: p.agreed && typeof p.agreed === "object" ? Object.fromEntries(Object.keys(p.agreed).filter(d => /^[0-6]$/.test(d)).map(d => [d, 1])) : {},
     chosen: p.chosen && typeof p.chosen === "object" ? Object.fromEntries(Object.keys(p.chosen).filter(k => /^[0-6]\|[a-z]+$/.test(k)).map(k => [k, 1])) : {},
     listStep: p.listStep === "buy" ? "buy" : "home",
+    made: /^\d{4}-\d\d-\d\d$/.test(p.made) ? p.made : dateKey(today0()), replace: {}, saved: {},
+    savedTicks: { home: keys(p.savedTicks && p.savedTicks.home), cart: keys(p.savedTicks && p.savedTicks.cart), buy: keys(p.savedTicks && p.savedTicks.buy), listStep: p.savedTicks && p.savedTicks.listStep === "buy" ? "buy" : "home" },
     mood: MOODS.includes(p.mood) ? p.mood : Array.isArray(p.week) && p.week.includes("cheap") ? "save" : "normal",   // old "cheap" plans → Економно
     store: typeof p.store === "string" ? p.store : "",
     favs: Object.fromEntries(Object.keys(STORES_BY_COUNTRY).map(c => [c, p.favs && Array.isArray(p.favs[c]) ? p.favs[c].filter(x => STORES_BY_COUNTRY[c].includes(x)).slice(0, 3) : []])),
@@ -6284,6 +6400,14 @@ function loadPlan() {
     slots: Array.isArray(p.slots) ? p.slots.filter(s => s && Number.isInteger(s.d) && TYPES.includes(s.type)).map(s => ({ d: s.d, type: s.type, id: typeof s.id === "string" ? s.id : null, cut: !!s.cut, removed: !!s.removed })) : [],
     cart: keys(p.cart), home: keys(p.home), buy: keys(p.buy), paid: p.paid > 0 ? whole(p.paid, 1, 1000000, null) : null
   };
+  const now = dateKey(today0());
+  // Saved days: only from today on, only meals that still exist
+  for (const [k, v] of Object.entries(p.saved && typeof p.saved === "object" ? p.saved : {})) {
+    const meals = v && Array.isArray(v.meals) ? v.meals.filter(x => Array.isArray(x) && TYPES.includes(x[0]) && mealById(x[1])) : [];
+    if (/^\d{4}-\d\d-\d\d$/.test(k) && k >= now && meals.length) plan.saved[k] = { people: whole(v.people, 1, 10, 2), meals };
+  }
+  if (!p.saved) Object.keys(plan.agreed).forEach(d => saveDay(Number(d)));   // days agreed before saved days existed
+  freshStart();   // every visit starts from the start: only saved days and the shops stay (Olena, 2026-12-07)
 }
 function savePlan() { try { localStorage.setItem(planKey(), JSON.stringify(plan)); } catch (e) {} }
 function savePrices() { try { localStorage.setItem("forkcast-prices", JSON.stringify(myPrices)); } catch (e) {} }
@@ -6328,11 +6452,18 @@ function addTo(b, m, k) {
 function basketOf(meals, k) {
   const b = new Map();
   meals.forEach(m => addTo(b, m, k));
+  return priced(b);
+}
+function priced(b) {
   for (const row of b.values()) { row.packs = Math.max(1, Math.ceil(row.need / packOf(row.item) - 1e-9)); row.cost = row.packs * priceOf(row.item); }
   return b;
 }
 // Counted in the total: not at home, and not a pantry basic (unless you said you need to buy it)
-const counts = item => !plan.home.includes(item.k) && (!item.pantry || plan.buy.includes(item.k));
+// Two sets of ticks: the plan being made (plan.home/cart/buy) and the saved days' own list (plan.savedTicks)
+let ticksNow = null;
+const ticks = () => ticksNow || plan;
+function withSaved(f) { ticksNow = plan.savedTicks; try { return f(); } finally { ticksNow = null; } }
+const counts = item => !ticks().home.includes(item.k) && (!item.pantry || ticks().buy.includes(item.k));
 const planMeals = (slots = plan.slots) => slots.map(s => s.id && mealById(s.id)).filter(Boolean);
 const totalOf = b => [...b.values()].reduce((sum, r) => sum + (counts(r.item) ? r.cost : 0), 0);
 const costOfMeals = meals => totalOf(basketOf(meals, planK()));
@@ -6387,9 +6518,11 @@ function portionCost(m) {
 }
 // Monday = 0 … Sunday = 6
 const todayIdx = () => (new Date().getDay() + 6) % 7;
-const planDays = () => plan.span === "today" ? [todayIdx()] : [...plan.days].sort();
+const planDays = () => plan.span === "today" ? [todayIdx()] : [...plan.days].sort(byDate);
+// Dishes already in 📅 My plan: a new plan brings new ones (💸 may repeat them)
+const savedDishes = () => new Set(Object.values(plan.saved).flatMap(v => v.meals.map(x => x[1])));
 function fillSlots() {
-  const k = planK(), b = new Map(), used = new Set();
+  const k = planK(), b = new Map(), used = plan.mood === "save" ? new Set() : savedDishes();
   plan.slots = [];
   for (const d of planDays()) for (const type of TYPES.filter(x => plan.types.includes(x))) {
     const m = chooseMeal(type, used, b, k);
@@ -6398,7 +6531,7 @@ function fillSlots() {
   }
 }
 function makePlan() {
-  plan.agreed = {}; plan.chosen = {};
+  plan.agreed = {}; plan.chosen = {}; plan.made = dateKey(today0()); dockOpen = true;
   fillSlots();
   // 🥂 only a little over: swap a few dishes and keep the rest festive (far over: the step-down below is quicker)
   if (plan.mood !== "treat" || plan.slots.length <= 6 || costOfMeals(planMeals()) <= plan.budget * 1.6) squeezeToBudget();
@@ -6418,9 +6551,9 @@ function makePlan() {
 }
 // Other meals that could take place i (same meal time, fits the person and this week; no repeats, except 💸 Економно up to 3×)
 function altsFor(i, repeats = plan.mood === "save") {
-  const s = plan.slots[i], times = id => plan.slots.filter(x => x.id === id).length;
+  const s = plan.slots[i], had = repeats ? new Set() : savedDishes(), times = id => plan.slots.filter(x => x.id === id).length;
   return MEALS.filter(m => m.type === s.type && m.id !== s.id && fitsPrefs(m) && fitsWeek(m) &&
-    (repeats ? times(m.id) < 3 : !times(m.id)));
+    (repeats ? times(m.id) < 3 : !times(m.id) && !had.has(m.id)));
 }
 const costWith = (i, id) => costOfMeals(plan.slots.map((x, j) => j === i ? id : x.id).map(id => id && mealById(id)).filter(Boolean));
 // The budget is strict: while the plan costs more than the budget, swap in the cheaper meal that saves the most.
@@ -6445,7 +6578,7 @@ function squeezeOnce(repeats) {
 // A little more for a nicer meal: the 3 smallest price steps up (each a different place and a different meal)
 function upgradesFor() {
   const now = costOfMeals(planMeals()), all = [];
-  plan.slots.forEach((s, i) => { if (s.id) altsFor(i).forEach(m => { const more = costWith(i, m.id) - now; if (more >= 1) all.push({ i, id: m.id, more }); }); });
+  plan.slots.forEach((s, i) => { if (s.id && !plan.agreed[s.d]) altsFor(i).forEach(m => { const more = costWith(i, m.id) - now; if (more >= 1) all.push({ i, id: m.id, more }); }); });
   all.sort((a, b) => a.more - b.more);
   const out = [], places = new Set(), meals = new Set();
   for (const u of all) { if (places.has(u.i) || meals.has(u.id)) continue; out.push(u); places.add(u.i); meals.add(u.id); if (out.length === 3) break; }
@@ -6485,9 +6618,11 @@ function removeMeal(i) {
   if (!s || !s.id) return;
   const name = loc(mealById(s.id) || { name: "" }).name;
   s.id = null; s.cut = false; s.removed = true;
+  plan.chosen[slotKey(s)] = 1;
+  if (plan.agreed[s.d]) { delete plan.agreed[s.d]; plan.replace[s.d] = 1; }
   moveFrom = null; addFor = null; optCache = {};
   savePlan();
-  renderPlanResult();
+  renderPlanResult(); renderPlanDock();
   toast(t("removedToast", name));
   const li = document.querySelector(`#plan-days [data-slot="${i}"]`);
   if (li) { li.querySelector("button").focus({ preventScroll: true }); if (!reduceMotion) li.animate([{ opacity: .3, transform: "scale(.94)" }, { opacity: 1, transform: "none" }], { duration: 420, easing: SPRING }); }
@@ -6573,15 +6708,15 @@ function renderPlanForm() {
     `<button type="button" class="chip" role="radio" data-mood="${md}" aria-checked="${plan.mood === md}" aria-pressed="${plan.mood === md}">${esc(t("mood_" + md))}</button>`).join("");
   $("mood-note").textContent = t("moodNote_" + plan.mood);
   $("city-tile").hidden = !me || !!me.city;
-  $("day-chips").innerHTML = [0, 1, 2, 3, 4, 5, 6].map(d =>
-    `<button type="button" class="chip" data-day="${d}" aria-pressed="${plan.days.includes(d)}" aria-label="${esc(dayName(d))}">${esc(dayShort(d))}</button>`).join("");
+  $("day-chips").innerHTML = weekFrom(baseDate()).map(d => { const dt = dateOfDay(d), sv = savedOn(d);
+    return `<button type="button" class="chip${sv ? " saved" : ""}" data-day="${d}" aria-pressed="${plan.days.includes(d)}" aria-label="${esc(longDate(dt))}${sv ? ", " + esc(t("agreedBadge")) : ""}">${esc(dayShort(d))}<small>${dt.getDate()}</small></button>`; }).join("");
   $("plan-type-chips").innerHTML = TYPES.map(v =>
     `<button type="button" class="chip" data-ptype="${v}" aria-pressed="${plan.types.includes(v)}">${esc(t("type_" + v))}</button>`).join("");
   $("plan-prefs").textContent = prefsSummary();
   $("span-switch").innerHTML = ["week", "today"].map(v =>
     `<button type="button" role="radio" data-span="${v}" aria-checked="${plan.span === v}">${esc(t("span_" + v))}</button>`).join("");
   $("days-group").hidden = plan.span === "today";
-  const has = plan.slots.length > 0;
+  const has = dockOpen && plan.slots.length > 0;
   $("make-plan").textContent = t(has ? "remake" : day ? "showRecipes" : "makePlan");
   $("plan-live").hidden = !has;
 }
@@ -6612,11 +6747,88 @@ const ICON_BACK = svgIcon("M14.5 5.5 8 12l6.5 6.5"), ICON_DOWN = svgIcon("M5.5 9
 const usesOf = m => needsOf(m, planK()).reduce((sum, { item, amt }) => sum + (counts(item) ? amt / packOf(item) * priceOf(item) : 0), 0);
 const slotKey = s => s.d + "|" + s.type;
 const isLocked = s => !!(plan.agreed[s.d] || plan.chosen[slotKey(s)]);
-// The dates of the days in the plan: this week, or next week from Friday on (Monday = 0)
-function dateOfDay(d) {
-  const now = new Date(); now.setHours(0, 0, 0, 0);
-  const t0 = todayIdx(), mon = new Date(now); mon.setDate(now.getDate() - t0 + (t0 >= 4 && plan.span === "week" ? 7 : 0));
-  const x = new Date(mon); x.setDate(mon.getDate() + d); return x;
+// A plan covers the next 7 days: every weekday is its next date, counted from today (or from the day the open plan was made). Monday = 0
+const today0 = () => { const x = new Date(); x.setHours(0, 0, 0, 0); return x; };
+const dateKey = x => `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}-${String(x.getDate()).padStart(2, "0")}`;
+const keyDate = k => { const [y, m, d] = k.split("-").map(Number); return new Date(y, m - 1, d); };
+const weekdayOf = x => (x.getDay() + 6) % 7;
+const baseDate = () => dockOpen && plan.slots.length && plan.made ? keyDate(plan.made) : today0();
+function dateOfDay(d, base = baseDate()) { const x = new Date(base); x.setDate(x.getDate() + (d - weekdayOf(base) + 7) % 7); return x; }
+const byDate = (a, b) => dateOfDay(a) - dateOfDay(b);
+const weekFrom = base => Array.from({ length: 7 }, (_, k) => (weekdayOf(base) + k) % 7);
+const longDate = x => x.toLocaleDateString(lang === "uk" ? "uk-UA" : "en-GB", { weekday: "long", day: "numeric", month: "long" });
+
+// ---------- saved days (Olena, 2026-12-07): 📅 My plan is kept by real date, apart from the plan on the main screen ----------
+let dockOpen = false;   // the cards show only after "Make my plan"; every visit starts with a clean main screen
+const savedOn = d => plan.saved[dateKey(dateOfDay(d))];
+const savedKeys = () => Object.keys(plan.saved).sort();
+const needsAsking = d => savedOn(d) && !plan.agreed[d] && !plan.replace[d];
+const dishNames = sv => sv.meals.map(([, id]) => loc(mealById(id)).name).join(", ");
+// A question with buttons; answers "yes", "alt" or "no" (closing it means "no")
+function askUser({ title, text, yes, alt, no }) {
+  return new Promise(done => {
+    const box = $("ask");
+    $("ask-title").textContent = title; $("ask-text").textContent = text;
+    $("ask-btns").innerHTML = `<button type="button" class="pick" data-a="yes">${esc(yes)}</button>${alt ? `<button type="button" class="soft-btn" data-a="alt">${esc(alt)}</button>` : ""}<button type="button" class="soft-btn" data-a="no">${esc(no || t("cancel"))}</button>`;
+    let answer = "no";
+    $("ask-btns").onclick = e => { const b = e.target.closest("[data-a]"); if (b) { answer = b.dataset.a; box.close(); done(answer); } };   // at once: the "close" event can come late
+    box.onclick = e => { if (e.target === box) box.close(); };
+    box.onclose = () => done(answer);
+    box.showModal();
+  });
+}
+const askChange = async d => (await askUser({ title: t("askChange", longDate(dateOfDay(d))), text: t("askChangeText", dishNames(savedOn(d))), yes: t("askChangeYes"), no: t("askChangeNo") })) === "yes";
+// The saved list copies the ticks of the plan it came from, product by product
+function syncTicks(keys) { for (const l of ["home", "cart", "buy"]) keys.forEach(k => { plan.savedTicks[l] = toggleKey(plan.savedTicks[l], k, plan[l].includes(k)); }); }
+function saveDay(d, sync = true) {
+  const meals = plan.slots.filter(s => s.d === d && s.id && mealById(s.id)).map(s => [s.type, s.id]);
+  if (!meals.length) return false;
+  if (!savedKeys().length) plan.savedTicks = { home: [], cart: [], buy: [], listStep: "home" };
+  plan.saved[dateKey(dateOfDay(d))] = { people: plan.people, meals };
+  if (sync) syncTicks(meals.flatMap(([, id]) => needsOf(mealById(id), planK()).map(n => n.item.k)));
+  return true;
+}
+function savedBasket() {
+  const b = new Map();
+  Object.values(plan.saved).forEach(sv => sv.meals.forEach(([, id]) => addTo(b, mealById(id), sv.people / 2)));
+  return priced(b);
+}
+async function unsaveDay(key) {
+  if ((await askUser({ title: t("askRemove", longDate(keyDate(key))), text: t("askRemoveText"), yes: t("askRemoveYes"), no: t("askChangeNo") })) !== "yes") return false;
+  delete plan.saved[key];
+  Object.keys(plan.agreed).forEach(d => { if (dateKey(dateOfDay(Number(d))) === key) delete plan.agreed[d]; });
+  savePlan(); return true;
+}
+// "Start over": a clean main screen. Saved days and the chosen shops stay
+const unsavedDays = () => deckDays().filter(d => !plan.agreed[d]);
+function freshStart() {
+  dockOpen = false;
+  Object.assign(plan, { slots: [], agreed: {}, chosen: {}, replace: {}, home: [], cart: [], buy: [], listStep: "home", week: [], mood: "normal", span: "week", people: PLAN_DEFAULT.people, budget: book().budget, types: [...PLAN_DEFAULT.types] });
+  plan.days = PLAN_DEFAULT.days.filter(d => !savedOn(d));
+}
+async function startOver() {
+  if (unsavedDays().length && (await askUser({ title: t("askOver"), text: t("askOverText") + (savedKeys().length ? "\n" + t("savedStay") : ""), yes: t("askOverYes"), no: t("cancel") })) !== "yes") return;
+  freshStart();
+  deckAt = 0; optCache = {}; $("plan-budget").value = plan.budget;
+  planError(null); savePlan(); renderPlan();
+  window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+  $("plan-title").focus({ preventScroll: true });
+}
+// Cards swiped off the bottom of the screen
+async function dismissCards() {
+  const text = [savedKeys().length ? t("askCloseSaved") : "", unsavedDays().length ? t("askCloseUnsaved") : ""].filter(Boolean).join("\n");
+  if ((await askUser({ title: t("askClose"), text, yes: t("askCloseYes"), no: t("askCloseNo") })) !== "yes") return;
+  // What wasn't agreed goes away with the cards; the choices in the form stay
+  dockOpen = false;
+  Object.assign(plan, { slots: [], agreed: {}, chosen: {}, replace: {}, home: [], cart: [], buy: [], listStep: "home" });
+  deckAt = 0; optCache = {}; savePlan(); renderPlan();
+}
+// A grey day in the Recipes calendar joins the plan
+async function addDay(d) {
+  if (needsAsking(d)) { if (!await askChange(d)) return; plan.replace[d] = 1; }
+  plan.days = [...deckDays(), d];
+  savePlan(); renderPlanForm(); replanKeep(true);
+  deckAt = Math.max(0, deckDays().indexOf(d)); renderDeck(1);
 }
 const dayLabel = d => plan.span === "today" ? t("span_today") : dayName(d);
 // Meals that could take place i, cheapest portion first (no repeats, except 💸 Економно up to 3×)
@@ -6629,24 +6841,24 @@ function optionsFor(i) {
     .map(m => ({ m, c: portionCost(m) })).sort((a, b) => a.c - b.c).map(x => x.m);
   return optCache[i];
 }
-// The deck opens on today when today is in this week's plan; from Friday on the plan is for next week, so it opens on its first day
-function startDeck() { const t0 = todayIdx(); return t0 >= 4 || plan.span === "today" ? 0 : Math.max(0, deckDays().indexOf(t0)); }
-function deckDays() { return [...new Set(plan.slots.map(s => s.d))].sort(); }
+const startDeck = () => 0;   // the days go by date, so the first one is the nearest
+function deckDays() { return [...new Set(plan.slots.map(s => s.d))].sort(byDate); }
 function slotHTML(s, i) {
   const m = s.id && mealById(s.id), type = typeWord(s.type);
   if (!m) return `<div class="pmeal" data-slot="${i}"><span class="kind">${esc(type)}</span><span class="em" aria-hidden="true">·</span>
-    <span><b>${esc(t(s.cut ? "cutSlot" : s.removed ? "removedSlot" : "nothingFits"))}</b><small>${esc(t("nothingFitsHint"))}</small></span>
-    ${optionsFor(i).length ? `<button type="button" class="other" data-other="${i}">${esc(t("otherRecipe"))}</button>` : ""}</div>`;
+    <span><b>${esc(t(s.cut ? "cutSlot" : s.removed ? "removedSlot" : "nothingFits"))}</b>${s.removed ? "" : `<small>${esc(t("nothingFitsHint"))}</small>`}</span>
+    ${optionsFor(i).length ? `<span class="pbtns"><button type="button" class="other" data-other="${i}">${esc(t(s.removed ? "addRecipe" : "otherRecipe"))}</button></span>` : ""}</div>`;
   const L = loc(m);
   return `<div class="pmeal" data-slot="${i}"><span class="kind">${esc(type)}</span><span class="em" aria-hidden="true">${esc(m.e)}</span>
     <button type="button" class="open-rec" data-open="${i}"><b>${esc(L.name)}</b><small>⏱ ${esc(m.t)} ${esc(t("min"))} · ≈&nbsp;${esc(fmtMoney(usesOf(m)))} · ${esc(t("recipeLink"))}</small>${isReady(m) ? `<span class="ready">${esc(t("ready"))}</span>` : ""}</button>
-    <button type="button" class="other" data-other="${i}">${esc(t("otherRecipe"))}</button></div>`;
+    <span class="pbtns"><button type="button" class="other" data-other="${i}">${esc(t("otherRecipe"))}</button>
+      <button type="button" class="other" data-remove="${i}" aria-label="${esc(t("removeAria", L.name))}">${esc(t("removeDish"))}</button></span></div>`;
 }
 function calHTML(mode) {
-  const days = deckDays();
-  return `<div class="pcal" role="tablist" aria-label="${esc(t("planDays"))}">${[0, 1, 2, 3, 4, 5, 6].map(i => {
-    const picked = days.includes(i), on = mode === "pick" && days[deckAt] === i, agreed = !!plan.agreed[i], dt = dateOfDay(i);
-    return `<button type="button" role="tab" class="${picked ? "picked" : ""}${on ? " on" : ""}${agreed ? " agreed" : ""} c-${i % 5}" ${picked && mode === "pick" ? `data-deck="${days.indexOf(i)}"` : "disabled"} aria-selected="${on}" aria-label="${esc(dayName(i))} ${dt.getDate()}${agreed ? ", " + esc(t("agreedBadge")) : ""}">${esc(dayShort(i))}<b>${dt.getDate()}</b><i></i></button>`; }).join("")}</div>`;
+  const days = deckDays(), pick = mode === "pick", base = pick ? baseDate() : today0();
+  return `<div class="pcal" role="group" aria-label="${esc(t("planDays"))}">${weekFrom(base).map(i => {
+    const dt = dateOfDay(i, base), saved = !!plan.saved[dateKey(dt)], inPlan = pick ? days.includes(i) : saved, on = pick && days[deckAt] === i;
+    return `<button type="button" class="${inPlan ? "picked" : ""}${on ? " on" : ""}${saved ? " agreed" : ""} c-${i % 5}" ${!pick ? "disabled" : inPlan ? `data-deck="${days.indexOf(i)}"` : `data-add-day="${i}"`} aria-pressed="${on}" aria-label="${esc(longDate(dt))}${saved ? ", " + esc(t("agreedBadge")) : ""}">${esc(dayShort(i))}<b>${dt.getDate()}</b><i></i></button>`; }).join("")}</div>`;
 }
 function renderDeck(dir = 0) {
   const days = deckDays(), n = days.length;
@@ -6659,11 +6871,18 @@ function renderDeck(dir = 0) {
     <div class="pdeck">${backs}<article class="pcard c-${d % 5}${n > 1 && !swipeShown() ? " nudge" : ""}" id="day-card" data-swipecard>
       <div class="phead"><h3>${esc(dayLabel(d))}</h3>${agreed ? `<span class="pbadge">${esc(t("agreedBadge"))}</span>` : n > 1 ? `<span class="phint">${esc(t("daySwipe"))}</span>` : ""}</div>
       ${plan.slots.map((s, i) => s.d === d ? slotHTML(s, i) : "").join("")}
-      <div class="pfoot"><p class="psum"><span>${esc(t("dayDishes"))}</span><span>≈&nbsp;${esc(fmtMoney(cost))}</span></p>
+      <div class="pfoot"><p class="psum"><span>${esc(t("dayDishes"))}</span><span>≈&nbsp;${esc(fmtMoney(cost))}</span></p>${dayNutriHTML(d)}
         <button type="button" class="pick pagree${agreed ? " done" : ""}" data-agree="${d}">${esc(t(agreed ? "agreedDay" : "agreeDay"))}</button></div>
     </article></div>
     <p class="note pcount">${esc(plan.span === "week" ? t("agreedCount", { a: days.filter(x => plan.agreed[x]).length, n }) : t("agreedCountToday"))}</p>`;
   if (dir && !reduceMotion) $("day-card").animate([{ transform: `translateX(${dir * 60}px) rotate(${dir * 2}deg)`, opacity: .3 }, { transform: "none", opacity: 1 }], { duration: 480, easing: SPRING });
+}
+// The day's КБЖВ for one person
+function dayNutriHTML(d) {
+  const ms = plan.slots.filter(s => s.d === d && s.id && mealById(s.id)).map(s => nutritionOf(mealById(s.id)));
+  if (!ms.length) return "";
+  const sum = k => ms.reduce((a, n) => a + n[k], 0);
+  return `<p class="pnutri">${esc(t("dayNutri", { k: Math.round(sum("kcal")), p: Math.round(sum("p")), f: Math.round(sum("f")), c: Math.round(sum("c")) }))}</p>`;
 }
 function swipeShown() {
   let v = true;
@@ -6674,8 +6893,10 @@ function stepDay(dir) { deckAt += dir; renderDeck(dir); }
 
 // ---------- the two stacked cards and the sheets ----------
 let sheetOpen = null, sheetReturn = null, chooserFor = null, folderOpen = null;
-function renderDock(flash) {
-  const dock = $("plan-dock"), has = plan && plan.slots.length > 0;
+function renderPlanDock(flash) {
+  const dock = $("plan-dock"), has = !!plan && dockOpen && plan.slots.length > 0, n = plan ? savedKeys().length : 0;
+  $("open-myplan").hidden = !n;
+  $("myplan-n").textContent = n;
   dock.hidden = !has;
   $("plan-view").classList.toggle("has-dock", has);
   if (!has) return;
@@ -6685,12 +6906,9 @@ function renderDock(flash) {
       <span class="s">${esc(plan.span === "week" ? t("dockRec", { n: days.length, a: days.filter(x => plan.agreed[x]).length }) : t("dockToday"))}</span>
       <span class="up">${ICON_UP}<span>${esc(t("pullUp"))}</span></span></button>`;
   if (flash && !reduceMotion) dock.querySelectorAll(".dcard").forEach(c => c.animate([{ transform: "scale(1)" }, { transform: "scale(1.04)" }, { transform: "none" }], { duration: 500, easing: "ease-out" }));
-  const n = Object.keys(plan.agreed).length;
-  $("open-myplan").hidden = !n;
-  $("myplan-n").textContent = n;
 }
 function renderSheet(name) {
-  if (name === "recipes" || name === "shop") renderPlanResult();
+  if (name === "recipes" || name === "shop" || name === "buy") renderPlanResult();
   else if (name === "myplan") $("myplan-body").innerHTML = myPlanHTML();
   else if (name === "stores") $("stores-body").innerHTML = storesHTML();
   else if (name === "profile") $("profile-body").innerHTML = profileHTML();
@@ -6716,7 +6934,7 @@ function closeSheetUI() {
   sh.classList.remove("open"); sh.setAttribute("aria-hidden", "true");
   sheetOpen = null;
   $("plan-scrim").classList.remove("on");
-  renderDock();
+  renderPlanDock();
 }
 function closeSheet() { if (history.state && history.state.sheet) history.back(); else closeSheetUI(); }
 
@@ -6750,18 +6968,20 @@ function chooseMealFor(i, id) {
   s.id = id; s.cut = false; s.removed = false;
   plan.chosen[slotKey(s)] = 1;
   optCache = {};
-  if (plan.agreed[s.d]) { delete plan.agreed[s.d]; toast(t("changedUnagree")); }
+  if (plan.agreed[s.d]) { delete plan.agreed[s.d]; plan.replace[s.d] = 1; toast(t("changedUnagree")); }
   savePlan(); closeChooser();
   setTimeout(() => {
-    renderPlanResult(); renderDock();
+    renderPlanResult(); renderPlanDock();
     const row = document.querySelector(`#plan-days [data-slot="${i}"]`);
     if (row && !reduceMotion) row.animate([{ background: "rgba(255,250,240,.9)" }, { background: "transparent" }], { duration: 800 });
   }, 220);
 }
-function agreeDay(d) {
+async function agreeDay(d) {
   const days = deckDays();
-  if (plan.agreed[d]) { delete plan.agreed[d]; savePlan(); renderDeck(); renderDock(); return; }
-  plan.agreed[d] = 1; savePlan(); renderDeck(); renderDock();
+  if (plan.agreed[d]) { if (await unsaveDay(dateKey(dateOfDay(d)))) { renderDeck(); renderPlanForm(); renderPlanDock(); } return; }
+  if (needsAsking(d) && !await askChange(d)) return;
+  if (!saveDay(d)) return;
+  plan.agreed[d] = 1; delete plan.replace[d]; savePlan(); renderPlanForm(); renderDeck(); renderPlanDock();
   toast(t("agreedToast", dayLabel(d)));
   const next = days.findIndex((x, k) => k > deckAt && !plan.agreed[x]), any = next >= 0 ? next : days.findIndex(x => !plan.agreed[x]);
   if (any >= 0) setTimeout(() => { if (sheetOpen === "recipes") { deckAt = any; renderDeck(1); } }, 550);
@@ -6769,38 +6989,50 @@ function agreeDay(d) {
 }
 // Any change on the main screen plans again at once. Agreed days and meals picked by hand stay,
 // unless they no longer fit (an allergy, "no meat" …): then that day has to be agreed again.
-function replanKeep() {
-  if (!plan || !plan.slots.length) return;
-  const before = {};
-  plan.slots.forEach(s => { before[slotKey(s)] = s.id; });
+// keepAll: only the days or meal times changed, so every meal that still fits stays where it was.
+function replanKeep(keepAll = false) {
+  if (!plan || !dockOpen || !plan.slots.length) return;
+  const old = plan.slots, before = {}, at = deckDays()[deckAt];
+  const emptied = new Set(old.filter(s => s.removed && !s.id).map(slotKey));   // places emptied by hand stay empty
+  old.forEach(s => { before[slotKey(s)] = s.id; });
   fillSlots();
+  plan.slots = planDays().flatMap(d => plan.agreed[d] && old.some(s => s.d === d) ? old.filter(s => s.d === d) : plan.slots.filter(s => s.d === d));   // an agreed day stays whole
   const dropped = new Set();
   plan.slots.forEach(s => {
+    if (emptied.has(slotKey(s)) && (keepAll || isLocked(s))) { s.id = null; s.removed = true; return; }
     const prev = before[slotKey(s)], m = prev && mealById(prev);
-    if (!prev || !isLocked(s)) return;
-    if (m && fitsPrefs(m) && fitsWeek(m)) s.id = prev;
-    else { if (plan.agreed[s.d]) dropped.add(s.d); delete plan.agreed[s.d]; delete plan.chosen[slotKey(s)]; }
+    if (!prev || !(keepAll || isLocked(s))) return;
+    if (m && fitsPrefs(m) && (plan.agreed[s.d] ? fitsKitchen(m) : fitsWeek(m))) { s.id = prev; return; }
+    if (plan.agreed[s.d]) { dropped.add(s.d); plan.replace[s.d] = 1; s.id = null; }
+    delete plan.chosen[slotKey(s)];
   });
+  dropped.forEach(d => { delete plan.agreed[d]; });
+  plan.slots.forEach((s, i) => { if (!s.id && dropped.has(s.d)) { optCache = {}; s.id = (optionsFor(i)[0] || {}).id || null; } });
   Object.keys(plan.agreed).forEach(d => { if (!plan.slots.some(s => s.d === Number(d))) delete plan.agreed[d]; });
   squeezeToBudget();
   optCache = {};
-  deckAt = Math.min(deckAt, Math.max(0, deckDays().length - 1));
+  deckAt = Math.max(0, deckDays().indexOf(at));
+  Object.keys(plan.agreed).forEach(d => saveDay(Number(d), false));   // the number of people may have changed
   savePlan();
   if (sheetOpen) renderSheet(sheetOpen); else renderPlanResult();
-  renderDock(true);
-  if (dropped.size) toast(t("droppedDays", [...dropped].sort().map(dayName).join(", ")));
+  renderPlanDock(true);
+  if (dropped.size) toast(t("droppedDays", [...dropped].sort(byDate).map(dayName).join(", ")));
 }
 
 // 📅 My plan: the agreed days, read only; tap a dish for its recipe
 function myPlanHTML() {
-  const days = Object.keys(plan.agreed).map(Number).filter(d => plan.slots.some(s => s.d === d)).sort();
-  return `${plan.span === "week" ? calHTML("view") : ""}${days.length ? days.map(d => `<article class="pday c-${d % 5}"><h3>${esc(dayLabel(d))} <small>${esc(dateOfDay(d).toLocaleDateString(lang === "uk" ? "uk-UA" : "en-GB", { day: "numeric", month: "long" }))}</small></h3>
-      ${plan.slots.map((s, i) => s.d === d && s.id && mealById(s.id) ? `<button type="button" class="prow" data-open="${i}"><span class="em" aria-hidden="true">${esc(mealById(s.id).e)}</span><span><small>${esc(typeWord(s.type))}</small><b>${esc(loc(mealById(s.id)).name)}</b></span><span aria-hidden="true">›</span></button>` : "").join("")}</article>`).join("")
-    : `<p class="pempty">${esc(t("myPlanEmpty"))}</p>`}`;
+  const list = savedKeys();
+  if (!list.length) return calHTML("view") + `<p class="pempty">${esc(t("myPlanEmpty"))}</p>`;
+  const pay = withSaved(() => totalOf(savedBasket()));
+  return `${calHTML("view")}<button type="button" class="pick" data-act="saved-shop">🛒 ${esc(t("savedShop", fmtMoney(pay)))}</button>` + list.map(k => { const dt = keyDate(k), d = weekdayOf(dt);
+    return `<article class="pday c-${d % 5}"><h3>${esc(dayName(d))} <small>${esc(dt.toLocaleDateString(lang === "uk" ? "uk-UA" : "en-GB", { day: "numeric", month: "long" }))}</small></h3>
+      ${plan.saved[k].meals.map(([type, id], n) => { const m = mealById(id);
+        return `<button type="button" class="prow" data-saved="${k}|${n}"><span class="em" aria-hidden="true">${esc(m.e)}</span><span><small>${esc(typeWord(type))}</small><b>${esc(loc(m).name)}</b>${fitsPrefs(m) ? "" : `<span class="warn">⚠️ ${esc(t("noLongerFits"))}</span>`}</span><span aria-hidden="true">›</span></button>`; }).join("")}
+      <button type="button" class="unsave" data-unsave="${k}">${esc(t("removeDay"))}</button></article>`; }).join("");
 }
 // 👤 Profile: my recipes (folders), my plan, edit profile, what I eat
 function profileHTML() {
-  const n = cookbook.length, a = Object.keys(plan.agreed).length;
+  const n = cookbook.length, a = savedKeys().length;
   const row = (act, emo, title, sub) => `<button type="button" class="menu-btn" data-act="${act}"><span class="menu-emo" aria-hidden="true">${emo}</span><span>${esc(title)}<small>${esc(sub)}</small></span><span class="menu-go" aria-hidden="true">›</span></button>`;
   return `<div class="me-card"><span class="avatar" aria-hidden="true">${esc((me.name || "?").trim().charAt(0).toUpperCase())}</span>
       <div><h3>${esc(me.name)}</h3><p>${esc((CITIES.find(x => x.id === me.city) || {})[lang === "uk" ? "uk" : "en"] || "")}${prefsSummary() ? " · " + esc(prefsSummary()) : ""}</p></div></div>
@@ -6877,12 +7109,12 @@ function moreHTML() {
 }
 function listHTML(b) {
   const rows = [...b.values()].sort((x, y) => SECTIONS.indexOf(x.item.sec) - SECTIONS.indexOf(y.item.sec) || itemName(x.item).localeCompare(itemName(y.item), lang));
-  const pantryLeft = r => r.item.pantry && !plan.buy.includes(r.item.k);
+  const pantryLeft = r => r.item.pantry && !ticks().buy.includes(r.item.k);
   const shown = rows.filter(r => !pantryLeft(r));               // the list, with "at home" rows crossed out in place
   const pantry = rows.filter(pantryLeft);
   const buying = rows.filter(r => counts(r.item));
   const sum = list => list.reduce((s, r) => s + r.cost, 0);
-  const inCart = buying.filter(r => plan.cart.includes(r.item.k));
+  const inCart = buying.filter(r => ticks().cart.includes(r.item.k));
   const packs = r => `${r.packs} × ${fmtAmount(packOf(r.item), r.item.unit)}`;
   const name = r => { const sh = shelf(r.item);
     return `<span class="buy-name"><span>${esc(itemName(r.item))}</span>${sh.cs ? `<small class="cs-name" lang="cs">${esc(sh.cs)}</small>` : ""}<small>${esc(t("needLine", { need: fmtAmount(r.need, r.item.unit), packs: packs(r) }))}${sh.rare ? " · " + esc(t("rareNote", storeName())) : ""}</small></span>`; };
@@ -6891,15 +7123,15 @@ function listHTML(b) {
     : `<button type="button" class="price-btn${myPrices[priceKey(r.item)] > 0 ? " mine" : ""}" data-price="${esc(r.item.k)}" aria-label="${esc(t("priceAria", fmtMoney(priceOf(r.item))))}">≈&nbsp;${esc(fmtMoney(r.cost))}</button>`;
   // Two steps, one tick each (Olena, 2026-12-07: 🏠 and the cart circle side by side were easy to mix up).
   // "home": tick what you already have, it's crossed out and not paid for. "buy": only what's left; tick = in the cart.
-  const step = plan.listStep, atHomeStep = step === "home";
+  const step = ticks().listStep, atHomeStep = step === "home";
   const buyRow = r => {
-    const home = plan.home.includes(r.item.k), cart = !home && plan.cart.includes(r.item.k);
+    const home = ticks().home.includes(r.item.k), cart = !home && ticks().cart.includes(r.item.k);
     const tick = atHomeStep ? `data-have="${esc(r.item.k)}"${home ? " checked" : ""} aria-label="${esc(t("haveAria", itemName(r.item)))}"`
       : `data-cart="${esc(r.item.k)}"${cart ? " checked" : ""} aria-label="${esc(t("cartAria", itemName(r.item)))}"`;
     return `<li class="buy-row${cart && !atHomeStep ? " in-cart" : ""}${home ? " at-home" : ""}"><label><input type="checkbox" ${tick}>${name(r)}</label>
     ${home ? `<span class="home-price"><s>≈&nbsp;${esc(fmtMoney(r.cost))}</s><span class="home-tag">${esc(t("atHomeTag"))}</span></span>` : price(r)}</li>`;
   };
-  const visible = atHomeStep ? shown : shown.filter(r => !plan.home.includes(r.item.k));
+  const visible = atHomeStep ? shown : shown.filter(r => !ticks().home.includes(r.item.k));
   const groups = SECTIONS.map(sec => {
     const list = visible.filter(r => r.item.sec === sec);
     return list.length ? `<p class="group-title">${esc(t("sec_" + sec))}</p><ul class="buy-list">${list.map(buyRow).join("")}</ul>` : "";
@@ -6907,7 +7139,7 @@ function listHTML(b) {
   const pantryHTML = atHomeStep && pantry.length ? `<p class="group-title">${esc(t("pantryTitle"))}</p><p class="note list-note">${esc(t("pantryNote"))}</p>
     <ul class="buy-list">${pantry.map(r => `<li class="buy-row side at-home">${name(r)}<button type="button" class="icon-btn" data-buy="${esc(r.item.k)}" aria-label="${esc(t("buyAria"))}" title="${esc(t("buyAria"))}">＋</button></li>`).join("")}</ul>` : "";
   const total = sum(buying), got = sum(inCart), left = total - got;
-  const atHome = sum(shown.filter(r => plan.home.includes(r.item.k)));
+  const atHome = sum(shown.filter(r => ticks().home.includes(r.item.k)));
   const stepBtn = v => `<button type="button" data-list-step="${v}" aria-pressed="${step === v}">${esc(t("step_" + v))}</button>`;
   return `<div class="list-head"><h2 id="plan-list-title">${esc(t("listTitle"))}</h2></div>
     <div class="list-steps" role="group" aria-label="${esc(t("listTitle"))}">${stepBtn("home")}${stepBtn("buy")}</div>
@@ -6927,6 +7159,14 @@ function renderPlanResult() {
   // Keep the keyboard where it was when the list redraws
   const f = document.activeElement, attr = f && f.dataset && ["cart", "have", "home", "buy", "move", "open", "price", "add", "fill", "moreType"].find(a => f.dataset[a] !== undefined);
   const again = attr ? `[data-${attr.replace(/[A-Z]/g, c => "-" + c.toLowerCase())}="${CSS.escape(f.dataset[attr])}"]` : null;
+  const refocus = () => {
+    const edit = document.querySelector("[data-price-edit]");
+    if (edit) { edit.focus(); edit.select(); }
+    else if (again && document.querySelector(again)) document.querySelector(again).focus({ preventScroll: true });
+  };
+  // The saved days' list is open: draw only that one
+  if (sheetOpen === "buy") { $("plan-list").innerHTML = ""; $("buy-body").innerHTML = `<section class="tile plan-list">${withSaved(() => listHTML(savedBasket()))}</section>`; refocus(); return; }
+  $("buy-body").innerHTML = "";
   $("plan-budget-tile").hidden = !has;
   $("plan-list").hidden = !has;
   $("more-recipes").hidden = !has || moreFor === null;
@@ -6937,11 +7177,9 @@ function renderPlanResult() {
   renderDeck();
   if (moreFor !== null) $("more-recipes").innerHTML = moreHTML();
   $("plan-list").innerHTML = listHTML(basketOf(planMeals(), planK()));
-  const edit = document.querySelector("[data-price-edit]");
-  if (edit) { edit.focus(); edit.select(); }
-  else if (again && document.querySelector(again)) document.querySelector(again).focus({ preventScroll: true });
+  refocus();
 }
-function renderPlan() { renderPlanForm(); renderPlanResult(); renderDock(); if (sheetOpen) renderSheet(sheetOpen); }
+function renderPlan() { renderPlanForm(); renderPlanResult(); renderPlanDock(); if (sheetOpen) renderSheet(sheetOpen); }
 function popPlan() {
   if (reduceMotion) return;
   [$("plan-budget-tile"), ...$("plan-days").children, $("plan-list")].forEach((el, k) => el && !el.hidden && el.animate([
@@ -6949,12 +7187,12 @@ function popPlan() {
   ], { duration: 650, delay: k * 60, easing: SPRING, fill: "backwards" }));
 }
 // A recipe from the plan opens on its own screen, scaled to the plan's portions; "Back to the plan" returns
-function openPlanMeal(i) {
-  const m = mealById(plan.slots[i].id);
+const openPlanMeal = i => openMeal(mealById(plan.slots[i].id), portionsOf(plan));
+function openMeal(m, people) {
   if (!m) return;
   if (sheetOpen) sheetReturn = { sheet: sheetOpen, folder: null };
   planVisit = { saved: servings };
-  servings = portionsOf(plan);
+  servings = people;
   history.pushState({ view: "meal", d: ++navDepth }, "");
   swapView("meal", () => showMeal(m)).then(() => $("back-deck").focus({ preventScroll: true }));
 }
@@ -6969,15 +7207,24 @@ function planError(key) {
   $("plan-error").textContent = key ? t(key, book().currency) : "";
   $("plan-error").hidden = !key;
 }
-function newPlan() {
+async function newPlan() {
   const budget = whole($("plan-budget").value, 1, 100000, null);
   if (!budget) { planError("errBudget"); $("plan-budget").focus(); return; }
   plan.budget = budget;
   if ((plan.span === "week" && !plan.days.length) || !plan.types.length) { planError("errDays"); return; }
+  // Days that already have a saved plan: change them, or plan only the others?
+  const busy = planDays().filter(d => savedOn(d) && !plan.replace[d]);
+  if (busy.length) {
+    const others = planDays().filter(d => !busy.includes(d)), one = busy.length === 1;
+    const a = await askUser({ title: one ? t("askChange", longDate(dateOfDay(busy[0]))) : t("askBusy"), text: one ? t("askChangeText", dishNames(savedOn(busy[0]))) : t("askBusyText", busy.map(d => longDate(dateOfDay(d))).join(", ")),
+      yes: t("askChangeYes"), alt: others.length ? t("askOthers") : "", no: t("cancel") });
+    if (a === "no") return;
+    if (a === "yes") busy.forEach(d => { plan.replace[d] = 1; }); else plan.days = others;
+  }
   makePlan();
-  if (!planMeals().length) { plan.slots = []; savePlan(); planError("errNoMeals"); renderPlanResult(); return; }
+  if (!planMeals().length) { plan.slots = []; dockOpen = false; savePlan(); planError("errNoMeals"); renderPlanResult(); return; }
   planError(null);
-  renderPlanForm(); renderPlanResult(); renderDock();
+  renderPlanForm(); renderPlanResult(); renderPlanDock();
   $("plan-dock").classList.add("hint"); setTimeout(() => $("plan-dock").classList.remove("hint"), 5000);
   if (plan.span === "today") setTimeout(() => openSheet("recipes"), 450);
 }
@@ -6995,9 +7242,10 @@ function commitPrice(input, keep) {
   if (b) b.focus({ preventScroll: true });
 }
 async function copyPlanList() {
-  const b = basketOf(planMeals(), planK());
+  const saved = sheetOpen === "buy", b = saved ? savedBasket() : basketOf(planMeals(), planK());
   // Only what still has to be bought: not at home, not already in the cart, no pantry basics
-  const rows = [...b.values()].filter(r => counts(r.item) && !plan.cart.includes(r.item.k));
+  const toBuy = () => [...b.values()].filter(r => counts(r.item) && !ticks().cart.includes(r.item.k));
+  const rows = saved ? withSaved(toBuy) : toBuy();
   const lines = [t("listHeader") + " (" + storeName() + ")"];
   for (const sec of SECTIONS) {
     const list = rows.filter(r => r.item.sec === sec);
@@ -7010,6 +7258,14 @@ async function copyPlanList() {
   try { await navigator.clipboard.writeText(text); }
   catch (e) { const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); }
   toast(t("copied"));
+}
+// Tick a product in the list that's open. "I already have it" also takes it out of the cart. Agreed days' own list follows along
+function tickProduct(list, k, on) {
+  const to = sheetOpen === "buy" ? plan.savedTicks : plan;
+  to[list] = toggleKey(to[list], k, on);
+  if (list === "home" && on) to.cart = toggleKey(to.cart, k, false);
+  if (to === plan && plan.slots.some(s => plan.agreed[s.d] && s.id && needsOf(mealById(s.id), 1).some(n => n.item.k === k))) syncTicks([k]);
+  savePlan(); renderPlanResult(); renderPlanDock();
 }
 const toggleKey = (list, k, on) => on ? (list.includes(k) ? list : [...list, k]) : list.filter(x => x !== k);
 $("save-city").addEventListener("click", async () => {
@@ -7026,7 +7282,7 @@ $("plan-budget").addEventListener("change", () => {
   plan.budget = v; savePlan(); planError(null);
   replanKeep();
 });
-$("plan-view").addEventListener("click", e => {
+$("plan-view").addEventListener("click", async e => {
   const el = e.target.closest("button");
   if (!el || el.disabled) return;
   const d = el.dataset;
@@ -7039,13 +7295,18 @@ $("plan-view").addEventListener("click", e => {
     if (again) again.focus({ preventScroll: true });
   } else if (d.people) {
     plan.people = Math.min(10, Math.max(1, plan.people + Number(d.d)));
-    savePlan(); renderPlanForm(); replanKeep();
+    savePlan(); renderPlanForm(); replanKeep(true);
     const again = document.querySelector(`[data-people="${d.people}"][data-d="${d.d}"]`);
     if (again && !again.disabled) again.focus({ preventScroll: true });
   } else if (d.day) {
-    plan.days = toggleKey(plan.days.map(String), d.day, !plan.days.includes(Number(d.day))).map(Number);
-    savePlan(); el.setAttribute("aria-pressed", plan.days.includes(Number(d.day)));
-    if (plan.span === "week" && plan.days.length) replanKeep();
+    const n = Number(d.day), add = !plan.days.includes(n);
+    if (add && needsAsking(n)) { if (!await askChange(n)) return; plan.replace[n] = 1; }
+    plan.days = add ? [...plan.days, n] : plan.days.filter(x => x !== n);
+    if (!add) delete plan.replace[n];
+    savePlan(); renderPlanForm();
+    if (plan.days.length) replanKeep(true);
+    const again = document.querySelector(`[data-day="${n}"]`);
+    if (again) again.focus({ preventScroll: true });
   } else if (d.mood) {
     plan.mood = d.mood; savePlan(); renderPlanForm(); replanKeep();
     const again = document.querySelector(`[data-mood="${d.mood}"]`);
@@ -7055,19 +7316,24 @@ $("plan-view").addEventListener("click", e => {
     savePlan(); el.setAttribute("aria-pressed", plan.week.includes(d.week)); renderWeekNote(); replanKeep();
   } else if (d.ptype) {
     plan.types = toggleKey(plan.types, d.ptype, !plan.types.includes(d.ptype));
-    savePlan(); el.setAttribute("aria-pressed", plan.types.includes(d.ptype)); if (plan.types.length) replanKeep();
+    savePlan(); el.setAttribute("aria-pressed", plan.types.includes(d.ptype)); if (plan.types.length) replanKeep(true);
   } else if (d.span) {
     if (d.span === plan.span) return;
     // A day costs about a quarter of a week: whole packs are bought even for one day
     plan.budget = d.span === "today" ? Math.max(50, Math.round(plan.budget / 4 / 10) * 10) : Math.round(plan.budget * 4 / 50) * 50;
     plan.span = d.span; savePlan(); renderPlanForm();
-    if (plan.slots.length) newPlan();
+    if (dockOpen) newPlan();
     const again = document.querySelector(`[data-span="${d.span}"]`);
     if (again) again.focus({ preventScroll: true });
   } else if (d.deck !== undefined) { const k = Number(d.deck); if (k !== deckAt) { const dir = k > deckAt ? 1 : -1; deckAt = k; renderDeck(dir); document.querySelector(`[data-deck="${k}"]`).focus({ preventScroll: true }); } }
   else if (d.deckStep) stepDay(Number(d.deckStep));
   else if (d.opt !== undefined) { stepOption(Number(d.opt), Number(d.dir)); const b = document.querySelector(`[data-opt="${d.opt}"][data-dir="${d.dir}"]`); if (b) b.focus({ preventScroll: true }); }
-  else if (d.act === "remix") newPlan();
+  else if (d.act === "remix") { if (unsavedDays().length) { plan.chosen = {}; replanKeep(); } else toast(t("allAgreed")); }
+  else if (d.act === "start-over") startOver();
+  else if (d.act === "saved-shop") openSheet("buy");
+  else if (d.unsave) { if (await unsaveDay(d.unsave)) renderPlan(); }
+  else if (d.addDay !== undefined) addDay(Number(d.addDay));
+  else if (d.saved) { const [k, n] = d.saved.split("|"), sv = plan.saved[k]; if (sv) openMeal(mealById(sv.meals[n][1]), sv.people); }
   else if (d.up !== undefined) {
     const i = Number(d.up);
     if (plan.slots[i] && mealById(d.upid)) { plan.slots[i].id = d.upid; plan.slots[i].cut = false; optCache = {}; deckAt = Math.max(0, deckDays().indexOf(plan.slots[i].d)); savePlan(); renderPlanResult(); toast(t("upDone")); }
@@ -7080,8 +7346,8 @@ $("plan-view").addEventListener("click", e => {
   } else if (d.act === "budget") { $("plan-budget").focus(); $("plan-budget").select(); }
   else if (d.act === "copy") copyPlanList();
   else if (d.listStep) {
-    plan.listStep = d.listStep; savePlan(); renderPlanResult();
-    $("plan-list").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    (sheetOpen === "buy" ? plan.savedTicks : plan).listStep = d.listStep; savePlan(); renderPlanResult();
+    document.querySelector(".list-steps").closest(".plan-list").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
     document.querySelector(`.list-steps [data-list-step="${d.listStep}"]`).focus({ preventScroll: true });
   }
   else if (d.remove !== undefined) removeMeal(Number(d.remove));
@@ -7108,20 +7374,13 @@ $("plan-view").addEventListener("click", e => {
     const li = document.querySelector(`#plan-days [data-slot="${j}"]`);
     if (li) { li.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" }); li.querySelector("button").focus({ preventScroll: true }); }
   }
-  else if (d.buy) { plan.buy = toggleKey(plan.buy, d.buy, true); savePlan(); renderPlanResult(); }
+  else if (d.buy) tickProduct("buy", d.buy, true);
   else if (d.price) { editingPrice = d.price; renderPlanResult(); }
 });
 $("plan-view").addEventListener("change", e => {
-  const have = e.target.closest("[data-have]");
-  if (have) {   // "I already have it": it leaves the sum, and the cart
-    plan.home = toggleKey(plan.home, have.dataset.have, have.checked);
-    if (have.checked) plan.cart = toggleKey(plan.cart, have.dataset.have, false);
-    savePlan(); renderPlanResult(); renderDock(); return;
-  }
-  const box = e.target.closest("[data-cart]");
-  if (!box) return;
-  plan.cart = toggleKey(plan.cart, box.dataset.cart, box.checked);
-  savePlan(); renderPlanResult();
+  const have = e.target.closest("[data-have]"), cart = e.target.closest("[data-cart]");
+  if (have) tickProduct("home", have.dataset.have, have.checked);
+  else if (cart) tickProduct("cart", cart.dataset.cart, cart.checked);
 });
 // Gestures: pull a bottom card up (opens its sheet), pull a sheet's handle down (closes it), swipe the day card (next day).
 // Up and down still scroll the page and the sheets; everything also works by tapping.
@@ -7136,7 +7395,12 @@ $("plan-view").addEventListener("pointerdown", e => {
 document.addEventListener("pointermove", e => {
   if (!gesture) return;
   const dx = e.clientX - gesture.x0, dy = e.clientY - gesture.y0;
-  if (gesture.kind === "pull") { gesture.d = Math.min(0, dy); if (gesture.d < -6) { gesture.on = true; gesture.el.style.transition = "none"; gesture.el.style.transform = `translateY(${gesture.d}px)`; } return; }
+  if (gesture.kind === "pull" && dy > 0 && gesture.which !== "stores") {   // both cards follow the finger down
+    gesture.d = dy; gesture.el.style.transform = "";
+    if (dy > 8) { gesture.on = true; $("plan-dock").style.transform = `translate(-50%, ${dy}px)`; }
+    return;
+  }
+  if (gesture.kind === "pull") { $("plan-dock").style.transform = ""; gesture.d = Math.min(0, dy); if (gesture.d < -6) { gesture.on = true; gesture.el.style.transition = "none"; gesture.el.style.transform = `translateY(${gesture.d}px)`; } return; }
   if (gesture.kind === "down") { gesture.d = Math.max(0, dy); if (gesture.d > 8) { gesture.on = true; gesture.el.style.transition = "none"; gesture.el.style.transform = `translate(-50%, ${gesture.d}px)`; } return; }
   if (!gesture.on) {
     if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { gesture = null; return; }   // scrolling
@@ -7150,10 +7414,11 @@ function endGesture(go) {
   if (!gesture) return;
   const g = gesture;
   gesture = null;
-  g.el.style.transition = ""; g.el.style.transform = "";
+  g.el.style.transition = ""; g.el.style.transform = ""; $("plan-dock").style.transform = "";
   if (!g.on || !go) return;
   swipedAt = Date.now();
   if (g.kind === "pull" && g.d < -24) openSheet(g.which);
+  else if (g.kind === "pull" && g.d > 50) dismissCards();
   else if (g.kind === "down" && g.d > 70) { if (g.el.id === "chooser") closeChooser(); else closeSheet(); }
   else if (g.kind === "swipe" && Math.abs(g.d) > 50) stepDay(g.d < 0 ? 1 : -1);
 }
@@ -7177,7 +7442,14 @@ $("plan-view").addEventListener("click", e => {
   if (d.pull) openSheet(d.pull);
   else if (d.fav) toggleFav(d.fav);
   else if (d.closeSheet !== undefined) closeSheet();
-  else if (d.other !== undefined) openChooser(Number(d.other));
+  else if (d.other !== undefined) {
+    const i = Number(d.other), day = plan.slots[i].d;
+    if (!plan.agreed[day]) openChooser(i); else askChange(day).then(ok => { if (ok) openChooser(i); });
+  }
+  else if (d.remove !== undefined) {
+    const i = Number(d.remove), day = plan.slots[i].d;
+    if (!plan.agreed[day]) removeMeal(i); else askChange(day).then(ok => { if (ok) removeMeal(i); });
+  }
   else if (d.choose && chooserFor !== null) chooseMealFor(chooserFor, d.choose);
   else if (d.agree !== undefined) agreeDay(Number(d.agree));
   else if (d.shut !== undefined) shutFolder();

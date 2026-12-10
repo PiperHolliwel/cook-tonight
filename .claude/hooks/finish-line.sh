@@ -36,7 +36,7 @@ function run() {
   try { new Function(read("page.js")); } catch (e) { out.push("The page script has a problem: " + e); }
   var M = [], check = null, got = {};
   try {
-    got = (0, eval)(read("meals.js") + "\n({ M: STARTER_MEALS, check: labelProblems, types: TYPES, tools: typeof toolProblems === 'function' ? toolProblems : null, P: PRICES, CZ: typeof PRICES_CZ === 'object' ? PRICES_CZ : null, SP: typeof STORE_PRICES === 'object' ? STORE_PRICES : null, SBC: typeof STORES_BY_COUNTRY === 'object' ? STORES_BY_COUNTRY : null, S: SECTIONS, free: FREE_INGREDIENTS, item: priceItemFor, amount: amountIn })");
+    got = (0, eval)(read("meals.js") + "\n({ M: STARTER_MEALS, check: labelProblems, types: TYPES, tools: typeof toolProblems === 'function' ? toolProblems : null, P: PRICES, CZ: typeof PRICES_CZ === 'object' ? PRICES_CZ : null, SP: typeof STORE_PRICES === 'object' ? STORE_PRICES : null, SBC: typeof STORES_BY_COUNTRY === 'object' ? STORES_BY_COUNTRY : null, S: SECTIONS, free: FREE_INGREDIENTS, item: priceItemFor, amount: amountIn, NUT: typeof NUTRITION === 'object' ? NUTRITION : null, nut: typeof nutritionOf === 'function' ? nutritionOf : null })");
     M = got.M; check = got.check;
   } catch (e) { out.push("STARTER_MEALS or the label rules cannot be read: " + e); }
   var TYPES_ = got.types || [];
@@ -97,6 +97,12 @@ function run() {
     if (!(p.pack > 0) || !(p.price > 0)) out.push("Price book: " + who + " needs a pack size and a price above 0.");
     (p.aka || []).forEach(function (a) { if (names[a.toLowerCase()]) out.push("Price book: \"" + a + "\" is in two products."); names[a.toLowerCase()] = 1; });
   });
+  // КБЖВ: every product has nutrition per 100 g, and the kcal of every recipe is the sum of its ingredients (±15%)
+  if (!got.NUT || !got.nut) out.push("NUTRITION or nutritionOf() is missing from the price book block.");
+  else {
+    P.forEach(function (p) { var n = got.NUT[p.k]; if (!n || n.length !== 4 || n.some(function (v) { return !(v >= 0); })) out.push("Nutrition: " + p.en + " needs [kcal, protein, fat, carbs] per 100 g."); });
+    M.forEach(function (m) { var n = got.nut(m); if (!(Math.abs(n.kcal - m.kcal) <= Math.max(30, .15 * n.kcal))) out.push((m.name || "?") + ": kcal " + m.kcal + " does not match its ingredients (≈ " + Math.round(n.kcal) + " a portion)."); });
+  }
   // Czechia: every product needs a Czech pack, price and shelf name, and nothing extra
   if (!got.CZ) out.push("The Czech price book (PRICES_CZ) is missing.");
   else {
