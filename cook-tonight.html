@@ -1382,6 +1382,288 @@
     .pdock:not([hidden]), .pdock.hint .dcard, .pcard.nudge { animation: none; }
   }
 
+
+  /* ===== New look (Olena, 2026-12-10): "Соковита" — cream, tomato, bright tiles, soft shadows, no ink outlines ===== */
+  :root {
+    --bg: #fff5e8; --surface: #ffffff; --ink: #1c1a17; --muted: #6a6259; --line: rgba(28, 26, 23, .1); --row: #fbeedd;
+    --btn: #1c1a17; --btn-text: #fff5e8; --check: #1f7a43; --backdrop: rgba(28, 18, 10, .45);
+    --edge: transparent; --accent: #ff5b3a; --accent-ink: #b4300c; --on-accent: #1c1a17; --ribbon: #ff5b3a;
+    --peach: #ffb4a2; --mint: #bdea90; --lav: #a3d9ff; --butter: #ffd166; --sky: #dcc2ff; --pink: #ffa3c8;
+    --peach-ink: #1c1a17; --mint-ink: #1c1a17; --lav-ink: #1c1a17; --butter-ink: #1c1a17; --sky-ink: #1c1a17;
+    --on-color: #1c1a17; --paper: #ffffff; --line-on-color: rgba(28, 26, 23, .12); --star-on: #b4300c; --go: #1f7a43;
+    --radius: 26px; --pop: none;
+    --soft: 0 1px 0 rgba(28, 26, 23, .06), 0 10px 24px -16px rgba(90, 50, 20, .38);
+    --soft-up: 0 -10px 30px -14px rgba(90, 50, 20, .35);
+    --glass: var(--surface); --glass-strong: var(--bg); --glass-edge: transparent; --glass-shadow: var(--soft);
+    --sp: cubic-bezier(.22, 1.3, .36, 1);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1a1511; --surface: #2a231d; --ink: #f6efe6; --muted: #bcb0a3; --line: rgba(255, 240, 225, .12); --row: #332a23;
+      --btn: #f6efe6; --btn-text: #1a1511; --check: #3fb06c; --backdrop: rgba(0, 0, 0, .6);
+      --edge: transparent; --accent: #ff6a4a; --accent-ink: #ff9a80; --on-accent: #1c1a17; --ribbon: #ff6a4a;
+      --soft: 0 1px 0 rgba(255, 255, 255, .04), 0 12px 26px -16px rgba(0, 0, 0, .75);
+      --soft-up: 0 -10px 30px -12px rgba(0, 0, 0, .7);
+      --glass: var(--surface); --glass-strong: var(--bg); --glass-edge: transparent; --glass-shadow: var(--soft);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #1a1511; --surface: #2a231d; --ink: #f6efe6; --muted: #bcb0a3; --line: rgba(255, 240, 225, .12); --row: #332a23;
+    --btn: #f6efe6; --btn-text: #1a1511; --check: #3fb06c; --backdrop: rgba(0, 0, 0, .6);
+    --edge: transparent; --accent: #ff6a4a; --accent-ink: #ff9a80; --on-accent: #1c1a17; --ribbon: #ff6a4a;
+    --soft: 0 1px 0 rgba(255, 255, 255, .04), 0 12px 26px -16px rgba(0, 0, 0, .75);
+    --soft-up: 0 -10px 30px -12px rgba(0, 0, 0, .7);
+    --glass: var(--surface); --glass-strong: var(--bg); --glass-edge: transparent; --glass-shadow: var(--soft);
+    color-scheme: dark;
+  }
+
+  /* No ink outlines, no offset "pop" shadows, no frosted glass: solid surfaces with one soft shadow */
+  .tile, .chip, .soft-btn, .pick, .nav-pill, .close, .round, .round-btn, .mini-btn, .dismiss, .star, .icon-btn, .sheet, .toast,
+  .stall, .all-stores, .form-extra, .person, .span-switch, .menu-btn, .me-card, .pday, .pcard, .pback, .dcard, .fold, .fold::before,
+  .buy-row, .list-sum, .kbzv, .kb-btn, .pill, .slot, .slot-move, .slot-remove, .more-card, .recipe-tabs, .servings, .meal-emoji,
+  .steps li::before, .t-shop .arrow, .t-cooked .soft-btn, .ask, .cart-tag, .ready, .store-sticker, .price-edit, .pbox, .slot-add, .pmeal .other {
+    border-color: transparent !important;
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+  .plan-view::before { display: none; }
+  .tile { border-width: 0; border-radius: var(--radius); box-shadow: var(--soft); }
+  .t-head, .welcome { box-shadow: var(--soft); }
+  main { gap: 16px; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+  /* Type: one family, bold and tight; Playfair stays only in the old book */
+  h1, .plan-form h1 { font-family: var(--font); font-weight: 800; letter-spacing: -.04em; line-height: 1.04; }
+  h1 em { font-family: var(--font); font-style: normal; font-weight: 800; letter-spacing: -.04em; color: var(--accent-ink); }
+  .label { letter-spacing: .07em; }
+  .note { color: var(--muted); }
+
+  /* Buttons */
+  .pick {
+    border: 0; border-radius: 20px; min-height: 56px; padding: 14px 24px;
+    background: var(--accent); color: var(--on-accent); font-weight: 800; font-size: 1.05rem;
+    box-shadow: 0 14px 26px -14px var(--accent); transition: transform .25s var(--sp), box-shadow .25s;
+  }
+  .pick:hover { transform: translateY(-1px); box-shadow: 0 16px 28px -14px var(--accent); }
+  .pick:active { transform: scale(.97); box-shadow: 0 8px 18px -12px var(--accent); }
+  .pick:disabled { box-shadow: none; transform: none; }
+  .soft-btn, .form-extra {
+    border: 0; border-radius: 16px; background: var(--surface); color: var(--ink); font-weight: 700;
+    box-shadow: var(--soft); transition: transform .25s var(--sp);
+  }
+  .soft-btn:hover, .form-extra:hover { transform: translateY(-1px); box-shadow: var(--soft); }
+  .soft-btn:active, .form-extra:active { transform: scale(.96); box-shadow: var(--soft); }
+  .form-extra { min-height: 56px; padding: 0 18px; border-radius: 20px; }
+  .form-end { gap: 10px; margin-top: 4px; }
+  .link-btn { color: var(--accent-ink); }
+
+  /* Round buttons (✕, ‹ ›, theme, profile) */
+  .round, .psheet-head .round, .close, .dismiss, .icon-btn, .round-btn, .mini-btn {
+    background: var(--surface); color: var(--ink); border: 0; box-shadow: var(--soft);
+    transition: transform .2s var(--sp);
+  }
+  .round:hover, .icon-btn:hover, .round-btn:hover, .mini-btn:hover { transform: translateY(-1px); box-shadow: var(--soft); }
+  .round:active, .close:active, .dismiss:active, .icon-btn:active, .round-btn:active, .mini-btn:active { transform: scale(.88); box-shadow: var(--soft); }
+  .round, .psheet-head .round, .close { width: 40px; height: 40px; border-radius: 50%; }
+  .t-cooked .soft-btn, .t-shop .arrow, .dismiss, .pill, .steps li::before { background: var(--paper); color: var(--on-color); border: 0; }
+  .round-btn, .mini-btn { background: var(--paper); color: var(--on-color); }
+
+  /* Chips: white with a soft shadow; chosen = a bright tile colour, dark ink */
+  .chips { gap: 8px; }
+  .chip {
+    border: 0; border-radius: 14px; padding: 10px 14px; background: var(--surface); color: var(--ink);
+    font-weight: 600; box-shadow: var(--soft); transition: transform .25s var(--sp), background .25s, box-shadow .25s;
+  }
+  .chip { word-spacing: .1em; }
+  .chip:hover { transform: translateY(-1px); }
+  .chip:active { transform: scale(.94); }
+  .chip[aria-pressed="true"] { background: var(--butter); color: var(--on-color); transform: none; box-shadow: var(--soft); }
+  .day-chips .chip[aria-pressed="true"] { background: var(--lav); }
+  .plan-types .chip[aria-pressed="true"], #su-diet .chip[aria-pressed="true"] { background: var(--mint); }
+  .week-chips .chip[aria-pressed="true"], #su-avoid .chip[aria-pressed="true"] { background: var(--pink); }
+  .mood-chips .chip[aria-pressed="true"] { background: var(--butter); }
+  .more-types .chip[aria-pressed="true"], #su-kitchen .chip[aria-pressed="true"] { background: var(--butter); }
+  .chip.soon { background: transparent; box-shadow: inset 0 0 0 1.5px var(--line); border: 0; }
+  .plan-view .chip, .plan-view .field input, .plan-view .person, .plan-view .span-switch, #topbar .nav-pill { background: var(--surface); box-shadow: var(--soft); }
+  .plan-view .chip[aria-pressed="true"] { box-shadow: var(--soft); }
+  .plan-view .day-chips .chip[aria-pressed="true"] { background: var(--lav); }
+  .plan-view .plan-types .chip[aria-pressed="true"] { background: var(--mint); }
+  .plan-view .week-chips .chip[aria-pressed="true"] { background: var(--pink); }
+  .plan-view .mood-chips .chip[aria-pressed="true"] { background: var(--butter); }
+  .day-chips { gap: 6px; }
+  .plan-types { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .plan-types .chip { text-align: left; justify-content: flex-start; padding: 12px 14px; white-space: normal; }
+  .mood-chips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .mood-chips .chip { justify-content: center; text-align: center; padding: 11px 4px; font-size: .86rem; white-space: nowrap; }
+  .day-chips .chip { border-radius: 16px; padding: 8px 0 7px; }
+  .day-chips .chip.saved::after { background: var(--go); box-shadow: 0 0 0 2px var(--surface); }
+
+  /* Form fields */
+  .field input, .field select, .field textarea, .pad .field input, .city-row select {
+    border: 0 !important; border-radius: 16px; background: var(--surface); color: var(--ink);
+    box-shadow: inset 0 0 0 1.5px var(--line); transition: box-shadow .2s;
+  }
+  .field input:hover, .field select:hover, .field textarea:hover { box-shadow: inset 0 0 0 1.5px var(--muted); }
+  .field input:focus, .field select:focus, .field textarea:focus { outline: 0; box-shadow: inset 0 0 0 2px var(--accent); }
+  .plan-view .field input { box-shadow: var(--soft); }
+  .field .money-input input { font-size: 1.6rem; font-weight: 800; letter-spacing: -.02em; padding-block: 12px; }
+
+  /* Top bar */
+  .topbar { background: var(--bg); box-shadow: 0 0 0 100vmax var(--bg); clip-path: inset(0 -100vmax); gap: 10px; }
+  .topbar .brand, .brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 900; letter-spacing: .02em; }
+  .brand .logo { flex: none; width: 30px; height: 30px; }
+  .brand .dot { display: none; }
+  .nav-pill { border: 0; border-radius: 999px; background: var(--surface); box-shadow: var(--soft); }
+  .topbar .nav-pill, .topbar .chip { height: 40px; min-width: 40px; justify-content: center; }
+  .topbar .chip { border-radius: 999px; padding-inline: 12px; font-weight: 800; }
+  .topbar .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+  .badge { background: var(--accent); color: var(--on-accent); }
+  #open-myplan b { background: var(--go); color: #fff; }
+
+  /* 🗓️ The planner form: one column of well-spaced groups */
+  .plan-form.tile { gap: 24px; padding: 8px 0 0; }
+  .plan-form h1 { font-size: clamp(2rem, 7vw, 2.5rem); }
+  .plan-form .sub { margin-top: 8px; }
+  .plan-form .group-title { margin: 0 0 10px; color: var(--ink); font-size: 1.02rem; font-weight: 800; letter-spacing: -.01em; text-transform: none; }
+  .plan-form .note { margin-top: 10px; }
+  .mood-note { margin-top: 10px; }
+  .week-note { margin-top: 10px; padding: 10px 14px; border-radius: 14px; background: var(--butter); }
+  .prefs-line { gap: 6px 12px; padding: 12px 14px; border-radius: 18px; background: var(--surface); box-shadow: var(--soft); }
+  .span-switch { border: 0; padding: 4px; border-radius: 16px; gap: 4px; }
+  .span-switch button { border-radius: 12px; padding: 10px 12px; }
+  .person { border: 0; border-radius: 20px; padding: 12px 14px; background: var(--surface); box-shadow: var(--soft); }
+  .people { gap: 10px; }
+  .servings { border: 0; background: var(--row); color: var(--ink); height: 40px; padding: 4px; gap: 4px; }
+  .servings button { width: 32px; height: 32px; background: var(--surface); box-shadow: var(--soft); }
+  .servings button:hover:not(:disabled) { background: var(--butter); color: var(--on-color); }
+  .t-need .servings, .t-method .servings { background: var(--paper); color: var(--on-color); }
+
+  /* My 3 shops: market stalls in each shop's own colours */
+  .stalls { gap: 10px; padding-top: 4px; }
+  .stall {
+    height: 100px; padding: 36px 4px 0; border: 0; border-radius: 20px; background: var(--surface); color: var(--ink);
+    box-shadow: var(--soft); transition: transform .3s var(--sp), box-shadow .3s;
+  }
+  .stall::before { height: 26px; border: 0; border-radius: 0 0 14px 14px; box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .1); }
+  .stall::after { bottom: 0; width: 18px; height: 14px; margin-left: -9px; border: 0; border-radius: 6px 6px 0 0; }
+  .stall[aria-pressed="true"] { background: var(--surface); transform: translateY(-3px); box-shadow: 0 0 0 2.5px var(--ink), var(--soft); }
+  .stall:active { transform: scale(.95); }
+  .all-stores { margin: 12px 0 0; border: 0; background: var(--surface); box-shadow: var(--soft); }
+  .store-line { margin-top: 10px; }
+  .store-sticker { background: var(--butter); }
+
+  /* Pop-up sheets: solid cream, rounded top, a soft shadow */
+  .psheet, .chooser { background: var(--bg); border: 0; box-shadow: var(--soft-up); border-radius: 30px 30px 0 0; }
+  .psheet .grab { padding: 10px 18px 10px; }
+  .psheet-head h2 { font-weight: 800; letter-spacing: -.03em; }
+  .psheet-body { padding: 6px 18px calc(28px + env(safe-area-inset-bottom, 0px)); gap: 16px; }
+  .sheet { border: 0; box-shadow: var(--soft-up); }
+  .pad { padding: 16px 22px calc(28px + env(safe-area-inset-bottom, 0px)); }
+  .pad label { border: 0; background: var(--surface); box-shadow: var(--soft); }
+  .pad .field { box-shadow: none; background: none; }
+  #sheet-shop .tile, #sheet-buy .tile { box-shadow: var(--soft); }
+  #sheet-shop .plan-list, #sheet-buy .plan-list { background: var(--surface); }
+  .ask { border: 0; border-radius: 28px; }
+
+  /* The two cards at the bottom: solid colours */
+  .dcard { background: var(--c); border: 0; box-shadow: 0 18px 34px -18px rgba(60, 30, 10, .55); border-radius: 26px; }
+  .dcard.rec { --c: var(--mint); }
+  .dcard.shop { --c: var(--butter); }
+  .dcard::before { background: rgba(28, 26, 23, .25); }
+
+  /* Calendar strip and the day cards */
+  .pcal { gap: 6px; }
+  .pcal button { border-radius: 16px; padding: 7px 0 8px; background: var(--surface); box-shadow: var(--soft); color: var(--muted); }
+  .pcal button.picked { background: var(--tile); }
+  .pcal button.on { box-shadow: 0 0 0 2.5px var(--ink); transform: translateY(-2px); }
+  .pcal button:disabled { opacity: .55; box-shadow: none; }
+  .pcard { border: 0; border-radius: 30px; padding: 18px 16px 16px; box-shadow: 0 20px 34px -24px rgba(60, 30, 10, .6); }
+  .pback { box-shadow: none; }
+  .phead { padding-bottom: 6px; }
+  .phead h3 { font-weight: 800; letter-spacing: -.03em; }
+  .pbadge { color: var(--go); }
+  .pmeal { margin-top: 8px; padding: 10px 12px; border-top: 0; border-radius: 20px; background: rgba(255, 255, 255, .8); gap: 4px 12px; }
+  .pmeal .em { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 15px; background: #fff; font-size: 1.6rem; }
+  .pmeal .pbtns { grid-column: 1 / -1; gap: 6px; margin-top: 8px; }
+  .pmeal .other { border: 0; background: #fff; color: var(--on-color); box-shadow: 0 1px 0 rgba(0, 0, 0, .06); padding: 7px 12px; white-space: nowrap; }
+  .pfoot { margin-top: 12px; padding-top: 0; border-top: 0; gap: 10px; }
+  .pagree { background: var(--on-color); color: #fff; box-shadow: none; min-height: 50px; border-radius: 16px; }
+  .pagree:hover { box-shadow: none; }
+  .pagree.done { background: #fff; color: var(--go); }
+  .ready { border: 0; background: #fff; color: var(--go); }
+  .pnutri { margin: 10px 2px 0; }
+
+  /* «Інший рецепт» chooser */
+  .chooser { padding: 12px 18px calc(18px + env(safe-area-inset-bottom, 0px)); }
+  .opt-row { border-radius: 16px; border-top-color: var(--line); padding: 12px 8px; }
+  .opt-row[aria-current="true"] { background: var(--butter); }
+
+  /* Budget and the shopping list */
+  .budget-tile { border-radius: 26px; gap: 10px; padding: 20px; }
+  .budget-tile .soft-btn { background: var(--paper); color: var(--on-color); }
+  .budget-tile .pick { box-shadow: none; }
+  .upgrades { border-top: 1.5px dashed var(--line-on-color); padding-top: 10px; }
+  .up-row { padding: 8px 0; }
+  .list-steps { background: var(--surface); box-shadow: var(--soft); border-radius: 18px; }
+  .list-steps button { border-radius: 14px; }
+  .buy-list { gap: 8px; }
+  .buy-row { border: 0; border-radius: 18px; background: var(--surface); box-shadow: var(--soft); padding: 10px 10px 10px 14px; }
+  .buy-row.at-home { background: transparent; box-shadow: inset 0 0 0 1.5px var(--line); }
+  .buy-row.in-cart { background: #dcf2e3; color: #10331f; box-shadow: none; }
+  .buy-row.in-cart .buy-name small, .buy-row.in-cart .price-btn, .buy-row.in-cart .cs-name { color: #2f5a40; }
+  .buy-row input[type="checkbox"] { border-color: var(--line); border-width: 2px; border-radius: 9px; }
+  .buy-row input[type="checkbox"]:checked { border-radius: 9px; }
+  .price-edit { box-shadow: inset 0 0 0 2px var(--accent); }
+  .list-sum { border: 0; background: var(--row); }
+  .pay-bar { margin: 16px -8px -8px; padding: 16px 18px; border-radius: 24px; box-shadow: 0 -10px 26px -12px rgba(60, 30, 10, .45); }
+  .pay-bar { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 12px; padding: 12px 14px 12px 18px; }
+  .pay-bar > p { grid-column: 1; }
+  #sheet-shop .plan-list, #sheet-buy .plan-list { background: transparent; box-shadow: none; padding: 4px 0 0; border-radius: 0; }
+  .psheet .pay-bar { bottom: calc(-28px - env(safe-area-inset-bottom, 0px)); margin: 18px -18px calc(-28px - env(safe-area-inset-bottom, 0px));
+    padding: 14px 18px calc(14px + env(safe-area-inset-bottom, 0px)); border-radius: 26px 26px 0 0; }
+  .pay-main { display: grid; gap: 0; font-size: .82rem; }
+  .pay-main b { font-size: clamp(1.5rem, 7vw, 1.9rem); }
+  .pay-small { font-size: .74rem; line-height: 1.3; }
+  .pay-bar .pick { grid-column: 2; grid-row: 1 / span 3; width: auto; max-width: 150px; min-height: 0; padding: 10px 14px; border-radius: 16px; font-size: .86rem; line-height: 1.2; background: var(--on-color); color: #fff; box-shadow: none; }
+
+  /* 📅 My plan, 👤 profile, 📂 folders */
+  .pday { border: 0; border-radius: 24px; padding: 16px; box-shadow: var(--soft); }
+  .me-card, .menu-btn, .pbox { border: 0; background: var(--surface); box-shadow: var(--soft); }
+  .menu { gap: 10px; }
+  .fold { border: 0; background: var(--c); box-shadow: 0 -10px 22px -14px rgba(60, 30, 10, .5); }
+  .fold::before { border: 0; }
+  .fold::after { display: none; }
+  .fold .round { background: #fff; color: var(--on-color); }
+  .srec .em { background: #fff; }
+
+  /* The recipe screen */
+  .grid { gap: 16px; }
+  .meal-emoji { border: 0; background: var(--paper); box-shadow: 0 10px 20px -14px rgba(0, 0, 0, .5); transform: none; }
+  .pill { border: 0; background: rgba(255, 255, 255, .85); }
+  .kb-btn { border: 0; background: rgba(255, 255, 255, .85); box-shadow: none; }
+  .kbzv { border: 0; box-shadow: var(--soft); }
+  .steps li::before { border: 0; }
+  .recipe-tabs { border: 0; background: var(--surface); box-shadow: var(--soft); border-radius: 18px; }
+  .recipe-tabs button { border-radius: 14px; }
+  .recipe-tabs button[aria-selected="true"] { background: var(--ink); color: var(--bg); }
+  .star { border: 0; background: var(--surface); box-shadow: var(--soft); }
+  .star.on { background: var(--butter); color: var(--on-color); }
+  .slot { border: 0; box-shadow: var(--soft); }
+  .slot.empty { box-shadow: inset 0 0 0 2px var(--line-on-color); }
+  .slot-move, .slot-remove { border: 0; box-shadow: var(--soft); }
+  .more-card { border: 0; box-shadow: var(--soft); }
+  .add-to .chip { border: 0; }
+  @media (max-width: 640px) {
+    .dock { border-top: 0; box-shadow: var(--soft-up); }
+    .recipe-tabs { border: 0; }
+  }
+
+  .city-tile { border-radius: 26px; }
+  .city-tile .pick { box-shadow: none; }
+  .install-tip { box-shadow: var(--soft); }
+  .toast { border: 0; border-radius: 999px; background: var(--ink); color: var(--bg); box-shadow: 0 14px 30px -14px rgba(0, 0, 0, .5); }
+  .welcome { border-radius: 30px; }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   }
@@ -1390,7 +1672,7 @@
   <main>
     <section id="welcome" class="tile welcome" hidden>
       <div class="brand-row">
-        <span class="brand">Forkcast<span class="dot" aria-hidden="true">.</span></span>
+        <span class="brand"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="3" y="6" width="17" height="22" rx="5" fill="#ffd166" transform="rotate(-12 11 17)"/><rect x="11" y="4" width="17" height="22" rx="5" fill="#ff5b3a"/><path d="M19.5 20s-4-2.4-5-4.8c-.7-1.7.3-3.5 2.2-3.5 1.1 0 1.9.6 2.3 1.4h1c.4-.8 1.2-1.4 2.3-1.4 1.9 0 2.9 1.8 2.2 3.5-1 2.4-5 4.8-5 4.8z" fill="#1c1a17"/></svg>Forkcast<span class="dot" aria-hidden="true">.</span></span>
         <div class="chips" role="group" data-i18n-aria="ariaLang">
           <button class="chip" data-lang="en">EN</button>
           <button class="chip" data-lang="uk">УКР</button>
@@ -1434,7 +1716,7 @@
     </section>
 
     <header id="topbar" class="topbar">
-      <span class="brand">Forkcast<span class="dot" aria-hidden="true">.</span></span>
+      <span class="brand"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="3" y="6" width="17" height="22" rx="5" fill="#ffd166" transform="rotate(-12 11 17)"/><rect x="11" y="4" width="17" height="22" rx="5" fill="#ff5b3a"/><path d="M19.5 20s-4-2.4-5-4.8c-.7-1.7.3-3.5 2.2-3.5 1.1 0 1.9.6 2.3 1.4h1c.4-.8 1.2-1.4 2.3-1.4 1.9 0 2.9 1.8 2.2 3.5-1 2.4-5 4.8-5 4.8z" fill="#1c1a17"/></svg>Forkcast<span class="dot" aria-hidden="true">.</span></span>
       <div class="brand-right">
         <button id="open-cookbook" class="nav-pill" hidden><span aria-hidden="true">📖</span><span class="profile-word" data-i18n="cookbookWord"></span><span id="cb-badge" class="badge" aria-hidden="true" hidden></span></button>
         <button id="open-myplan" class="nav-pill" type="button" hidden><span aria-hidden="true">📅</span><span class="profile-word" data-i18n="myPlan"></span><b id="myplan-n"></b></button>
@@ -1561,31 +1843,31 @@
       <div class="pdock" id="plan-dock" hidden></div>
       <div class="pscrim" id="plan-scrim"></div>
       <section class="psheet" id="sheet-recipes" role="dialog" aria-modal="true" aria-labelledby="st-recipes" aria-hidden="true">
-        <div class="grab" data-grab><div class="psheet-head"><h2 id="st-recipes" data-i18n="recipesWord"></h2><button type="button" class="round" data-close-sheet data-i18n-aria="collapse"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5.5 9.5 12 16l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
+        <div class="grab" data-grab><div class="psheet-head"><h2 id="st-recipes" data-i18n="recipesWord"></h2><button type="button" class="round" data-close-sheet data-i18n-aria="closeWord"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M7 7l10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div></div>
         <div class="psheet-body"><div id="plan-days" class="plan-days"></div><section id="more-recipes" class="tile more-tile" aria-labelledby="more-title" hidden></section></div>
       </section>
       <section class="psheet" id="sheet-shop" role="dialog" aria-modal="true" aria-labelledby="st-shop" aria-hidden="true">
-        <div class="grab" data-grab><div class="psheet-head"><h2 id="st-shop" data-i18n="shopWord"></h2><button type="button" class="round" data-close-sheet data-i18n-aria="collapse"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5.5 9.5 12 16l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
+        <div class="grab" data-grab><div class="psheet-head"><h2 id="st-shop" data-i18n="shopWord"></h2><button type="button" class="round" data-close-sheet data-i18n-aria="closeWord"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M7 7l10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div></div>
         <div class="psheet-body"><div id="plan-budget-tile" class="tile budget-tile" role="status" hidden></div><section id="plan-list" class="tile plan-list" aria-labelledby="plan-list-title" hidden></section></div>
       </section>
       <section class="psheet" id="sheet-myplan" role="dialog" aria-modal="true" aria-labelledby="st-myplan" aria-hidden="true">
-        <div class="grab" data-grab><div class="psheet-head"><h2 id="st-myplan" data-i18n="myPlan"></h2><button type="button" class="round" data-close-sheet data-i18n-aria="collapse"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5.5 9.5 12 16l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
+        <div class="grab" data-grab><div class="psheet-head"><h2 id="st-myplan" data-i18n="myPlan"></h2><button type="button" class="round" data-close-sheet data-i18n-aria="closeWord"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M7 7l10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div></div>
         <div class="psheet-body" id="myplan-body"></div>
       </section>
       <section class="psheet" id="sheet-buy" role="dialog" aria-modal="true" aria-labelledby="st-buy" aria-hidden="true">
-        <div class="grab" data-grab><div class="psheet-head"><h2 id="st-buy" data-i18n="shopWord"></h2><button type="button" class="round" data-close-sheet data-i18n-aria="collapse"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5.5 9.5 12 16l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
+        <div class="grab" data-grab><div class="psheet-head"><h2 id="st-buy" data-i18n="shopWord"></h2><button type="button" class="round" data-close-sheet data-i18n-aria="closeWord"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M7 7l10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div></div>
         <div class="psheet-body" id="buy-body"></div>
       </section>
       <section class="psheet" id="sheet-stores" role="dialog" aria-modal="true" aria-labelledby="st-stores" aria-hidden="true" data-grab data-grab-all>
-        <div class="grab"><div class="psheet-head"><h2 id="st-stores" data-i18n="storesTitle"></h2><button type="button" class="round" data-close-sheet data-i18n-aria="collapse"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5.5 9.5 12 16l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
+        <div class="grab"><div class="psheet-head"><h2 id="st-stores" data-i18n="storesTitle"></h2><button type="button" class="round" data-close-sheet data-i18n-aria="closeWord"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M7 7l10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div></div>
         <div class="psheet-body" id="stores-body"></div>
       </section>
       <section class="psheet" id="sheet-profile" role="dialog" aria-modal="true" aria-labelledby="st-profile" aria-hidden="true">
-        <div class="grab" data-grab><div class="psheet-head"><h2 id="st-profile" data-i18n="profileTitle"></h2><button type="button" class="round" data-close-sheet data-i18n-aria="collapse"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5.5 9.5 12 16l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
+        <div class="grab" data-grab><div class="psheet-head"><h2 id="st-profile" data-i18n="profileTitle"></h2><button type="button" class="round" data-close-sheet data-i18n-aria="closeWord"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M7 7l10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div></div>
         <div class="psheet-body" id="profile-body"></div>
       </section>
       <section class="psheet" id="sheet-folders" role="dialog" aria-modal="true" aria-labelledby="st-folders" aria-hidden="true">
-        <div class="grab" data-grab><div class="psheet-head"><button type="button" class="round" data-act="back-profile" data-i18n-aria="profileTitle"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 id="st-folders" data-i18n="myRecipes"></h2><button type="button" class="round" data-close-sheet data-i18n-aria="collapse"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5.5 9.5 12 16l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
+        <div class="grab" data-grab><div class="psheet-head"><h2 id="st-folders" data-i18n="myRecipes"></h2><button type="button" class="round" data-close-sheet data-i18n-aria="closeWord"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M7 7l10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div></div>
         <div class="psheet-body" id="folders-body"></div>
       </section>
       <div class="chooser-scrim" id="chooser-scrim"></div>
@@ -4624,7 +4906,7 @@ const I18N = {
     myPlanSub: n => `${n} agreed days`, myPlanNone: "empty for now", editProfile: "Edit profile", editProfileSub: "name, city, sign out", whatIEat: "What I eat", whatIEatSub: "diet, allergies, dislikes, kitchen",
     folderTap: "Tap a folder to open it.", folderEmpty: "Nothing here yet. Save a recipe and it lands in this folder.", closeFolder: "Close the folder",
     folder_breakfast: "Breakfasts", folder_brunch: "Brunches", folder_lunch: "Lunches", folder_snack: "Snacks", folder_dinner: "Dinners", folder_dessert: "Desserts",
-    collapse: "Collapse", remake: "New plan", showRecipes: "Show recipes",
+    collapse: "Collapse", closeWord: "Close", remake: "New plan", showRecipes: "Show recipes",
     planLive: "Change anything above: the recipes and the shopping list below update at once. Agreed days stay unless a dish no longer fits.",
     cookbookWord: "My recipes", cookedQ: "📂 Like this recipe?", cookedBtn: "📂 Save to my recipes", inCookbook: "✓ In my recipes",
     timesCooked: n => `Cooked ${n}×`, rateBtn: "✎ Rate & note", cookedAgain: "Cooked again", removeCb: "Remove from cookbook", removeConfirm: "Tap again to remove",
@@ -4743,7 +5025,7 @@ const I18N = {
     myPlanSub: n => `погоджених днів: ${n}`, myPlanNone: "поки порожньо", editProfile: "Змінити профіль", editProfileSub: "імʼя, місто, вихід", whatIEat: "Що я їм", whatIEatSub: "раціон, алергії, що не любиш, кухня",
     folderTap: "Торкнись теки, щоб відкрити.", folderEmpty: "Тут ще порожньо. Збережи рецепт — і він ляже в цю теку.", closeFolder: "Закрити теку",
     folder_breakfast: "Сніданки", folder_brunch: "Бранчі", folder_lunch: "Обіди", folder_snack: "Перекуси", folder_dinner: "Вечері", folder_dessert: "Десерти",
-    collapse: "Згорнути", remake: "Новий план", showRecipes: "Показати рецепти",
+    collapse: "Згорнути", closeWord: "Закрити", remake: "Новий план", showRecipes: "Показати рецепти",
     planLive: "Змінюй що завгодно вгорі — рецепти й покупки внизу оновлюються одразу. Погоджені дні лишаються, хіба що страва більше не підходить.",
     cookbookWord: "Мої рецепти", cookedQ: "📂 Сподобався рецепт?", cookedBtn: "📂 Зберегти в мої рецепти", inCookbook: "✓ У моїх рецептах",
     timesCooked: n => `Приготовано ${n}×`, rateBtn: "✎ Оцінка й нотатка", cookedAgain: "Приготовано ще раз", removeCb: "Прибрати з книги", removeConfirm: "Натисни ще раз, щоб прибрати",
@@ -6743,7 +7025,7 @@ function budgetHTML() {
 // (🍽️ Recipes in front, 🛒 Shopping behind), each opening a full-screen sheet. In Recipes every day is one colour card:
 // «Інший рецепт» opens a chooser (cheapest first), «✓ Погодити день» puts the day into 📅 My plan.
 const svgIcon = d => `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-const ICON_BACK = svgIcon("M14.5 5.5 8 12l6.5 6.5"), ICON_DOWN = svgIcon("M5.5 9.5 12 16l6.5-6.5"), ICON_UP = svgIcon("M5.5 14.5 12 8l6.5 6.5");
+const ICON_BACK = svgIcon("M14.5 5.5 8 12l6.5 6.5"), ICON_CLOSE = svgIcon("M7 7l10 10M17 7 7 17"), ICON_UP = svgIcon("M5.5 14.5 12 8l6.5 6.5");
 const usesOf = m => needsOf(m, planK()).reduce((sum, { item, amt }) => sum + (counts(item) ? amt / packOf(item) * priceOf(item) : 0), 0);
 const slotKey = s => s.d + "|" + s.type;
 const isLocked = s => !!(plan.agreed[s.d] || plan.chosen[slotKey(s)]);
@@ -6936,7 +7218,15 @@ function closeSheetUI() {
   $("plan-scrim").classList.remove("on");
   renderPlanDock();
 }
-function closeSheet() { if (history.state && history.state.sheet) history.back(); else closeSheetUI(); }
+function closeSheet() {
+  if (sheetOpen === "folders") return backToProfile();   // leaving my recipes always lands on the profile (Olena, 2026-12-10)
+  if (history.state && history.state.sheet) history.back(); else closeSheetUI();
+}
+function backToProfile() {
+  folderOpen = null;
+  if (history.state && history.state.sheet === "folders" && navDepth > 1) history.back();
+  else { history.replaceState({ view: "plan", sheet: "profile", d: navDepth }, ""); openSheet("profile", { push: false }); }
+}
 
 // «Інший рецепт»: every meal that fits that place, cheapest first, with the difference in money
 function chooserHTML(i) {
@@ -7047,10 +7337,10 @@ function foldersHTML() {
   const step = 68;
   return `<p class="note">${esc(t("folderTap"))}</p><div class="fold-wrap${folderOpen !== null ? " opened" : ""}" style="height:${step * (FOLDER_ORDER.length - 1) + 240}px">${FOLDER_ORDER.map((type, i) => {
     const list = cookbook.filter(e => e.recipe && e.recipe.type === type), name = t("folder_" + type);
-    return `<div class="fold${folderOpen === i ? " full" : ""}" role="button" tabindex="0" data-fold="${i}" aria-expanded="${folderOpen === i}" aria-label="${esc(name)}: ${list.length}" style="--c:var(--${["peach", "sky", "lav", "mint", "peach", "butter"][i]});--top:${i * step}px;z-index:${i + 1}">
+    return `<div class="fold${folderOpen === i ? " full" : ""}" role="button" tabindex="0" data-fold="${i}" aria-expanded="${folderOpen === i}" aria-label="${esc(name)}: ${list.length}" style="--c:var(--${["peach", "sky", "lav", "mint", "pink", "butter"][i]});--top:${i * step}px;z-index:${i + 1}">
       <span class="ftab">${esc(name)} <small>${list.length}</small></span>
       <span class="fpeek" aria-hidden="true">${list.slice(0, 8).map(e => esc(e.recipe.e)).join("")}</span>
-      <div class="inside"><div class="in-head"><button type="button" class="round" data-shut aria-label="${esc(t("closeFolder"))}">${ICON_BACK}</button><h3>${esc(name)}</h3><small>${list.length}</small></div>
+      <div class="inside"><div class="in-head"><button type="button" class="round" data-shut aria-label="${esc(t("closeFolder"))}">${ICON_CLOSE}</button><h3>${esc(name)}</h3><small>${list.length}</small></div>
         ${list.length ? `<ul class="rec-list">${list.map(e => `<li><button type="button" class="srec" data-entry="${esc(e.recipeId)}"><span class="em" aria-hidden="true">${esc(e.recipe.e)}</span>
           <span><b>${esc(loc(e.recipe).name)}</b><small>${esc([starsText(e.stars), "⏱ " + e.recipe.t + " " + t("min")].filter(Boolean).join(" · "))}</small></span><span aria-hidden="true">›</span></button></li>`).join("")}</ul>`
           : `<p class="pempty">${esc(t("folderEmpty"))}</p>`}</div></div>`; }).join("")}</div>`;
@@ -7061,13 +7351,6 @@ function openFolder(i) {
   const wrap = document.querySelector("#folders-body .fold-wrap"), el = document.querySelector(`#folders-body [data-fold="${i}"]`);
   wrap.classList.add("opened"); el.classList.add("full"); el.setAttribute("aria-expanded", "true");
   setTimeout(() => { const b = el.querySelector("[data-shut]"); if (b) b.focus({ preventScroll: true }); }, 450);
-}
-function shutFolder() {
-  const el = document.querySelector("#folders-body .fold.full");
-  folderOpen = null;
-  if (!el) return;
-  document.querySelector("#folders-body .fold-wrap").classList.remove("opened"); el.classList.remove("full"); el.setAttribute("aria-expanded", "false");
-  setTimeout(() => el.focus({ preventScroll: true }), 60);
 }
 // A saved recipe opens on the recipe screen; Back returns to the folder
 function openEntry(recipeId) {
@@ -7452,10 +7735,10 @@ $("plan-view").addEventListener("click", e => {
   }
   else if (d.choose && chooserFor !== null) chooseMealFor(chooserFor, d.choose);
   else if (d.agree !== undefined) agreeDay(Number(d.agree));
-  else if (d.shut !== undefined) shutFolder();
+  else if (d.shut !== undefined) backToProfile();
   else if (d.entry) openEntry(d.entry);
   else if (d.act === "my-recipes") openSheet("folders");
-  else if (d.act === "back-profile") { if (history.state && history.state.sheet === "folders" && navDepth > 1) history.back(); else openSheet("profile"); }
+  else if (d.act === "back-profile") backToProfile();
   else if (d.act === "my-plan") openSheet("myplan");
   else if (d.act === "what-i-eat") { renderPrefs(); openPanel("prefs", "close-prefs"); }
   else if (d.act === "edit-profile") openProfilePanel();
@@ -7466,7 +7749,7 @@ $("plan-view").addEventListener("keydown", e => {
 });
 document.addEventListener("keydown", e => {
   if (e.key !== "Escape" || view !== "plan" || document.querySelector("aside.sheet.open")) return;
-  if (chooserFor !== null) closeChooser(); else if (folderOpen !== null) shutFolder(); else if (sheetOpen) closeSheet();
+  if (chooserFor !== null) closeChooser(); else if (sheetOpen) closeSheet();
 });
 $("open-myplan").addEventListener("click", () => openSheet("myplan"));
 
