@@ -1713,6 +1713,8 @@
   .person-t { display: grid; gap: 2px; min-width: 0; font-weight: 800; }
   .person-t small { color: var(--muted); font-size: .8rem; font-weight: 500; }
   .psheet-body { padding-top: 14px; -webkit-mask-image: linear-gradient(transparent 0, #000 14px); mask-image: linear-gradient(transparent 0, #000 14px); }   /* lists fade softly under a sheet's title */
+  .stall { flex-direction: column; align-items: center; justify-content: flex-start; }
+  .stall .stall-level { display: block; margin-top: 2px; font-size: .72rem; font-weight: 700; color: var(--muted); letter-spacing: 0; text-transform: none; white-space: nowrap; }
   .pcal { margin-bottom: 16px; }   /* the day buttons never touch the day card */
   .plan-form .plan-types { grid-auto-rows: 1fr; align-items: stretch; }
   .plan-form .plan-types .chip { height: 100%; }
@@ -4996,7 +4998,7 @@ const I18N = {
     portionsLine: n => `${n} ${n === 1 ? "portion" : "portions"} of every meal`, storeTitle: "Store", soon: "soon",
     store_atb: "ATB", store_silpo: "Silpo", store_fora: "Fora", store_novus: "Novus", store_varus: "Varus", store_auchan: "Auchan",
     store_lidl: "Lidl", store_albert: "Albert", store_kaufland: "Kaufland", store_penny: "Penny", store_billa: "Billa", store_tesco: "Tesco",
-    store_metro: "Metro", metroNote: "needs a free METRO card; packs are bigger", storeToast: x => `Prices for ${x}`,
+    store_metro: "Metro", metroNote: "needs a free METRO card; packs are bigger", storeToast: x => `Prices for ${x}`, storeCheapest: "cheapest", storeDearer: n => `≈ +${n}%`, storeMetroCard: "METRO card",
     country_UA: "🇺🇦 Ukraine", country_CZ: "🇨🇿 Czechia",
     thisWeek: "This week", wk_light: "🥗 Light (≤ 500 kcal)", wk_nomeat: "🥦 No meat", wk_nofish: "🚫🐟 No fish", wk_quick: "⏱ Quick (≤ 30 min)", moodTitle: "Budget mood",
     mood_save: "💸 Thrifty", mood_normal: "🍽️ Everyday", mood_treat: "🥂 Festive",
@@ -5115,7 +5117,7 @@ const I18N = {
     portionsLine: n => `${n} ${ukCount(n, "порція", "порції", "порцій")} кожної страви`, storeTitle: "Магазин", soon: "скоро",
     store_atb: "АТБ", store_silpo: "Сільпо", store_fora: "Фора", store_novus: "Novus", store_varus: "Varus", store_auchan: "Ашан",
     store_lidl: "Lidl", store_albert: "Albert", store_kaufland: "Kaufland", store_penny: "Penny", store_billa: "Billa", store_tesco: "Tesco",
-    store_metro: "Metro", metroNote: "потрібна безкоштовна картка METRO; упаковки більші", storeToast: x => `Ціни для: ${x}`,
+    store_metro: "Metro", metroNote: "потрібна безкоштовна картка METRO; упаковки більші", storeToast: x => `Ціни для: ${x}`, storeCheapest: "найдешевше", storeDearer: n => `≈ +${n}%`, storeMetroCard: "картка METRO",
     country_UA: "🇺🇦 Україна", country_CZ: "🇨🇿 Чехія",
     thisWeek: "Цього тижня", wk_light: "🥗 Легке (≤ 500 ккал)", wk_nomeat: "🥦 Без м’яса", wk_nofish: "🚫🐟 Без риби", wk_quick: "⏱ Швидко (≤ 30 хв)", moodTitle: "Бюджет",
     mood_save: "💸 Економно", mood_normal: "🍽️ Звичайно", mood_treat: "🥂 Святково",
@@ -7005,7 +7007,31 @@ const myStores = () => {
   const own = plan.favs[countryCode()] || [], list = own.length ? own : book().stores.slice(0, 3);
   return list.includes(currentStore()) ? list : [...list.slice(0, 2), currentStore()];
 };
-const stallHTML = (st, attrs, extra = "") => { const [a, b, d] = STORE_LOOK[st]; return `<button type="button" class="stall" style="--a:${a};--b:${b};--d:${d}" ${attrs}>${esc(t("store_" + st))}${extra}</button>`; };
+// How dear each shop is (Olena, 2026-12-10): one basket of every product in the price book — the country's first shop's usual
+// pack of each, bought in whole packs of this shop's size (so Metro's big packs count as you'd pay for them) — compared with
+// the cheapest shop's basket. Metro is left out of "cheapest" and just says a METRO card is needed.
+let levelCache = {};
+function storeLevels() {
+  const c = countryCode();
+  if (levelCache[c]) return levelCache[c];
+  const shelfAt = (st, item) => {
+    const cz = c === "CZ" && PRICES_CZ[item.k];
+    let pack = cz ? cz.pack : item.pack, price = cz ? cz.price : item.price;
+    const own = STORE_PRICES[st] && STORE_PRICES[st][item.k];
+    if (own) { pack = own[0]; price = own[1]; }
+    return { pack, price };
+  };
+  const base = book().stores[0];
+  const basket = st => PRICES.reduce((sum, item) => {
+    const want = shelfAt(base, item).pack, here = shelfAt(st, item);
+    return here.pack > 0 && here.price > 0 && want > 0 ? sum + Math.ceil(want / here.pack - 1e-9) * here.price : sum;
+  }, 0);
+  const raw = Object.fromEntries(book().stores.map(st => [st, basket(st)]));
+  const low = Math.min(...Object.entries(raw).filter(([st]) => st !== "metro").map(([, v]) => v));
+  return (levelCache[c] = Object.fromEntries(Object.entries(raw).map(([st, v]) => [st, Math.round((v / low - 1) * 100)])));
+}
+const storeLevelText = st => st === "metro" ? t("storeMetroCard") : storeLevels()[st] <= 3 ? t("storeCheapest") : t("storeDearer", storeLevels()[st]);
+const stallHTML = (st, attrs, extra = "") => { const [a, b, d] = STORE_LOOK[st]; return `<button type="button" class="stall" style="--a:${a};--b:${b};--d:${d}" ${attrs}>${esc(t("store_" + st))}<small class="stall-level">${esc(storeLevelText(st))}</small>${extra}</button>`; };
 function renderStalls() {
   const own = (plan.favs[countryCode()] || []).length;
   $("store-chips").innerHTML = myStores().map(st => stallHTML(st, `data-store="${st}" aria-pressed="${st === currentStore()}"`)).join("");
