@@ -25,6 +25,7 @@ DB_PATH = HERE / "forkcast.db"
 COOKIE = "forkcast_session"
 # Small files beside the page for the phone edition (a fixed list: nothing else in the folder is ever served)
 STATIC_FILES = {
+    "/about.html": ("about.html", "text/html; charset=utf-8"),   # the Pick Meal story page
     "/manifest.webmanifest": ("manifest.webmanifest", "application/manifest+json"),
     "/icon-192.png": ("icon-192.png", "image/png"),
     "/icon-512.png": ("icon-512.png", "image/png"),
