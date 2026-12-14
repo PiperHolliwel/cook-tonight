@@ -1202,6 +1202,14 @@
   .dcard::before { content: ""; position: absolute; top: 6px; left: 50%; width: 34px; height: 4px; margin-left: -17px; border-radius: 2px; background: rgba(33,26,22,.3); }
   .dcard.rec { --c: var(--mint); z-index: 2; }
   .dcard.shop { --c: var(--butter); left: 16px; right: 16px; bottom: 50px; z-index: 1; padding-top: 16px; }
+  .dcard.mylist { --c: var(--lav); left: 32px; right: 32px; bottom: 92px; z-index: 0; padding-top: 14px; }
+  .dcard.mylist .row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; min-width: 0; }
+  .dcard.mylist .t { white-space: nowrap; flex: none; }
+  .dcard.mylist .s { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .pdock.with-list { height: 200px; }
+  .plan-view.has-dock:has(.pdock.with-list) { padding-bottom: 232px; }
+  .pdock.only-list { height: 108px; }
+  .pdock.only-list .dcard.mylist { left: 0; right: 0; bottom: 0; padding-top: 18px; }
   .dcard.shop .row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
   .dcard .t { font-weight: 800; font-size: 1.05rem; }
   .dcard .s { font-size: .78rem; font-weight: 600; opacity: .85; }
@@ -1281,6 +1289,17 @@
   .ai-box .ai-cart { width: 100%; justify-content: center; }
   .ai-box .note { margin: 0; color: var(--on-color); }
   .ai-box a { color: inherit; font-weight: 800; }
+  .save-list { width: 100%; justify-content: center; margin-top: 16px; }
+  .ml-stores { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+  .ml-stores .chip { flex: none; }
+  .ml-stores .chip[aria-pressed="true"] { background: var(--butter); color: var(--on-color); }
+  .ml-row .ml-del { flex: none; margin-left: 4px; }
+  .ml-add { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 16px; }
+  .ml-add [data-ml-name] { grid-column: 1 / -1; }
+  .ml-add input { min-width: 0; height: 46px; padding: 0 14px; border-radius: 14px; border: 1.5px solid color-mix(in srgb, var(--ink) 25%, transparent); background: var(--surface); color: var(--ink); font: inherit; font-size: 1rem; }
+  .tile.my-list { overflow: visible; }
+  .ml-clear { justify-self: center; margin-top: 14px; color: var(--muted); }
+  .ml-row .ml-del { width: 30px; height: 30px; min-width: 0; padding: 0; font-size: .8rem; background: transparent; box-shadow: none; color: var(--muted); }
   .silpo-box { background: var(--mint); }
   #ask-text { white-space: pre-line; }
   .silpo-title { margin: 0; font-weight: 800; display: flex; align-items: center; gap: 8px; }
@@ -1588,6 +1607,7 @@
   .dcard { background: var(--c); border: 0; box-shadow: 0 18px 34px -18px rgba(60, 30, 10, .55); border-radius: 26px; }
   .dcard.rec { --c: var(--mint); }
   .dcard.shop { --c: var(--butter); }
+  .dcard.mylist { --c: var(--lav); }
   .dcard::before { background: rgba(28, 26, 23, .25); }
 
   /* Calendar strip and the day cards */
@@ -1957,6 +1977,10 @@
       <section class="psheet" id="sheet-buy" role="dialog" aria-modal="true" aria-labelledby="st-buy" aria-hidden="true">
         <div class="grab" data-grab><div class="psheet-head"><h2 id="st-buy" data-i18n="shopWord"></h2><button type="button" class="round" data-close-sheet data-i18n-aria="closeWord"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M7 7l10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div></div>
         <div class="psheet-body" id="buy-body"></div>
+      </section>
+      <section class="psheet" id="sheet-mylist" role="dialog" aria-modal="true" aria-labelledby="st-mylist" aria-hidden="true">
+        <div class="grab" data-grab><div class="psheet-head"><h2 id="st-mylist" data-i18n="myListTitle"></h2><button type="button" class="round" data-close-sheet data-i18n-aria="closeWord"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div></div>
+        <div class="psheet-body" id="mylist-body"></div>
       </section>
       <section class="psheet" id="sheet-stores" role="dialog" aria-modal="true" aria-labelledby="st-stores" aria-hidden="true" data-grab data-grab-all>
         <div class="grab"><div class="psheet-head"><h2 id="st-stores" data-i18n="storesTitle"></h2><button type="button" class="round" data-close-sheet data-i18n-aria="closeWord"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M7 7l10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div></div>
@@ -6147,16 +6171,20 @@ const I18N = {
     needBuy: "Need to buy", alreadyHave: "Already have", copy: "📋 Copy what I need", haveAll: "Nothing — you have it all! 🎉", tickHint: "Tick what's already in your kitchen",
     allSet: "All set — time to cook! 👩‍🍳", thingsToBuy: n => `${n} ${n === 1 ? "thing" : "things"} to buy`,
     listFor: name => `Shopping list for ${name}:`, copied: "Copied! 📋 Paste it into Notes or a message",
+    myListTitle: "My list", myListLeft: ({ n, m }) => `${n} left · ≈ ${m}`, myListDone: "All in the basket ✓", myListEmpty: "No saved list yet.",
+    saveList: "📝 Save as my list", listSaved: "Saved 📝 It’s at the bottom: My list", listAsk: "You already have a list", listAskText: "Add these products to it, or start a new list?", listAdd: "Add to my list", listReplace: "New list",
+    myListSub: d => `Saved ${d}. Tick what’s in your basket; tap a price to fix it.`, myListShop: "Which shop?", myListAllGot: "Everything is in your basket 🎉",
+    myListGot: n => `In the basket (${n})`, myOwn: "my own", myOwnTitle: "My own", addPrice: "＋ price", mlDelAria: name => `Take ${name} off the list`,
+    mlAddName: "Add something, e.g. coffee", mlAddPrice: "Price (optional)", mlAdd: "＋ Add", myListHint: "Prices are estimates (≈) for this shop. Changing the shop recounts the packs and the prices.",
+    stillToPay: "Still to pay", mlBasketLine: o => `In the basket ≈ ${o.got} · whole list ≈ ${o.all} at ${o.shop}`, mlClear: "Clear the list", mlClearAsk: "Clear my list?", mlClearText: "The saved list and its ticks are deleted.",
+    mlCleared: "List cleared", mlRemoved: "Taken off the list",
     silpoTitle: "🔗 My Silpo cart", silpoTest: "test", silpoConnect: "Connect my Silpo account", silpoWaiting: "⏳ Waiting for Silpo sign-in…",
     silpoConnectNote: "Signs in on Silpo’s own page; then Pick Meal can put this list straight into your Silpo cart.",
     silpoAskTitle: "Connect Silpo?", silpoAskText: "Pick Meal will: search Silpo for the products on your list and put them in your Silpo cart.\nPick Meal won’t: see your password, place an order, pay, or look at your orders, bonuses or profile.\nYou sign in on Silpo’s own page (phone + SMS). The key stays on this Mac, and you can disconnect any time.", silpoAskYes: "Agree and sign in",
     silpoConnectedToast: "Silpo connected ✓", silpoFill: "🛒 Put this list in my Silpo cart", silpoFilling: "⏳ Filling your Silpo cart…",
     silpoFillNote: "Picks the closest pack at the best price. You check and pay in the Silpo app.", silpoOff: "Disconnect Silpo",
-    silpoAdded: (n, all) => `Added ${n} of ${all} to your Silpo cart`, silpoMissing: "Not found, add them yourself:", silpoOpen: "Open my Silpo cart ↗",
+    silpoAdded: ({ n, all }) => `Added ${n} of ${all} to your Silpo cart`, silpoMissing: "Not found, add them yourself:", silpoOpen: "Open my Silpo cart ↗",
     silpoFailed: "Silpo didn’t answer. Try again in a minute", silpoOffAsk: "Disconnect Silpo?", silpoOffText: "Pick Meal forgets the key and Silpo cancels it. Your Silpo cart stays as it is.", silpoOffDone: "Silpo disconnected", silpoNoCart: "First open the Silpo app and choose your address and delivery, then try again",
-    aiCart: shop => `🤖 Fill my ${shop} cart with AI`, aiCartNote: shop => `Copies a message for ChatGPT or Claude with ${shop} connected: it puts everything in your cart, and you check and pay in the ${shop} app.`, aiCartHow: "How to connect ↗",
-    aiAsk: shop => `Please add these groceries to my ${shop} cart. For each one pick the closest pack size at the best price; if something is missing, suggest a similar product. Only fill the cart: don't place or pay for an order.`,
-    aiAskEnd: "When you're done, show me what you added and the total.", aiCopied: shop => `Copied! 🤖 Paste it into ChatGPT or Claude with ${shop} connected`,
     prefsTitle: "My preferences", prefsSub: "Saved in your profile. Every plan respects them.", myDiet: "My diet", iAvoid: "I avoid", other: "Anything else?",
     otherPh: "e.g. sesame, mushrooms, shellfish",
     medical: "⚠️ A helper, not medical advice — always check the labels on what you buy.", done: "Done",
@@ -6282,16 +6310,20 @@ const I18N = {
     needBuy: "Треба купити", alreadyHave: "Уже є", copy: "📋 Копіювати, що треба", haveAll: "Нічого — у тебе все є! 🎉", tickHint: "Познач те, що вже є на кухні",
     allSet: "Усе готово — час готувати! 👩‍🍳", thingsToBuy: n => `Купити: ${n}`,
     listFor: name => `Список покупок для ${name}:`, copied: "Скопійовано! 📋 Встав у Нотатки чи повідомлення",
+    myListTitle: "Мій список", myListLeft: ({ n, m }) => `лишилось ${n} · ≈ ${m}`, myListDone: "Усе в кошику ✓", myListEmpty: "Збереженого списку поки немає.",
+    saveList: "📝 Зберегти як мій список", listSaved: "Збережено 📝 Він унизу: «Мій список»", listAsk: "У тебе вже є список", listAskText: "Додати ці продукти до нього чи почати новий список?", listAdd: "Додати до списку", listReplace: "Новий список",
+    myListSub: d => `Збережено ${d}. Познач, що вже в кошику; натисни на ціну, щоб виправити.`, myListShop: "Який магазин?", myListAllGot: "Усе вже в кошику 🎉",
+    myListGot: n => `У кошику (${n})`, myOwn: "моє", myOwnTitle: "Моє", addPrice: "＋ ціна", mlDelAria: name => `Прибрати «${name}» зі списку`,
+    mlAddName: "Додай щось, напр. кава", mlAddPrice: "Ціна (можна без неї)", mlAdd: "＋ Додати", myListHint: "Ціни орієнтовні (≈) для цього магазину. Інший магазин — і пакування та ціни перераховуються.",
+    stillToPay: "Ще заплатити", mlBasketLine: o => `У кошику ≈ ${o.got} · увесь список ≈ ${o.all} у ${o.shop}`, mlClear: "Очистити список", mlClearAsk: "Очистити мій список?", mlClearText: "Збережений список і позначки буде видалено.",
+    mlCleared: "Список очищено", mlRemoved: "Прибрано зі списку",
     silpoTitle: "🔗 Мій кошик Сільпо", silpoTest: "тест", silpoConnect: "Підключити мій акаунт Сільпо", silpoWaiting: "⏳ Чекаємо на вхід у Сільпо…",
     silpoConnectNote: "Вхід — на сторінці самого Сільпо; потім Pick Meal зможе покласти цей список одразу в твій кошик.",
     silpoAskTitle: "Підключити Сільпо?", silpoAskText: "Pick Meal буде: шукати в Сільпо продукти з твого списку й класти їх у твій кошик.\nPick Meal не буде: бачити твій пароль, оформлювати чи оплачувати замовлення, дивитися твої замовлення, бонуси чи профіль.\nВходиш на сторінці самого Сільпо (телефон + SMS). Ключ зберігається лише на цьому Mac, і відключити можна будь-коли.", silpoAskYes: "Погоджуюсь, увійти",
     silpoConnectedToast: "Сільпо підключено ✓", silpoFill: "🛒 Покласти список у мій кошик Сільпо", silpoFilling: "⏳ Наповнюємо твій кошик Сільпо…",
     silpoFillNote: "Бере найближче пакування за найкращою ціною. Перевіряєш і оплачуєш ти в застосунку Сільпо.", silpoOff: "Відключити Сільпо",
-    silpoAdded: (n, all) => `Додано ${n} з ${all} у кошик Сільпо`, silpoMissing: "Не знайшли, додай сам(а):", silpoOpen: "Відкрити мій кошик Сільпо ↗",
+    silpoAdded: ({ n, all }) => `Додано ${n} з ${all} у кошик Сільпо`, silpoMissing: "Не знайшли, додай сам(а):", silpoOpen: "Відкрити мій кошик Сільпо ↗",
     silpoFailed: "Сільпо не відповів. Спробуй ще раз за хвилину", silpoOffAsk: "Відключити Сільпо?", silpoOffText: "Pick Meal забуде ключ, а Сільпо його скасує. Твій кошик у Сільпо лишиться як є.", silpoOffDone: "Сільпо відключено", silpoNoCart: "Спершу відкрий застосунок Сільпо й обери адресу та доставку, потім спробуй ще раз",
-    aiCart: shop => `🤖 Зібрати кошик у ${shop} через AI`, aiCartNote: shop => `Скопіює повідомлення для ChatGPT чи Claude з підключеним ${shop}: помічник покладе все в твій кошик, а перевіряєш і оплачуєш ти в застосунку ${shop}.`, aiCartHow: "Як підключити ↗",
-    aiAsk: shop => `Додай, будь ласка, ці продукти в мій кошик ${shop}. Для кожного обери найближчий розмір пакування за найкращою ціною; якщо чогось немає, запропонуй схоже. Тільки кошик: не оформлюй і не оплачуй замовлення.`,
-    aiAskEnd: "Наприкінці покажи, що ти додав, і загальну суму.", aiCopied: shop => `Скопійовано! 🤖 Встав у ChatGPT чи Claude з підключеним ${shop}`,
     prefsTitle: "Мої вподобання", prefsSub: "Зберігається в профілі. Кожен план їх враховує.", myDiet: "Мій раціон", iAvoid: "Я уникаю", other: "Ще щось?",
     otherPh: "напр.: кунжут, гриби, морепродукти",
     medical: "⚠️ Це підказка, а не медична порада — завжди перевіряй етикетки на продуктах.", done: "Готово",
@@ -7928,7 +7960,9 @@ const LOCAL_BOOKS = { CZ: PRICES_CZ, CH: PRICES_CH };
 const countryCode = () => me && COUNTRY_BOOKS[me.country] ? me.country : "UA";
 const book = () => COUNTRY_BOOKS[countryCode()];
 // The store this plan shops at (each person picks one; the first store of the country until they do)
-const currentStore = () => plan && book().stores.includes(plan.store) ? plan.store : book().stores[0];
+let storeNow = null;   // 📝 My list prices at its own shop for a moment (withStore), without changing the plan's shop
+const currentStore = () => storeNow || (plan && book().stores.includes(plan.store) ? plan.store : book().stores[0]);
+function withStore(st, f) { const was = storeNow; storeNow = book().stores.includes(st) ? st : null; try { return f(); } finally { storeNow = was; } }
 const storeName = () => t("store_" + currentStore());
 // The language of the shelf labels where this person lives: Czech, or German / French / Italian by Swiss city
 function shelfLang() {
@@ -7997,7 +8031,8 @@ function loadPlan() {
     days: Array.isArray(p.days) ? p.days.filter(d => Number.isInteger(d) && d >= 0 && d <= 6) : [...PLAN_DEFAULT.days],
     types: Array.isArray(p.types) ? p.types.filter(x => TYPES.includes(x)) : [...PLAN_DEFAULT.types],
     slots: Array.isArray(p.slots) ? p.slots.filter(s => s && Number.isInteger(s.d) && TYPES.includes(s.type)).map(s => ({ d: s.d, type: s.type, id: typeof s.id === "string" ? s.id : null, cut: !!s.cut, removed: !!s.removed })) : [],
-    cart: keys(p.cart), home: keys(p.home), buy: keys(p.buy), paid: p.paid > 0 ? whole(p.paid, 1, 1000000, null) : null
+    cart: keys(p.cart), home: keys(p.home), buy: keys(p.buy), paid: p.paid > 0 ? whole(p.paid, 1, 1000000, null) : null,
+    list: cleanMyList(p.list)
   };
   const now = dateKey(today0());
   // Saved days: only from today on, only meals that still exist
@@ -8574,14 +8609,20 @@ function stepDay(dir) { deckAt += dir; renderDeck(dir); }
 // ---------- the two stacked cards and the sheets ----------
 let sheetOpen = null, sheetReturn = null, chooserFor = null, folderOpen = null;
 function renderPlanDock(flash) {
-  const dock = $("plan-dock"), has = !!plan && dockOpen && plan.slots.length > 0, n = plan ? savedKeys().length : 0;
+  const dock = $("plan-dock"), planDock = !!plan && dockOpen && plan.slots.length > 0, n = plan ? savedKeys().length : 0;
+  const listCard = !!plan && !!plan.list && view === "plan";
   $("open-myplan").hidden = !n;
   $("myplan-n").textContent = n;
+  const has = planDock || listCard;
   dock.hidden = !has;
+  dock.classList.toggle("with-list", planDock && listCard);
+  dock.classList.toggle("only-list", !planDock && listCard);
   $("plan-view").classList.toggle("has-dock", has);
   if (!has) return;
+  const listHTMLCard = listCard ? `<button type="button" class="dcard mylist" data-pull="mylist"><span class="row"><span class="t">📝 ${esc(t("myListTitle"))}</span><span class="s">${esc(myListLine())}</span></span>${planDock ? "" : `<span class="up">${ICON_UP}<span>${esc(t("pullUp"))}</span></span>`}</button>` : "";
+  if (!planDock) { dock.innerHTML = listHTMLCard; return; }
   const days = deckDays(), total = totalOf(basketOf(planMeals(), planK()));
-  dock.innerHTML = `<button type="button" class="dcard shop" data-pull="shop"><span class="row"><span class="t">🛒 ${esc(t("shopWord"))}</span><span class="s">≈&nbsp;${esc(fmtMoney(total))} ${esc(t("ofWord"))} ${esc(fmtMoney(plan.budget))}</span></span></button>
+  dock.innerHTML = listHTMLCard + `<button type="button" class="dcard shop" data-pull="shop"><span class="row"><span class="t">🛒 ${esc(t("shopWord"))}</span><span class="s">≈&nbsp;${esc(fmtMoney(total))} ${esc(t("ofWord"))} ${esc(fmtMoney(plan.budget))}</span></span></button>
     <button type="button" class="dcard rec" data-pull="recipes"><span class="t">🍽️ ${esc(t("recipesWord"))}</span>
       <span class="s">${esc(plan.span === "week" ? t("dockRec", { n: days.length, a: days.filter(x => plan.agreed[x]).length }) : t("dockToday"))}</span>
       <span class="up">${ICON_UP}<span>${esc(t("pullUp"))}</span></span></button>`;
@@ -8590,6 +8631,7 @@ function renderPlanDock(flash) {
 function renderSheet(name) {
   if (name === "recipes" || name === "shop" || name === "buy") renderPlanResult();
   else if (name === "myplan") $("myplan-body").innerHTML = myPlanHTML();
+  else if (name === "mylist") renderMyList();
   else if (name === "stores") $("stores-body").innerHTML = storesHTML();
   else if (name === "profile") $("profile-body").innerHTML = profileHTML();
   else if (name === "folders") $("folders-body").innerHTML = foldersHTML();
@@ -8845,8 +8887,7 @@ function listHTML(b) {
     ${groups}
     ${pantryHTML}
     <p class="note">${esc(t("priceHint"))}</p>
-    ${!atHomeStep && AI_SHOP[countryCode()] && buying.length ? `<div class="ai-box"><button type="button" class="soft-btn ai-cart" data-act="copy-ai">${esc(t("aiCart", AI_SHOP[countryCode()].name))}</button>
-      <p class="note">${esc(t("aiCartNote", AI_SHOP[countryCode()].name))} <a href="${AI_SHOP[countryCode()].help}" target="_blank" rel="noopener">${esc(t("aiCartHow"))}</a></p></div>` : ""}
+    ${!atHomeStep && buying.length ? `<button type="button" class="soft-btn save-list" data-act="save-list">${esc(t("saveList"))}</button>` : ""}
     ${!atHomeStep && buying.length ? silpoHTML() : ""}
     <div class="pay-bar" aria-live="polite">
       <p class="pay-main"><span>${esc(t("toPay"))}</span><b>≈&nbsp;${esc(fmtMoney(total))}</b></p>
@@ -8942,6 +8983,153 @@ function commitPrice(input, keep) {
   const b = document.querySelector(`[data-price="${CSS.escape(k)}"]`);
   if (b) b.focus({ preventScroll: true });
 }
+
+// ---------- 📝 My list (Olena, 2026-12-14): a shopping list you save and take to the shop ----------
+// Saved by amount needed (not packs), so switching the shop recounts packs and prices at that shop.
+// Tick = it's in my basket. Tap a price to fix it (kept per shop, like everywhere). Add your own things. ✕ takes one off.
+let mlEditing = null;
+function cleanMyList(v) {
+  if (!v || typeof v !== "object" || !Array.isArray(v.items)) return null;
+  const items = v.items.filter(x => x && PRICES.some(p => p.k === x.k) && x.need > 0).map(x => ({ k: x.k, need: Math.min(Number(x.need), 1e6) }));
+  const extra = (Array.isArray(v.extra) ? v.extra : []).filter(x => x && typeof x.id === "string" && typeof x.name === "string" && x.name.trim())
+    .map(x => ({ id: x.id.slice(0, 20), name: x.name.trim().slice(0, 60), price: Number(x.price) > 0 ? Math.min(Number(x.price), 100000) : 0 }));
+  if (!items.length && !extra.length) return null;
+  return { store: typeof v.store === "string" ? v.store : "", items, extra, got: Array.isArray(v.got) ? v.got.filter(x => typeof x === "string") : [], at: typeof v.at === "string" ? v.at : "" };
+}
+const listStore = () => plan.list && book().stores.includes(plan.list.store) ? plan.list.store : currentStore();
+function myListRows() {
+  const L = plan.list;
+  return withStore(listStore(), () => [
+    ...L.items.map(x => { const item = PRICES.find(p => p.k === x.k), packs = Math.max(1, Math.ceil(x.need / packOf(item) - 1e-9));
+      return { key: x.k, item, need: x.need, packs, cost: packs * priceOf(item), got: L.got.includes(x.k), sec: item.sec }; }),
+    ...L.extra.map(x => ({ key: "x:" + x.id, extra: x, cost: x.price, got: L.got.includes("x:" + x.id), sec: "extra" }))]);
+}
+function myListLine() {
+  const rows = myListRows(), left = rows.filter(r => !r.got);
+  return left.length ? t("myListLeft", { n: left.length, m: fmtMoney(left.reduce((s, r) => s + r.cost, 0)) }) : t("myListDone");
+}
+async function saveMyList() {
+  const rows = [...basketOf(planMeals(), planK()).values()].filter(r => counts(r.item));
+  if (!rows.length) return;
+  let mode = "new";
+  if (plan.list) {
+    const a = await askUser({ title: t("listAsk"), text: t("listAskText"), yes: t("listAdd"), alt: t("listReplace"), no: t("cancel") });
+    if (a !== "yes" && a !== "alt") return;
+    mode = a === "yes" ? "add" : "new";
+  }
+  const L = mode === "add" ? plan.list : { store: currentStore(), items: [], extra: [], got: [], at: "" };
+  for (const r of rows) {
+    const old = L.items.find(x => x.k === r.item.k);
+    if (old) { old.need += r.need; L.got = L.got.filter(g => g !== r.item.k); } else L.items.push({ k: r.item.k, need: r.need });
+    if (ticks().cart.includes(r.item.k) && !L.got.includes(r.item.k)) L.got.push(r.item.k);
+  }
+  L.at = dateKey(today0());
+  plan.list = L; savePlan(); renderPlanDock(true);
+  toast(t("listSaved"));
+}
+function renderMyList() {
+  const body = $("mylist-body");
+  if (!plan.list) { body.innerHTML = `<p class="hint">${esc(t("myListEmpty"))}</p>`; return; }
+  const L = plan.list, st = listStore(), rows = myListRows();
+  const left = rows.filter(r => !r.got), got = rows.filter(r => r.got);
+  const sum = list => list.reduce((s, r) => s + r.cost, 0);
+  const row = r => withStore(st, () => {
+    const sh = r.item && shelf(r.item);
+    const name = r.item ? itemName(r.item) : r.extra.name;
+    const sub = r.item ? `${t("needLine", { need: fmtAmount(r.need, r.item.unit), packs: `${r.packs} × ${fmtAmount(packOf(r.item), r.item.unit)}` })}${sh.rare ? " · " + t("rareNote", t("store_" + st)) : ""}` : t("myOwn");
+    const price = mlEditing === r.key
+      ? `<input class="price-edit" type="number" inputmode="${book().cents ? "decimal" : "numeric"}" min="0" step="${book().cents ? 0.05 : 1}" max="100000" data-ml-edit="${esc(r.key)}" value="${r.item ? priceOf(r.item) : (r.extra.price || "")}" aria-label="${esc(t("priceEditAria", book().currency))}">`
+      : `<button type="button" class="price-btn${r.item && myPrices[priceKey(r.item)] > 0 ? " mine" : ""}" data-ml-price="${esc(r.key)}" aria-label="${esc(t("priceAria", fmtMoney(r.cost)))}">${r.cost > 0 ? "≈&nbsp;" + esc(fmtMoney(r.cost)) : esc(t("addPrice"))}</button>`;
+    return `<li class="buy-row ml-row${r.got ? " in-cart" : ""}"><label><input type="checkbox" data-ml-got="${esc(r.key)}"${r.got ? " checked" : ""} aria-label="${esc(t("cartAria", name))}">
+      <span class="buy-name"><span>${esc(name)}</span>${sh && sh.local ? `<small class="cs-name" lang="${sh.localLang}">${esc(sh.local)}</small>` : ""}<small>${esc(sub)}</small></span></label>
+      ${price}<button type="button" class="icon-btn ml-del" data-ml-del="${esc(r.key)}" aria-label="${esc(t("mlDelAria", name))}" title="${esc(t("mlDelAria", name))}">✕</button></li>`;
+  });
+  const secs = [...SECTIONS, "extra"].map(sec => {
+    const list = left.filter(r => r.sec === sec);
+    return list.length ? `<p class="group-title">${esc(sec === "extra" ? t("myOwnTitle") : t("sec_" + sec))}</p><ul class="buy-list">${list.map(row).join("")}</ul>` : "";
+  }).join("");
+  const stores = book().stores.map(x => `<button type="button" class="chip ml-store" data-ml-store="${esc(x)}" aria-pressed="${x === st}">${esc(t("store_" + x))}</button>`).join("");
+  body.innerHTML = `<section class="tile plan-list my-list">
+    <p class="note">${esc(t("myListSub", L.at ? longDate(keyDate(L.at)) : ""))}</p>
+    <p class="group-title">${esc(t("myListShop"))}</p>
+    <div class="ml-stores" role="group" aria-label="${esc(t("myListShop"))}">${stores}</div>
+    ${secs || `<p class="hint">${esc(t("myListAllGot"))}</p>`}
+    ${got.length ? `<p class="group-title">${esc(t("myListGot", got.length))}</p><ul class="buy-list">${got.map(row).join("")}</ul>` : ""}
+    <form class="ml-add" data-ml-form><input type="text" maxlength="60" placeholder="${esc(t("mlAddName"))}" aria-label="${esc(t("mlAddName"))}" data-ml-name>
+      <input type="number" min="0" max="100000" step="${book().cents ? 0.05 : 1}" inputmode="decimal" placeholder="${esc(book().currency)}" aria-label="${esc(t("mlAddPrice"))}" data-ml-newprice>
+      <button type="submit" class="soft-btn" data-act="ml-add">${esc(t("mlAdd"))}</button></form>
+    <p class="note">${esc(t("myListHint"))}</p>
+    ${st === "silpo" ? silpoHTML() : ""}
+    <button type="button" class="link-btn ml-clear" data-act="ml-clear">${esc(t("mlClear"))}</button>
+    <div class="pay-bar" aria-live="polite">
+      <p class="pay-main"><span>${esc(t("stillToPay"))}</span><b>≈&nbsp;${esc(fmtMoney(sum(left)))}</b></p>
+      <p class="pay-small">${esc(t("mlBasketLine", { got: fmtMoney(sum(got)), all: fmtMoney(sum(rows)), shop: t("store_" + st) }))}</p>
+      <button type="button" class="pick" data-act="ml-copy">${esc(t("copyList"))}</button>
+    </div></section>`;
+}
+function toggleGot(key, on) {
+  const L = plan.list; L.got = on ? [...new Set([...L.got, key])] : L.got.filter(x => x !== key);
+  savePlan(); renderMyList(); renderPlanDock();
+}
+function removeFromMyList(key) {
+  const before = JSON.stringify(plan.list);
+  const L = plan.list;
+  if (key.startsWith("x:")) L.extra = L.extra.filter(x => "x:" + x.id !== key); else L.items = L.items.filter(x => x.k !== key);
+  L.got = L.got.filter(x => x !== key);
+  if (!L.items.length && !L.extra.length) plan.list = null;
+  savePlan(); renderMyList(); renderPlanDock();
+  toast(t("mlRemoved"), () => { plan.list = JSON.parse(before); savePlan(); renderMyList(); renderPlanDock(); });
+}
+function addToMyList() {
+  const name = document.querySelector("[data-ml-name]"), price = document.querySelector("[data-ml-newprice]");
+  const n = name && name.value.trim();
+  if (!n) { if (name) name.focus(); return; }
+  const v = book().cents ? cents(price.value) : whole(price.value, 1, 100000, null);
+  plan.list.extra.push({ id: Date.now().toString(36), name: n.slice(0, 60), price: v || 0 });
+  savePlan(); renderMyList(); renderPlanDock();
+  const again = document.querySelector("[data-ml-name]"); if (again) again.focus();
+}
+function commitMyListPrice(input, keep) {
+  const key = input.dataset.mlEdit; mlEditing = null;
+  if (keep && plan.list) {
+    const v = book().cents ? cents(input.value) : whole(input.value, 1, 100000, null);
+    if (key.startsWith("x:")) { const x = plan.list.extra.find(e => "x:" + e.id === key); if (x) x.price = v || 0; savePlan(); }
+    else withStore(listStore(), () => {
+      const item = PRICES.find(p => p.k === key), pk = priceKey(item), base = shelf(item).price;
+      if (v && v !== base) myPrices[pk] = v; else delete myPrices[pk];
+      savePrices();
+    });
+  }
+  renderMyList(); renderPlanDock();
+  const b = document.querySelector(`[data-ml-price="${CSS.escape(key)}"]`); if (b) b.focus({ preventScroll: true });
+}
+async function clearMyList() {
+  if (await askUser({ title: t("mlClearAsk"), text: t("mlClearText"), yes: t("mlClear"), no: t("cancel") }) !== "yes") return;
+  const before = plan.list; plan.list = null; savePlan(); closeSheet(); renderPlanDock();
+  toast(t("mlCleared"), () => { plan.list = before; savePlan(); renderPlanDock(); });
+}
+function copyMyList() {
+  const st = listStore(), rows = myListRows().filter(r => !r.got);
+  const lines = [t("listHeader") + " (" + t("store_" + st) + ")"];
+  withStore(st, () => {
+    for (const sec of [...SECTIONS, "extra"]) {
+      const list = rows.filter(r => r.sec === sec);
+      if (!list.length) continue;
+      lines.push("", (sec === "extra" ? t("myOwnTitle") : t("sec_" + sec)) + ":");
+      list.forEach(r => lines.push(r.item ? `☐ ${itemName(r.item)}${shelf(r.item).local ? ` (${shelf(r.item).local})` : ""} — ${r.packs} × ${fmtAmount(packOf(r.item), r.item.unit)} (≈ ${fmtMoney(r.cost)})`
+        : `☐ ${r.extra.name}${r.cost > 0 ? ` (≈ ${fmtMoney(r.cost)})` : ""}`));
+    }
+  });
+  lines.push("", t("toBuyTotal", fmtMoney(rows.reduce((s, r) => s + r.cost, 0))));
+  copyText(lines.join("\n"), t("copied"));
+}
+document.addEventListener("submit", e => { if (e.target.matches("[data-ml-form]")) { e.preventDefault(); addToMyList(); } });
+document.addEventListener("keydown", e => {
+  if (!e.target.matches("[data-ml-edit]")) return;
+  if (e.key === "Enter") { e.preventDefault(); commitMyListPrice(e.target, true); }
+  if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); commitMyListPrice(e.target, false); }
+});
+document.addEventListener("focusout", e => { if (e.target.matches("[data-ml-edit]") && mlEditing === e.target.dataset.mlEdit) commitMyListPrice(e.target, true); });
 // 🔗 Сільпо, connected straight to Pick Meal (test on the Mac's server.py only, Olena 2026-12-14). The person agrees,
 // signs in on Сільпо's own page in a new tab, and server.py keeps the key. Pick Meal only searches and fills the cart.
 const silpo = { connected: null, busy: false, result: null, waiting: false };
@@ -8949,14 +9137,14 @@ const silpoOn = () => BRAIN === "server" && countryCode() === "UA";
 async function silpoCheck() {
   try { const r = await api("GET", "/api/silpo"); const was = silpo.connected; silpo.connected = r.connected;
     if (silpo.waiting && r.connected) { silpo.waiting = false; toast(t("silpoConnectedToast")); }
-    if (was !== r.connected) renderPlanResult();
+    if (was !== r.connected) silpoRedraw();
   } catch (e) { silpo.connected = false; }
 }
 function silpoHTML() {
   if (!silpoOn()) return "";
   if (silpo.connected === null) { silpoCheck(); return ""; }
   const r = silpo.result;
-  const result = r ? `<div class="silpo-result" role="status"><p><b>${esc(t("silpoAdded", r.added.length, r.added.length + r.missing.length))}</b></p>
+  const result = r ? `<div class="silpo-result" role="status"><p><b>${esc(t("silpoAdded", { n: r.added.length, all: r.added.length + r.missing.length }))}</b></p>
       ${r.missing.length ? `<p class="note">${esc(t("silpoMissing"))} ${esc(r.missing.join(", "))}</p>` : ""}
       ${r.link ? `<a class="pick silpo-open" href="${esc(r.link)}" target="_blank" rel="noopener">${esc(t("silpoOpen"))}</a>` : ""}</div>` : "";
   return `<div class="ai-box silpo-box"><p class="silpo-title">${esc(t("silpoTitle"))} <span class="pill">${esc(t("silpoTest"))}</span></p>
@@ -8972,43 +9160,36 @@ async function silpoConnect() {
   try {
     const r = await api("POST", "/api/silpo/connect", {});
     if (tab) tab.location.href = r.url; else location.assign(r.url);
-    silpo.waiting = true; renderPlanResult();
+    silpo.waiting = true; silpoRedraw();
     const until = Date.now() + 10 * 60 * 1000;
-    const poll = async () => { await silpoCheck(); if (silpo.waiting && !silpo.connected && Date.now() < until) setTimeout(poll, 2500); else { silpo.waiting = false; renderPlanResult(); } };
+    const poll = async () => { await silpoCheck(); if (silpo.waiting && !silpo.connected && Date.now() < until) setTimeout(poll, 2500); else { silpo.waiting = false; silpoRedraw(); } };
     setTimeout(poll, 2500);
   } catch (e) { if (tab) tab.close(); toast(t("silpoFailed")); }
 }
+const silpoRedraw = () => sheetOpen === "mylist" ? renderMyList() : renderPlanResult();
 async function silpoFill() {
-  const b = basketOf(planMeals(), planK());
-  const items = [...b.values()].filter(r => counts(r.item) && !ticks().cart.includes(r.item.k))
-    .map(r => ({ q: r.item.uk, packs: r.packs, size: packOf(r.item), unit: r.item.unit }));
-  silpo.busy = true; silpo.result = null; renderPlanResult();
-  try { silpo.result = await api("POST", "/api/silpo/fill", { items }); toast(t("silpoAdded", silpo.result.added.length, items.length)); }
+  const fromList = sheetOpen === "mylist" && plan.list;
+  const items = fromList
+    ? withStore("silpo", () => myListRows().filter(r => !r.got && r.item).map(r => ({ q: r.item.uk, packs: r.packs, size: packOf(r.item), unit: r.item.unit })))
+    : [...basketOf(planMeals(), planK()).values()].filter(r => counts(r.item) && !ticks().cart.includes(r.item.k))
+      .map(r => ({ q: r.item.uk, packs: r.packs, size: packOf(r.item), unit: r.item.unit }));
+  if (!items.length) return;
+  silpo.busy = true; silpo.result = null; silpoRedraw();
+  try { silpo.result = await api("POST", "/api/silpo/fill", { items }); toast(t("silpoAdded", { n: silpo.result.added.length, all: items.length })); }
   catch (e) { if (e && e.code === "silpo_not_connected") silpo.connected = false; toast(t(e && e.code === "silpo_no_cart" ? "silpoNoCart" : "silpoFailed")); }
-  silpo.busy = false; renderPlanResult();
+  silpo.busy = false; silpoRedraw();
 }
 async function silpoOff() {
   if (await askUser({ title: t("silpoOffAsk"), text: t("silpoOffText"), yes: t("silpoOff"), no: t("cancel") }) !== "yes") return;
   try { await api("DELETE", "/api/silpo"); } catch (e) {}
-  Object.assign(silpo, { connected: false, result: null }); renderPlanResult(); toast(t("silpoOffDone"));
+  Object.assign(silpo, { connected: false, result: null }); silpoRedraw(); toast(t("silpoOffDone"));
 }
 
-// 🤖 Shops with an official door for AI assistants (MCP; Olena 2026-12-14): the person connects the shop in ChatGPT or Claude,
-// pastes this message, and the assistant fills their cart. Pick Meal itself never talks to the shop or sees their account.
-const AI_SHOP = {
-  UA: { name: "Сільпо", help: "https://ai-factory.silpo.ua/", label: i => i.uk },
-  CZ: { name: "Rohlík", help: "https://www.rohlik.cz/stranka/mcp-server", label: i => (LOCAL_BOOKS.CZ[i.k] || {}).cs || i.en }
-};
-async function copyPlanList(ai) {
+async function copyPlanList() {
   const saved = sheetOpen === "buy", b = saved ? savedBasket() : basketOf(planMeals(), planK());
   // Only what still has to be bought: not at home, not already in the cart, no pantry basics
   const toBuy = () => [...b.values()].filter(r => counts(r.item) && !ticks().cart.includes(r.item.k));
   const rows = saved ? withSaved(toBuy) : toBuy();
-  const shop = ai && AI_SHOP[countryCode()];
-  if (shop) {
-    const items = rows.map(r => `- ${shop.label(r.item)} — ${r.packs} × ${fmtAmount(packOf(r.item), r.item.unit)}`);
-    return copyText([t("aiAsk", shop.name), "", ...items, "", t("aiAskEnd")].join("\n"), t("aiCopied", shop.name));
-  }
   const lines = [t("listHeader") + " (" + storeName() + ")"];
   for (const sec of SECTIONS) {
     const list = rows.filter(r => r.item.sec === sec);
@@ -9125,7 +9306,13 @@ $("plan-view").addEventListener("click", async e => {
     optCache = {}; savePlan(); renderPlanResult(); popPlan();
   } else if (d.act === "budget") { $("plan-budget").focus(); $("plan-budget").select(); }
   else if (d.act === "copy") copyPlanList();
-  else if (d.act === "copy-ai") copyPlanList(true);
+  else if (d.act === "save-list") saveMyList();
+  else if (d.act === "ml-clear") clearMyList();
+  else if (d.act === "ml-copy") copyMyList();
+  else if (d.act === "ml-add") addToMyList();
+  else if (d.mlStore) { plan.list.store = d.mlStore; savePlan(); renderMyList(); renderPlanDock(); }
+  else if (d.mlDel) removeFromMyList(d.mlDel);
+  else if (d.mlPrice) { mlEditing = d.mlPrice; renderMyList(); const i = document.querySelector("[data-ml-edit]"); if (i) { i.focus(); i.select(); } }
   else if (d.act === "silpo-connect") silpoConnect();
   else if (d.act === "silpo-fill") silpoFill();
   else if (d.act === "silpo-off") silpoOff();
@@ -9162,6 +9349,8 @@ $("plan-view").addEventListener("click", async e => {
   else if (d.price) { editingPrice = d.price; renderPlanResult(); }
 });
 $("plan-view").addEventListener("change", e => {
+  const mlGot = e.target.closest("[data-ml-got]");
+  if (mlGot) return toggleGot(mlGot.dataset.mlGot, mlGot.checked);
   const have = e.target.closest("[data-have]"), cart = e.target.closest("[data-cart]");
   if (have) tickProduct("home", have.dataset.have, have.checked);
   else if (cart) tickProduct("cart", cart.dataset.cart, cart.checked);
