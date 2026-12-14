@@ -1289,6 +1289,8 @@
   .ai-box .ai-cart { width: 100%; justify-content: center; }
   .ai-box .note { margin: 0; color: var(--on-color); }
   .ai-box a { color: inherit; font-weight: 800; }
+  .stall-link { position: absolute; right: 6px; bottom: 6px; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--mint); font-size: .72rem; line-height: 1; }
+  .silpo-hint { margin: 10px 0 0; padding: 12px 14px; border-radius: 16px; background: var(--mint); color: var(--on-color); font-size: .9rem; line-height: 1.4; }
   .save-list { width: 100%; justify-content: center; margin-top: 16px; }
   .ml-stores { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
   .ml-stores .chip { flex: none; }
@@ -1914,6 +1916,7 @@
             <div class="sec-head"><p class="group-title" data-i18n="storeTitle"></p><button type="button" class="all-stores" id="all-stores" data-pull="stores" aria-haspopup="dialog"></button></div>
             <div class="stalls" id="store-chips" role="group" data-i18n-aria="storeTitle"></div>
             <p class="store-line" id="price-date"></p>
+            <p class="silpo-hint" id="silpo-hint" hidden></p>
           </div>
           <div>
             <p class="group-title" id="budget-label"></p>
@@ -6178,6 +6181,7 @@ const I18N = {
     mlAddName: "Add something, e.g. coffee", mlAddPrice: "Price (optional)", mlAdd: "＋ Add", myListHint: "Prices are estimates (≈) for this shop. Changing the shop recounts the packs and the prices.",
     stillToPay: "Still to pay", mlBasketLine: o => `In the basket ≈ ${o.got} · whole list ≈ ${o.all} at ${o.shop}`, mlClear: "Clear the list", mlClearAsk: "Clear my list?", mlClearText: "The saved list and its ticks are deleted.",
     mlCleared: "List cleared", mlRemoved: "Taken off the list",
+    silpoStallTip: "Can fill your Silpo cart", silpoHint: "🔗 Silpo can be connected: Pick Meal puts your shopping list into your own Silpo cart. Then, in the Silpo app, you choose delivery or pick it up in the shop yourself. You’ll find the button in 🛒 Shopping → «2. What to buy».",
     silpoTitle: "🔗 My Silpo cart", silpoTest: "test", silpoConnect: "Connect my Silpo account", silpoWaiting: "⏳ Waiting for Silpo sign-in…",
     silpoConnectNote: "Signs in on Silpo’s own page; then Pick Meal can put this list straight into your Silpo cart.",
     silpoAskTitle: "Connect Silpo?", silpoAskText: "Pick Meal will: search Silpo for the products on your list and put them in your Silpo cart.\nPick Meal won’t: see your password, place an order, pay, or look at your orders, bonuses or profile.\nYou sign in on Silpo’s own page (phone + SMS). The key stays on this Mac, and you can disconnect any time.", silpoAskYes: "Agree and sign in",
@@ -6317,6 +6321,7 @@ const I18N = {
     mlAddName: "Додай щось, напр. кава", mlAddPrice: "Ціна (можна без неї)", mlAdd: "＋ Додати", myListHint: "Ціни орієнтовні (≈) для цього магазину. Інший магазин — і пакування та ціни перераховуються.",
     stillToPay: "Ще заплатити", mlBasketLine: o => `У кошику ≈ ${o.got} · увесь список ≈ ${o.all} у ${o.shop}`, mlClear: "Очистити список", mlClearAsk: "Очистити мій список?", mlClearText: "Збережений список і позначки буде видалено.",
     mlCleared: "Список очищено", mlRemoved: "Прибрано зі списку",
+    silpoStallTip: "Можна покласти список у твій кошик Сільпо", silpoHint: "🔗 Сільпо можна підключити: Pick Meal покладе твій список покупок у твій кошик Сільпо. Далі в застосунку Сільпо обираєш доставку або забираєш замовлення в магазині. Кнопка — у 🛒 Покупки → «2. Що купити».",
     silpoTitle: "🔗 Мій кошик Сільпо", silpoTest: "тест", silpoConnect: "Підключити мій акаунт Сільпо", silpoWaiting: "⏳ Чекаємо на вхід у Сільпо…",
     silpoConnectNote: "Вхід — на сторінці самого Сільпо; потім Pick Meal зможе покласти цей список одразу в твій кошик.",
     silpoAskTitle: "Підключити Сільпо?", silpoAskText: "Pick Meal буде: шукати в Сільпо продукти з твого списку й класти їх у твій кошик.\nPick Meal не буде: бачити твій пароль, оформлювати чи оплачувати замовлення, дивитися твої замовлення, бонуси чи профіль.\nВходиш на сторінці самого Сільпо (телефон + SMS). Ключ зберігається лише на цьому Mac, і відключити можна будь-коли.", silpoAskYes: "Погоджуюсь, увійти",
@@ -8371,7 +8376,7 @@ function storeLevels() {
   return (levelCache[c] = Object.fromEntries(Object.entries(raw).map(([st, v]) => [st, Math.round((v / low - 1) * 100)])));
 }
 const storeLevelText = st => st === "metro" ? t("storeMetroCard") : storeLevels()[st] <= 3 ? t("storeCheapest") : t("storeDearer", storeLevels()[st]);
-const stallHTML = (st, attrs, extra = "") => { const [a, b, d] = STORE_LOOK[st]; return `<button type="button" class="stall" style="--a:${a};--b:${b};--d:${d}" ${attrs}>${esc(t("store_" + st))}<small class="stall-level">${esc(storeLevelText(st))}</small>${extra}</button>`; };
+const stallHTML = (st, attrs, extra = "") => { const [a, b, d] = STORE_LOOK[st]; return `<button type="button" class="stall" style="--a:${a};--b:${b};--d:${d}" ${attrs}>${esc(t("store_" + st))}<small class="stall-level">${esc(storeLevelText(st))}</small>${st === "silpo" && silpoOn() ? `<span class="stall-link" title="${esc(t("silpoStallTip"))}" aria-label="${esc(t("silpoStallTip"))}">🔗</span>` : ""}${extra}</button>`; };
 function renderStalls() {
   const own = (plan.favs[countryCode()] || []).length;
   $("store-chips").innerHTML = myStores().map(st => stallHTML(st, `data-store="${st}" aria-pressed="${st === currentStore()}"`)).join("");
@@ -8400,6 +8405,8 @@ function renderPlanForm() {
   const date = new Intl.DateTimeFormat(lang === "uk" ? "uk-UA" : "en-GB", { month: "long", year: "numeric" }).format(new Date(PRICE_DATE + "-15"));
   renderStalls();
   $("price-date").textContent = t("priceDate", date.replace(/ /g, "\u00a0")) + (currentStore() === "metro" ? " · " + t("metroNote") : "");
+  $("silpo-hint").hidden = !(currentStore() === "silpo" && silpoOn());
+  $("silpo-hint").textContent = t("silpoHint");
   $("budget-cur").textContent = book().currency;   // "грудень 2026 р." stays on one line
   if (document.activeElement !== $("plan-budget")) $("plan-budget").value = plan.budget;
   fitBudget();
