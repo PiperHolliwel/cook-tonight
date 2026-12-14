@@ -113,13 +113,13 @@ function run() {
     });
     Object.keys(got.CZ).forEach(function (k) { if (!keys[k]) out.push("Czech price book: " + k + " isn't a product in PRICES."); });
   }
-  // Switzerland: every product needs a Migros pack, price (CHF) and a German and French shelf name, and nothing extra
+  // Switzerland: every product needs a Migros pack, price (CHF) and a German, French and Italian shelf name, and nothing extra
   if (!got.CH) out.push("The Swiss price book (PRICES_CH) is missing.");
   else {
     P.forEach(function (p) {
       var c = got.CH[p.k];
       if (!c) { out.push("Swiss price book: no entry for " + p.k + "."); return; }
-      if (!(c.pack > 0) || !(c.price > 0) || !c.de || !c.fr) out.push("Swiss price book: " + p.k + " needs de, fr, a pack and a price above 0.");
+      if (!(c.pack > 0) || !(c.price > 0) || !c.de || !c.fr || !c.it) out.push("Swiss price book: " + p.k + " needs de, fr, it, a pack and a price above 0.");
     });
     Object.keys(got.CH).forEach(function (k) { if (!keys[k]) out.push("Swiss price book: " + k + " isn't a product in PRICES."); });
   }
