@@ -24,9 +24,11 @@
     color-scheme: light;
   }
   @media (prefers-color-scheme: dark) {
-    :root { --bg: #1a1511; --surface: #2a231d; --ink: #f6efe6; --muted: #b9aea1; --line: rgba(246, 239, 230, .12); --accent: #ff6a4a; --accent-ink: #ff9a80; --go: #7fd49c;
+    :root:not([data-theme="light"]) { --bg: #1a1511; --surface: #2a231d; --ink: #f6efe6; --muted: #b9aea1; --line: rgba(246, 239, 230, .12); --accent: #ff6a4a; --accent-ink: #ff9a80; --go: #7fd49c;
       --soft: 0 1px 0 rgba(0, 0, 0, .3), 0 12px 26px -16px rgba(0, 0, 0, .7); color-scheme: dark; }
   }
+  :root[data-theme="dark"] { --bg: #1a1511; --surface: #2a231d; --ink: #f6efe6; --muted: #b9aea1; --line: rgba(246, 239, 230, .12); --accent: #ff6a4a; --accent-ink: #ff9a80; --go: #7fd49c;
+      --soft: 0 1px 0 rgba(0, 0, 0, .3), 0 12px 26px -16px rgba(0, 0, 0, .7); color-scheme: dark; }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
   body { margin: 0; background: var(--bg); color: var(--ink); font: 500 1rem/1.5 Onest, ui-rounded, system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; }
@@ -52,6 +54,9 @@
   .bar-r { display: flex; gap: 8px; align-items: center; }
   .pill { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--surface); box-shadow: var(--soft); color: var(--ink); font: inherit; font-weight: 800; font-size: .9rem; text-decoration: none; cursor: pointer; transition: transform .25s var(--sp); }
   .pill.go { background: var(--accent); color: var(--on-accent); }
+  .pill.icon { width: 40px; padding: 0; font-size: 1.05rem; }
+  .brand { white-space: nowrap; }
+  @media (max-width: 420px) { .bar-r .pill.go { display: none; } }
   .pill:active, .cta:active { transform: scale(.94); }
   .progress { position: absolute; z-index: 2; left: 0; bottom: 0; height: 3px; width: 100%; transform-origin: left; transform: scaleX(var(--p, 0)); background: var(--accent); border-radius: 0 3px 3px 0; }
 
@@ -95,12 +100,13 @@
   .dish b { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--c); font-size: 1.05rem; }
 
   /* ---------- the story: a phone that acts out the app while you scroll ---------- */
-  .story { position: relative; height: calc(var(--n) * 85svh + 100svh); }
+  .story { position: relative; height: calc(var(--n) * 60svh + 100svh); }
   .stage { position: sticky; top: var(--top); height: calc(100svh - var(--top)); display: grid; grid-template-rows: auto minmax(0, 1fr) auto; justify-items: center; gap: 14px; padding-block: 14px 18px; }
   .stage-head { text-align: center; display: grid; gap: 6px; }
   .stage-head h2 { font-size: clamp(1.4rem, 4.6vw, 2.4rem); }
   .phone { container-type: inline-size; height: 100%; max-height: 640px; aspect-ratio: 9 / 18.6; max-width: 100%; padding: 10px; border-radius: 48px; background: #1c1a17; box-shadow: 0 40px 70px -34px rgba(60, 30, 10, .6), inset 0 0 0 1px rgba(255, 255, 255, .08); position: relative; }
-  @media (prefers-color-scheme: dark) { .phone { box-shadow: 0 40px 70px -34px rgba(0, 0, 0, .8), 0 0 0 1.5px rgba(246, 239, 230, .18); } }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .phone { box-shadow: 0 40px 70px -34px rgba(0, 0, 0, .8), 0 0 0 1.5px rgba(246, 239, 230, .18); } }
+  :root[data-theme="dark"] .phone { box-shadow: 0 40px 70px -34px rgba(0, 0, 0, .8), 0 0 0 1.5px rgba(246, 239, 230, .18); }
   .phone::before { content: ""; position: absolute; top: 4.4cqw; left: 50%; width: 30cqw; height: 6.4cqw; margin-left: -15cqw; border-radius: 99px; background: #1c1a17; z-index: 5; }
   .screen { position: relative; height: 100%; border-radius: 38px; background: #fff5e8; color: #1c1a17; overflow: hidden; font-size: 4.2cqw; line-height: 1.35; }
   .scene { position: absolute; inset: 0; padding: 14cqw 5cqw 5cqw; display: flex; flex-direction: column; gap: 3.2cqw; opacity: 0; transform: translateY(5%) scale(.97); transition: opacity .45s ease, transform .6s var(--sp); pointer-events: none; }
@@ -232,7 +238,7 @@
   .tile.c p { color: var(--on-color); opacity: .85; }
   @media (min-width: 720px) {
     .bento { grid-template-columns: repeat(6, 1fr); }
-    .w2 { grid-column: span 2; } .w3 { grid-column: span 3; } .w4 { grid-column: span 4; }
+    .w2 { grid-column: span 2; } .w3 { grid-column: span 3; } .w4 { grid-column: span 4; } .w6 { grid-column: 1 / -1; }
   }
 
   /* ---------- install ---------- */
@@ -298,6 +304,7 @@
       <span>Pick Me<span class="al">al</span></span>
     </a>
     <div class="bar-r">
+      <button class="pill icon" id="theme" type="button">🖥️</button>
       <button class="pill" id="lang" type="button" aria-label="Мова / Language">УКР</button>
       <a class="pill go" href="cook-tonight.html"><span lang="en">Open the app</span><span lang="uk">Відкрити</span></a>
     </div>
@@ -331,7 +338,7 @@
   <div class="marquee" aria-hidden="true" id="marquee"></div>
 
   <!-- 3. The story: scroll and the phone acts out the app -->
-  <section class="story" id="story" style="--n:6">
+  <section class="story" id="story" style="--n:4">
     <div class="wrap stage">
       <div class="stage-head">
         <p class="label"><span lang="en">How it works</span><span lang="uk">Як це працює</span></p>
@@ -370,36 +377,21 @@
             </div>
             <div class="chip pop" style="--d:5;align-self:flex-start">👥 <span lang="en">2 people</span><span lang="uk">2 людини</span></div>
           </div>
-          <!-- 3 days & meals -->
-          <div class="scene">
-            <p class="sc-t pop"><span lang="en">Which <b>days</b>, which meals?</span><span lang="uk">Які <b>дні</b>, які страви?</span></p>
-            <div class="days pop" style="--d:1">
-              <span class="day pick" style="--d:1"><span lang="en">Mo</span><span lang="uk">Пн</span><b>14</b></span><span class="day pick" style="--d:2"><span lang="en">Tu</span><span lang="uk">Вт</span><b>15</b></span><span class="day pick" style="--d:3"><span lang="en">We</span><span lang="uk">Ср</span><b>16</b></span><span class="day pick" style="--d:4"><span lang="en">Th</span><span lang="uk">Чт</span><b>17</b></span><span class="day pick" style="--d:5"><span lang="en">Fr</span><span lang="uk">Пт</span><b>18</b></span><span class="day"><span lang="en">Sa</span><span lang="uk">Сб</span><b>19</b></span><span class="day"><span lang="en">Su</span><span lang="uk">Нд</span><b>20</b></span>
-            </div>
-            <div class="types">
-              <span class="chip pop" style="--d:2">🥣 <span lang="en">Breakfast</span><span lang="uk">Сніданок</span></span>
-              <span class="chip pop pick" style="--d:7;--c:#bdea90">🍲 <span lang="en">Lunch</span><span lang="uk">Обід</span></span>
-              <span class="chip pop" style="--d:3">🍎 <span lang="en">Snack</span><span lang="uk">Перекус</span></span>
-              <span class="chip pop pick" style="--d:8;--c:#bdea90">🍝 <span lang="en">Dinner</span><span lang="uk">Вечеря</span></span>
-            </div>
-            <div class="chipz pop" style="--d:4"><span class="chip">⏱ <span lang="en">Quick</span><span lang="uk">Швидко</span></span><span class="chip">💡 <span lang="en">No power</span><span lang="uk">Без світла</span></span></div>
-            <div class="go-btn pop" style="--d:5"><span lang="en">Make a plan</span><span lang="uk">Скласти план</span></div>
-          </div>
           <!-- 4 the menu -->
           <div class="scene">
             <p class="sc-t pop"><span lang="en">Your <b>week</b> is ready</span><span lang="uk">Твій <b>тиждень</b> готовий</span></p>
             <div class="cal pop" style="--d:1"><span class="now" style="--c:#bdea90"><span lang="en">Mo</span><span lang="uk">Пн</span><b>14</b></span><span class="next" style="--c:#ffd166"><span lang="en">Tu</span><span lang="uk">Вт</span><b>15</b></span><span style="--c:#dcc2ff"><span lang="en">We</span><span lang="uk">Ср</span><b>16</b></span><span style="--c:#ffb4a2"><span lang="en">Th</span><span lang="uk">Чт</span><b>17</b></span><span style="--c:#a3d9ff"><span lang="en">Fr</span><span lang="uk">Пт</span><b>18</b></span></div>
             <div class="deck pop" style="--d:2">
               <div class="card one" style="--c:#bdea90">
-                <h4><span lang="en">Monday</span><span lang="uk">Понеділок</span><small>≈ 55 ₴</small></h4>
-                <div class="meal"><i>🫛</i><span><span class="tag" lang="en">Lunch</span><span class="tag" lang="uk">Обід</span><span lang="en">Pea Soup with Croutons</span><span lang="uk">Гороховий суп з грінками</span><small>⏱ 80 · ≈ 23 ₴</small></span></div>
-                <div class="meal"><i>🥔</i><span><span class="tag" lang="en">Dinner</span><span class="tag" lang="uk">Вечеря</span><span lang="en">Braised Cabbage with Potatoes</span><span lang="uk">Тушкована капуста з картоплею</span><small>⏱ 55 · ≈ 32 ₴</small></span></div>
+                <h4><span lang="en">Monday</span><span lang="uk">Понеділок</span><small>≈ 89 ₴</small></h4>
+                <div class="meal"><i>🥬</i><span><span class="tag" lang="en">Lunch</span><span class="tag" lang="uk">Обід</span><span lang="en">Quick Kapusniak</span><span lang="uk">Капусняк на швидку руку</span><small>⏱ 30 · ≈ 28 ₴</small></span></div>
+                <div class="meal"><i>🍄‍🟫</i><span><span class="tag" lang="en">Dinner</span><span class="tag" lang="uk">Вечеря</span><span lang="en">Buckwheat with Mushrooms</span><span lang="uk">Гречка з печерицями</span><small>⏱ 25 · ≈ 61 ₴</small></span></div>
                 <div class="agree">✓ <span lang="en">Agree this day</span><span lang="uk">Погодити день</span></div>
               </div>
               <div class="card two" style="--c:#ffd166">
-                <h4><span lang="en">Tuesday</span><span lang="uk">Вівторок</span><small>≈ 75 ₴</small></h4>
-                <div class="meal"><i>🍲</i><span><span class="tag" lang="en">Lunch</span><span class="tag" lang="uk">Обід</span><span lang="en">Red Borscht</span><span lang="uk">Червоний борщ</span><small>⏱ 120 · ≈ 57 ₴</small></span></div>
-                <div class="meal"><i>🥔</i><span><span class="tag" lang="en">Dinner</span><span class="tag" lang="uk">Вечеря</span><span lang="en">Deruny with sour cream</span><span lang="uk">Деруни зі сметаною</span><small>⏱ 35 · ≈ 18 ₴</small></span></div>
+                <h4><span lang="en">Tuesday</span><span lang="uk">Вівторок</span><small>≈ 182 ₴</small></h4>
+                <div class="meal"><i>🍲</i><span><span class="tag" lang="en">Lunch</span><span class="tag" lang="uk">Обід</span><span lang="en">Chicken &amp; Rice Soup</span><span lang="uk">Курячий суп з рисом</span><small>⏱ 30 · ≈ 69 ₴</small></span></div>
+                <div class="meal"><i>🥬</i><span><span class="tag" lang="en">Dinner</span><span class="tag" lang="uk">Вечеря</span><span lang="en">Lazy Holubtsi in a Pan</span><span lang="uk">Ліниві голубці</span><small>⏱ 30 · ≈ 113 ₴</small></span></div>
                 <div class="agree">✓ <span lang="en">Agree this day</span><span lang="uk">Погодити день</span></div>
               </div>
             </div>
@@ -416,28 +408,16 @@
             </div>
             <div class="pay pop" style="--d:6"><span><span lang="en">To pay</span><span lang="uk">До сплати</span></span><strong>≈ <span data-count="902" data-from="964" data-delay="1000">964</span> ₴</strong></div>
           </div>
-          <!-- 6 home screen -->
-          <div class="scene" style="padding:0">
-            <div class="home">
-              <div class="clock">9:41</div>
-              <span class="app"><i></i></span><span class="app"><i></i></span><span class="app"><i></i></span><span class="app"><i></i></span>
-              <span class="app"><i></i></span><span class="app pm"><i><svg viewBox="0 0 72 72"><rect width="72" height="72" rx="18" fill="#ffd166"/><g transform="translate(1 6)"><path d="M52 30c-3-3 3-6 0-10M58 32c-3-3 3-6 0-10" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><g transform="rotate(16 36 36)" fill="#1c1a17"><rect x="33" y="2" width="6" height="22" rx="3"/><rect x="26" y="21" width="20" height="6" rx="3"/><rect x="27" y="24" width="4" height="16" rx="2"/><rect x="34" y="24" width="4" height="16" rx="2"/><rect x="41" y="24" width="4" height="16" rx="2"/></g><path d="M12 56A4 4 0 0 1 13.33 49.16A4 4 0 0 1 17.15 43.14A4 4 0 0 1 23 38.68A4 4 0 0 1 30.18 36.3A4 4 0 0 1 37.82 36.3A4 4 0 0 1 45 38.68A4 4 0 0 1 50.85 43.14A4 4 0 0 1 54.67 49.16A4 4 0 0 1 56 56Z" fill="#fff5e8"/><path d="M17 56a17 15 0 0 1 34 0" fill="none" stroke="#ecd6b8" stroke-width="2" stroke-dasharray="3 3"/><path d="M22 52c2-6 6-9 11-10" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></g></svg></i>Pick Meal</span><span class="app"><i></i></span><span class="app"><i></i></span>
-              <span class="app"><i></i></span><span class="app"><i></i></span><span class="app"><i></i></span><span class="app"><i></i></span>
-              <div class="dock"><i></i><i></i><i></i><i></i></div>
-            </div>
-          </div>
         </div>
       </div>
 
       <div class="caption">
         <div class="dots" id="dots"></div>
         <div class="cap-box" aria-live="polite">
-          <div class="cap"><span class="n"><span lang="en">Step 1 · once</span><span lang="uk">Крок 1 · один раз</span></span><h3><span lang="en">Tell it what you eat</span><span lang="uk">Скажи, що ти їси</span></h3><p><span lang="en">Diet, 8 allergies, the food you can’t stand and the kitchen you have. Pick Meal remembers.</span><span lang="uk">Раціон, 8 алергенів, їжа, яку терпіти не можеш, і що є на кухні. Pick Meal запам’ятає.</span></p></div>
-          <div class="cap"><span class="n"><span lang="en">Step 2</span><span lang="uk">Крок 2</span></span><h3><span lang="en">Pick your shop and budget</span><span lang="uk">Обери магазин і бюджет</span></h3><p><span lang="en">See which shop is cheapest, say what you want to spend, and choose a mood: Save, Normal or Treat.</span><span lang="uk">Подивись, який магазин найдешевший, скажи, скільки хочеш витратити, й обери настрій: Економно, Звичайно чи Святково.</span></p></div>
-          <div class="cap"><span class="n"><span lang="en">Step 3</span><span lang="uk">Крок 3</span></span><h3><span lang="en">Tap the days and meals</span><span lang="uk">Познач дні й страви</span></h3><p><span lang="en">Only weekdays? Only dinners? A quick week, or one without power? Tap, and that’s it.</span><span lang="uk">Лише будні? Лише вечері? Швидкий тиждень чи без світла? Тиць — і готово.</span></p></div>
-          <div class="cap"><span class="n"><span lang="en">Step 4 · instantly</span><span lang="uk">Крок 4 · миттєво</span></span><h3><span lang="en">A whole week of meals appears</span><span lang="uk">З’являється цілий тиждень страв</span></h3><p><span lang="en">Real recipes that fit your budget, with time, price and calories. Don’t like one? Swap it in a tap.</span><span lang="uk">Справжні рецепти в межах бюджету, з часом, ціною й калоріями. Не подобається страва? Заміни одним дотиком.</span></p></div>
-          <div class="cap"><span class="n"><span lang="en">Step 5 · in the shop</span><span lang="uk">Крок 5 · у магазині</span></span><h3><span lang="en">One list, in real packs</span><span lang="uk">Один список, у справжніх упаковках</span></h3><p><span lang="en">Tick what’s already at home and watch the total drop. Then tick what goes in the cart.</span><span lang="uk">Познач, що вже є вдома, — і сума зменшиться. Потім познач, що поклав у кошик.</span></p></div>
-          <div class="cap"><span class="n"><span lang="en">Step 6 · always with you</span><span lang="uk">Крок 6 · завжди з тобою</span></span><h3><span lang="en">It lives on your home screen</span><span lang="uk">Живе на головному екрані</span></h3><p><span lang="en">Add it once and it opens like any app. No store, no account, no waiting.</span><span lang="uk">Додай один раз — і він відкривається як будь-який застосунок. Без магазину, без акаунта, без очікування.</span></p></div>
+          <div class="cap"><span class="n"><span lang="en">Step 1 · once</span><span lang="uk">Крок 1 · один раз</span></span><h3><span lang="en">Tell it what you eat</span><span lang="uk">Скажи, що ти їси</span></h3><p><span lang="en">Diet, allergies, what you can’t stand and what’s in your kitchen.</span><span lang="uk">Раціон, алергії, що терпіти не можеш і що є на кухні.</span></p></div>
+          <div class="cap"><span class="n"><span lang="en">Step 2</span><span lang="uk">Крок 2</span></span><h3><span lang="en">Shop, budget, days</span><span lang="uk">Магазин, бюджет, дні</span></h3><p><span lang="en">See the cheapest shop, say what you’ll spend, tap the days and meals.</span><span lang="uk">Побач найдешевший магазин, скажи, скільки витратиш, познач дні й страви.</span></p></div>
+          <div class="cap"><span class="n"><span lang="en">Step 3 · instantly</span><span lang="uk">Крок 3 · миттєво</span></span><h3><span lang="en">Your week of meals</span><span lang="uk">Твій тиждень страв</span></h3><p><span lang="en">Everyday dishes in your budget — many ready in 30 minutes. Swap any in a tap.</span><span lang="uk">Звичайні страви в межах бюджету — багато готові за 30 хвилин. Заміни будь-яку одним дотиком.</span></p></div>
+          <div class="cap"><span class="n"><span lang="en">Step 4 · in the shop</span><span lang="uk">Крок 4 · у магазині</span></span><h3><span lang="en">One list, real packs</span><span lang="uk">Один список, справжні упаковки</span></h3><p><span lang="en">Tick what’s at home, save it as My list, take it to any shop.</span><span lang="uk">Познач, що є вдома, збережи як «Мій список» і бери в будь-який магазин.</span></p></div>
         </div>
       </div>
     </div>
@@ -462,16 +442,12 @@
         <p class="lead"><span lang="en">Most recipe apps show you pretty food. Pick Meal starts from what you can spend — and keeps to it.</span><span lang="uk">Більшість застосунків показують гарну їжу. Pick Meal починає з того, скільки ти можеш витратити, — і тримається цього.</span></p>
       </div>
       <div class="bento">
-        <div class="tile c w4 reveal" style="--c:var(--butter)"><span class="em">💰</span><h3><span lang="en">The budget is a promise</span><span lang="uk">Бюджет — це обіцянка</span></h3><p><span lang="en">Too dear? It swaps in cheaper dishes until the week fits. Money left over? It offers the three smallest steps up to tastier meals.</span><span lang="uk">Задорого? Замінить страви дешевшими, доки тиждень не вкладеться. Лишилися гроші? Запропонує три найменші кроки до смачніших страв.</span></p></div>
-        <div class="tile w2 reveal"><span class="em">📦</span><h3><span lang="en">Whole packs</span><span lang="uk">Цілі упаковки</span></h3><p><span lang="en">You can’t buy 37 g of cheese. The list counts what you’ll really carry home — and reuses it across meals.</span><span lang="uk">37 г сиру не купиш. Список рахує те, що ти справді принесеш додому, — і використовує це в кількох стравах.</span></p></div>
-        <div class="tile w2 reveal"><span class="em">🏪</span><h3><span lang="en">Compare shops</span><span lang="uk">Порівняй магазини</span></h3><p><span lang="en">Star your three nearest shops and see which is cheapest, and by how much.</span><span lang="uk">Познач три найближчі магазини й побач, який найдешевший і на скільки.</span></p></div>
-        <div class="tile c w2 reveal" style="--c:var(--lilac)"><span class="em">🔄</span><h3><span lang="en">Swap anything</span><span lang="uk">Заміни будь-що</span></h3><p><span lang="en">Pick another dish — cheapest first, with the difference in money.</span><span lang="uk">Обери іншу страву — від найдешевшої, з різницею в грошах.</span></p></div>
-        <div class="tile w2 reveal"><span class="em">🥗</span><h3><span lang="en">Calories &amp; protein</span><span lang="uk">Калорії й білок</span></h3><p><span lang="en">Calories, protein, fat and carbs for every recipe and every day.</span><span lang="uk">Калорії, білки, жири й вуглеводи для кожного рецепта й дня.</span></p></div>
-        <div class="tile c w3 reveal" style="--c:var(--pink)"><span class="em">🛡️</span><h3><span lang="en">Safe for allergies</span><span lang="uk">Безпечно при алергіях</span></h3><p><span lang="en">Eight allergens, vegetarian, vegan and pescatarian diets, and a “never give me this” box. Every recipe’s labels are checked before it goes in.</span><span lang="uk">Вісім алергенів, вегетаріанський, веганський і пескетаріанський раціон та поле «ніколи мені цього не давай». Мітки кожного рецепта перевіряються.</span></p></div>
-        <div class="tile w3 reveal"><span class="em">💡</span><h3><span lang="en">A week without power</span><span lang="uk">Тиждень без світла</span></h3><p><span lang="en">One tap plans only gas-hob or no-cook meals. Made in Ukraine, where blackouts are part of life.</span><span lang="uk">Одне натискання — і в плані лише страви на газовій плиті або без готування. Зроблено в Україні, де відключення — частина життя.</span></p></div>
-        <div class="tile c w2 reveal" style="--c:var(--sky)"><span class="em">📂</span><h3><span lang="en">My recipes &amp; my plan</span><span lang="uk">Мої рецепти й мій план</span></h3><p><span lang="en">Agree a day and it’s saved. Keep the dishes you loved in folders.</span><span lang="uk">Погодь день — і він збережеться. Улюблені страви — у папках.</span></p></div>
-        <div class="tile w2 reveal"><span class="em">👨‍👩‍👧</span><h3><span lang="en">1 to 10 people</span><span lang="uk">Від 1 до 10 людей</span></h3><p><span lang="en">Every amount and price is counted for whoever’s at the table.</span><span lang="uk">Кожна кількість і ціна рахується на всіх за столом.</span></p></div>
-        <div class="tile w2 reveal"><span class="em">🌙</span><h3><span lang="en">Light &amp; dark</span><span lang="uk">Світла й темна</span></h3><p><span lang="en">English or Ukrainian, light or dark — it follows your phone.</span><span lang="uk">Англійська чи українська, світла чи темна тема — як на твоєму телефоні.</span></p></div>
+        <div class="tile c w4 reveal" style="--c:var(--butter)"><span class="em">💰</span><h3><span lang="en">The budget is a promise</span><span lang="uk">Бюджет — це обіцянка</span></h3><p><span lang="en">Whole packs, real prices for your shop. Too dear? It swaps in cheaper dishes until the week fits.</span><span lang="uk">Цілі упаковки, ціни твого магазину. Задорого? Замінить страви дешевшими, доки тиждень не вкладеться.</span></p></div>
+        <div class="tile w2 reveal"><span class="em">⏱</span><h3><span lang="en">Quick, everyday food</span><span lang="uk">Швидко й по-домашньому</span></h3><p><span lang="en">219 recipes, over 100 ready in 30 minutes, with calories and protein.</span><span lang="uk">219 рецептів, понад 100 — за 30 хвилин, з калоріями й білком.</span></p></div>
+        <div class="tile c w2 reveal" style="--c:var(--lilac)"><span class="em">📝</span><h3><span lang="en">My list</span><span lang="uk">Мій список</span></h3><p><span lang="en">Save the list, switch shops to compare, fix a price, tick what’s in your basket.</span><span lang="uk">Збережи список, перемкни магазин, щоб порівняти, виправ ціну, познач, що в кошику.</span></p></div>
+        <div class="tile w2 reveal"><span class="em">🔄</span><h3><span lang="en">Change anything</span><span lang="uk">Змінюй будь-що</span></h3><p><span lang="en">Swap or remove a dish, for 1 to 10 people — and undo if you change your mind.</span><span lang="uk">Заміни чи прибери страву, на 1–10 людей — і скасуй, якщо передумаєш.</span></p></div>
+        <div class="tile c w2 reveal" style="--c:var(--pink)"><span class="em">🛡️</span><h3><span lang="en">Safe for allergies</span><span lang="uk">Безпечно при алергіях</span></h3><p><span lang="en">8 allergens, vegetarian, vegan, pescatarian, and a “never give me this” box.</span><span lang="uk">8 алергенів, вегетаріанське, веганське, пескетаріанське й поле «ніколи мені цього».</span></p></div>
+        <div class="tile w6 reveal"><span class="em">💡</span><h3><span lang="en">A week without power</span><span lang="uk">Тиждень без світла</span></h3><p><span lang="en">One tap plans only gas-hob or no-cook meals. Made in Ukraine, where blackouts are part of life.</span><span lang="uk">Одне натискання — і в плані лише страви на газовій плиті або без готування. Зроблено в Україні, де відключення — частина життя.</span></p></div>
       </div>
     </div>
   </section>
@@ -483,7 +459,7 @@
         <p class="label"><span lang="en">Get it in 3 taps</span><span lang="uk">Встанови за 3 дотики</span></p>
         <h2><span lang="en">An app on your home screen. <em>No store needed.</em></span><span lang="uk">Застосунок на головному екрані. <em>Без магазину застосунків.</em></span></h2>
         <p class="lead"><span lang="en">Open Pick Meal in your phone’s browser, then add it to your home screen. From then on it opens full screen, like any other app.</span><span lang="uk">Відкрий Pick Meal у браузері телефона й додай на головний екран. Відтоді він відкривається на весь екран, як будь-який застосунок.</span></p>
-        <div class="privacy"><h3>🔒 <span lang="en">Your data stays on your phone</span><span lang="uk">Твої дані лишаються на телефоні</span></h3><p><span lang="en">No email, no password. Your profile, plans and recipes live only on your phone, and one button deletes them all.</span><span lang="uk">Ні пошти, ні пароля. Профіль, плани й рецепти живуть лише на твоєму телефоні, а одна кнопка видаляє все.</span></p></div>
+        <div class="privacy"><h3>🔒 <span lang="en">Your data stays on your phone</span><span lang="uk">Твої дані лишаються на телефоні</span></h3><p><span lang="en">No email, no password. Your profile, plans and recipes live only on your phone. Save them to a file if you change phones; one button deletes them all.</span><span lang="uk">Ні пошти, ні пароля. Профіль, плани й рецепти живуть лише на твоєму телефоні. Збережи їх у файл, якщо міняєш телефон; одна кнопка видаляє все.</span></p></div>
       </div>
       <div class="reveal" style="display:grid;gap:14px;justify-items:start">
         <div class="tabs" role="tablist" id="tabs">
@@ -553,8 +529,8 @@ const root = document.documentElement;
 
 // ----- the typed answer under the big question (real dishes and prices from the app) -----
 const ANSWERS = {
-  en: ["Borscht on Monday. Deruny on Tuesday.", "Five days for two — ≈ 964 ₴ for everything.", "Vegetarian, no nuts — sorted.", "A week without power? Gas-hob meals only."],
-  uk: ["Борщ у понеділок. Деруни у вівторок.", "П’ять днів на двох — ≈ 964 ₴ за все.", "Вегетаріанське, без горіхів — готово.", "Тиждень без світла? Лише страви на газовій плиті."]
+  en: ["Borscht on Monday. Deruny on Tuesday.", "Five days for two — ≈ 964 ₴ for everything.", "Dinner in 25 minutes: buckwheat with mushrooms.", "A week without power? Gas-hob meals only."],
+  uk: ["Борщ у понеділок. Деруни у вівторок.", "П’ять днів на двох — ≈ 964 ₴ за все.", "Вечеря за 25 хвилин: гречка з печерицями.", "Тиждень без світла? Лише страви на газовій плиті."]
 };
 let typeTimer = null, lang = "en";
 function restartTyping() {
@@ -571,11 +547,11 @@ function restartTyping() {
 }
 
 // ----- the running strip of real dishes from the app -----
-const DISHES = [["🍲","Red Borscht","Червоний борщ","--peach"],["🥔","Deruny","Деруни","--butter"],["🍒","Varenyky with Cherries","Вареники з вишнями","--pink"],["🫕","Shakshuka with Feta","Шакшука з фетою","--mint"],["🥮","Syrnyky","Сирники","--sky"],["🍛","Plov with Chicken","Плов з куркою","--lilac"],["🍗","Chakhokhbili","Чахохбілі","--peach"],["🍝","Spaghetti Aglio e Olio","Спагеті аліо-оліо","--butter"],["🥬","Holubtsi","Голубці","--mint"],["🌽","Banosh","Банош","--sky"],["🥧","Sharlotka","Шарлотка","--pink"],["🍳","Oyakodon","Оякодон","--lilac"],["🥣","Mercimek","Мерджимек","--peach"],["🌮","Quesadillas","Кесадильї","--butter"],["🍄‍🟫","Mushroom Risotto","Різото з грибами","--mint"],["🍜","Ginger Tofu Noodle Soup","Суп з тофу й імбиром","--sky"]];
+const DISHES = [["🍲","Red Borscht","Червоний борщ","--peach"],["🥔","Deruny","Деруни","--butter"],["🍄‍🟫","Buckwheat with Mushrooms","Гречка з печерицями","--mint"],["🥬","Quick Kapusniak","Капусняк на швидку руку","--sky"],["🌯","Homemade Shawarma","Домашня шаурма","--pink"],["🍒","Varenyky with Cherries","Вареники з вишнями","--lilac"],["🍳","Mushroom Omelette","Омлет з печерицями","--peach"],["🥬","Lazy Holubtsi","Ліниві голубці","--butter"],["🍝","Tuna Pasta","Паста з тунцем","--mint"],["🥮","Syrnyky","Сирники","--sky"],["🍲","Kulish","Куліш","--pink"],["🍗","Chicken in Sour Cream","Курка в сметані","--lilac"],["🌮","Chicken Fajitas","Фахітас з куркою","--peach"],["🫕","Shakshuka","Шакшука","--butter"],["🥞","Banana Pancakes","Бананові оладки","--mint"],["🍛","Plov with Chicken","Плов з куркою","--sky"],["🥗","Warm Buckwheat Salad","Теплий салат з гречкою","--pink"],["🍒","Berry Kysil","Ягідний кисіль","--lilac"],["🍛","Aloo Matar","Алу матар","--peach"],["🥧","Sharlotka","Шарлотка","--butter"]];
 function buildMarquee() {
   const chip = d => `<span class="dish"><b style="--c:var(${d[3]})">${d[0]}</b>${lang === "en" ? d[1] : d[2]}</span>`;
   const twice = arr => { const h = arr.map(chip).join(""); return h + h; };   // twice, so the loop is seamless
-  $("#marquee").innerHTML = `<div class="track">${twice(DISHES.slice(0, 8))}</div><div class="track rev">${twice(DISHES.slice(8))}</div>`;
+  $("#marquee").innerHTML = `<div class="track">${twice(DISHES.slice(0, 10))}</div><div class="track rev">${twice(DISHES.slice(10))}</div>`;
 }
 
 // ----- language: the visitor's choice, else the phone's language, else English -----
@@ -584,9 +560,24 @@ function setLang(l) {
   $("#lang").textContent = l === "en" ? "УКР" : "EN";
   document.title = l === "en" ? "Pick Meal — a week of meals that fits your budget" : "Pick Meal — тиждень страв у межах бюджету";
   try { localStorage.setItem("pickmeal-about-lang", l); } catch (e) {}
-  buildMarquee(); restartTyping();
+  buildMarquee(); restartTyping(); applyTheme();
 }
 $("#lang").addEventListener("click", () => setLang(lang === "en" ? "uk" : "en"));
+
+// ----- light / dark: follow the device, or the choice made here or in the app (same saved key) -----
+const THEMES = ["auto", "light", "dark"], THEME_NAME = { en: { auto: "Theme: like my device", light: "Theme: light", dark: "Theme: dark" }, uk: { auto: "Тема: як на пристрої", light: "Тема: світла", dark: "Тема: темна" } };
+let theme = "auto";
+try { const v = localStorage.getItem("forkcast-theme"); if (THEMES.includes(v)) theme = v; } catch (e) {}
+function applyTheme() {
+  if (theme === "auto") delete root.dataset.theme; else root.dataset.theme = theme;
+  const b = $("#theme"); b.textContent = { auto: "🖥️", light: "☀️", dark: "🌙" }[theme];
+  b.setAttribute("aria-label", THEME_NAME[lang][theme]); b.title = THEME_NAME[lang][theme];
+}
+$("#theme").addEventListener("click", () => {
+  theme = THEMES[(THEMES.indexOf(theme) + 1) % THEMES.length];
+  try { localStorage.setItem("forkcast-theme", theme); } catch (e) {}
+  applyTheme();
+});
 
 // ----- numbers that count up -----
 function countUp(el) {
