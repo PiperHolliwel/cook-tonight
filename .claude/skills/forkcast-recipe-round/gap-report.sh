@@ -1,6 +1,6 @@
 #!/bin/bash
 # FORKCAST gap report: what the recipe collection has, per meal time, so a new round of recipes fills real gaps.
-# Prices: Kyiv = АТБ (PRICES), Prague = Lidl (PRICES_CZ); cost per portion counts only the amounts used (no pantry basics).
+# Prices: Kyiv = АТБ (PRICES), Prague = Lidl (PRICES_CZ), Zurich = Migros (PRICES_CH); cost per portion counts only the amounts used (no pantry basics).
 # Usage: .claude/skills/forkcast-recipe-round/gap-report.sh   (macOS: uses python3 + osascript, nothing to install)
 cd "${CLAUDE_PROJECT_DIR:-$(dirname "$0")/../../..}" || exit 1
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
@@ -14,25 +14,25 @@ F="$tmp/all.js" osascript -l JavaScript - <<'JS'
 ObjC.import("Foundation");
 function run() {
   var t = $.NSString.stringWithContentsOfFileEncodingError($.NSProcessInfo.processInfo.environment.objectForKey("F").js, 4, null).js;
-  var g = (0, eval)(t + "\n({ M: STARTER_MEALS, CZ: PRICES_CZ, item: priceItemFor, amt: amountIn, free: FREE_INGREDIENTS, T: TYPES })");
-  function cost(m, cz) {
+  var g = (0, eval)(t + "\n({ M: STARTER_MEALS, CZ: PRICES_CZ, CH: PRICES_CH, item: priceItemFor, amt: amountIn, free: FREE_INGREDIENTS, T: TYPES })");
+  function cost(m, book) {
     var s = 0;
     m.ing.forEach(function (i) {
       if (g.free.indexOf(i.n.toLowerCase()) >= 0) return;
       var it = g.item(i.n); if (!it || it.pantry) return;
-      var pk = cz ? g.CZ[it.k].pack : it.pack, pr = cz ? g.CZ[it.k].price : it.price;
+      var b = book && g[book][it.k], pk = b ? b.pack : it.pack, pr = b ? b.price : it.price;
       s += g.amt(it, i.q, 1) / pk * pr;
     });
     return s / 2;
   }
   var has = function (m, d) { return (m.diet || []).indexOf(d) >= 0; };
   var row = function (cells) { return cells.map(function (c, k) { var x = String(c); return k ? ("     " + x).slice(-6) : (x + "          ").slice(0, 10); }).join(" "); };
-  var out = ["FORKCAST gap report — " + g.M.length + " recipes", "cheap = ≤ 40 ₴ (Kyiv, АТБ) and ≤ 25 Kč (Prague, Lidl) a portion; treat = ≥ 80 ₴ or ≥ 50 Kč", "",
-    row(["meal time", "all", "vegan", "veg", "meat", "fish", "nocook", "gas", "≤30m", "cheap", "treat", "₴ med", "Kč med"])];
+  var out = ["FORKCAST gap report — " + g.M.length + " recipes", "cheap = ≤ 40 ₴ (Kyiv, АТБ), ≤ 25 Kč (Prague, Lidl) and ≤ 3.50 CHF (Zurich, Migros) a portion; treat = ≥ 80 ₴ or ≥ 50 Kč or ≥ 8 CHF", "",
+    row(["meal time", "all", "vegan", "veg", "meat", "fish", "nocook", "gas", "≤30m", "cheap", "treat", "₴ med", "Kč med", "CHF md"])];
   g.T.forEach(function (ty) {
     var ms = g.M.filter(function (m) { return m.type === ty; });
-    var ua = ms.map(function (m) { return cost(m, false); }), cz = ms.map(function (m) { return cost(m, true); });
-    var med = function (a) { var b = a.slice().sort(function (x, y) { return x - y; }); return Math.round(b[b.length >> 1] || 0); };
+    var ua = ms.map(function (m) { return cost(m, null); }), cz = ms.map(function (m) { return cost(m, "CZ"); }), ch = ms.map(function (m) { return cost(m, "CH"); });
+    var med = function (a, d) { var b = a.slice().sort(function (x, y) { return x - y; }); return (b[b.length >> 1] || 0).toFixed(d || 0); };
     out.push(row([ty, ms.length,
       ms.filter(function (m) { return has(m, "vegan"); }).length,
       ms.filter(function (m) { return has(m, "vegetarian"); }).length,
@@ -41,9 +41,9 @@ function run() {
       ms.filter(function (m) { return !(m.tools || []).length; }).length,
       ms.filter(function (m) { return (m.tools || []).every(function (x) { return x === "hob"; }); }).length,
       ms.filter(function (m) { return m.t <= 30; }).length,
-      ms.filter(function (m, k) { return ua[k] <= 40 && cz[k] <= 25; }).length,
-      ms.filter(function (m, k) { return ua[k] >= 80 || cz[k] >= 50; }).length,
-      med(ua), med(cz)]));
+      ms.filter(function (m, k) { return ua[k] <= 40 && cz[k] <= 25 && ch[k] <= 3.5; }).length,
+      ms.filter(function (m, k) { return ua[k] >= 80 || cz[k] >= 50 || ch[k] >= 8; }).length,
+      med(ua), med(cz), med(ch, 1)]));
   });
   var cu = {}, co = {};
   g.M.forEach(function (m) { cu[m.cuisine || "(no label)"] = (cu[m.cuisine || "(no label)"] || 0) + 1; co[m.country || "international"] = (co[m.country || "international"] || 0) + 1; });

@@ -33,7 +33,7 @@ Give each writer:
 They write **only to scratch files**, never to the page.
 
 **Writer rules:**
-- **Reuse existing products** (exact English names from the price book). A new product is a last resort and needs an entry for **all 13 stores** (`PRICES`, `PRICES_CZ`, and every store in `STORE_PRICES`). Ask a separate price helper for those, and the gate checks them.
+- **Reuse existing products** (exact English names from the price book). A new product is a last resort and needs an entry for **all 22 stores** (`PRICES`, `PRICES_CZ`, `PRICES_CH`, and every store in `STORE_PRICES`). Ask a separate price helper for those, and the gate checks them.
 - **Every recipe has** `type`, `tools` (`[]` = no cooking), `cuisine`, honest `kcal` and `t`, and `diet`/`contains` per `labels.md`.
 - **Local dishes** add `country` and `src`; give a `url` only if confirmed. Everyday home meals use `src: "Ukrainian home cooking"` (or "Czech home cooking").
 - **Meal times must feel right** to a local (deruny = dinner; porridge, eggs, сирники = breakfast).

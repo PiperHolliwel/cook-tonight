@@ -258,6 +258,7 @@
   .shops span { padding: 5px 11px; border-radius: 999px; background: var(--bg); font-size: .84rem; font-weight: 700; }
   .honest { border-radius: 26px; padding: 22px; background: var(--butter); color: var(--on-color); display: grid; gap: 8px; }
   @media (min-width: 720px) { .where { grid-template-columns: 1fr 1fr; } .where .full { grid-column: 1 / -1; } }
+  @media (min-width: 1000px) { .where { grid-template-columns: repeat(3, 1fr); } }
 
   /* ---------- the end ---------- */
   .final { position: relative; text-align: center; display: grid; justify-items: center; gap: 22px; padding-block: 96px 80px; }
@@ -445,9 +446,9 @@
   <!-- 4. Numbers -->
   <section>
     <div class="wrap stats">
-      <div class="stat reveal" style="--c:var(--peach)"><strong data-count="117" data-from="0">117</strong><span lang="en">recipes, every label checked</span><span lang="uk">рецептів, кожна мітка перевірена</span></div>
-      <div class="stat reveal" style="--c:var(--butter)"><strong data-count="14" data-from="0">14</strong><span lang="en">shops with prices</span><span lang="uk">магазинів із цінами</span></div>
-      <div class="stat reveal" style="--c:var(--sky)"><strong data-count="83" data-from="0">83</strong><span lang="en">cities in 2 countries</span><span lang="uk">міста у 2 країнах</span></div>
+      <div class="stat reveal" style="--c:var(--peach)"><strong data-count="129" data-from="0">129</strong><span lang="en">recipes, every label checked</span><span lang="uk">рецептів, кожна мітка перевірена</span></div>
+      <div class="stat reveal" style="--c:var(--butter)"><strong data-count="22" data-from="0">22</strong><span lang="en">shops with prices</span><span lang="uk">магазинів із цінами</span></div>
+      <div class="stat reveal" style="--c:var(--sky)"><strong data-count="113" data-from="0">113</strong><span lang="en">cities in 3 countries</span><span lang="uk">міст у 3 країнах</span></div>
       <div class="stat reveal" style="--c:var(--mint)"><strong>0</strong><span lang="en">sign-ups, passwords or ads</span><span lang="uk">реєстрацій, паролів і реклами</span></div>
     </div>
   </section>
@@ -516,6 +517,8 @@
           <div class="shops"><span>АТБ</span><span>Сільпо</span><span>Фора</span><span>Кишеня</span><span>Novus</span><span>Metro</span><span>Varus</span><span>Ашан</span></div></div>
         <div class="country reveal"><h3>🇨🇿 <span lang="en">Czechia · Kč</span><span lang="uk">Чехія · Kč</span></h3><p style="color:var(--muted)"><span lang="en">33 cities — with the Czech name of every product on the list.</span><span lang="uk">33 міста — з чеською назвою кожного продукту в списку.</span></p>
           <div class="shops"><span>Lidl</span><span>Albert</span><span>Penny</span><span>Kaufland</span><span>Billa</span><span>Tesco</span></div></div>
+        <div class="country reveal"><h3>🇨🇭 <span lang="en">Switzerland · CHF</span><span lang="uk">Швейцарія · CHF</span></h3><p style="color:var(--muted)"><span lang="en">30 cities — with the German or French shelf name, whichever your city uses.</span><span lang="uk">30 міст — з німецькою чи французькою назвою на полиці, як у твоєму місті.</span></p>
+          <div class="shops"><span>Migros</span><span>Coop</span><span>Denner</span><span>Aldi</span><span>Lidl</span><span>Volg</span><span>Manor</span><span>Globus</span></div></div>
         <div class="honest full reveal"><h3><span lang="en">An honest note on prices</span><span lang="uk">Чесно про ціни</span></h3><p><span lang="en">Prices are careful estimates (≈) for each shop, with a date — not live from the shops. See a different price on the shelf? Tap it and fix it; every total updates at once.</span><span lang="uk">Ціни — ретельні оцінки (≈) для кожного магазину, з датою, а не живі дані з магазинів. Бачиш на полиці іншу ціну? Натисни й виправ — усі суми одразу оновляться.</span></p></div>
       </div>
     </div>
