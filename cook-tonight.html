@@ -409,6 +409,9 @@
     pointer-events: none;
   }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .toast.has-undo { display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 20px; }
+  .toast.has-undo.show { pointer-events: auto; }
+  .toast-undo { flex: none; min-height: 36px; padding: 6px 14px; border: 0; border-radius: 999px; background: var(--butter); color: var(--on-color); font: inherit; font-weight: 800; cursor: pointer; }
 
   .brand-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .brand { color: var(--lav-ink); font-family: var(--serif); font-size: 1.3rem; font-weight: 800; letter-spacing: -0.01em; }
@@ -1489,6 +1492,9 @@
   .plan-view .day-chips .chip[aria-pressed="true"] { background: var(--lav); }
   .plan-view .plan-types .chip[aria-pressed="true"] { background: var(--mint); }
   .plan-view .week-chips .chip[aria-pressed="true"] { background: var(--pink); }
+  .plan-view .meat-chips { margin-top: 8px; padding: 10px; border-radius: 18px; background: var(--bg); }
+  .plan-view .meat-chips[hidden] { display: none; }
+  .plan-view .meat-chips .chip[aria-pressed="true"] { background: var(--peach); color: var(--on-color); }
   .plan-view .mood-chips .chip[aria-pressed="true"] { background: var(--butter); }
   .day-chips { gap: 6px; }
   .plan-types { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
@@ -1685,6 +1691,15 @@
   .prefs-pill #plan-prefs { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .prefs-pill em { font-style: normal; color: var(--muted); }
   .prefs-pill:active { transform: scale(.97); }
+  .prefs-card { display: grid; gap: 10px; width: 100%; margin-top: -4px; padding: 14px 16px 16px; border: 0; border-radius: 22px; background: var(--surface); box-shadow: var(--soft); color: var(--ink); font: inherit; text-align: left; cursor: pointer; transition: transform .25s var(--sp); }
+  .prefs-card:active { transform: scale(.98); }
+  .restore-btn { justify-self: center; margin-top: 12px; }
+  .prefs-card .pc-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .prefs-card .pc-title { font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .prefs-card .pc-edit { flex: none; padding: 7px 14px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: .85rem; font-weight: 800; }
+  .prefs-card .pc-rows { display: grid; gap: 6px; }
+  .prefs-card .pc-row { display: grid; grid-template-columns: 22px 1fr; gap: 8px; align-items: baseline; font-size: .92rem; font-weight: 600; line-height: 1.35; }
+  .prefs-card .pc-row small { font-size: .92rem; font-weight: 600; color: var(--muted); }
   .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
   .sec-head .group-title { margin: 0; }
   .sec-head + .stalls { margin-top: 10px; }
@@ -1708,6 +1723,13 @@
   /* one white pill slides under the chosen mode */
   .mood-seg::before { content: ""; position: absolute; z-index: 0; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 16px) / 3); border-radius: 12px; background: #fff; box-shadow: 0 4px 10px -6px rgba(0, 0, 0, .4); transform: translateX(calc(var(--i, 1) * (100% + 4px))); transition: transform .5s cubic-bezier(.3, 1.25, .4, 1); }
   .mood-seg button { position: relative; z-index: 1; }
+  /* Рецепти ⇄ Покупки at the top of both sheets (Olena's friend, 2026-12-14: you had to close one to see the other) */
+  .sheet-tabs { position: relative; flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; max-width: 380px; padding: 4px; border-radius: 18px; background: var(--bg); }
+  .sheet-tabs::before { content: ""; position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 12px) / 2); border-radius: 14px; background: var(--butter); box-shadow: 0 4px 10px -6px rgba(0, 0, 0, .4); transform: translateX(calc(var(--i, 0) * (100% + 4px))); transition: transform .45s cubic-bezier(.3, 1.25, .4, 1); }
+  .sheet-tabs button { position: relative; z-index: 1; min-height: 44px; padding: 8px 6px; border: 0; border-radius: 14px; background: none; color: var(--muted); font: inherit; font-size: 1rem; font-weight: 800; cursor: pointer; white-space: nowrap; transition: color .3s, transform .2s var(--sp); }
+  .sheet-tabs button[aria-pressed="true"] { color: var(--on-color); }
+  .sheet-tabs button:active { transform: scale(.96); }
+  @media (prefers-reduced-motion: reduce) { .sheet-tabs::before { transition: none; } }
   .mood-seg button[aria-checked="true"] { background: none; }
   .budget-card .mood-note { display: grid; }
   .budget-card .mood-note > span { grid-area: 1 / 1; transition: opacity .3s ease; }
@@ -1776,7 +1798,9 @@
         <button id="auth-submit" class="pick" type="submit"></button>
       </form>
       <p class="note" id="practice-note" data-i18n="practiceNote"></p>
+      <button type="button" id="restore-welcome" class="soft-btn restore-btn" data-i18n="restoreWelcome" hidden></button>
     </section>
+    <input type="file" id="restore-file" accept="application/json,.json" hidden>
 
     <header id="topbar" class="topbar">
       <span class="brand"><svg class="logo" viewBox="0 0 72 72" aria-hidden="true" focusable="false"><rect width="72" height="72" rx="18" fill="#ffd166"/><g transform="translate(1 6)"><path d="M52 30c-3-3 3-6 0-10M58 32c-3-3 3-6 0-10" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><g transform="rotate(16 36 36)" fill="#1c1a17"><rect x="33" y="2" width="6" height="22" rx="3"/><rect x="26" y="21" width="20" height="6" rx="3"/><rect x="27" y="24" width="4" height="16" rx="2"/><rect x="34" y="24" width="4" height="16" rx="2"/><rect x="41" y="24" width="4" height="16" rx="2"/></g><path d="M12 56A4 4 0 0 1 13.33 49.16A4 4 0 0 1 17.15 43.14A4 4 0 0 1 23 38.68A4 4 0 0 1 30.18 36.3A4 4 0 0 1 37.82 36.3A4 4 0 0 1 45 38.68A4 4 0 0 1 50.85 43.14A4 4 0 0 1 54.67 49.16A4 4 0 0 1 56 56Z" fill="#fff5e8"/><path d="M17 56a17 15 0 0 1 34 0" fill="none" stroke="#ecd6b8" stroke-width="2" stroke-dasharray="3 3"/><path d="M22 52c2-6 6-9 11-10" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></g></svg><span>Pick Me<span class="al">al</span></span></span>
@@ -1853,7 +1877,7 @@
             <h1 id="plan-title" tabindex="-1"></h1>
             <p class="sub" data-i18n="planSub"></p>
           </div>
-          <button type="button" id="plan-edit-prefs" class="prefs-pill" aria-haspopup="dialog"><span id="plan-prefs"></span><em aria-hidden="true">✎</em></button>
+          <button type="button" id="plan-edit-prefs" class="prefs-card" aria-haspopup="dialog"><span class="pc-top"><span class="pc-title" data-i18n="whatIEat"></span><span class="pc-edit" aria-hidden="true">✎ <span data-i18n="prefsChange"></span></span></span><span id="plan-prefs" class="pc-rows"></span></button>
           <div class="span-switch" id="span-switch" role="radiogroup" data-i18n-aria="spanAria"></div>
           <div>
             <div class="sec-head"><p class="group-title" data-i18n="storeTitle"></p><button type="button" class="all-stores" id="all-stores" data-pull="stores" aria-haspopup="dialog"></button></div>
@@ -1887,6 +1911,7 @@
           <div>
             <p class="group-title" data-i18n="thisWeek"></p>
             <div class="chips week-chips" id="week-chips" role="group" data-i18n-aria="thisWeek"></div>
+            <div class="chips meat-chips" id="meat-chips" role="group" data-i18n-aria="meatAria" hidden></div>
             <p class="note week-note" id="week-note" hidden></p>
           </div>
           <p id="plan-error" class="form-error" role="alert" hidden></p>
@@ -1907,11 +1932,11 @@
       <div class="pdock" id="plan-dock" hidden></div>
       <div class="pscrim" id="plan-scrim"></div>
       <section class="psheet" id="sheet-recipes" role="dialog" aria-modal="true" aria-labelledby="st-recipes" aria-hidden="true">
-        <div class="grab" data-grab><div class="psheet-head"><h2 id="st-recipes" data-i18n="recipesWord"></h2><button type="button" class="round" data-close-sheet data-i18n-aria="closeWord"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M7 7l10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div></div>
+        <div class="grab" data-grab><div class="psheet-head"><h2 id="st-recipes" class="sr-only" data-i18n="recipesWord"></h2><div class="sheet-tabs" style="--i:0"><button type="button" data-switch="recipes" aria-pressed="true">🍽️ <span data-i18n="recipesWord"></span></button><button type="button" data-switch="shop" aria-pressed="false">🛒 <span data-i18n="shopWord"></span></button></div><button type="button" class="round" data-close-sheet data-i18n-aria="closeWord"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M7 7l10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div></div>
         <div class="psheet-body"><div id="plan-days" class="plan-days"></div><section id="more-recipes" class="tile more-tile" aria-labelledby="more-title" hidden></section></div>
       </section>
       <section class="psheet" id="sheet-shop" role="dialog" aria-modal="true" aria-labelledby="st-shop" aria-hidden="true">
-        <div class="grab" data-grab><div class="psheet-head"><h2 id="st-shop" data-i18n="shopWord"></h2><button type="button" class="round" data-close-sheet data-i18n-aria="closeWord"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M7 7l10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div></div>
+        <div class="grab" data-grab><div class="psheet-head"><h2 id="st-shop" class="sr-only" data-i18n="shopWord"></h2><div class="sheet-tabs" style="--i:1"><button type="button" data-switch="recipes" aria-pressed="false">🍽️ <span data-i18n="recipesWord"></span></button><button type="button" data-switch="shop" aria-pressed="true">🛒 <span data-i18n="shopWord"></span></button></div><button type="button" class="round" data-close-sheet data-i18n-aria="closeWord"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M7 7l10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div></div>
         <div class="psheet-body"><div id="plan-budget-tile" class="tile budget-tile" role="status" hidden></div><section id="plan-list" class="tile plan-list" aria-labelledby="plan-list-title" hidden></section></div>
       </section>
       <section class="psheet" id="sheet-myplan" role="dialog" aria-modal="true" aria-labelledby="st-myplan" aria-hidden="true">
@@ -2039,7 +2064,7 @@ const KEYWORDS = {
       "stock"],   // stock cubes often contain wheat (checker, 2026-12-04)
     not: ["rice noodle", "corn tortilla", "rice flour", "almond flour", "gluten-free", "bunch", "buckwheat"] },
   nuts: { has: ["peanut", "almond", "cashew", "walnut", "hazelnut", "pecan", "pistachio", "macadamia", "nut butter", "pine nut"], not: [] },
-  soy: { has: ["soy", "tofu", "miso", "edamame", "tempeh"], not: [] },
+  soy: { has: ["soy", "tofu", "miso", "edamame", "tempeh", "ham", "sausage", "frankfurter"], not: [] },   // shop ham and sausages often have soy protein (checker, 2026-12-14)
   sesame: { has: ["sesame", "tahini", "hummus"], not: [] }
 };
 function mentions(text, group) {
@@ -2591,7 +2616,7 @@ const STARTER_MEALS = [
         "Щільно згорни рулетом, починаючи з боку начинки.",
         "Наріж кожен рулет шматочками по 3 см і склади зрізом догори."] } },
   { e: "🧀", name: "Ham & Cheese Cracker Box", d: "A build-your-own lunchbox kids love.", t: 10,
-    type: "snack", tools: [], cuisine: "international", kcal: 500, diet: [], contains: ["gluten", "dairy"],
+    type: "snack", tools: [], cuisine: "international", kcal: 500, diet: [], contains: ["gluten", "dairy", "soy"],
     ing: [{ n: "Wholegrain crackers", q: "12" }, { n: "Cheddar", q: "80 g" }, { n: "Ham", q: "4 slices (80 g)" }, { n: "Cherry tomatoes", q: "8" },
       { n: "Cucumber", q: "½" }, { n: "Grapes", q: "150 g" }],
     steps: ["Cut the cheddar into squares about the size of the crackers.",
@@ -4341,7 +4366,7 @@ const STARTER_MEALS = [
         "Натри сир, вмішай його в молочну суміш разом із сіллю й перцем і розлий по кошичках.",
         "Печи на нижньому рівні 18–20 хв, доки не піднімуться й не зарум’яняться. Дай охолонути 5 хв і вийми з форми; їж теплими чи холодними."] } },
   { e: "🥐", name: "Schinkengipfeli (Swiss Ham Croissants)", d: "Flaky little crescents filled with ham, soft cheese and parsley — a classic Swiss apéro and lunchbox snack.", t: 35,
-    type: "snack", tools: ["oven"], cuisine: "swiss", country: "CH", src: "Swissmilk (swissmilk.ch)", url: "https://www.swissmilk.ch/de/rezepte-kochideen/rezepte/LM201207_73/schinkengipfeli/", kcal: 440, diet: [], contains: ["gluten", "dairy", "eggs"],
+    type: "snack", tools: ["oven"], cuisine: "swiss", country: "CH", src: "Swissmilk (swissmilk.ch)", url: "https://www.swissmilk.ch/de/rezepte-kochideen/rezepte/LM201207_73/schinkengipfeli/", kcal: 440, diet: [], contains: ["gluten", "dairy", "eggs", "soy"],
     ing: [{ n: "Ham", q: "80 g" }, { n: "Onion", q: "½" }, { n: "Parsley", q: "5 g" }, { n: "Cottage cheese (tvorog)", q: "40 g" },
       { n: "Black pepper", q: "1 pinch" }, { n: "Smoked paprika", q: "1 pinch" }, { n: "Ready-rolled puff pastry", q: "150 g" }, { n: "Egg", q: "1" }],
     steps: ["Heat the oven to 220°C and line a baking tray with baking paper.",
@@ -4435,6 +4460,317 @@ const STARTER_MEALS = [
         "Збий білки в стійку піну й вмішай їх за два рази, не осаджуючи. Вилий тісто у форму.",
         "Печи 35–40 хв, доки дерев’яна шпажка не виходитиме сухою. Дай постояти 10 хв, вийми на решітку й остуди повністю.",
         "Розмішай цукрову пудру з 2–3 ч. л. лимонного соку в густу глазур і розподіли зверху. Залиш на 10 хв, щоб застигла."] } },
+  // 🥩 Meat round: chicken, turkey, pork, beef (2026-12-14; written, checked, fixed)
+  { e: "🍳", name: "Turkey Breakfast Patties with Fried Eggs & Tomatoes", d: "Juicy little turkey patties with smoky paprika, a fried egg and warm tomatoes on rye.", t: 25,
+    type: "breakfast", tools: ["hob"], cuisine: "american", kcal: 490, diet: [], contains: ["gluten", "eggs"],
+    ing: [{ n: "Turkey mince", q: "250 g" }, { n: "Onion", q: "½ (75 g)" }, { n: "Smoked paprika", q: "1 tsp" }, { n: "Oregano", q: "½ tsp" }, { n: "Salt", q: "½ tsp" }, { n: "Sunflower oil", q: "1 tbsp" }, { n: "Tomatoes", q: "2 (260 g)" }, { n: "Eggs", q: "2" }, { n: "Rye bread", q: "2 slices (80 g)" }],
+    steps: ["Grate the onion finely and mix it with the turkey mince, paprika, oregano and salt.", "Shape 6 flat patties with wet hands.", "Heat the oil in a frying pan on medium heat and fry the patties for 4–5 min on each side, until golden with no pink inside. Move them to a plate.", "Halve the tomatoes and fry them cut side down in the same pan for 2 min.", "Crack the eggs into the pan and fry for 3 min, until the whites are set.", "Serve the patties, eggs and tomatoes with the rye bread."],
+    uk: { name: "Індичі котлетки на сніданок з яєчнею та помідорами", d: "Соковиті котлетки з індички з копченою паприкою, яєчня й теплі помідори на житньому хлібі.", ing: [{ n: "Фарш з індички", q: "250 г" }, { n: "Цибуля", q: "½ (75 г)" }, { n: "Копчена паприка", q: "1 ч. л." }, { n: "Орегано", q: "½ ч. л." }, { n: "Сіль", q: "½ ч. л." }, { n: "Соняшникова олія", q: "1 ст. л." }, { n: "Помідори", q: "2 (260 г)" }, { n: "Яйця", q: "2" }, { n: "Житній хліб", q: "2 скибки (80 г)" }],
+      steps: ["Натри цибулю на дрібній тертці й змішай з фаршем з індички, паприкою, орегано та сіллю.", "Мокрими руками сформуй 6 пласких котлеток.", "Розігрій олію на сковорідці на середньому вогні й смаж котлетки по 4–5 хв з кожного боку, доки вони не підрум’яняться й повністю не просмажаться, без рожевого всередині. Переклади на тарілку.", "Розріж помідори навпіл і обсмаж на тій самій сковорідці зрізом донизу 2 хв.", "Розбий яйця на сковорідку й смаж 3 хв, доки білок не схопиться.", "Подавай котлетки, яєчню й помідори з житнім хлібом."] } },
+  { e: "🍳", name: "Chicken & Mushroom Scrambled Eggs on Rye", d: "Soft scrambled eggs with golden chicken, mushrooms and dill — a filling weekday breakfast.", t: 20,
+    type: "breakfast", tools: ["hob"], cuisine: "ukrainian", country: "UA", src: "Ukrainian home cooking", kcal: 430, diet: [], contains: ["gluten", "dairy", "eggs"],
+    ing: [{ n: "Chicken breast", q: "150 g" }, { n: "Mushrooms", q: "150 g" }, { n: "Butter", q: "15 g" }, { n: "Eggs", q: "4" }, { n: "Salt", q: "½ tsp" }, { n: "Green onions", q: "20 g" }, { n: "Dill", q: "10 g" }, { n: "Rye bread", q: "2 slices (80 g)" }],
+    steps: ["Cut the chicken into small cubes and slice the mushrooms.", "Melt the butter in a frying pan on medium heat and fry the chicken for 5–6 min, until it has no pink inside.", "Add the mushrooms and fry for 5 min more, until their juice has gone.", "Beat the eggs with the salt, pour them in and stir gently on low heat for 2–3 min, until just set.", "Chop the green onions and dill, sprinkle them over and serve on the rye bread."],
+    uk: { name: "Яєчня-бовтанка з куркою та печерицями на житньому хлібі", d: "Ніжна бовтанка з рум’яною куркою, печерицями й кропом — ситний сніданок на щодень.", ing: [{ n: "Куряче філе", q: "150 г" }, { n: "Печериці", q: "150 г" }, { n: "Вершкове масло", q: "15 г" }, { n: "Яйця", q: "4" }, { n: "Сіль", q: "½ ч. л." }, { n: "Зелена цибуля", q: "20 г" }, { n: "Кріп", q: "10 г" }, { n: "Житній хліб", q: "2 скибки (80 г)" }],
+      steps: ["Наріж курку дрібними кубиками, а печериці — скибочками.", "Розтопи масло на сковорідці на середньому вогні й смаж курку 5–6 хв, доки вона повністю не просмажиться, без рожевого всередині.", "Додай печериці й смаж ще 5 хв, доки не випарується сік.", "Збий яйця із сіллю, влий на сковорідку й обережно помішуй на слабкому вогні 2–3 хв, доки яйця тільки-но схопляться.", "Посіч зелену цибулю й кріп, посип зверху й подавай на житньому хлібі."] } },
+  { e: "🌮", name: "Chicken Tinga Tacos with Avocado", d: "Tender shredded chicken in smoky tomato sauce, wrapped in warm tortillas with avocado and lime.", t: 50,
+    type: "dinner", tools: ["hob"], cuisine: "mexican", kcal: 920, diet: [], contains: ["gluten", "dairy"],
+    ing: [{ n: "Boneless chicken thighs", q: "300 g" }, { n: "Onion", q: "1 (150 g)" }, { n: "Garlic", q: "2 cloves" }, { n: "Sunflower oil", q: "1 tbsp" }, { n: "Smoked paprika", q: "2 tsp" }, { n: "Canned chopped tomatoes", q: "1 can (400 g)" }, { n: "Large flour tortillas", q: "4" }, { n: "Avocado", q: "½" }, { n: "Lime", q: "1" }, { n: "Sour cream", q: "3 tbsp" }],
+    steps: ["Slice the onion thinly and chop the garlic.", "Heat the oil in a deep frying pan on medium heat and fry the onion for 6 min, then add the garlic and paprika for 1 min.", "Add the tomatoes, a splash of water and the whole chicken thighs. Cover and simmer on low heat for 25 min, until the chicken has no pink inside.", "Shred the chicken with two forks right in the pan and simmer uncovered for 5 min, until thick.", "Warm the tortillas in a dry frying pan for 30 sec on each side. Slice the avocado and cut the lime into wedges.", "Fill the tortillas with the chicken, avocado and sour cream, and squeeze lime over."],
+    uk: { name: "Тако з куркою тінга та авокадо", d: "Ніжна курка, розібрана на волокна, в копченому томатному соусі — у теплих тортильях з авокадо й лаймом.", ing: [{ n: "Філе курячих стегон", q: "300 г" }, { n: "Цибуля", q: "1 (150 г)" }, { n: "Часник", q: "2 зубчики" }, { n: "Соняшникова олія", q: "1 ст. л." }, { n: "Копчена паприка", q: "2 ч. л." }, { n: "Томати консервовані різані", q: "1 банка (400 г)" }, { n: "Великі пшеничні тортильї", q: "4" }, { n: "Авокадо", q: "½" }, { n: "Лайм", q: "1" }, { n: "Сметана", q: "3 ст. л." }],
+      steps: ["Наріж цибулю тонкими півкільцями й посіч часник.", "Розігрій олію в глибокій сковорідці на середньому вогні й смаж цибулю 6 хв, потім додай часник і паприку ще на 1 хв.", "Додай томати, трохи води й цілі курячі стегна. Накрий і туши на слабкому вогні 25 хв, доки курка повністю не приготується, без рожевого всередині.", "Розбери курку на волокна двома виделками просто в сковорідці й туши без кришки 5 хв, доки соус не загусне.", "Прогрій тортильї на сухій сковорідці по 30 с з кожного боку. Наріж авокадо, а лайм — часточками.", "Наповни тортильї куркою, авокадо й сметаною та скропи соком лайма."] } },
+  { e: "🥞", name: "Mlyntsi with Chicken & Mushrooms (Filled Crepes)", d: "Thin crepes folded around chicken, mushrooms and onion in sour cream, browned in butter.", t: 60,
+    type: "dinner", tools: ["hob"], cuisine: "ukrainian", country: "UA", src: "Ukrainian home cooking", kcal: 810, diet: [], contains: ["gluten", "dairy", "eggs"],
+    ing: [{ n: "Eggs", q: "2" }, { n: "Milk", q: "250 ml" }, { n: "Flour", q: "100 g" }, { n: "Sunflower oil", q: "2 tbsp" }, { n: "Chicken breast", q: "250 g" }, { n: "Mushrooms", q: "200 g" }, { n: "Onion", q: "1 (150 g)" }, { n: "Sour cream", q: "100 g" }, { n: "Salt", q: "1 tsp" }, { n: "Butter", q: "20 g" }],
+    steps: ["Whisk the eggs, milk, flour, a pinch of the salt and 1 tbsp of the oil into a smooth batter. Leave it for 15 min.", "Fry 6 thin crepes in a non-stick frying pan on medium heat (the oil in the batter is enough), about 1 min on each side.", "Dice the chicken and onion and slice the mushrooms. Fry the onion in the rest of the oil for 4 min, add the chicken for 6 min, then the mushrooms for 7 min, until the chicken has no pink inside and the juice has gone.", "Stir in half the sour cream and the rest of the salt, and take the filling off the heat.", "Put a spoonful of filling on each crepe and fold it into an envelope.", "Brown the crepes in the butter on medium heat for 2 min on each side and serve with the rest of the sour cream."],
+    uk: { name: "Млинці з куркою та печерицями", d: "Тонкі млинці з куркою, печерицями й цибулею у сметані, підрум’янені на вершковому маслі.", ing: [{ n: "Яйця", q: "2" }, { n: "Молоко", q: "250 мл" }, { n: "Борошно", q: "100 г" }, { n: "Соняшникова олія", q: "2 ст. л." }, { n: "Куряче філе", q: "250 г" }, { n: "Печериці", q: "200 г" }, { n: "Цибуля", q: "1 (150 г)" }, { n: "Сметана", q: "100 г" }, { n: "Сіль", q: "1 ч. л." }, { n: "Вершкове масло", q: "20 г" }],
+      steps: ["Збий яйця, молоко, борошно, дрібку солі й 1 ст. л. олії в однорідне тісто. Залиш на 15 хв.", "Спечи 6 тонких млинців на сковорідці з антипригарним покриттям на середньому вогні (олії в тісті досить), приблизно по 1 хв з кожного боку.", "Наріж кубиками курку й цибулю, а печериці — скибочками. Обсмаж цибулю на решті олії 4 хв, додай курку на 6 хв, а потім печериці ще на 7 хв, доки курка повністю не просмажиться, без рожевого всередині, а сік не випарується.", "Вмішай половину сметани й решту солі та зніми начинку з вогню.", "Виклади на кожен млинець ложку начинки й загорни конвертиком.", "Підрум’ян млинці на вершковому маслі на середньому вогні по 2 хв з кожного боку й подавай з рештою сметани."] } },
+  { e: "🧆", name: "Hrechanyky (Buckwheat & Turkey Patties in Tomato–Sour Cream Sauce)", d: "Old-style Ukrainian patties of buckwheat and mince, simmered soft in a pink tomato and sour cream sauce.", t: 50,
+    type: "lunch", tools: ["hob"], cuisine: "ukrainian", country: "UA", src: "Ukrainian home cooking", kcal: 750, diet: [], contains: ["gluten", "dairy", "eggs"],
+    ing: [{ n: "Buckwheat", q: "100 g" }, { n: "Turkey mince", q: "300 g" }, { n: "Onion", q: "1 (150 g)" }, { n: "Garlic", q: "1 clove" }, { n: "Egg", q: "1" }, { n: "Salt", q: "1 tsp" }, { n: "Flour", q: "2 tbsp" }, { n: "Sunflower oil", q: "2 tbsp" }, { n: "Canned chopped tomatoes", q: "1 can (400 g)" }, { n: "Sour cream", q: "3 tbsp" }],
+    steps: ["Boil the buckwheat in 200 ml water with a pinch of the salt, covered, on low heat for 15 min, then let it cool for 10 min.", "Grate the onion, crush the garlic and mix them with the turkey mince, buckwheat, egg and salt.", "With wet hands shape 8 oval patties and roll them in the flour.", "Heat the oil in a deep frying pan on medium heat and fry the patties for 3 min on each side, until golden.", "Mix the tomatoes with the sour cream, pour over the patties, cover and simmer on low heat for 15 min, until the patties have no pink inside."],
+    uk: { name: "Гречаники з індичкою в томатно-сметанному соусі", d: "Старовинні українські котлетки з гречки й фаршу, м’яко протушковані в томатно-сметанному соусі.", ing: [{ n: "Гречка", q: "100 г" }, { n: "Фарш з індички", q: "300 г" }, { n: "Цибуля", q: "1 (150 г)" }, { n: "Часник", q: "1 зубчик" }, { n: "Яйце", q: "1" }, { n: "Сіль", q: "1 ч. л." }, { n: "Борошно", q: "2 ст. л." }, { n: "Соняшникова олія", q: "2 ст. л." }, { n: "Томати консервовані різані", q: "1 банка (400 г)" }, { n: "Сметана", q: "3 ст. л." }],
+      steps: ["Звари гречку в 200 мл води з дрібкою солі під кришкою на слабкому вогні 15 хв, потім дай їй охолонути 10 хв.", "Натри цибулю, розчави часник і змішай з фаршем з індички, гречкою, яйцем і сіллю.", "Мокрими руками сформуй 8 овальних гречаників і обваляй у борошні.", "Розігрій олію в глибокій сковорідці на середньому вогні й смаж гречаники по 3 хв з кожного боку до рум’яної скоринки.", "Змішай томати зі сметаною, залий гречаники, накрий і туши на слабкому вогні 15 хв, доки гречаники повністю не приготуються, без рожевого всередині."] } },
+  { e: "🥦", name: "Honey-Soy Chicken & Broccoli Stir-Fry with Rice", d: "Golden chicken and crisp broccoli in a glossy honey, soy, garlic and ginger sauce.", t: 30,
+    type: "lunch", tools: ["hob"], cuisine: "asian", kcal: 760, diet: [], contains: ["gluten", "soy"],
+    ing: [{ n: "Rice", q: "150 g" }, { n: "Boneless chicken thighs", q: "350 g" }, { n: "Broccoli", q: "300 g" }, { n: "Garlic", q: "2 cloves" }, { n: "Ginger", q: "15 g" }, { n: "Sunflower oil", q: "1 tbsp" }, { n: "Soy sauce", q: "3 tbsp" }, { n: "Honey", q: "1 tbsp" }, { n: "Green onions", q: "20 g" }],
+    steps: ["Rinse the rice, boil it in 300 ml water, then cover and cook on low heat for 12 min and leave it for 5 min.", "Cut the chicken into bite-size pieces and the broccoli into small florets. Chop the garlic and grate the ginger.", "Heat the oil in a wok or large frying pan on high heat and fry the chicken for 6–7 min, until golden with no pink inside.", "Add the broccoli and 3 tbsp water, cover and cook for 3 min.", "Add the garlic, ginger, soy sauce and honey and toss for 1–2 min, until glossy.", "Serve over the rice with chopped green onions."],
+    uk: { name: "Курка з броколі в медово-соєвому соусі з рисом", d: "Рум’яна курка й хрустка броколі в блискучому соусі з меду, соєвого соусу, часнику й імбиру.", ing: [{ n: "Рис", q: "150 г" }, { n: "Філе курячих стегон", q: "350 г" }, { n: "Броколі", q: "300 г" }, { n: "Часник", q: "2 зубчики" }, { n: "Імбир", q: "15 г" }, { n: "Соняшникова олія", q: "1 ст. л." }, { n: "Соєвий соус", q: "3 ст. л." }, { n: "Мед", q: "1 ст. л." }, { n: "Зелена цибуля", q: "20 г" }],
+      steps: ["Промий рис, залий 300 мл води й доведи до кипіння, потім накрий і вари на слабкому вогні 12 хв і залиш на 5 хв.", "Наріж курку невеликими шматочками, а броколі розбери на дрібні суцвіття. Посіч часник і натри імбир.", "Розігрій олію у воку чи великій сковорідці на сильному вогні й смаж курку 6–7 хв, доки вона не підрум’яниться й повністю не просмажиться, без рожевого всередині.", "Додай броколі й 3 ст. л. води, накрий і готуй 3 хв.", "Додай часник, імбир, соєвий соус і мед та перемішуй 1–2 хв, доки соус не заблищить.", "Подавай на рисі, посипавши зеленою цибулею."] } },
+  { e: "🍋", name: "Avgolemono (Greek Lemon Chicken & Rice Soup)", d: "A silky, bright soup of chicken and rice, thickened with egg and lemon.", t: 50,
+    type: "lunch", tools: ["hob"], cuisine: "greek", kcal: 580, diet: [], contains: ["gluten", "eggs"],
+    ing: [{ n: "Onion", q: "1 (150 g)" }, { n: "Carrot", q: "1 (100 g)" }, { n: "Olive oil", q: "1 tbsp" }, { n: "Chicken stock", q: "1200 ml" }, { n: "Chicken breast", q: "300 g" }, { n: "Rice", q: "80 g" }, { n: "Eggs", q: "2" }, { n: "Lemon", q: "1" }, { n: "Black pepper", q: "¼ tsp" }, { n: "Dill", q: "10 g" }],
+    steps: ["Dice the onion and carrot and soften them in the oil in a saucepan on medium heat for 5 min.", "Add the stock and the whole chicken breast, bring to the boil, then cover and simmer on low heat for 20 min, until the chicken has no pink inside.", "Lift the chicken out, add the rice to the pot and simmer for 15 min. Meanwhile shred the chicken with two forks.", "Whisk the eggs with the juice of the lemon, then slowly whisk in 2 ladles of the hot broth.", "Take the pot off the heat, stir in the egg mixture and the chicken, then warm on low heat for 2 min without boiling, until silky.", "Season with the pepper and sprinkle with chopped dill."],
+    uk: { name: "Авголемоно (грецький курячий суп з рисом і лимоном)", d: "Шовковистий яскравий суп з куркою та рисом, загущений яйцем і лимоном.", ing: [{ n: "Цибуля", q: "1 (150 г)" }, { n: "Морква", q: "1 (100 г)" }, { n: "Оливкова олія", q: "1 ст. л." }, { n: "Курячий бульйон", q: "1200 мл" }, { n: "Куряче філе", q: "300 г" }, { n: "Рис", q: "80 г" }, { n: "Яйця", q: "2" }, { n: "Лимон", q: "1" }, { n: "Чорний перець", q: "¼ ч. л." }, { n: "Кріп", q: "10 г" }],
+      steps: ["Наріж кубиками цибулю й моркву та пасеруй їх на олії в каструлі на середньому вогні 5 хв.", "Влий бульйон, поклади ціле куряче філе й доведи до кипіння, потім накрий і вари на слабкому вогні 20 хв, доки курка повністю не звариться, без рожевого всередині.", "Вийми курку, всип у каструлю рис і вари 15 хв. Тим часом розбери курку на волокна двома виделками.", "Збий яйця із соком лимона, потім повільно, весь час збиваючи, влий 2 ополоники гарячого бульйону.", "Зніми каструлю з вогню, вмішай яєчну суміш і курку, потім прогрій на слабкому вогні 2 хв, не доводячи до кипіння, доки суп не стане шовковистим.", "Поперчи й посип посіченим кропом."] } },
+  { e: "🌯", name: "Chicken, Cream Cheese & Cucumber Wraps", d: "Smoky chicken, cool cucumber and rocket rolled up tight — great cold in a lunchbox.", t: 25,
+    type: "snack", tools: ["hob"], cuisine: "international", kcal: 480, diet: [], contains: ["gluten", "dairy"],
+    ing: [{ n: "Chicken breast", q: "250 g" }, { n: "Smoked paprika", q: "1 tsp" }, { n: "Salt", q: "½ tsp" }, { n: "Sunflower oil", q: "1 tsp" }, { n: "Cucumber", q: "1 (150 g)" }, { n: "Large flour tortillas", q: "2" }, { n: "Cream cheese", q: "60 g" }, { n: "Rocket", q: "30 g" }],
+    steps: ["Slice the chicken breast horizontally into 2 thin steaks and rub them with the paprika, salt and oil.", "Fry in a frying pan on medium heat for 4–5 min on each side, until there's no pink inside. Let it cool for 5 min, then slice thinly.", "Cut the cucumber into thin sticks.", "Spread the tortillas with cream cheese and lay the rocket, cucumber and chicken along the middle.", "Roll each one up tightly, tucking in the ends, and cut in half on the slant. Keep it cold and eat within a day."],
+    uk: { name: "Врапи з куркою, вершковим сиром і огірком", d: "Курка з копченою паприкою, свіжий огірок і руккола, щільно загорнуті, — смачні й холодними в ланчбоксі.", ing: [{ n: "Куряче філе", q: "250 г" }, { n: "Копчена паприка", q: "1 ч. л." }, { n: "Сіль", q: "½ ч. л." }, { n: "Соняшникова олія", q: "1 ч. л." }, { n: "Огірок", q: "1 (150 г)" }, { n: "Великі пшеничні тортильї", q: "2" }, { n: "Вершковий сир", q: "60 г" }, { n: "Руккола", q: "30 г" }],
+      steps: ["Розріж куряче філе горизонтально навпіл на 2 тонкі пластини й натри паприкою, сіллю та олією.", "Смаж на сковорідці на середньому вогні по 4–5 хв з кожного боку, доки курка повністю не просмажиться, без рожевого всередині. Дай охолонути 5 хв і тонко наріж.", "Наріж огірок тонкою соломкою.", "Змасти тортильї вершковим сиром і виклади посередині рукколу, огірок і курку.", "Щільно згорни кожну, підгорнувши краї, і розріж навскіс навпіл. Тримай у холоді й з’їж протягом доби."] } },
+  { e: "🍗", name: "Rubani Kotletky (Chopped Chicken Mini Patties)", d: "Tender little patties of knife-chopped chicken with dill — just as good cold in a lunchbox.", t: 40,
+    type: "snack", tools: ["hob"], cuisine: "ukrainian", country: "UA", src: "Ukrainian home cooking", kcal: 490, diet: [], contains: ["gluten", "dairy", "eggs"],
+    ing: [{ n: "Chicken breast", q: "400 g" }, { n: "Onion", q: "½ (75 g)" }, { n: "Dill", q: "10 g" }, { n: "Egg", q: "1" }, { n: "Sour cream", q: "2 tbsp" }, { n: "Flour", q: "1 tbsp" }, { n: "Salt", q: "1 tsp" }, { n: "Sunflower oil", q: "2 tbsp" }, { n: "Cucumber", q: "1 (150 g)" }],
+    steps: ["Chop the chicken with a sharp knife into very small pieces, about 5 mm.", "Finely chop the onion and dill.", "Mix the chicken, onion, dill, egg, sour cream, flour and salt and leave in the fridge for 15 min.", "Heat the oil in a frying pan on medium heat. Spoon in small patties and fry for 4 min on each side, until golden with no pink inside.", "Let them cool on a paper towel and pack them with cucumber sticks. Keep cold and eat within a day."],
+    uk: { name: "Рубані курячі котлетки", d: "Ніжні маленькі котлетки з дрібно нарубаної курки з кропом — смачні й холодними в ланчбоксі.", ing: [{ n: "Куряче філе", q: "400 г" }, { n: "Цибуля", q: "½ (75 г)" }, { n: "Кріп", q: "10 г" }, { n: "Яйце", q: "1" }, { n: "Сметана", q: "2 ст. л." }, { n: "Борошно", q: "1 ст. л." }, { n: "Сіль", q: "1 ч. л." }, { n: "Соняшникова олія", q: "2 ст. л." }, { n: "Огірок", q: "1 (150 г)" }],
+      steps: ["Наруби курку гострим ножем дуже дрібно, шматочками приблизно по 5 мм.", "Дрібно посіч цибулю й кріп.", "Змішай курку, цибулю, кріп, яйце, сметану, борошно й сіль і залиш у холодильнику на 15 хв.", "Розігрій олію на сковорідці на середньому вогні. Викладай ложкою невеликі котлетки й смаж по 4 хв з кожного боку, доки вони не підрум’яняться й повністю не просмажаться, без рожевого всередині.", "Дай їм охолонути на паперовому рушнику й поклади в ланчбокс з огірком, нарізаним соломкою. Тримай у холоді й з’їж протягом доби."] } },
+  { e: "🍗", name: "Chkmeruli (Georgian Chicken in Garlic Cream)", d: "Crisp-skinned chicken thighs bathed in a rich, very garlicky cream sauce, with bread to mop it up.", t: 45,
+    type: "dinner", tools: ["hob"], cuisine: "georgian", kcal: 890, diet: [], contains: ["gluten", "dairy"],
+    ing: [{ n: "Chicken thighs", q: "4 (500 g)" }, { n: "Salt", q: "1 tsp" }, { n: "Black pepper", q: "½ tsp" }, { n: "Butter", q: "15 g" }, { n: "Garlic", q: "6 cloves" }, { n: "Double cream", q: "150 ml" }, { n: "Milk", q: "100 ml" }, { n: "Parsley", q: "10 g" }, { n: "Crusty bread", q: "100 g" }],
+    steps: ["Pat the chicken thighs dry and rub them with most of the salt and the pepper.", "Melt the butter in a heavy frying pan on medium heat and fry the thighs skin side down for 12 min, until crisp, then turn and fry for 10 min more.", "Cover and cook on low heat for 10 min, until there's no pink by the bone.", "Crush the garlic and mix it with the cream, milk and the rest of the salt.", "Pour the sauce over the chicken and simmer uncovered on low heat for 5–7 min, spooning it over, until slightly thick.", "Sprinkle with chopped parsley and serve with the bread for the sauce."],
+    uk: { name: "Чкмерулі (курка у вершково-часниковому соусі)", d: "Курячі стегна з хрусткою шкіркою в густому, дуже часниковому вершковому соусі і хліб, щоб умочати в соус.", ing: [{ n: "Курячі стегна", q: "4 (500 г)" }, { n: "Сіль", q: "1 ч. л." }, { n: "Чорний перець", q: "½ ч. л." }, { n: "Вершкове масло", q: "15 г" }, { n: "Часник", q: "6 зубчиків" }, { n: "Вершки 33%", q: "150 мл" }, { n: "Молоко", q: "100 мл" }, { n: "Петрушка", q: "10 г" }, { n: "Багет або хрусткий хліб", q: "100 г" }],
+      steps: ["Обсуши курячі стегна й натри більшою частиною солі та перцем.", "Розтопи масло на товстостінній сковорідці на середньому вогні й смаж стегна шкіркою донизу 12 хв до хрусткої скоринки, потім переверни й смаж ще 10 хв.", "Накрий і готуй на слабкому вогні 10 хв, доки курка повністю не приготується, без рожевого м’яса біля кістки.", "Розчави часник і змішай з вершками, молоком і рештою солі.", "Залий курку соусом і туши без кришки на слабкому вогні 5–7 хв, поливаючи соусом, доки він трохи не загусне.", "Посип посіченою петрушкою й подавай з хлібом до соусу."] } },
+  { e: "🦃", name: "Indychka po-frantsuzky (Turkey Baked with Potatoes, Mushrooms & Cheese)", d: "A festive bake: tender turkey on sliced potatoes under mushrooms, garlic sour cream and golden cheese.", t: 60,
+    type: "dinner", tools: ["oven"], cuisine: "ukrainian", country: "UA", src: "Ukrainian home cooking", kcal: 770, diet: [], contains: ["dairy"],
+    ing: [{ n: "Sunflower oil", q: "1 tbsp" }, { n: "Potatoes", q: "500 g" }, { n: "Salt", q: "1 tsp" }, { n: "Black pepper", q: "½ tsp" }, { n: "Turkey breast fillet", q: "400 g" }, { n: "Onion", q: "1 (150 g)" }, { n: "Mushrooms", q: "200 g" }, { n: "Sour cream", q: "100 g" }, { n: "Garlic", q: "2 cloves" }, { n: "Cheese", q: "80 g" }],
+    steps: ["Heat the oven to 200 °C and oil a baking dish.", "Slice the potatoes 5 mm thin, toss them with half the salt and spread them in the dish.", "Cut the turkey across into 1.5 cm slices, flatten them lightly with your palm, season with the rest of the salt and the pepper and lay them over the potatoes.", "Top with thin onion rings and sliced mushrooms.", "Mix the sour cream with the crushed garlic, spread it over and sprinkle with the grated cheese.", "Bake for 40–45 min, until the potatoes are soft and the turkey is cooked through (75 °C inside, no pink)."],
+    uk: { name: "Індичка по-французьки з печерицями та картоплею", d: "Святкова страва: ніжна індичка на картоплі під печерицями, часниковою сметаною й рум’яним сиром.", ing: [{ n: "Соняшникова олія", q: "1 ст. л." }, { n: "Картопля", q: "500 г" }, { n: "Сіль", q: "1 ч. л." }, { n: "Чорний перець", q: "½ ч. л." }, { n: "Філе індички", q: "400 г" }, { n: "Цибуля", q: "1 (150 г)" }, { n: "Печериці", q: "200 г" }, { n: "Сметана", q: "100 г" }, { n: "Часник", q: "2 зубчики" }, { n: "Твердий сир", q: "80 г" }],
+      steps: ["Розігрій духовку до 200 °C і змасти форму олією.", "Наріж картоплю скибочками по 5 мм, перемішай з половиною солі й розклади у формі.", "Наріж індичку впоперек волокон скибками по 1,5 см, злегка розплющ долонею, посоли рештою солі, поперчи й виклади на картоплю.", "Зверху виклади тонкі кільця цибулі й скибочки печериць.", "Змішай сметану з розчавленим часником, змасти зверху й посип натертим сиром.", "Запікай 40–45 хв, доки картопля не стане м’якою, а індичка не пропечеться (75 °C усередині, без рожевого)."] } },
+  { e: "🍗", name: "Chicken Drumsticks Braised with Potatoes & Carrots", d: "A cheap, cosy one-pot supper: drumsticks and potatoes stewed soft with onion, carrot and bay.", t: 60,
+    type: "dinner", tools: ["hob"], cuisine: "ukrainian", country: "UA", src: "Ukrainian home cooking", kcal: 790, diet: [], contains: [],
+    ing: [{ n: "Chicken drumsticks", q: "6 (720 g)" }, { n: "Salt", q: "1 tsp" }, { n: "Sunflower oil", q: "1 tbsp" }, { n: "Onion", q: "1 (150 g)" }, { n: "Carrot", q: "1 (100 g)" }, { n: "Potatoes", q: "600 g" }, { n: "Garlic", q: "2 cloves" }, { n: "Bay leaves", q: "2" }, { n: "Black pepper", q: "½ tsp" }, { n: "Dill", q: "10 g" }],
+    steps: ["Rub the drumsticks with half the salt. Brown them in the oil in a heavy saucepan on medium-high heat for 8 min, turning.", "Add the chopped onion and grated carrot and fry for 5 min.", "Add the potatoes in big chunks, the whole garlic cloves, bay leaves, pepper, the rest of the salt and 400 ml water, and bring to the boil.", "Cover and simmer on low heat for 35 min, until the potatoes are soft and the chicken has no pink by the bone.", "Take out the bay leaves, sprinkle with chopped dill and serve."],
+    uk: { name: "Курячі гомілки, тушковані з картоплею та морквою", d: "Недорога затишна вечеря в одній каструлі: гомілки й картопля, тушковані з цибулею, морквою та лавровим листом.", ing: [{ n: "Курячі гомілки", q: "6 (720 г)" }, { n: "Сіль", q: "1 ч. л." }, { n: "Соняшникова олія", q: "1 ст. л." }, { n: "Цибуля", q: "1 (150 г)" }, { n: "Морква", q: "1 (100 г)" }, { n: "Картопля", q: "600 г" }, { n: "Часник", q: "2 зубчики" }, { n: "Лавровий лист", q: "2" }, { n: "Чорний перець", q: "½ ч. л." }, { n: "Кріп", q: "10 г" }],
+      steps: ["Натри гомілки половиною солі. Обсмаж їх на олії в товстостінній каструлі на вогні трохи вище середнього 8 хв, перевертаючи.", "Додай посічену цибулю й натерту моркву та смаж 5 хв.", "Додай картоплю великими шматками, цілі зубчики часнику, лавровий лист, перець, решту солі й 400 мл води та доведи до кипіння.", "Накрий і туши на слабкому вогні 35 хв, доки картопля не стане м’якою, а курка повністю не приготується, без рожевого м’яса біля кістки.", "Вийми лавровий лист, посип посіченим кропом і подавай."] } },
+  { e: "🍳", name: "Fried Eggs with Sausages & Tomatoes", d: "A quick, filling one-pan breakfast of browned sausages, soft eggs and tomatoes, with rye bread.", t: 15,
+    type: "breakfast", tools: ["hob"], cuisine: "ukrainian", country: "UA", src: "Ukrainian home cooking", kcal: 660, diet: [], contains: ["gluten", "dairy", "eggs", "soy"],
+    ing: [{ n: "Sausages", q: "4 (200 g)" }, { n: "Eggs", q: "4" }, { n: "Tomatoes", q: "2 (200 g)" }, { n: "Sunflower oil", q: "1 tbsp" },
+      { n: "Rye bread", q: "120 g" }, { n: "Green onions", q: "15 g" }, { n: "Salt", q: "¼ tsp" }, { n: "Black pepper", q: "1 pinch" }],
+    steps: ["Cut each sausage lengthways halfway through so it opens up in the pan, and slice the tomatoes into rounds.",
+      "Heat the oil in a large frying pan on medium heat and fry the sausages for 4–5 min, turning, until browned and hot right through.",
+      "Push the sausages to the side, lay in the tomato slices and fry for 1 min.",
+      "Crack the eggs into the pan, season with the salt and pepper, cover with a lid and cook on low-medium heat for 3–4 min until the whites are set.",
+      "Sprinkle with the chopped green onions and serve with the rye bread."],
+    uk: { name: "Сосиски з яєчнею та помідорами", d: "Швидкий ситний сніданок на одній сковорідці: рум’яні сосиски, яєчня й помідори з житнім хлібом.",
+      ing: [{ n: "Сосиски", q: "4 (200 г)" }, { n: "Яйця", q: "4" }, { n: "Помідори", q: "2 (200 г)" }, { n: "Соняшникова олія", q: "1 ст. л." },
+        { n: "Житній хліб", q: "120 г" }, { n: "Зелена цибуля", q: "15 г" }, { n: "Сіль", q: "¼ ч. л." }, { n: "Чорний перець", q: "дрібка" }],
+      steps: ["Надріж кожну сосиску вздовж до половини, щоб вона розкрилася на сковорідці, а помідори наріж кружальцями.",
+        "Розігрій олію у великій сковорідці на середньому вогні й обсмаж сосиски 4–5 хв, перевертаючи, доки вони не підрум’яняться й не прогріються всередині.",
+        "Відсунь сосиски вбік, виклади кружальця помідорів і смаж 1 хв.",
+        "Розбий яйця на сковорідку, посоли й поперчи, накрий кришкою й готуй на слабкому-середньому вогні 3–4 хв, доки білок не схопиться.",
+        "Посип нарізаною зеленою цибулею й подавай із житнім хлібом."] } },
+  { e: "🍳", name: "Ham, Cheese & Tomato Omelette", d: "A soft folded omelette with ham, melting cheese and sweet cherry tomatoes.", t: 15,
+    type: "breakfast", tools: ["hob"], cuisine: "french", kcal: 460, diet: [], contains: ["gluten", "dairy", "eggs", "soy"],
+    ing: [{ n: "Eggs", q: "5" }, { n: "Milk", q: "60 ml" }, { n: "Ham", q: "100 g" }, { n: "Cheese", q: "60 g" }, { n: "Cherry tomatoes", q: "100 g" },
+      { n: "Butter", q: "15 g" }, { n: "Chives", q: "10 g" }, { n: "Salt", q: "¼ tsp" }, { n: "Black pepper", q: "1 pinch" }],
+    steps: ["Beat the eggs with the milk, salt and pepper in a bowl until smooth.",
+      "Cut the ham into strips, halve the cherry tomatoes, grate the cheese and chop the chives.",
+      "Melt the butter in a large non-stick frying pan on medium heat and pour in the eggs. Cook for 2–3 min, pulling the set edges to the middle with a spatula, until almost set on top.",
+      "Scatter the ham, tomatoes and cheese over one half, cover with a lid and cook on low heat for 2 min until the cheese melts and the eggs are fully set.",
+      "Fold the omelette in half, sprinkle with the chives, cut it in two and serve."],
+    uk: { name: "Омлет із шинкою, сиром і помідорами", d: "Ніжний складений омлет із шинкою, тягучим сиром і солодкими чері.",
+      ing: [{ n: "Яйця", q: "5" }, { n: "Молоко", q: "60 мл" }, { n: "Шинка", q: "100 г" }, { n: "Твердий сир", q: "60 г" }, { n: "Помідори чері", q: "100 г" },
+        { n: "Вершкове масло", q: "15 г" }, { n: "Зелена цибуля", q: "10 г" }, { n: "Сіль", q: "¼ ч. л." }, { n: "Чорний перець", q: "дрібка" }],
+      steps: ["Збий яйця з молоком, сіллю й перцем у мисці до однорідності.",
+        "Наріж шинку соломкою, чері — навпіл, натри сир і подрібни зелену цибулю.",
+        "Розтопи масло у великій сковорідці з антипригарним покриттям на середньому вогні й вилий яйця. Готуй 2–3 хв, підтягуючи лопаткою краї, що схопилися, до середини, доки зверху майже не застигне.",
+        "Розклади шинку, помідори й сир на одну половину, накрий кришкою й готуй на слабкому вогні 2 хв, доки сир не розплавиться, а яйця повністю не застигнуть.",
+        "Склади омлет навпіл, посип зеленою цибулею, розріж на дві частини й подавай."] } },
+  { e: "🥓", name: "Full English-Style Fry-Up", d: "Sausages, crispy bacon, fried eggs, mushrooms, tomato, beans and toast — a proper weekend plate.", t: 25,
+    type: "brunch", tools: ["hob"], cuisine: "british", kcal: 910, diet: [], contains: ["gluten", "dairy", "eggs", "soy"],
+    ing: [{ n: "Sausages", q: "4 (200 g)" }, { n: "Smoked bacon", q: "80 g" }, { n: "Eggs", q: "2" }, { n: "Mushrooms", q: "150 g" },
+      { n: "Tomatoes", q: "1 (150 g)" }, { n: "Canned cannellini beans", q: "1 can (400 g)" }, { n: "Tomato paste", q: "1 tbsp" },
+      { n: "White bread", q: "2 slices (80 g)" }, { n: "Sunflower oil", q: "1 tbsp" }, { n: "Salt & pepper", q: "1 pinch" }],
+    steps: ["Heat the oil in a large frying pan on medium heat and fry the sausages for 8–10 min, turning, until browned and hot right through. Add the bacon for the last 4 min and fry until crisp.",
+      "Meanwhile, warm the drained beans with the tomato paste and 3 tbsp water in a small pan on low heat for 5 min, stirring.",
+      "Move the sausages and bacon to a warm plate. Fry the sliced mushrooms and the halved tomato in the same pan for 5 min.",
+      "Push them aside, crack in the eggs, season with salt and pepper and fry for 3–4 min until the whites are set.",
+      "Toast the bread in a dry pan for 1–2 min on each side, then plate everything up."],
+    uk: { name: "Повний англійський сніданок", d: "Сосиски, хрусткий бекон, яєчня, гриби, помідор, квасоля й тост — справжній сніданок вихідного дня.",
+      ing: [{ n: "Сосиски", q: "4 (200 г)" }, { n: "Копчений бекон", q: "80 г" }, { n: "Яйця", q: "2" }, { n: "Печериці", q: "150 г" },
+        { n: "Помідор", q: "1 (150 г)" }, { n: "Консервована біла квасоля", q: "1 банка (400 г)" }, { n: "Томатна паста", q: "1 ст. л." },
+        { n: "Білий хліб", q: "2 скибки (80 г)" }, { n: "Соняшникова олія", q: "1 ст. л." }, { n: "Сіль і перець", q: "дрібка" }],
+      steps: ["Розігрій олію у великій сковорідці на середньому вогні й обсмаж сосиски 8–10 хв, перевертаючи, доки вони не підрум’яняться й не прогріються всередині. За 4 хв до кінця додай бекон і смаж до хрусткості.",
+        "Тим часом прогрій відціджену квасолю з томатною пастою й 3 ст. л. води в маленькій каструлі на слабкому вогні 5 хв, помішуючи.",
+        "Переклади сосиски й бекон на теплу тарілку. На тій самій сковорідці обсмаж нарізані печериці й розрізаний навпіл помідор 5 хв.",
+        "Відсунь їх убік, розбий яйця, посоли, поперчи й смаж 3–4 хв, доки білок не схопиться.",
+        "Підсуш хліб на сухій сковорідці по 1–2 хв з кожного боку й виклади все на тарілки."] } },
+  { e: "🥞", name: "Mlyntsi with Meat (Thin Pancakes Filled with Pork Mince)", d: "Thin pancakes rolled around fried pork mince and onion, browned in butter and served with sour cream.", t: 60,
+    type: "brunch", tools: ["hob"], cuisine: "ukrainian", country: "UA", src: "Ukrainian home cooking", kcal: 1020, diet: [], contains: ["gluten", "dairy", "eggs"],
+    ing: [{ n: "Flour", q: "120 g" }, { n: "Milk", q: "300 ml" }, { n: "Eggs", q: "2" }, { n: "Sunflower oil", q: "2 tbsp" }, { n: "Pork mince", q: "250 g" },
+      { n: "Onion", q: "1 (150 g)" }, { n: "Butter", q: "20 g" }, { n: "Sour cream", q: "100 g" }, { n: "Salt", q: "1 tsp" }, { n: "Black pepper", q: "1 pinch" }],
+    steps: ["Whisk the eggs with the milk, half the salt and 1 tbsp oil, then whisk in the flour until there are no lumps. Leave for 10 min.",
+      "Fry the chopped onion in the rest of the oil on medium heat for 5 min. Add the mince, the rest of the salt and the pepper and fry for 10–12 min, breaking it up, until browned and cooked through with no pink left.",
+      "Heat a dry non-stick frying pan on medium heat, pour in a small ladle of batter, swirl it thin and cook for 1 min on each side. Make 8 thin pancakes.",
+      "Put 2 tbsp of filling on each pancake, fold in the sides and roll it up into a parcel.",
+      "Melt the butter in the pan and fry the parcels on medium heat for 2 min on each side until golden.",
+      "Serve hot with the sour cream."],
+    uk: { name: "Млинці з м’ясом", d: "Тоненькі млинці з підсмаженим фаршем і цибулею, підрум’янені на маслі, — зі сметаною.",
+      ing: [{ n: "Пшеничне борошно", q: "120 г" }, { n: "Молоко", q: "300 мл" }, { n: "Яйця", q: "2" }, { n: "Соняшникова олія", q: "2 ст. л." }, { n: "Свинячий фарш", q: "250 г" },
+        { n: "Цибуля", q: "1 (150 г)" }, { n: "Вершкове масло", q: "20 г" }, { n: "Сметана", q: "100 г" }, { n: "Сіль", q: "1 ч. л." }, { n: "Чорний перець", q: "дрібка" }],
+      steps: ["Збий яйця з молоком, половиною солі й 1 ст. л. олії, потім вмішай борошно, щоб не було грудочок. Залиш на 10 хв.",
+        "Обсмаж нарізану цибулю на решті олії на середньому вогні 5 хв. Додай фарш, решту солі й перець і смаж 10–12 хв, розбиваючи грудочки, доки фарш не підрум’яниться й повністю не просмажиться, без рожевого всередині.",
+        "Розігрій суху сковорідку з антипригарним покриттям на середньому вогні, влий невеликий ополоник тіста, розподіли його тонко й смаж по 1 хв з кожного боку. Спечи 8 тонких млинців.",
+        "Виклади на кожен млинець 2 ст. л. начинки, підгорни боки й згорни конвертиком.",
+        "Розтопи масло на сковорідці й обсмаж млинці на середньому вогні по 2 хв з кожного боку до золотистого кольору.",
+        "Подавай гарячими зі сметаною."] } },
+  { e: "🍲", name: "Hungarian Goulash Soup (Gulyásleves)", d: "A thick, warming paprika soup with tender beef, potatoes and sweet pepper.", t: 105,
+    type: "lunch", tools: ["hob"], cuisine: "hungarian", kcal: 570, diet: [], contains: [],
+    ing: [{ n: "Beef for stewing", q: "300 g" }, { n: "Onion", q: "1 (150 g)" }, { n: "Potatoes", q: "400 g" }, { n: "Carrot", q: "1 (100 g)" },
+      { n: "Red bell pepper", q: "1 (150 g)" }, { n: "Tomato paste", q: "1 tbsp" }, { n: "Smoked paprika", q: "2 tsp" }, { n: "Sunflower oil", q: "1 tbsp" },
+      { n: "Salt", q: "1 tsp" }, { n: "Water", q: "1 l" }],
+    steps: ["Cut the beef into 2 cm cubes and chop the onion.",
+      "Heat the oil in a heavy pot on medium-high heat and brown the beef for 5 min. Add the onion and fry for 5 min more.",
+      "Take the pot off the heat and stir in the paprika and tomato paste (paprika burns easily). Pour in the water, add the salt and bring to the boil.",
+      "Cover and simmer on low heat for 1 hour, until the beef is almost tender.",
+      "Add the diced potatoes, carrot and pepper and simmer for 20–25 min more, until the beef and potatoes are soft.",
+      "Taste for salt and serve hot."],
+    uk: { name: "Угорський суп-гуляш", d: "Густий зігрівальний суп із паприкою, ніжною яловичиною, картоплею й солодким перцем.",
+      ing: [{ n: "Яловичина для тушкування", q: "300 г" }, { n: "Цибуля", q: "1 (150 г)" }, { n: "Картопля", q: "400 г" }, { n: "Морква", q: "1 (100 г)" },
+        { n: "Червоний солодкий перець", q: "1 (150 г)" }, { n: "Томатна паста", q: "1 ст. л." }, { n: "Копчена паприка", q: "2 ч. л." }, { n: "Соняшникова олія", q: "1 ст. л." },
+        { n: "Сіль", q: "1 ч. л." }, { n: "Вода", q: "1 л" }],
+      steps: ["Наріж яловичину кубиками по 2 см, а цибулю дрібно посічи.",
+        "Розігрій олію в каструлі з товстим дном на вогні трохи вище середнього і обсмаж яловичину 5 хв. Додай цибулю й смаж ще 5 хв.",
+        "Зніми каструлю з вогню й вмішай паприку та томатну пасту (паприка легко пригорає). Влий воду, посоли й доведи до кипіння.",
+        "Накрий кришкою й вари на слабкому вогні 1 год, доки яловичина не стане майже м’якою.",
+        "Додай нарізані кубиками картоплю, моркву й перець і вари ще 20–25 хв, доки яловичина й картопля не стануть м’якими.",
+        "Спробуй, чи досить солі, й подавай гарячим."] } },
+  { e: "🥘", name: "Pechenia (Pork & Potato Stew with Carrot and Dill)", d: "Chunks of pork slowly stewed with potatoes, onion and carrot — a homely Sunday pot.", t: 75,
+    type: "lunch", tools: ["hob"], cuisine: "ukrainian", country: "UA", src: "Ukrainian home cooking", kcal: 880, diet: [], contains: [],
+    ing: [{ n: "Pork shoulder", q: "400 g" }, { n: "Potatoes", q: "600 g" }, { n: "Onion", q: "1 (150 g)" }, { n: "Carrot", q: "1 (100 g)" },
+      { n: "Garlic", q: "2 cloves" }, { n: "Sunflower oil", q: "1 tbsp" }, { n: "Bay leaves", q: "2" }, { n: "Salt & pepper", q: "1 tsp" },
+      { n: "Dill", q: "10 g" }, { n: "Water", q: "400 ml" }],
+    steps: ["Cut the pork into 3 cm pieces and the potatoes into large chunks; chop the onion and the carrot.",
+      "Heat the oil in a heavy pot on medium-high heat and brown the pork for 8 min, turning.",
+      "Add the onion and carrot and fry for 5 min until soft.",
+      "Pour in the hot water, add the bay leaves, salt and pepper, cover and simmer on low heat for 30 min.",
+      "Add the potatoes and the crushed garlic, cover and simmer for 25 min more, until the potatoes are soft and the pork is tender and cooked through.",
+      "Take out the bay leaves and sprinkle with chopped dill."],
+    uk: { name: "Печеня зі свининою та картоплею", d: "Шматочки свинини, повільно тушковані з картоплею, цибулею й морквою, — домашній недільний казанок.",
+      ing: [{ n: "Свиняча лопатка", q: "400 г" }, { n: "Картопля", q: "600 г" }, { n: "Цибуля", q: "1 (150 г)" }, { n: "Морква", q: "1 (100 г)" },
+        { n: "Часник", q: "2 зубчики" }, { n: "Соняшникова олія", q: "1 ст. л." }, { n: "Лавровий лист", q: "2" }, { n: "Сіль і перець", q: "1 ч. л." },
+        { n: "Кріп", q: "10 г" }, { n: "Вода", q: "400 мл" }],
+      steps: ["Наріж свинину шматочками по 3 см, картоплю — великими шматками, посічи цибулю й моркву.",
+        "Розігрій олію в каструлі з товстим дном на вогні трохи вище середнього і обсмаж свинину 8 хв, перевертаючи.",
+        "Додай цибулю й моркву та смаж 5 хв, доки вони не зм’якнуть.",
+        "Влий гарячу воду, поклади лавровий лист, посоли, поперчи, накрий кришкою й туши на слабкому вогні 30 хв.",
+        "Додай картоплю й розчавлений часник, накрий і туши ще 25 хв, доки картопля не стане м’якою, а свинина — ніжною й повністю готовою.",
+        "Вийми лавровий лист і посип нарізаним кропом."] } },
+  { e: "🍖", name: "Czech Roast Pork with Sauerkraut & Potatoes (Vepřová se zelím)", d: "Garlicky roast pork with sweet-and-sour braised sauerkraut — a Czech Sunday favourite.", t: 120,
+    type: "lunch", tools: ["oven", "hob"], cuisine: "czech", kcal: 960, diet: [], contains: ["gluten", "dairy"],
+    ing: [{ n: "Pork shoulder", q: "400 g" }, { n: "Sauerkraut", q: "500 g" }, { n: "Potatoes", q: "600 g" }, { n: "Onion", q: "1 (150 g)" },
+      { n: "Garlic", q: "3 cloves" }, { n: "Sugar", q: "1 tbsp" }, { n: "Flour", q: "1 tbsp" }, { n: "Butter", q: "20 g" },
+      { n: "Salt", q: "1½ tsp" }, { n: "Water", q: "300 ml" }],
+    steps: ["Heat the oven to 180°C. Rub the pork with the crushed garlic and 1 tsp salt and put it in a small roasting dish on the sliced onion with 200 ml water.",
+      "Roast for 1 hour 30 min, turning once and adding a little water if the dish dries out, until the meat is tender and the juices run clear with no pink inside.",
+      "Meanwhile, put the sauerkraut in a pan with the remaining 100 ml water, the butter and the sugar, cover and braise on low heat for 40 min, stirring now and then.",
+      "Sprinkle the flour over the cabbage, stir and cook for 3 min more until it thickens.",
+      "Boil the peeled potatoes in water with the rest of the salt for 20 min until soft, then drain.",
+      "Slice the pork and serve with the cabbage, the potatoes and the roasting juices."],
+    uk: { name: "Чеська запечена свинина з тушкованою квашеною капустою та картоплею", d: "Запечена з часником свинина й кисло-солодка тушкована капуста — улюблений чеський недільний обід.",
+      ing: [{ n: "Свиняча лопатка", q: "400 г" }, { n: "Квашена капуста", q: "500 г" }, { n: "Картопля", q: "600 г" }, { n: "Цибуля", q: "1 (150 г)" },
+        { n: "Часник", q: "3 зубчики" }, { n: "Цукор", q: "1 ст. л." }, { n: "Пшеничне борошно", q: "1 ст. л." }, { n: "Вершкове масло", q: "20 г" },
+        { n: "Сіль", q: "1½ ч. л." }, { n: "Вода", q: "300 мл" }],
+      steps: ["Розігрій духовку до 180 °C. Натри свинину розчавленим часником і 1 ч. л. солі й поклади в невелику форму на нарізану цибулю, влий 200 мл води.",
+        "Запікай 1 год 30 хв, один раз перевернувши й підливаючи трохи води, якщо форма підсихає, доки м’ясо не стане м’яким, а сік — прозорим, без рожевого всередині.",
+        "Тим часом поклади капусту в каструлю з рештою води (100 мл), маслом і цукром, накрий і туши на слабкому вогні 40 хв, час від часу помішуючи.",
+        "Посип капусту борошном, перемішай і готуй ще 3 хв, доки вона не загусне.",
+        "Звари очищену картоплю у воді з рештою солі за 20 хв до м’якості й злий воду.",
+        "Наріж свинину скибками й подавай із капустою, картоплею та соком із форми."] } },
+  { e: "🥐", name: "Mini Sausage Rolls with Pork Mince", d: "Little golden puff-pastry rolls with herby pork, packed with cucumber sticks — great cold.", t: 45,
+    type: "snack", tools: ["oven"], cuisine: "british", kcal: 500, diet: [], contains: ["gluten", "dairy", "eggs"],
+    ing: [{ n: "Ready-rolled puff pastry", q: "115 g" }, { n: "Pork mince", q: "150 g" }, { n: "Onion", q: "½ (75 g)" }, { n: "Parsley", q: "10 g" },
+      { n: "Egg", q: "1" }, { n: "Salt", q: "½ tsp" }, { n: "Black pepper", q: "1 pinch" }, { n: "Cucumber", q: "1 (200 g)" }],
+    steps: ["Heat the oven to 200°C and line a baking tray with baking paper.",
+      "Finely grate the onion and chop the parsley, then mix them with the mince, salt and pepper.",
+      "Unroll the pastry and cut it into 2 long strips. Lay a long sausage of mince along each strip, brush one edge with beaten egg, roll it up and press to seal.",
+      "Cut each roll into 4 pieces, put them on the tray seam-side down and brush with the rest of the egg.",
+      "Bake for 25 min until golden and the meat is cooked through with no pink inside. Leave to cool.",
+      "Pack with the cucumber cut into sticks; keep cold and eat the same or the next day."],
+    uk: { name: "Міні-рулетики з листкового тіста зі свинячим фаршем", d: "Маленькі золотисті рулетики з листкового тіста зі свининою й зеленню, з огірковими паличками, — смачні й холодними.",
+      ing: [{ n: "Листкове тісто (розкачане)", q: "115 г" }, { n: "Свинячий фарш", q: "150 г" }, { n: "Цибуля", q: "½ (75 г)" }, { n: "Петрушка", q: "10 г" },
+        { n: "Яйце", q: "1" }, { n: "Сіль", q: "½ ч. л." }, { n: "Чорний перець", q: "дрібка" }, { n: "Огірок", q: "1 (200 г)" }],
+      steps: ["Розігрій духовку до 200 °C і застели деко пергаментом.",
+        "Дрібно натри цибулю, посічи петрушку й перемішай їх із фаршем, сіллю й перцем.",
+        "Розгорни тісто й розріж на 2 довгі смуги. Виклади вздовж кожної смуги «ковбаску» з фаршу, змасти один край збитим яйцем, скрути й притисни, щоб закріпити.",
+        "Розріж кожен рулет на 4 шматочки, виклади на деко швом донизу й змасти рештою яйця.",
+        "Випікай 25 хв, доки ролики не стануть золотистими, а м’ясо не пропечеться, без рожевого всередині. Дай охолонути.",
+        "Поклади в ланчбокс разом з огірком, нарізаним паличками; зберігай у холоді й з’їж того ж або наступного дня."] } },
+  { e: "🥩", name: "Miasni Zrazy (Meat Patties Filled with Egg & Green Onion) with Buckwheat", d: "Juicy pork-and-beef patties hiding a chopped egg and green onion filling, with fluffy buckwheat.", t: 55,
+    type: "dinner", tools: ["hob"], cuisine: "ukrainian", country: "UA", src: "Ukrainian home cooking", kcal: 1070, diet: [], contains: ["gluten", "dairy", "eggs"],
+    ing: [{ n: "Pork and beef mince", q: "350 g" }, { n: "Eggs", q: "3" }, { n: "Green onions", q: "20 g" }, { n: "White bread", q: "40 g" },
+      { n: "Milk", q: "50 ml" }, { n: "Flour", q: "2 tbsp" }, { n: "Sunflower oil", q: "2 tbsp" }, { n: "Buckwheat", q: "150 g" },
+      { n: "Salt", q: "1 tsp" }, { n: "Black pepper", q: "¼ tsp" }],
+    steps: ["Hard-boil 2 eggs for 10 min, cool them in cold water, peel and chop; mix with the chopped green onions and a pinch of the salt.",
+      "Soak the bread in the milk for 5 min, squeeze it out and mix it with the mince, the third egg, the pepper and half the remaining salt.",
+      "Rinse the buckwheat, put it in a pot with 300 ml water and the rest of the salt, bring to the boil, then cover and cook on low heat for 15–18 min.",
+      "Divide the mince into 6 balls. Flatten each on a wet palm, put 1 tbsp of filling in the middle, close it into an oval patty and roll it in the flour.",
+      "Fry in the oil on medium heat for 4–5 min on each side, then cover and cook on low heat for 8 min more until cooked through with no pink inside.",
+      "Serve the zrazy with the buckwheat."],
+    uk: { name: "М’ясні зрази з яйцем і зеленою цибулею з гречкою", d: "Соковиті зрази зі свинини та яловичини з начинкою з яйця й зеленої цибулі — з розсипчастою гречкою.",
+      ing: [{ n: "Фарш свинячо-яловичий", q: "350 г" }, { n: "Яйця", q: "3" }, { n: "Зелена цибуля", q: "20 г" }, { n: "Білий хліб", q: "40 г" },
+        { n: "Молоко", q: "50 мл" }, { n: "Пшеничне борошно", q: "2 ст. л." }, { n: "Соняшникова олія", q: "2 ст. л." }, { n: "Гречка", q: "150 г" },
+        { n: "Сіль", q: "1 ч. л." }, { n: "Чорний перець", q: "¼ ч. л." }],
+      steps: ["Звари 2 яйця круто за 10 хв, охолоди в холодній воді, очисти й посічи; змішай із нарізаною зеленою цибулею й дрібкою солі.",
+        "Замочи хліб у молоці на 5 хв, віджми й змішай із фаршем, третім яйцем, перцем і половиною солі, що лишилася.",
+        "Промий гречку, поклади в каструлю з 300 мл води й рештою солі, доведи до кипіння, накрий і вари на слабкому вогні 15–18 хв.",
+        "Поділи фарш на 6 кульок. Розплющ кожну на мокрій долоні, поклади в центр 1 ст. л. начинки, защипни в овальну котлетку й обваляй у борошні.",
+        "Смаж на олії на середньому вогні по 4–5 хв з кожного боку, потім накрий і готуй на слабкому вогні ще 8 хв, доки зрази не просмажаться, без рожевого всередині.",
+        "Подавай зрази з гречкою."] } },
+  { e: "🍖", name: "Buzhenyna-Style Baked Pork Neck with Potatoes", d: "A whole piece of pork neck studded with garlic and carrot, baked in foil until juicy, with roast potatoes — for a festive table.", t: 120,
+    type: "dinner", tools: ["oven"], cuisine: "ukrainian", country: "UA", src: "Ukrainian home cooking", kcal: 990, diet: [], contains: [],
+    ing: [{ n: "Pork neck", q: "500 g" }, { n: "Garlic", q: "4 cloves" }, { n: "Carrot", q: "1 (100 g)" }, { n: "Potatoes", q: "600 g" },
+      { n: "Sunflower oil", q: "1 tbsp" }, { n: "Dijon mustard", q: "1 tbsp" }, { n: "Salt", q: "1½ tsp" }, { n: "Black pepper", q: "½ tsp" },
+      { n: "Bay leaves", q: "2" }, { n: "Dill", q: "10 g" }],
+    steps: ["Heat the oven to 180°C. Cut the garlic into slivers and the carrot into thin sticks.",
+      "Make deep cuts all over the pork with a small knife and push a garlic sliver or a carrot stick into each one.",
+      "Mix the mustard with 1 tsp salt and the pepper, rub it all over the meat and wrap it tightly in foil with the bay leaves. Bake for 30 min.",
+      "Meanwhile, cut the potatoes into quarters and toss them with the oil and the rest of the salt. Spread them around the parcel and bake for 45 min more.",
+      "Open the foil and bake for 15 min more, until browned and the juices run clear when you pierce the thickest part, with no pink inside.",
+      "Rest the meat for 10 min, slice it thinly and serve with the potatoes, sprinkled with chopped dill."],
+    uk: { name: "Свиняча шия, запечена як буженина, з картоплею", d: "Цілий шматок свинячої шиї, нашпигований часником і морквою, запечений у фользі до соковитості, з печеною картоплею, — для святкового столу.",
+      ing: [{ n: "Свиняча шия", q: "500 г" }, { n: "Часник", q: "4 зубчики" }, { n: "Морква", q: "1 (100 г)" }, { n: "Картопля", q: "600 г" },
+        { n: "Соняшникова олія", q: "1 ст. л." }, { n: "Діжонська гірчиця", q: "1 ст. л." }, { n: "Сіль", q: "1½ ч. л." }, { n: "Чорний перець", q: "½ ч. л." },
+        { n: "Лавровий лист", q: "2" }, { n: "Кріп", q: "10 г" }],
+      steps: ["Розігрій духовку до 180 °C. Наріж часник пластинками, а моркву — тонкими брусочками.",
+        "Зроби маленьким ножем глибокі надрізи по всьому шматку й встав у кожен пластинку часнику або брусочок моркви.",
+        "Змішай гірчицю з 1 ч. л. солі й перцем, натри цією сумішшю м’ясо й щільно загорни у фольгу разом із лавровим листом. Запікай 30 хв.",
+        "Тим часом наріж картоплю четвертинками й перемішай з олією та рештою солі. Розклади навколо м’яса й запікай ще 45 хв.",
+        "Розгорни фольгу й запікай ще 15 хв, доки м’ясо не підрум’яниться, а сік у найтовщому місці не стане прозорим, без рожевого всередині.",
+        "Дай м’ясу відпочити 10 хв, тонко наріж і подавай із картоплею, посипавши нарізаним кропом."] } },
+  { e: "🍚", name: "Ginger Pork Stir-Fry with Peppers & Rice", d: "Thin strips of pork tossed on high heat with pepper, ginger and soy, over hot rice.", t: 30,
+    type: "dinner", tools: ["hob"], cuisine: "asian", kcal: 790, diet: [], contains: ["gluten", "soy"],
+    ing: [{ n: "Pork neck", q: "300 g" }, { n: "Rice", q: "150 g" }, { n: "Red bell pepper", q: "1 (150 g)" }, { n: "Spring onions", q: "30 g" },
+      { n: "Garlic", q: "2 cloves" }, { n: "Ginger", q: "15 g" }, { n: "Soy sauce", q: "3 tbsp" }, { n: "Sugar", q: "1 tsp" },
+      { n: "Potato starch", q: "1 tsp" }, { n: "Sunflower oil", q: "1 tbsp" }],
+    steps: ["Rinse the rice and cook it in 300 ml water, covered, on low heat for 15 min, then leave it covered off the heat for 5 min.",
+      "Meanwhile, slice the pork into thin strips and toss with 1 tbsp of the soy sauce and the starch.",
+      "Cut the pepper into strips and the spring onions into short pieces; grate the garlic and ginger.",
+      "Heat the oil in a large frying pan or wok on high heat and fry the pork for 4–5 min, stirring, until browned and cooked through.",
+      "Add the pepper and fry for 2 min, then the garlic, ginger and spring onions for 1 min.",
+      "Pour in the rest of the soy sauce mixed with the sugar and 2 tbsp water, toss for 1 min until glossy and serve over the rice."],
+    uk: { name: "Свинина з імбиром і перцем у воку, з рисом", d: "Тонкі смужки свинини, швидко обсмажені на сильному вогні з перцем, імбиром і соєвим соусом, на гарячому рисі.",
+      ing: [{ n: "Свиняча шия", q: "300 г" }, { n: "Рис", q: "150 г" }, { n: "Червоний солодкий перець", q: "1 (150 г)" }, { n: "Зелена цибуля", q: "30 г" },
+        { n: "Часник", q: "2 зубчики" }, { n: "Імбир", q: "15 г" }, { n: "Соєвий соус", q: "3 ст. л." }, { n: "Цукор", q: "1 ч. л." },
+        { n: "Картопляний крохмаль", q: "1 ч. л." }, { n: "Соняшникова олія", q: "1 ст. л." }],
+      steps: ["Промий рис і звари його в 300 мл води під кришкою на слабкому вогні за 15 хв, потім залиш накритим без вогню ще на 5 хв.",
+        "Тим часом наріж свинину тонкими смужками й перемішай з 1 ст. л. соєвого соусу та крохмалем.",
+        "Наріж перець смужками, а зелену цибулю — короткими шматочками; натри часник та імбир.",
+        "Розігрій олію у великій сковорідці або воку на сильному вогні й смаж свинину 4–5 хв, помішуючи, доки вона не підрум’яниться й не просмажиться.",
+        "Додай перець і смаж 2 хв, потім — часник, імбир і зелену цибулю ще 1 хв.",
+        "Влий решту соєвого соусу, змішаного з цукром і 2 ст. л. води, перемішуй 1 хв, доки все не заблищить, і подавай на рисі."] } },
+  { e: "🍝", name: "Slow-Cooked Beef Ragù with Pasta", d: "Beef simmered for hours in tomato until it falls apart, tossed with pasta and Parmesan — worth the wait.", t: 150,
+    type: "dinner", tools: ["hob"], cuisine: "italian", kcal: 970, diet: [], contains: ["gluten", "dairy"],
+    ing: [{ n: "Beef for stewing", q: "400 g" }, { n: "Onion", q: "1 (150 g)" }, { n: "Carrot", q: "1 (100 g)" }, { n: "Garlic", q: "2 cloves" },
+      { n: "Canned chopped tomatoes", q: "1 can (400 g)" }, { n: "Tomato paste", q: "1 tbsp" }, { n: "Olive oil", q: "1 tbsp" }, { n: "Pasta", q: "200 g" },
+      { n: "Parmesan", q: "30 g" }, { n: "Salt", q: "1 tsp" }],
+    steps: ["Cut the beef into 3 cm pieces and finely chop the onion, carrot and garlic.",
+      "Heat the oil in a heavy pot on medium-high heat and brown the beef for 6–8 min. Add the vegetables and fry for 5 min.",
+      "Stir in the tomato paste for 1 min, then add the tomatoes, 300 ml water and the salt and bring to the boil.",
+      "Cover and simmer on very low heat for 2 hours, stirring now and then and adding a splash of water if it gets dry, until the beef falls apart.",
+      "Shred the beef in the sauce with two forks.",
+      "Cook the pasta in salted water as on the pack, drain, toss it with the ragù and serve with grated Parmesan."],
+    uk: { name: "Паста з яловичим рагу", d: "Яловичина, що годинами томиться в томатах, доки не розпадається, з пастою й пармезаном, — варто чекати.",
+      ing: [{ n: "Яловичина для тушкування", q: "400 г" }, { n: "Цибуля", q: "1 (150 г)" }, { n: "Морква", q: "1 (100 г)" }, { n: "Часник", q: "2 зубчики" },
+        { n: "Консервовані різані томати", q: "1 банка (400 г)" }, { n: "Томатна паста", q: "1 ст. л." }, { n: "Оливкова олія", q: "1 ст. л." }, { n: "Паста (макарони)", q: "200 г" },
+        { n: "Пармезан", q: "30 г" }, { n: "Сіль", q: "1 ч. л." }],
+      steps: ["Наріж яловичину шматочками по 3 см, а цибулю, моркву й часник дрібно посічи.",
+        "Розігрій олію в каструлі з товстим дном на вогні трохи вище середнього і обсмаж яловичину 6–8 хв. Додай овочі й смаж 5 хв.",
+        "Вмішай томатну пасту й прогрій 1 хв, потім додай томати, 300 мл води й сіль і доведи до кипіння.",
+        "Накрий і томи на дуже слабкому вогні 2 год, час від часу помішуючи й підливаючи трохи води, якщо загусне, доки яловичина не почне розпадатися.",
+        "Розбери яловичину в соусі на волокна двома виделками.",
+        "Звари пасту в підсоленій воді, як написано на пачці, відціди, перемішай із рагу й подавай із тертим пармезаном."] } }
 ];
 // MEALS-END
 
@@ -4509,6 +4845,12 @@ const PRICES = [
   { k: "chicken_breast", en: "Chicken breast fillet", uk: "Філе куряче", sec: "meat", unit: "g", pack: 600, price: 150, piece: 250, spoon: 0, pantry: false, rare: false, aka: ["Chicken breast"] },
   { k: "chicken_thigh_fillet", en: "Chicken thigh fillet", uk: "Філе стегна курячого", sec: "meat", unit: "g", pack: 600, price: 140, piece: 100, spoon: 0, pantry: false, rare: false, aka: ["Boneless chicken thighs"] },
   { k: "chicken_thighs", en: "Chicken thighs", uk: "Стегно куряче", sec: "meat", unit: "g", pack: 900, price: 135, piece: 100, spoon: 0, pantry: false, rare: false, aka: ["Chicken thighs"] },
+  { k: "turkey_fillet", en: "Turkey breast fillet", uk: "Філе індички", sec: "meat", unit: "g", pack: 500, price: 175, piece: 250, spoon: 0, pantry: false, rare: false, aka: ["Turkey breast fillet"] },
+  { k: "turkey_mince", en: "Turkey mince", uk: "Фарш з індички", sec: "meat", unit: "g", pack: 500, price: 150, piece: 0, spoon: 0, pantry: false, rare: false, aka: ["Turkey mince"] },
+  { k: "chicken_drumsticks", en: "Chicken drumsticks", uk: "Гомілка куряча", sec: "meat", unit: "g", pack: 1000, price: 135, piece: 120, spoon: 0, pantry: false, rare: false, aka: ["Chicken drumsticks"] },
+  { k: "pork_neck", en: "Pork neck / shoulder", uk: "Свиняча шия / лопатка", sec: "meat", unit: "g", pack: 500, price: 145, piece: 0, spoon: 0, pantry: false, rare: false, aka: ["Pork neck", "Pork shoulder"] },
+  { k: "beef_stew", en: "Beef for stewing", uk: "Яловичина для тушкування", sec: "meat", unit: "g", pack: 500, price: 175, piece: 0, spoon: 0, pantry: false, rare: false, aka: ["Beef for stewing"] },
+  { k: "sausages", en: "Sausages (frankfurters)", uk: "Сосиски", sec: "meat", unit: "g", pack: 400, price: 85, piece: 50, spoon: 0, pantry: false, rare: false, aka: ["Sausages"] },
   { k: "chorizo", en: "Chorizo sausages for cooking", uk: "Ковбаски чорізо", sec: "meat", unit: "g", pack: 200, price: 170, piece: 0, spoon: 0, pantry: false, rare: true, aka: ["Cooking chorizo"] },
   { k: "herring", en: "Herring fillet in oil", uk: "Філе оселедця в олії", sec: "meat", unit: "g", pack: 300, price: 75, piece: 0, spoon: 0, pantry: false, rare: false, aka: ["Herring fillet (salted fish)"] },
   { k: "hot_smoked_salmon", en: "Hot-smoked salmon", uk: "Лосось гарячого копчення", sec: "meat", unit: "g", pack: 150, price: 220, piece: 0, spoon: 0, pantry: false, rare: true, aka: ["Hot-smoked salmon"] },
@@ -4693,6 +5035,12 @@ const PRICES_CZ = {
   "chicken_breast": { cs: "Kuřecí prsní řízky", pack: 500, price: 99, rare: false },
   "chicken_thigh_fillet": { cs: "Kuřecí stehenní řízky bez kosti", pack: 500, price: 95, rare: false },
   "chicken_thighs": { cs: "Kuřecí stehna", pack: 1000, price: 89, rare: false },
+  "turkey_fillet": { cs: "Krůtí prsní řízky", pack: 500, price: 149, rare: false },
+  "turkey_mince": { cs: "Mleté krůtí maso", pack: 400, price: 89, rare: false },
+  "chicken_drumsticks": { cs: "Kuřecí paličky", pack: 1000, price: 99, rare: false },
+  "pork_neck": { cs: "Vepřová krkovice bez kosti", pack: 1000, price: 169, rare: false },
+  "beef_stew": { cs: "Hovězí maso na guláš", pack: 500, price: 149, rare: false },
+  "sausages": { cs: "Párky", pack: 400, price: 59, rare: false },
   "chorizo": { cs: "Chorizo", pack: 200, price: 59, rare: false },
   "herring": { cs: "Sleďové filety v oleji", pack: 200, price: 45, rare: false },
   "hot_smoked_salmon": { cs: "Losos uzený za tepla", pack: 150, price: 89, rare: false },
@@ -4806,181 +5154,187 @@ const PRICES_CZ = {
   "ground_almonds": { cs: "Mandle mleté", pack: 200, price: 69, rare: false },
   "dried_yeast": { cs: "Sušené droždí", pack: 7, price: 8, rare: false },
 };
-// The same products in Switzerland at Migros, in CHF (rappen allowed): k → { de, fr: shelf names, pack, price, rare }.
-// Estimates (2026-12), never scraped. German names show in German-speaking cities, French ones in Romandy.
+// The same products in Switzerland at Migros, in CHF (rappen allowed): k → { de, fr, it: shelf names, pack, price, rare }.
+// Estimates (2026-12), never scraped. German names show in German-speaking cities, French ones in Romandy, Italian ones in Ticino.
 const PRICES_CH = {
-  "apples": { de: "Äpfel", fr: "Pommes", pack: 1000, price: 3.95, rare: false },
-  "avocado": { de: "Avocado", fr: "Avocat", pack: 1, price: 1.80, rare: false },
-  "baby_potatoes": { de: "Baby-Kartoffeln", fr: "Pommes de terre grenaille", pack: 1000, price: 3.50, rare: false },
-  "bananas": { de: "Bananen", fr: "Bananes", pack: 1000, price: 2.70, rare: false },
-  "beetroot": { de: "Randen roh", fr: "Betteraves rouges crues", pack: 1000, price: 3.50, rare: false },
-  "broccoli": { de: "Broccoli", fr: "Brocoli", pack: 500, price: 2.50, rare: false },
-  "carrots": { de: "Karotten", fr: "Carottes", pack: 1000, price: 1.95, rare: false },
-  "celery": { de: "Stangensellerie", fr: "Céleri branche", pack: 500, price: 2.95, rare: false },
-  "mushrooms": { de: "Champignons weiss", fr: "Champignons de Paris blancs", pack: 250, price: 2.50, rare: false },
-  "cherry_tomatoes": { de: "Cherrytomaten", fr: "Tomates cerises", pack: 250, price: 2.50, rare: false },
-  "coriander": { de: "Koriander", fr: "Coriandre", pack: 20, price: 2.20, rare: false },
-  "cucumbers": { de: "Gurke", fr: "Concombre", pack: 400, price: 1.20, rare: false },
-  "dill": { de: "Dill", fr: "Aneth", pack: 20, price: 2.20, rare: false },
-  "mint": { de: "Pfefferminze", fr: "Menthe", pack: 20, price: 2.20, rare: false },
-  "spinach": { de: "Babyspinat", fr: "Jeunes pousses d’épinards", pack: 125, price: 2.50, rare: false },
-  "garlic": { de: "Knoblauch", fr: "Ail", pack: 250, price: 2.40, rare: false },
-  "ginger": { de: "Ingwer", fr: "Gingembre", pack: 100, price: 1.10, rare: false },
-  "grapes": { de: "Trauben weiss", fr: "Raisin blanc", pack: 500, price: 3.50, rare: false },
-  "green_onion": { de: "Frühlingszwiebeln", fr: "Oignons nouveaux", pack: 100, price: 1.50, rare: false },
-  "kiwi": { de: "Kiwi", fr: "Kiwis", pack: 500, price: 2.80, rare: false },
-  "lemons": { de: "Zitronen", fr: "Citrons", pack: 500, price: 2.50, rare: false },
-  "lime": { de: "Limette", fr: "Citron vert", pack: 1, price: 0.70, rare: false },
-  "onions": { de: "Zwiebeln", fr: "Oignons", pack: 1000, price: 2.30, rare: false },
-  "parsley": { de: "Petersilie glatt", fr: "Persil plat", pack: 30, price: 1.80, rare: false },
-  "pears": { de: "Birnen", fr: "Poires", pack: 1000, price: 4.50, rare: false },
-  "potatoes": { de: "Kartoffeln festkochend", fr: "Pommes de terre fermes", pack: 2500, price: 4.50, rare: false },
-  "raspberries": { de: "Himbeeren", fr: "Framboises", pack: 125, price: 3.50, rare: false },
-  "red_onion": { de: "Rote Zwiebeln", fr: "Oignons rouges", pack: 500, price: 2.20, rare: false },
-  "rocket": { de: "Rucola", fr: "Roquette", pack: 100, price: 2.50, rare: false },
-  "strawberries": { de: "Erdbeeren", fr: "Fraises", pack: 500, price: 4.95, rare: false },
-  "snap_peas": { de: "Zuckerschoten", fr: "Pois mange-tout", pack: 200, price: 3.50, rare: false },
-  "bell_pepper": { de: "Peperoni rot", fr: "Poivron rouge", pack: 500, price: 3.20, rare: false },
-  "sweet_potato": { de: "Süsskartoffeln", fr: "Patates douces", pack: 1000, price: 4.50, rare: false },
-  "tomatoes": { de: "Rispentomaten", fr: "Tomates en grappe", pack: 500, price: 2.40, rare: false },
-  "cabbage": { de: "Weisskabis", fr: "Chou blanc", pack: 1000, price: 2.60, rare: false },
-  "zucchini": { de: "Zucchetti", fr: "Courgettes", pack: 500, price: 2.20, rare: false },
-  "brynza": { de: "Schafskäse in Salzlake", fr: "Fromage de brebis en saumure", pack: 200, price: 3.80, rare: false },
-  "butter": { de: "Vorzugsbutter", fr: "Beurre de choix", pack: 200, price: 3.40, rare: false },
-  "cheddar": { de: "Cheddar", fr: "Cheddar", pack: 200, price: 3.80, rare: false },
-  "cottage_cheese": { de: "Halbfettquark", fr: "Séré mi-gras", pack: 500, price: 2.40, rare: false },
-  "cream_33": { de: "Vollrahm", fr: "Crème entière", pack: 250, price: 2.50, rare: false },
-  "cream_cheese": { de: "Frischkäse nature", fr: "Fromage frais nature", pack: 200, price: 2.30, rare: false },
-  "eggs": { de: "Eier Bodenhaltung", fr: "Œufs d’élevage au sol", pack: 10, price: 4.95, rare: false },
-  "feta": { de: "Feta", fr: "Feta", pack: 200, price: 3.20, rare: false },
-  "tofu": { de: "Tofu nature", fr: "Tofu nature", pack: 250, price: 2.95, rare: false },
-  "greek_yogurt": { de: "Griechischer Joghurt nature", fr: "Yogourt grec nature", pack: 500, price: 3.20, rare: false },
-  "halloumi": { de: "Halloumi", fr: "Halloumi", pack: 200, price: 4.20, rare: false },
-  "hard_cheese": { de: "Gouda mild", fr: "Gouda doux", pack: 250, price: 3.90, rare: false },
-  "kefir": { de: "Kefir nature", fr: "Kéfir nature", pack: 500, price: 2.20, rare: false },
-  "milk": { de: "Milch Drink", fr: "Lait drink", pack: 1000, price: 1.75, rare: false },
-  "oat_milk": { de: "Haferdrink", fr: "Boisson à l’avoine", pack: 1000, price: 2.20, rare: false },
-  "parmesan": { de: "Grana Padano", fr: "Grana Padano", pack: 200, price: 4.50, rare: false },
-  "plain_yogurt": { de: "Joghurt nature", fr: "Yogourt nature", pack: 500, price: 1.50, rare: false },
-  "sour_cream": { de: "Sauerrahm", fr: "Crème acidulée", pack: 180, price: 1.90, rare: false },
-  "soy_milk": { de: "Sojadrink", fr: "Boisson au soja", pack: 1000, price: 2.20, rare: false },
-  "minced_beef": { de: "Rindshackfleisch", fr: "Viande hachée de bœuf", pack: 500, price: 9.50, rare: false },
-  "chicken_breast": { de: "Pouletbrust", fr: "Poitrine de poulet", pack: 500, price: 13.50, rare: false },
-  "chicken_thigh_fillet": { de: "Pouletschenkelfilet ohne Knochen", fr: "Filet de cuisse de poulet", pack: 500, price: 11.50, rare: false },
-  "chicken_thighs": { de: "Pouletschenkel", fr: "Cuisses de poulet", pack: 1000, price: 12.50, rare: false },
-  "chorizo": { de: "Chorizo", fr: "Chorizo", pack: 200, price: 4.50, rare: false },
-  "herring": { de: "Heringsfilets", fr: "Filets de hareng", pack: 200, price: 3.20, rare: false },
-  "hot_smoked_salmon": { de: "Heissgeräucherter Lachs", fr: "Saumon fumé à chaud", pack: 125, price: 5.50, rare: false },
-  "smoked_salmon": { de: "Rauchlachs, geschnitten", fr: "Saumon fumé, en tranches", pack: 100, price: 4.50, rare: false },
-  "mince_pork_beef": { de: "Hackfleisch gemischt", fr: "Viande hachée mélangée", pack: 500, price: 8.50, rare: false },
-  "mince_pork": { de: "Schweinshackfleisch", fr: "Viande hachée de porc", pack: 500, price: 7.50, rare: false },
-  "pork_ribs": { de: "Schweinsrippli", fr: "Travers de porc", pack: 1000, price: 13.90, rare: false },
-  "ham": { de: "Hinterschinken, geschnitten", fr: "Jambon, en tranches", pack: 150, price: 3.50, rare: false },
-  "bagels": { de: "Bagels", fr: "Bagels", pack: 4, price: 3.50, rare: false },
-  "baguette": { de: "Baguette", fr: "Baguette", pack: 250, price: 1.60, rare: false },
-  "pita": { de: "Pitabrot", fr: "Pain pita", pack: 4, price: 2.50, rare: false },
-  "rye_bread": { de: "Roggenbrot", fr: "Pain de seigle", pack: 500, price: 3.60, rare: false },
-  "white_loaf": { de: "Toastbrot", fr: "Pain toast", pack: 500, price: 2.10, rare: false },
-  "sourdough": { de: "Sauerteigbrot", fr: "Pain au levain", pack: 500, price: 4.20, rare: false },
-  "tortillas": { de: "Weizentortillas", fr: "Tortillas de blé", pack: 8, price: 3.20, rare: false },
-  "wholemeal_bread": { de: "Vollkornbrot", fr: "Pain complet", pack: 500, price: 3.40, rare: false },
-  "crackers": { de: "Vollkorncracker", fr: "Crackers complets", pack: 200, price: 2.90, rare: false },
-  "arborio": { de: "Risottoreis Arborio", fr: "Riz pour risotto Arborio", pack: 1000, price: 3.40, rare: false },
-  "basmati": { de: "Basmatireis", fr: "Riz basmati", pack: 1000, price: 4.20, rare: false },
-  "cornmeal": { de: "Polenta (Maisgriess)", fr: "Polenta (semoule de maïs)", pack: 500, price: 1.80, rare: false },
-  "egg_noodles": { de: "Mie-Nudeln", fr: "Nouilles mie", pack: 250, price: 2.20, rare: false },
-  "granola": { de: "Knuspermüesli", fr: "Muesli croustillant", pack: 500, price: 3.90, rare: false },
-  "linguine": { de: "Linguine", fr: "Linguine", pack: 500, price: 1.90, rare: false },
-  "rice": { de: "Langkornreis", fr: "Riz long grain", pack: 1000, price: 2.00, rare: false },
-  "millet": { de: "Hirse", fr: "Millet", pack: 500, price: 2.90, rare: false },
-  "red_lentils": { de: "Rote Linsen", fr: "Lentilles corail", pack: 500, price: 2.50, rare: false },
-  "rice_noodles": { de: "Reisnudeln", fr: "Nouilles de riz", pack: 250, price: 2.40, rare: false },
-  "oats": { de: "Haferflocken", fr: "Flocons d’avoine", pack: 500, price: 1.20, rare: false },
-  "round_rice": { de: "Rundkornreis (Milchreis)", fr: "Riz rond (riz au lait)", pack: 1000, price: 2.60, rare: false },
-  "semolina": { de: "Weichweizengriess", fr: "Semoule de blé tendre", pack: 500, price: 1.40, rare: false },
-  "spaghetti": { de: "Spaghetti", fr: "Spaghetti", pack: 500, price: 0.95, rare: false },
-  "flour": { de: "Weissmehl", fr: "Farine blanche", pack: 1000, price: 1.30, rare: false },
-  "black_beans": { de: "Schwarze Bohnen, Dose", fr: "Haricots noirs, en boîte", pack: 400, price: 1.50, rare: false },
-  "capers": { de: "Kapern", fr: "Câpres", pack: 100, price: 2.50, rare: false },
-  "chicken_stock": { de: "Hühnerbouillon, Würfel (8 = 4 l)", fr: "Bouillon de poule, cubes (8 = 4 l)", pack: 4000, price: 2.90, rare: false },
-  "chickpeas": { de: "Kichererbsen, Dose", fr: "Pois chiches, en boîte", pack: 400, price: 1.40, rare: false },
-  "canned_tomatoes": { de: "Gehackte Tomaten, Dose", fr: "Tomates concassées, en boîte", pack: 400, price: 0.95, rare: false },
-  "coconut_milk": { de: "Kokosmilch", fr: "Lait de coco", pack: 400, price: 2.20, rare: false },
-  "dijon": { de: "Dijon-Senf", fr: "Moutarde de Dijon", pack: 200, price: 2.40, rare: false },
-  "white_wine": { de: "Weisswein trocken", fr: "Vin blanc sec", pack: 750, price: 6.95, rare: true },
-  "green_peas": { de: "Erbsen fein, Dose", fr: "Petits pois fins, en boîte", pack: 400, price: 1.80, rare: false },
-  "hummus": { de: "Hummus", fr: "Houmous", pack: 200, price: 2.70, rare: false },
-  "peanut_butter": { de: "Erdnussbutter", fr: "Beurre de cacahuètes", pack: 350, price: 3.50, rare: false },
-  "pickles": { de: "Essiggurken", fr: "Cornichons", pack: 400, price: 2.50, rare: false },
-  "black_olives": { de: "Schwarze Oliven ohne Stein", fr: "Olives noires dénoyautées", pack: 300, price: 2.50, rare: false },
-  "green_olives": { de: "Grüne Oliven ohne Stein", fr: "Olives vertes dénoyautées", pack: 300, price: 2.50, rare: false },
-  "salsa": { de: "Salsa-Sauce", fr: "Sauce salsa", pack: 300, price: 3.20, rare: false },
-  "sauerkraut": { de: "Sauerkraut", fr: "Choucroute", pack: 500, price: 2.40, rare: false },
-  "sorrel": { de: "Sauerampfer, frisch", fr: "Oseille, fraîche", pack: 100, price: 3.90, rare: true },
-  "soy_sauce": { de: "Sojasauce", fr: "Sauce soja", pack: 250, price: 2.50, rare: false },
-  "tikka_paste": { de: "Tikka-Masala-Paste", fr: "Pâte tikka masala", pack: 165, price: 4.20, rare: false },
-  "tomato_paste": { de: "Tomatenpüree, Tube", fr: "Purée de tomates, tube", pack: 200, price: 1.60, rare: false },
-  "tuna": { de: "Thon in Wasser", fr: "Thon à l’eau", pack: 155, price: 1.80, rare: false },
-  "veg_stock": { de: "Gemüsebouillon, Würfel (8 = 4 l)", fr: "Bouillon de légumes, cubes (8 = 4 l)", pack: 4000, price: 2.60, rare: false },
-  "white_beans": { de: "Weisse Bohnen, Dose", fr: "Haricots blancs, en boîte", pack: 400, price: 1.40, rare: false },
-  "green_beans": { de: "Bohnen, tiefgekühlt", fr: "Haricots verts, surgelés", pack: 500, price: 2.60, rare: false },
-  "frozen_berries": { de: "Beerenmischung, tiefgekühlt", fr: "Mélange de baies, surgelé", pack: 500, price: 4.20, rare: false },
-  "shrimp": { de: "Crevetten geschält, tiefgekühlt", fr: "Crevettes décortiquées, surgelées", pack: 400, price: 9.50, rare: false },
-  "frozen_cherries": { de: "Kirschen entsteint, tiefgekühlt", fr: "Cerises dénoyautées, surgelées", pack: 500, price: 5.50, rare: false },
-  "veg_dumplings": { de: "Gemüse-Gyoza, tiefgekühlt", fr: "Gyozas aux légumes, surgelés", pack: 300, price: 5.90, rare: false },
-  "baking_powder": { de: "Backpulver", fr: "Poudre à lever", pack: 60, price: 1.50, rare: false },
-  "baking_soda": { de: "Natron", fr: "Bicarbonate de soude", pack: 100, price: 1.50, rare: false },
-  "brown_sugar": { de: "Rohrzucker", fr: "Sucre de canne", pack: 500, price: 1.95, rare: false },
-  "chia": { de: "Chiasamen", fr: "Graines de chia", pack: 200, price: 2.95, rare: false },
-  "cocoa": { de: "Kakaopulver ungezuckert", fr: "Cacao en poudre non sucré", pack: 250, price: 3.90, rare: false },
-  "dark_chocolate": { de: "Dunkle Schokolade 70 %", fr: "Chocolat noir 70 %", pack: 100, price: 1.80, rare: false },
-  "flaked_almonds": { de: "Mandeln gehobelt", fr: "Amandes effilées", pack: 100, price: 2.20, rare: false },
-  "honey": { de: "Blütenhonig", fr: "Miel de fleurs", pack: 500, price: 5.95, rare: false },
-  "icing_sugar": { de: "Puderzucker", fr: "Sucre glace", pack: 500, price: 1.95, rare: false },
-  "maple_syrup": { de: "Ahornsirup", fr: "Sirop d’érable", pack: 250, price: 6.90, rare: false },
-  "meringue": { de: "Meringues", fr: "Meringues", pack: 100, price: 2.90, rare: false },
-  "poppy_seeds": { de: "Mohnsamen", fr: "Graines de pavot", pack: 100, price: 2.80, rare: false },
-  "potato_starch": { de: "Kartoffelstärke", fr: "Fécule de pommes de terre", pack: 250, price: 2.50, rare: true },
-  "pumpkin_seeds": { de: "Kürbiskerne", fr: "Graines de courge", pack: 200, price: 3.20, rare: false },
-  "raisins": { de: "Sultaninen", fr: "Raisins secs", pack: 250, price: 1.90, rare: false },
-  "sunflower_seeds": { de: "Sonnenblumenkerne", fr: "Graines de tournesol", pack: 200, price: 1.80, rare: false },
-  "vanilla_extract": { de: "Vanilleextrakt", fr: "Extrait de vanille", pack: 50, price: 5.90, rare: false },
-  "vanilla_sugar": { de: "Vanillinzucker", fr: "Sucre vanilliné", pack: 50, price: 1.30, rare: false },
-  "walnuts": { de: "Baumnusskerne", fr: "Cerneaux de noix", pack: 200, price: 3.90, rare: false },
-  "sugar": { de: "Kristallzucker", fr: "Sucre cristallisé", pack: 1000, price: 1.30, rare: false },
-  "bay_leaves": { de: "Lorbeerblätter", fr: "Feuilles de laurier", pack: 10, price: 2.20, rare: false },
-  "chili_flakes": { de: "Chiliflocken", fr: "Piment en flocons", pack: 30, price: 2.50, rare: false },
-  "chili_oil": { de: "Chiliöl", fr: "Huile pimentée", pack: 100, price: 3.90, rare: false },
-  "curry": { de: "Currypulver", fr: "Curry en poudre", pack: 40, price: 2.20, rare: false },
-  "oregano": { de: "Oregano getrocknet", fr: "Origan séché", pack: 15, price: 1.90, rare: false },
-  "olive_oil": { de: "Olivenöl extra vergine", fr: "Huile d’olive extra vierge", pack: 500, price: 5.95, rare: false },
-  "black_pepper": { de: "Pfeffer schwarz gemahlen", fr: "Poivre noir moulu", pack: 40, price: 2.50, rare: false },
-  "cinnamon": { de: "Zimt gemahlen", fr: "Cannelle moulue", pack: 40, price: 2.20, rare: false },
-  "cumin": { de: "Kreuzkümmel gemahlen", fr: "Cumin moulu", pack: 35, price: 2.40, rare: false },
-  "turmeric": { de: "Kurkuma gemahlen", fr: "Curcuma moulu", pack: 35, price: 2.30, rare: false },
-  "red_wine_vinegar": { de: "Rotweinessig", fr: "Vinaigre de vin rouge", pack: 500, price: 1.50, rare: false },
-  "sunflower_oil": { de: "Sonnenblumenöl", fr: "Huile de tournesol", pack: 1000, price: 3.20, rare: false },
-  "rice_vinegar": { de: "Reisessig", fr: "Vinaigre de riz", pack: 250, price: 3.20, rare: false },
-  "salt": { de: "Kochsalz", fr: "Sel de cuisine", pack: 1000, price: 1.10, rare: false },
-  "sesame_oil": { de: "Sesamöl", fr: "Huile de sésame", pack: 250, price: 4.90, rare: false },
-  "shawarma_spice": { de: "Kebab-Gewürzmischung", fr: "Mélange d’épices kebab", pack: 40, price: 2.90, rare: false },
-  "smoked_paprika": { de: "Paprika geräuchert", fr: "Paprika fumé", pack: 40, price: 2.80, rare: false },
-  "sunflower_oil_unref": { de: "Sonnenblumenöl kaltgepresst", fr: "Huile de tournesol pressée à froid", pack: 500, price: 5.50, rare: false },
-  "buckwheat": { de: "Buchweizen", fr: "Sarrasin", pack: 500, price: 3.50, rare: false },
-  "table_vinegar": { de: "Tafelessig", fr: "Vinaigre de table", pack: 1000, price: 1.50, rare: false },
-  "split_peas": { de: "Gelbe Erbsen, halbiert", fr: "Pois cassés jaunes", pack: 500, price: 2.20, rare: false },
-  "pasta": { de: "Hörnli", fr: "Cornettes", pack: 500, price: 0.95, rare: false },
-  "chicken_liver": { de: "Pouletleber", fr: "Foie de poulet", pack: 250, price: 3.50, rare: false },
-  "pollock_fillet": { de: "Alaska-Seelachsfilet, tiefgekühlt", fr: "Filets de colin d’Alaska, surgelés", pack: 400, price: 5.50, rare: false },
-  "red_beans": { de: "Kidneybohnen, Dose", fr: "Haricots rouges, en boîte", pack: 400, price: 1.40, rare: false },
-  "swiss_cheese": { de: "Le Gruyère AOP mild", fr: "Le Gruyère AOP doux", pack: 250, price: 5.90, rare: false },
-  "apricot_jam": { de: "Aprikosenkonfitüre", fr: "Confiture d’abricots", pack: 500, price: 3.20, rare: false },
-  "pearl_barley": { de: "Rollgerste", fr: "Orge perlé", pack: 500, price: 1.90, rare: false },
-  "leek": { de: "Lauch", fr: "Poireau", pack: 1000, price: 4.40, rare: false },
-  "smoked_bacon": { de: "Speckwürfeli", fr: "Lardons fumés", pack: 150, price: 3.30, rare: false },
-  "puff_pastry": { de: "Blätterteig, ausgewallt, rund", fr: "Pâte feuilletée abaissée, ronde", pack: 230, price: 2.20, rare: false },
-  "ground_almonds": { de: "Mandeln gemahlen", fr: "Amandes moulues", pack: 200, price: 3.50, rare: false },
-  "dried_yeast": { de: "Trockenhefe", fr: "Levure sèche", pack: 21, price: 1.60, rare: false },
+  "apples": { de: "Äpfel", fr: "Pommes", it: "Mele", pack: 1000, price: 3.95, rare: false },
+  "avocado": { de: "Avocado", fr: "Avocat", it: "Avocado", pack: 1, price: 1.80, rare: false },
+  "baby_potatoes": { de: "Baby-Kartoffeln", fr: "Pommes de terre grenaille", it: "Patate novelle", pack: 1000, price: 3.50, rare: false },
+  "bananas": { de: "Bananen", fr: "Bananes", it: "Banane", pack: 1000, price: 2.70, rare: false },
+  "beetroot": { de: "Randen roh", fr: "Betteraves rouges crues", it: "Barbabietole rosse crude", pack: 1000, price: 3.50, rare: false },
+  "broccoli": { de: "Broccoli", fr: "Brocoli", it: "Broccoli", pack: 500, price: 2.50, rare: false },
+  "carrots": { de: "Karotten", fr: "Carottes", it: "Carote", pack: 1000, price: 1.95, rare: false },
+  "celery": { de: "Stangensellerie", fr: "Céleri branche", it: "Sedano da coste", pack: 500, price: 2.95, rare: false },
+  "mushrooms": { de: "Champignons weiss", fr: "Champignons de Paris blancs", it: "Champignon bianchi", pack: 250, price: 2.50, rare: false },
+  "cherry_tomatoes": { de: "Cherrytomaten", fr: "Tomates cerises", it: "Pomodori ciliegia", pack: 250, price: 2.50, rare: false },
+  "coriander": { de: "Koriander", fr: "Coriandre", it: "Coriandolo", pack: 20, price: 2.20, rare: false },
+  "cucumbers": { de: "Gurke", fr: "Concombre", it: "Cetriolo", pack: 400, price: 1.20, rare: false },
+  "dill": { de: "Dill", fr: "Aneth", it: "Aneto", pack: 20, price: 2.20, rare: false },
+  "mint": { de: "Pfefferminze", fr: "Menthe", it: "Menta piperita", pack: 20, price: 2.20, rare: false },
+  "spinach": { de: "Babyspinat", fr: "Jeunes pousses d’épinards", it: "Spinaci novelli", pack: 125, price: 2.50, rare: false },
+  "garlic": { de: "Knoblauch", fr: "Ail", it: "Aglio", pack: 250, price: 2.40, rare: false },
+  "ginger": { de: "Ingwer", fr: "Gingembre", it: "Zenzero", pack: 100, price: 1.10, rare: false },
+  "grapes": { de: "Trauben weiss", fr: "Raisin blanc", it: "Uva bianca", pack: 500, price: 3.50, rare: false },
+  "green_onion": { de: "Frühlingszwiebeln", fr: "Oignons nouveaux", it: "Cipollotti", pack: 100, price: 1.50, rare: false },
+  "kiwi": { de: "Kiwi", fr: "Kiwis", it: "Kiwi", pack: 500, price: 2.80, rare: false },
+  "lemons": { de: "Zitronen", fr: "Citrons", it: "Limoni", pack: 500, price: 2.50, rare: false },
+  "lime": { de: "Limette", fr: "Citron vert", it: "Lime", pack: 1, price: 0.70, rare: false },
+  "onions": { de: "Zwiebeln", fr: "Oignons", it: "Cipolle", pack: 1000, price: 2.30, rare: false },
+  "parsley": { de: "Petersilie glatt", fr: "Persil plat", it: "Prezzemolo liscio", pack: 30, price: 1.80, rare: false },
+  "pears": { de: "Birnen", fr: "Poires", it: "Pere", pack: 1000, price: 4.50, rare: false },
+  "potatoes": { de: "Kartoffeln festkochend", fr: "Pommes de terre fermes", it: "Patate a pasta soda", pack: 2500, price: 4.50, rare: false },
+  "raspberries": { de: "Himbeeren", fr: "Framboises", it: "Lamponi", pack: 125, price: 3.50, rare: false },
+  "red_onion": { de: "Rote Zwiebeln", fr: "Oignons rouges", it: "Cipolle rosse", pack: 500, price: 2.20, rare: false },
+  "rocket": { de: "Rucola", fr: "Roquette", it: "Rucola", pack: 100, price: 2.50, rare: false },
+  "strawberries": { de: "Erdbeeren", fr: "Fraises", it: "Fragole", pack: 500, price: 4.95, rare: false },
+  "snap_peas": { de: "Zuckerschoten", fr: "Pois mange-tout", it: "Taccole", pack: 200, price: 3.50, rare: false },
+  "bell_pepper": { de: "Peperoni rot", fr: "Poivron rouge", it: "Peperone rosso", pack: 500, price: 3.20, rare: false },
+  "sweet_potato": { de: "Süsskartoffeln", fr: "Patates douces", it: "Patate dolci", pack: 1000, price: 4.50, rare: false },
+  "tomatoes": { de: "Rispentomaten", fr: "Tomates en grappe", it: "Pomodori a grappolo", pack: 500, price: 2.40, rare: false },
+  "cabbage": { de: "Weisskabis", fr: "Chou blanc", it: "Cavolo bianco", pack: 1000, price: 2.60, rare: false },
+  "zucchini": { de: "Zucchetti", fr: "Courgettes", it: "Zucchine", pack: 500, price: 2.20, rare: false },
+  "brynza": { de: "Schafskäse in Salzlake", fr: "Fromage de brebis en saumure", it: "Formaggio di pecora in salamoia", pack: 200, price: 3.80, rare: false },
+  "butter": { de: "Vorzugsbutter", fr: "Beurre de choix", it: "Burro speciale", pack: 200, price: 3.40, rare: false },
+  "cheddar": { de: "Cheddar", fr: "Cheddar", it: "Cheddar", pack: 200, price: 3.80, rare: false },
+  "cottage_cheese": { de: "Halbfettquark", fr: "Séré mi-gras", it: "Quark semigrasso", pack: 500, price: 2.40, rare: false },
+  "cream_33": { de: "Vollrahm", fr: "Crème entière", it: "Panna intera", pack: 250, price: 2.50, rare: false },
+  "cream_cheese": { de: "Frischkäse nature", fr: "Fromage frais nature", it: "Formaggio fresco nature", pack: 200, price: 2.30, rare: false },
+  "eggs": { de: "Eier Bodenhaltung", fr: "Œufs d’élevage au sol", it: "Uova da allevamento al suolo", pack: 10, price: 4.95, rare: false },
+  "feta": { de: "Feta", fr: "Feta", it: "Feta", pack: 200, price: 3.20, rare: false },
+  "tofu": { de: "Tofu nature", fr: "Tofu nature", it: "Tofu nature", pack: 250, price: 2.95, rare: false },
+  "greek_yogurt": { de: "Griechischer Joghurt nature", fr: "Yogourt grec nature", it: "Yogurt greco nature", pack: 500, price: 3.20, rare: false },
+  "halloumi": { de: "Halloumi", fr: "Halloumi", it: "Halloumi", pack: 200, price: 4.20, rare: false },
+  "hard_cheese": { de: "Gouda mild", fr: "Gouda doux", it: "Gouda dolce", pack: 250, price: 3.90, rare: false },
+  "kefir": { de: "Kefir nature", fr: "Kéfir nature", it: "Kefir nature", pack: 500, price: 2.20, rare: false },
+  "milk": { de: "Milch Drink", fr: "Lait drink", it: "Latte drink", pack: 1000, price: 1.75, rare: false },
+  "oat_milk": { de: "Haferdrink", fr: "Boisson à l’avoine", it: "Bevanda all’avena", pack: 1000, price: 2.20, rare: false },
+  "parmesan": { de: "Grana Padano", fr: "Grana Padano", it: "Grana Padano", pack: 200, price: 4.50, rare: false },
+  "plain_yogurt": { de: "Joghurt nature", fr: "Yogourt nature", it: "Yogurt nature", pack: 500, price: 1.50, rare: false },
+  "sour_cream": { de: "Sauerrahm", fr: "Crème acidulée", it: "Panna acidula", pack: 180, price: 1.90, rare: false },
+  "soy_milk": { de: "Sojadrink", fr: "Boisson au soja", it: "Bevanda alla soia", pack: 1000, price: 2.20, rare: false },
+  "minced_beef": { de: "Rindshackfleisch", fr: "Viande hachée de bœuf", it: "Carne macinata di manzo", pack: 500, price: 9.50, rare: false },
+  "chicken_breast": { de: "Pouletbrust", fr: "Poitrine de poulet", it: "Petto di pollo", pack: 500, price: 13.50, rare: false },
+  "chicken_thigh_fillet": { de: "Pouletschenkelfilet ohne Knochen", fr: "Filet de cuisse de poulet", it: "Filetto di coscia di pollo", pack: 500, price: 11.50, rare: false },
+  "chicken_thighs": { de: "Pouletschenkel", fr: "Cuisses de poulet", it: "Cosce di pollo", pack: 1000, price: 12.50, rare: false },
+  "turkey_fillet": { de: "Trutenbrust", fr: "Poitrine de dinde", it: "Petto di tacchino", pack: 400, price: 11.80, rare: false },
+  "turkey_mince": { de: "Trutenhackfleisch", fr: "Viande hachée de dinde", it: "Carne macinata di tacchino", pack: 350, price: 6.95, rare: false },
+  "chicken_drumsticks": { de: "Poulet-Unterschenkel", fr: "Pilons de poulet", it: "Fusi di pollo", pack: 600, price: 8.40, rare: false },
+  "pork_neck": { de: "Schweinshals", fr: "Cou de porc", it: "Collo di maiale", pack: 600, price: 16.50, rare: false },
+  "beef_stew": { de: "Rindsragout", fr: "Ragoût de bœuf", it: "Spezzatino di manzo", pack: 500, price: 19.50, rare: false },
+  "sausages": { de: "Wienerli", fr: "Wienerli", it: "Wienerli", pack: 200, price: 4.20, rare: false },
+  "chorizo": { de: "Chorizo", fr: "Chorizo", it: "Chorizo", pack: 200, price: 4.50, rare: false },
+  "herring": { de: "Heringsfilets", fr: "Filets de hareng", it: "Filetti di aringa", pack: 200, price: 3.20, rare: false },
+  "hot_smoked_salmon": { de: "Heissgeräucherter Lachs", fr: "Saumon fumé à chaud", it: "Salmone affumicato a caldo", pack: 125, price: 5.50, rare: false },
+  "smoked_salmon": { de: "Rauchlachs, geschnitten", fr: "Saumon fumé, en tranches", it: "Salmone affumicato, a fette", pack: 100, price: 4.50, rare: false },
+  "mince_pork_beef": { de: "Hackfleisch gemischt", fr: "Viande hachée mélangée", it: "Carne macinata mista", pack: 500, price: 8.50, rare: false },
+  "mince_pork": { de: "Schweinshackfleisch", fr: "Viande hachée de porc", it: "Carne macinata di maiale", pack: 500, price: 7.50, rare: false },
+  "pork_ribs": { de: "Schweinsrippli", fr: "Travers de porc", it: "Costine di maiale", pack: 1000, price: 13.90, rare: false },
+  "ham": { de: "Hinterschinken, geschnitten", fr: "Jambon, en tranches", it: "Prosciutto cotto, a fette", pack: 150, price: 3.50, rare: false },
+  "bagels": { de: "Bagels", fr: "Bagels", it: "Bagel", pack: 4, price: 3.50, rare: false },
+  "baguette": { de: "Baguette", fr: "Baguette", it: "Baguette", pack: 250, price: 1.60, rare: false },
+  "pita": { de: "Pitabrot", fr: "Pain pita", it: "Pane pita", pack: 4, price: 2.50, rare: false },
+  "rye_bread": { de: "Roggenbrot", fr: "Pain de seigle", it: "Pane di segale", pack: 500, price: 3.60, rare: false },
+  "white_loaf": { de: "Toastbrot", fr: "Pain toast", it: "Pane toast", pack: 500, price: 2.10, rare: false },
+  "sourdough": { de: "Sauerteigbrot", fr: "Pain au levain", it: "Pane a lievitazione naturale", pack: 500, price: 4.20, rare: false },
+  "tortillas": { de: "Weizentortillas", fr: "Tortillas de blé", it: "Tortillas di frumento", pack: 8, price: 3.20, rare: false },
+  "wholemeal_bread": { de: "Vollkornbrot", fr: "Pain complet", it: "Pane integrale", pack: 500, price: 3.40, rare: false },
+  "crackers": { de: "Vollkorncracker", fr: "Crackers complets", it: "Cracker integrali", pack: 200, price: 2.90, rare: false },
+  "arborio": { de: "Risottoreis Arborio", fr: "Riz pour risotto Arborio", it: "Riso per risotto Arborio", pack: 1000, price: 3.40, rare: false },
+  "basmati": { de: "Basmatireis", fr: "Riz basmati", it: "Riso basmati", pack: 1000, price: 4.20, rare: false },
+  "cornmeal": { de: "Polenta (Maisgriess)", fr: "Polenta (semoule de maïs)", it: "Polenta (farina di mais)", pack: 500, price: 1.80, rare: false },
+  "egg_noodles": { de: "Mie-Nudeln", fr: "Nouilles mie", it: "Noodles mie", pack: 250, price: 2.20, rare: false },
+  "granola": { de: "Knuspermüesli", fr: "Muesli croustillant", it: "Müesli croccante", pack: 500, price: 3.90, rare: false },
+  "linguine": { de: "Linguine", fr: "Linguine", it: "Linguine", pack: 500, price: 1.90, rare: false },
+  "rice": { de: "Langkornreis", fr: "Riz long grain", it: "Riso a grana lunga", pack: 1000, price: 2.00, rare: false },
+  "millet": { de: "Hirse", fr: "Millet", it: "Miglio", pack: 500, price: 2.90, rare: false },
+  "red_lentils": { de: "Rote Linsen", fr: "Lentilles corail", it: "Lenticchie rosse", pack: 500, price: 2.50, rare: false },
+  "rice_noodles": { de: "Reisnudeln", fr: "Nouilles de riz", it: "Noodles di riso", pack: 250, price: 2.40, rare: false },
+  "oats": { de: "Haferflocken", fr: "Flocons d’avoine", it: "Fiocchi d’avena", pack: 500, price: 1.20, rare: false },
+  "round_rice": { de: "Rundkornreis (Milchreis)", fr: "Riz rond (riz au lait)", it: "Riso tondo (riso per budino)", pack: 1000, price: 2.60, rare: false },
+  "semolina": { de: "Weichweizengriess", fr: "Semoule de blé tendre", it: "Semolino di grano tenero", pack: 500, price: 1.40, rare: false },
+  "spaghetti": { de: "Spaghetti", fr: "Spaghetti", it: "Spaghetti", pack: 500, price: 0.95, rare: false },
+  "flour": { de: "Weissmehl", fr: "Farine blanche", it: "Farina bianca", pack: 1000, price: 1.30, rare: false },
+  "black_beans": { de: "Schwarze Bohnen, Dose", fr: "Haricots noirs, en boîte", it: "Fagioli neri, in scatola", pack: 400, price: 1.50, rare: false },
+  "capers": { de: "Kapern", fr: "Câpres", it: "Capperi", pack: 100, price: 2.50, rare: false },
+  "chicken_stock": { de: "Hühnerbouillon, Würfel (8 = 4 l)", fr: "Bouillon de poule, cubes (8 = 4 l)", it: "Brodo di pollo, dadi (8 = 4 l)", pack: 4000, price: 2.90, rare: false },
+  "chickpeas": { de: "Kichererbsen, Dose", fr: "Pois chiches, en boîte", it: "Ceci, in scatola", pack: 400, price: 1.40, rare: false },
+  "canned_tomatoes": { de: "Gehackte Tomaten, Dose", fr: "Tomates concassées, en boîte", it: "Pomodori triturati, in scatola", pack: 400, price: 0.95, rare: false },
+  "coconut_milk": { de: "Kokosmilch", fr: "Lait de coco", it: "Latte di cocco", pack: 400, price: 2.20, rare: false },
+  "dijon": { de: "Dijon-Senf", fr: "Moutarde de Dijon", it: "Senape di Digione", pack: 200, price: 2.40, rare: false },
+  "white_wine": { de: "Weisswein trocken", fr: "Vin blanc sec", it: "Vino bianco secco", pack: 750, price: 6.95, rare: true },
+  "green_peas": { de: "Erbsen fein, Dose", fr: "Petits pois fins, en boîte", it: "Piselli fini, in scatola", pack: 400, price: 1.80, rare: false },
+  "hummus": { de: "Hummus", fr: "Houmous", it: "Hummus", pack: 200, price: 2.70, rare: false },
+  "peanut_butter": { de: "Erdnussbutter", fr: "Beurre de cacahuètes", it: "Burro di arachidi", pack: 350, price: 3.50, rare: false },
+  "pickles": { de: "Essiggurken", fr: "Cornichons", it: "Cetriolini sottaceto", pack: 400, price: 2.50, rare: false },
+  "black_olives": { de: "Schwarze Oliven ohne Stein", fr: "Olives noires dénoyautées", it: "Olive nere denocciolate", pack: 300, price: 2.50, rare: false },
+  "green_olives": { de: "Grüne Oliven ohne Stein", fr: "Olives vertes dénoyautées", it: "Olive verdi denocciolate", pack: 300, price: 2.50, rare: false },
+  "salsa": { de: "Salsa-Sauce", fr: "Sauce salsa", it: "Salsa messicana", pack: 300, price: 3.20, rare: false },
+  "sauerkraut": { de: "Sauerkraut", fr: "Choucroute", it: "Crauti", pack: 500, price: 2.40, rare: false },
+  "sorrel": { de: "Sauerampfer, frisch", fr: "Oseille, fraîche", it: "Acetosa, fresca", pack: 100, price: 3.90, rare: true },
+  "soy_sauce": { de: "Sojasauce", fr: "Sauce soja", it: "Salsa di soia", pack: 250, price: 2.50, rare: false },
+  "tikka_paste": { de: "Tikka-Masala-Paste", fr: "Pâte tikka masala", it: "Pasta tikka masala", pack: 165, price: 4.20, rare: false },
+  "tomato_paste": { de: "Tomatenpüree, Tube", fr: "Purée de tomates, tube", it: "Concentrato di pomodoro, tubetto", pack: 200, price: 1.60, rare: false },
+  "tuna": { de: "Thon in Wasser", fr: "Thon à l’eau", it: "Tonno al naturale", pack: 155, price: 1.80, rare: false },
+  "veg_stock": { de: "Gemüsebouillon, Würfel (8 = 4 l)", fr: "Bouillon de légumes, cubes (8 = 4 l)", it: "Brodo vegetale, dadi (8 = 4 l)", pack: 4000, price: 2.60, rare: false },
+  "white_beans": { de: "Weisse Bohnen, Dose", fr: "Haricots blancs, en boîte", it: "Fagioli bianchi, in scatola", pack: 400, price: 1.40, rare: false },
+  "green_beans": { de: "Bohnen, tiefgekühlt", fr: "Haricots verts, surgelés", it: "Fagiolini, surgelati", pack: 500, price: 2.60, rare: false },
+  "frozen_berries": { de: "Beerenmischung, tiefgekühlt", fr: "Mélange de baies, surgelé", it: "Frutti di bosco misti, surgelati", pack: 500, price: 4.20, rare: false },
+  "shrimp": { de: "Crevetten geschält, tiefgekühlt", fr: "Crevettes décortiquées, surgelées", it: "Gamberetti sgusciati, surgelati", pack: 400, price: 9.50, rare: false },
+  "frozen_cherries": { de: "Kirschen entsteint, tiefgekühlt", fr: "Cerises dénoyautées, surgelées", it: "Ciliegie snocciolate, surgelate", pack: 500, price: 5.50, rare: false },
+  "veg_dumplings": { de: "Gemüse-Gyoza, tiefgekühlt", fr: "Gyozas aux légumes, surgelés", it: "Gyoza alle verdure, surgelati", pack: 300, price: 5.90, rare: false },
+  "baking_powder": { de: "Backpulver", fr: "Poudre à lever", it: "Lievito in polvere", pack: 60, price: 1.50, rare: false },
+  "baking_soda": { de: "Natron", fr: "Bicarbonate de soude", it: "Bicarbonato di sodio", pack: 100, price: 1.50, rare: false },
+  "brown_sugar": { de: "Rohrzucker", fr: "Sucre de canne", it: "Zucchero di canna", pack: 500, price: 1.95, rare: false },
+  "chia": { de: "Chiasamen", fr: "Graines de chia", it: "Semi di chia", pack: 200, price: 2.95, rare: false },
+  "cocoa": { de: "Kakaopulver ungezuckert", fr: "Cacao en poudre non sucré", it: "Cacao in polvere amaro", pack: 250, price: 3.90, rare: false },
+  "dark_chocolate": { de: "Dunkle Schokolade 70 %", fr: "Chocolat noir 70 %", it: "Cioccolato fondente 70 %", pack: 100, price: 1.80, rare: false },
+  "flaked_almonds": { de: "Mandeln gehobelt", fr: "Amandes effilées", it: "Mandorle a lamelle", pack: 100, price: 2.20, rare: false },
+  "honey": { de: "Blütenhonig", fr: "Miel de fleurs", it: "Miele millefiori", pack: 500, price: 5.95, rare: false },
+  "icing_sugar": { de: "Puderzucker", fr: "Sucre glace", it: "Zucchero a velo", pack: 500, price: 1.95, rare: false },
+  "maple_syrup": { de: "Ahornsirup", fr: "Sirop d’érable", it: "Sciroppo d’acero", pack: 250, price: 6.90, rare: false },
+  "meringue": { de: "Meringues", fr: "Meringues", it: "Meringhe", pack: 100, price: 2.90, rare: false },
+  "poppy_seeds": { de: "Mohnsamen", fr: "Graines de pavot", it: "Semi di papavero", pack: 100, price: 2.80, rare: false },
+  "potato_starch": { de: "Kartoffelstärke", fr: "Fécule de pommes de terre", it: "Fecola di patate", pack: 250, price: 2.50, rare: true },
+  "pumpkin_seeds": { de: "Kürbiskerne", fr: "Graines de courge", it: "Semi di zucca", pack: 200, price: 3.20, rare: false },
+  "raisins": { de: "Sultaninen", fr: "Raisins secs", it: "Uva sultanina", pack: 250, price: 1.90, rare: false },
+  "sunflower_seeds": { de: "Sonnenblumenkerne", fr: "Graines de tournesol", it: "Semi di girasole", pack: 200, price: 1.80, rare: false },
+  "vanilla_extract": { de: "Vanilleextrakt", fr: "Extrait de vanille", it: "Estratto di vaniglia", pack: 50, price: 5.90, rare: false },
+  "vanilla_sugar": { de: "Vanillinzucker", fr: "Sucre vanilliné", it: "Zucchero vanigliato", pack: 50, price: 1.30, rare: false },
+  "walnuts": { de: "Baumnusskerne", fr: "Cerneaux de noix", it: "Gherigli di noci", pack: 200, price: 3.90, rare: false },
+  "sugar": { de: "Kristallzucker", fr: "Sucre cristallisé", it: "Zucchero cristallino", pack: 1000, price: 1.30, rare: false },
+  "bay_leaves": { de: "Lorbeerblätter", fr: "Feuilles de laurier", it: "Foglie di alloro", pack: 10, price: 2.20, rare: false },
+  "chili_flakes": { de: "Chiliflocken", fr: "Piment en flocons", it: "Peperoncino in fiocchi", pack: 30, price: 2.50, rare: false },
+  "chili_oil": { de: "Chiliöl", fr: "Huile pimentée", it: "Olio al peperoncino", pack: 100, price: 3.90, rare: false },
+  "curry": { de: "Currypulver", fr: "Curry en poudre", it: "Curry in polvere", pack: 40, price: 2.20, rare: false },
+  "oregano": { de: "Oregano getrocknet", fr: "Origan séché", it: "Origano essiccato", pack: 15, price: 1.90, rare: false },
+  "olive_oil": { de: "Olivenöl extra vergine", fr: "Huile d’olive extra vierge", it: "Olio d’oliva extra vergine", pack: 500, price: 5.95, rare: false },
+  "black_pepper": { de: "Pfeffer schwarz gemahlen", fr: "Poivre noir moulu", it: "Pepe nero macinato", pack: 40, price: 2.50, rare: false },
+  "cinnamon": { de: "Zimt gemahlen", fr: "Cannelle moulue", it: "Cannella macinata", pack: 40, price: 2.20, rare: false },
+  "cumin": { de: "Kreuzkümmel gemahlen", fr: "Cumin moulu", it: "Cumino macinato", pack: 35, price: 2.40, rare: false },
+  "turmeric": { de: "Kurkuma gemahlen", fr: "Curcuma moulu", it: "Curcuma macinata", pack: 35, price: 2.30, rare: false },
+  "red_wine_vinegar": { de: "Rotweinessig", fr: "Vinaigre de vin rouge", it: "Aceto di vino rosso", pack: 500, price: 1.50, rare: false },
+  "sunflower_oil": { de: "Sonnenblumenöl", fr: "Huile de tournesol", it: "Olio di girasole", pack: 1000, price: 3.20, rare: false },
+  "rice_vinegar": { de: "Reisessig", fr: "Vinaigre de riz", it: "Aceto di riso", pack: 250, price: 3.20, rare: false },
+  "salt": { de: "Kochsalz", fr: "Sel de cuisine", it: "Sale da cucina", pack: 1000, price: 1.10, rare: false },
+  "sesame_oil": { de: "Sesamöl", fr: "Huile de sésame", it: "Olio di sesamo", pack: 250, price: 4.90, rare: false },
+  "shawarma_spice": { de: "Kebab-Gewürzmischung", fr: "Mélange d’épices kebab", it: "Miscela di spezie per kebab", pack: 40, price: 2.90, rare: false },
+  "smoked_paprika": { de: "Paprika geräuchert", fr: "Paprika fumé", it: "Paprica affumicata", pack: 40, price: 2.80, rare: false },
+  "sunflower_oil_unref": { de: "Sonnenblumenöl kaltgepresst", fr: "Huile de tournesol pressée à froid", it: "Olio di girasole spremuto a freddo", pack: 500, price: 5.50, rare: false },
+  "buckwheat": { de: "Buchweizen", fr: "Sarrasin", it: "Grano saraceno", pack: 500, price: 3.50, rare: false },
+  "table_vinegar": { de: "Tafelessig", fr: "Vinaigre de table", it: "Aceto da tavola", pack: 1000, price: 1.50, rare: false },
+  "split_peas": { de: "Gelbe Erbsen, halbiert", fr: "Pois cassés jaunes", it: "Piselli gialli spezzati", pack: 500, price: 2.20, rare: false },
+  "pasta": { de: "Hörnli", fr: "Cornettes", it: "Cornetti", pack: 500, price: 0.95, rare: false },
+  "chicken_liver": { de: "Pouletleber", fr: "Foie de poulet", it: "Fegato di pollo", pack: 250, price: 3.50, rare: false },
+  "pollock_fillet": { de: "Alaska-Seelachsfilet, tiefgekühlt", fr: "Filets de colin d’Alaska, surgelés", it: "Filetti di merluzzo d’Alaska, surgelati", pack: 400, price: 5.50, rare: false },
+  "red_beans": { de: "Kidneybohnen, Dose", fr: "Haricots rouges, en boîte", it: "Fagioli rossi kidney, in scatola", pack: 400, price: 1.40, rare: false },
+  "swiss_cheese": { de: "Le Gruyère AOP mild", fr: "Le Gruyère AOP doux", it: "Le Gruyère DOP dolce", pack: 250, price: 5.90, rare: false },
+  "apricot_jam": { de: "Aprikosenkonfitüre", fr: "Confiture d’abricots", it: "Confettura di albicocche", pack: 500, price: 3.20, rare: false },
+  "pearl_barley": { de: "Rollgerste", fr: "Orge perlé", it: "Orzo perlato", pack: 500, price: 1.90, rare: false },
+  "leek": { de: "Lauch", fr: "Poireau", it: "Porro", pack: 1000, price: 4.40, rare: false },
+  "smoked_bacon": { de: "Speckwürfeli", fr: "Lardons fumés", it: "Dadini di pancetta affumicata", pack: 150, price: 3.30, rare: false },
+  "puff_pastry": { de: "Blätterteig, ausgewallt, rund", fr: "Pâte feuilletée abaissée, ronde", it: "Pasta sfoglia spianata, rotonda", pack: 230, price: 2.20, rare: false },
+  "ground_almonds": { de: "Mandeln gemahlen", fr: "Amandes moulues", it: "Mandorle macinate", pack: 200, price: 3.50, rare: false },
+  "dried_yeast": { de: "Trockenhefe", fr: "Levure sèche", it: "Lievito secco", pack: 21, price: 1.60, rare: false },
 };
 // Other stores: store → k → [pack, price, rare], in that country's money and the same units. The first store of each
 // country (АТБ, Lidl) uses PRICES / PRICES_CZ above. Estimates, like everything here.
@@ -4998,7 +5352,7 @@ const STORE_PRICES = {
     "sweet_potato": [1000, 109, false], "tomatoes": [500, 65, false], "cabbage": [1000, 20, false], "zucchini": [500, 52, false], "brynza": [250, 95, false], "butter": [180, 109, false], "cheddar": [150, 115, false], "cottage_cheese": [300, 72, false],
     "cream_33": [200, 79, false], "cream_cheese": [180, 95, false], "eggs": [10, 75, false], "feta": [200, 95, false], "tofu": [300, 109, false], "greek_yogurt": [280, 69, false], "halloumi": [225, 199, false], "hard_cheese": [200, 115, false],
     "kefir": [900, 55, false], "milk": [900, 49, false], "oat_milk": [1000, 99, false], "parmesan": [100, 135, false], "plain_yogurt": [250, 48, false], "sour_cream": [350, 55, false], "soy_milk": [1000, 105, false], "minced_beef": [500, 185, false],
-    "chicken_breast": [600, 175, false], "chicken_thigh_fillet": [600, 165, false], "chicken_thighs": [900, 159, false], "chorizo": [200, 189, false], "herring": [300, 95, false], "hot_smoked_salmon": [150, 249, false], "smoked_salmon": [120, 199, false], "mince_pork_beef": [500, 149, false],
+    "chicken_breast": [600, 175, false], "chicken_thigh_fillet": [600, 165, false], "chicken_thighs": [900, 159, false], "turkey_fillet": [500, 201, false], "turkey_mince": [500, 172, false], "chicken_drumsticks": [1000, 155, false], "pork_neck": [500, 167, false], "beef_stew": [500, 201, false], "sausages": [400, 98, false], "chorizo": [200, 189, false], "herring": [300, 95, false], "hot_smoked_salmon": [150, 249, false], "smoked_salmon": [120, 199, false], "mince_pork_beef": [500, 149, false],
     "mince_pork": [500, 139, false], "pork_ribs": [800, 199, false], "ham": [120, 69, false], "bagels": [4, 89, false], "baguette": [250, 32, false], "pita": [4, 49, false], "rye_bread": [400, 42, false], "white_loaf": [400, 32, false],
     "sourdough": [400, 79, false], "tortillas": [4, 85, false], "wholemeal_bread": [300, 55, false], "crackers": [180, 65, false], "arborio": [500, 109, false], "basmati": [500, 89, false], "cornmeal": [1000, 42, false], "egg_noodles": [250, 55, false],
     "granola": [350, 115, false], "linguine": [500, 75, false], "rice": [1000, 75, false], "millet": [1000, 42, false], "red_lentils": [500, 72, false], "rice_noodles": [200, 65, false], "oats": [500, 42, false], "round_rice": [1000, 65, false],
@@ -5023,7 +5377,7 @@ const STORE_PRICES = {
     "sweet_potato": [1000, 105, false], "tomatoes": [500, 62, false], "cabbage": [1000, 20, false], "zucchini": [500, 50, false], "brynza": [250, 81, false], "butter": [180, 95, false], "cheddar": [150, 92, false], "cottage_cheese": [300, 63, false],
     "cream_33": [200, 70, false], "cream_cheese": [180, 81, false], "eggs": [10, 69, false], "feta": [200, 78, false], "tofu": [300, 105, true], "greek_yogurt": [280, 59, false], "halloumi": [200, 195, true], "hard_cheese": [200, 97, false],
     "kefir": [900, 52, false], "milk": [900, 45, false], "oat_milk": [1000, 89, false], "parmesan": [100, 103, false], "plain_yogurt": [250, 43, false], "sour_cream": [350, 49, false], "soy_milk": [1000, 95, false], "minced_beef": [500, 170, false],
-    "chicken_breast": [600, 165, false], "chicken_thigh_fillet": [600, 154, false], "chicken_thighs": [900, 148, false], "chorizo": [200, 185, true], "herring": [300, 82, false], "hot_smoked_salmon": [150, 235, false], "smoked_salmon": [120, 185, false], "mince_pork_beef": [500, 143, false],
+    "chicken_breast": [600, 165, false], "chicken_thigh_fillet": [600, 154, false], "chicken_thighs": [900, 148, false], "turkey_fillet": [500, 189, false], "turkey_mince": [500, 162, false], "chicken_drumsticks": [1000, 146, false], "pork_neck": [500, 157, false], "beef_stew": [500, 189, false], "sausages": [400, 92, false], "chorizo": [200, 185, true], "herring": [300, 82, false], "hot_smoked_salmon": [150, 235, false], "smoked_salmon": [120, 185, false], "mince_pork_beef": [500, 143, false],
     "mince_pork": [500, 132, false], "pork_ribs": [800, 176, false], "ham": [120, 61, false], "bagels": [4, 79, false], "baguette": [250, 28, false], "pita": [4, 44, false], "rye_bread": [400, 38, false], "white_loaf": [400, 29, false],
     "sourdough": [400, 65, false], "tortillas": [4, 79, false], "wholemeal_bread": [300, 50, false], "crackers": [180, 55, false], "arborio": [500, 105, false], "basmati": [500, 84, false], "cornmeal": [1000, 36, false], "egg_noodles": [250, 50, false],
     "granola": [350, 101, false], "linguine": [500, 67, false], "rice": [1000, 73, false], "millet": [1000, 39, false], "red_lentils": [500, 67, false], "rice_noodles": [200, 62, false], "oats": [500, 39, false], "round_rice": [1000, 62, false],
@@ -5048,7 +5402,7 @@ const STORE_PRICES = {
     "sweet_potato": [1000, 115, false], "tomatoes": [500, 69, false], "cabbage": [1000, 22, false], "zucchini": [500, 55, false], "brynza": [250, 99, false], "butter": [180, 112, false], "cheddar": [150, 119, false], "cottage_cheese": [350, 85, false],
     "cream_33": [200, 82, false], "cream_cheese": [180, 99, false], "eggs": [10, 79, false], "feta": [200, 99, false], "tofu": [300, 115, false], "greek_yogurt": [280, 72, false], "halloumi": [250, 225, false], "hard_cheese": [200, 119, false],
     "kefir": [900, 57, false], "milk": [900, 52, false], "oat_milk": [1000, 105, false], "parmesan": [100, 139, false], "plain_yogurt": [250, 50, false], "sour_cream": [350, 58, false], "soy_milk": [1000, 109, false], "minced_beef": [500, 195, false],
-    "chicken_breast": [600, 179, false], "chicken_thigh_fillet": [600, 169, false], "chicken_thighs": [1000, 179, false], "chorizo": [200, 199, false], "herring": [300, 99, false], "hot_smoked_salmon": [150, 259, false], "smoked_salmon": [120, 209, false], "mince_pork_beef": [500, 155, false],
+    "chicken_breast": [600, 179, false], "chicken_thigh_fillet": [600, 169, false], "chicken_thighs": [1000, 179, false], "turkey_fillet": [500, 210, false], "turkey_mince": [500, 180, false], "chicken_drumsticks": [1000, 162, false], "pork_neck": [500, 174, false], "beef_stew": [500, 210, false], "sausages": [400, 102, false], "chorizo": [200, 199, false], "herring": [300, 99, false], "hot_smoked_salmon": [150, 259, false], "smoked_salmon": [120, 209, false], "mince_pork_beef": [500, 155, false],
     "mince_pork": [500, 145, false], "pork_ribs": [1000, 255, false], "ham": [120, 72, false], "bagels": [4, 95, false], "baguette": [250, 35, false], "pita": [4, 52, false], "rye_bread": [400, 45, false], "white_loaf": [400, 34, false],
     "sourdough": [400, 85, false], "tortillas": [6, 115, false], "wholemeal_bread": [300, 58, false], "crackers": [180, 69, false], "arborio": [500, 115, false], "basmati": [500, 92, false], "cornmeal": [800, 39, false], "egg_noodles": [250, 59, false],
     "granola": [350, 119, false], "linguine": [500, 79, false], "rice": [1000, 79, false], "millet": [1000, 45, false], "red_lentils": [500, 75, false], "rice_noodles": [200, 69, false], "oats": [500, 45, false], "round_rice": [1000, 69, false],
@@ -5073,7 +5427,7 @@ const STORE_PRICES = {
     "sweet_potato": [1000, 88, false], "tomatoes": [1000, 105, false], "cabbage": [3000, 48, false], "zucchini": [1000, 85, false], "brynza": [1000, 280, false], "butter": [500, 235, false], "cheddar": [1000, 520, false], "cottage_cheese": [1000, 180, false],
     "cream_33": [1000, 290, false], "cream_cheese": [1500, 560, false], "eggs": [30, 180, false], "feta": [1000, 330, false], "tofu": [300, 90, false], "greek_yogurt": [500, 95, false], "halloumi": [250, 180, false], "hard_cheese": [1000, 410, false],
     "kefir": [900, 46, false], "milk": [1000, 44, false], "oat_milk": [1000, 80, false], "parmesan": [1000, 850, false], "plain_yogurt": [500, 72, false], "sour_cream": [1000, 120, false], "soy_milk": [1000, 85, false], "minced_beef": [1000, 290, false],
-    "chicken_breast": [2000, 470, false], "chicken_thigh_fillet": [2000, 440, false], "chicken_thighs": [2000, 280, false], "chorizo": [250, 180, false], "herring": [1000, 230, false], "hot_smoked_salmon": [250, 330, false], "smoked_salmon": [500, 640, false], "mince_pork_beef": [1000, 245, false],
+    "chicken_breast": [2000, 470, false], "chicken_thigh_fillet": [2000, 440, false], "chicken_thighs": [2000, 280, false], "turkey_fillet": [1000, 320, false], "turkey_mince": [1000, 275, false], "chicken_drumsticks": [2000, 250, false], "pork_neck": [1500, 400, false], "beef_stew": [1000, 330, false], "sausages": [1000, 190, false], "chorizo": [250, 180, false], "herring": [1000, 230, false], "hot_smoked_salmon": [250, 330, false], "smoked_salmon": [500, 640, false], "mince_pork_beef": [1000, 245, false],
     "mince_pork": [1000, 225, false], "pork_ribs": [1500, 280, false], "ham": [500, 200, false], "bagels": [4, 70, false], "baguette": [250, 24, false], "pita": [6, 52, false], "rye_bread": [700, 55, false], "white_loaf": [600, 38, false],
     "sourdough": [500, 70, false], "tortillas": [6, 90, false], "wholemeal_bread": [500, 62, false], "crackers": [500, 120, false], "arborio": [1000, 170, false], "basmati": [1000, 135, false], "cornmeal": [1000, 30, false], "egg_noodles": [500, 80, false],
     "granola": [1000, 230, false], "linguine": [500, 55, false], "rice": [5000, 290, false], "millet": [1000, 33, false], "red_lentils": [1000, 105, false], "rice_noodles": [400, 95, false], "oats": [1000, 60, false], "round_rice": [5000, 250, false],
@@ -5099,7 +5453,7 @@ const STORE_PRICES = {
     "sweet_potato": [1000, 102, false], "tomatoes": [500, 60, false], "cabbage": [1000, 20, false], "zucchini": [500, 50, false], "brynza": [250, 82, false], "butter": [180, 96, false], "cheddar": [150, 93, false], "cottage_cheese": [300, 64, false],
     "cream_33": [200, 71, false], "cream_cheese": [180, 82, false], "eggs": [10, 68, false], "feta": [200, 78, false], "tofu": [300, 104, true], "greek_yogurt": [280, 60, false], "halloumi": [200, 186, true], "hard_cheese": [200, 98, false],
     "kefir": [900, 52, false], "milk": [900, 46, false], "oat_milk": [1000, 90, false], "parmesan": [100, 104, false], "plain_yogurt": [250, 44, false], "sour_cream": [350, 50, false], "soy_milk": [1000, 96, false], "minced_beef": [500, 168, false],
-    "chicken_breast": [600, 162, false], "chicken_thigh_fillet": [600, 152, false], "chicken_thighs": [900, 146, false], "chorizo": [200, 182, true], "herring": [300, 81, false], "hot_smoked_salmon": [150, 232, false], "smoked_salmon": [120, 182, false], "mince_pork_beef": [500, 141, false],
+    "chicken_breast": [600, 162, false], "chicken_thigh_fillet": [600, 152, false], "chicken_thighs": [900, 146, false], "turkey_fillet": [500, 187, false], "turkey_mince": [500, 160, false], "chicken_drumsticks": [1000, 144, false], "pork_neck": [500, 155, false], "beef_stew": [500, 187, false], "sausages": [400, 91, false], "chorizo": [200, 182, true], "herring": [300, 81, false], "hot_smoked_salmon": [150, 232, false], "smoked_salmon": [120, 182, false], "mince_pork_beef": [500, 141, false],
     "mince_pork": [500, 130, false], "pork_ribs": [800, 174, false], "ham": [120, 60, false], "bagels": [4, 78, false], "baguette": [250, 28, false], "pita": [4, 44, false], "rye_bread": [400, 38, false], "white_loaf": [400, 28, false],
     "sourdough": [400, 64, false], "tortillas": [4, 80, false], "wholemeal_bread": [300, 50, false], "crackers": [180, 54, false], "arborio": [500, 106, false], "basmati": [500, 83, false], "cornmeal": [1000, 36, false], "egg_noodles": [250, 50, false],
     "granola": [350, 100, false], "linguine": [500, 66, false], "rice": [1000, 72, false], "millet": [1000, 38, false], "red_lentils": [500, 66, false], "rice_noodles": [200, 61, false], "oats": [500, 38, false], "round_rice": [1000, 62, false],
@@ -5123,7 +5477,7 @@ const STORE_PRICES = {
     "sweet_potato": [1000, 99, false], "tomatoes": [500, 59, false], "cabbage": [1000, 19, false], "zucchini": [500, 49, false], "brynza": [250, 82, false], "butter": [180, 96, false], "cheddar": [150, 94, false], "cottage_cheese": [300, 64, false],
     "cream_33": [200, 72, false], "cream_cheese": [180, 82, false], "eggs": [10, 68, false], "feta": [200, 79, false], "tofu": [300, 102, true], "greek_yogurt": [280, 61, false], "halloumi": [225, 199, true], "hard_cheese": [200, 99, false],
     "kefir": [900, 52, false], "milk": [900, 46, false], "oat_milk": [1000, 92, false], "parmesan": [100, 105, false], "plain_yogurt": [250, 44, false], "sour_cream": [350, 50, false], "soy_milk": [1000, 98, true], "minced_beef": [500, 166, false],
-    "chicken_breast": [600, 160, false], "chicken_thigh_fillet": [600, 150, false], "chicken_thighs": [900, 144, false], "chorizo": [200, 180, true], "herring": [300, 80, false], "hot_smoked_salmon": [150, 230, true], "smoked_salmon": [120, 180, false], "mince_pork_beef": [500, 139, false],
+    "chicken_breast": [600, 160, false], "chicken_thigh_fillet": [600, 150, false], "chicken_thighs": [900, 144, false], "turkey_fillet": [500, 186, false], "turkey_mince": [500, 159, false], "chicken_drumsticks": [1000, 143, false], "pork_neck": [500, 154, false], "beef_stew": [500, 186, false], "sausages": [400, 90, false], "chorizo": [200, 180, true], "herring": [300, 80, false], "hot_smoked_salmon": [150, 230, true], "smoked_salmon": [120, 180, false], "mince_pork_beef": [500, 139, false],
     "mince_pork": [500, 128, false], "pork_ribs": [800, 171, false], "ham": [120, 59, false], "bagels": [4, 78, true], "baguette": [250, 27, false], "pita": [4, 43, false], "rye_bread": [400, 38, false], "white_loaf": [400, 28, false],
     "sourdough": [400, 62, false], "tortillas": [4, 82, false], "wholemeal_bread": [300, 49, false], "crackers": [180, 54, false], "arborio": [500, 108, true], "basmati": [500, 82, false], "cornmeal": [1000, 36, false], "egg_noodles": [250, 50, false],
     "granola": [350, 99, false], "linguine": [500, 66, false], "rice": [1000, 72, false], "millet": [1000, 38, false], "red_lentils": [500, 66, false], "rice_noodles": [200, 60, false], "oats": [500, 38, false], "round_rice": [1000, 61, false],
@@ -5148,7 +5502,7 @@ const STORE_PRICES = {
     "sweet_potato": [1000, 89, false], "tomatoes": [500, 54, false], "cabbage": [1000, 18, false], "zucchini": [500, 44, false], "brynza": [250, 76, false], "butter": [180, 92, false], "cheddar": [150, 87, false], "cottage_cheese": [300, 59, false],
     "cream_33": [200, 66, false], "cream_cheese": [180, 76, false], "eggs": [10, 64, false], "feta": [200, 73, false], "tofu": [300, 92, false], "greek_yogurt": [280, 56, false], "halloumi": [250, 199, false], "hard_cheese": [200, 92, false],
     "kefir": [900, 49, false], "milk": [900, 43, false], "oat_milk": [1000, 82, false], "parmesan": [100, 97, false], "plain_yogurt": [250, 41, false], "sour_cream": [350, 46, false], "soy_milk": [1000, 85, false], "minced_beef": [500, 155, false],
-    "chicken_breast": [600, 150, false], "chicken_thigh_fillet": [600, 140, false], "chicken_thighs": [900, 135, false], "chorizo": [200, 159, false], "herring": [300, 75, false], "hot_smoked_salmon": [150, 215, false], "smoked_salmon": [120, 165, false], "mince_pork_beef": [500, 130, false],
+    "chicken_breast": [600, 150, false], "chicken_thigh_fillet": [600, 140, false], "chicken_thighs": [900, 135, false], "turkey_fillet": [500, 175, false], "turkey_mince": [500, 150, false], "chicken_drumsticks": [1000, 135, false], "pork_neck": [500, 145, false], "beef_stew": [500, 175, false], "sausages": [400, 85, false], "chorizo": [200, 159, false], "herring": [300, 75, false], "hot_smoked_salmon": [150, 215, false], "smoked_salmon": [120, 165, false], "mince_pork_beef": [500, 130, false],
     "mince_pork": [500, 120, false], "pork_ribs": [800, 160, false], "ham": [120, 55, false], "bagels": [4, 72, false], "baguette": [250, 26, false], "pita": [4, 42, false], "rye_bread": [400, 37, false], "white_loaf": [400, 27, false],
     "sourdough": [400, 62, false], "tortillas": [6, 89, false], "wholemeal_bread": [300, 47, false], "crackers": [180, 52, false], "arborio": [500, 89, false], "basmati": [500, 72, false], "cornmeal": [1000, 31, false], "egg_noodles": [250, 44, false],
     "granola": [350, 85, false], "linguine": [500, 58, false], "rice": [1000, 63, false], "millet": [1000, 34, false], "red_lentils": [500, 58, false], "rice_noodles": [200, 49, false], "oats": [500, 34, false], "round_rice": [1000, 53, false],
@@ -5173,7 +5527,7 @@ const STORE_PRICES = {
     "sweet_potato": [1000, 59, false], "tomatoes": [500, 45, false], "cabbage": [1000, 22, false], "zucchini": [500, 39, false], "brynza": [250, 55, false], "butter": [250, 62, false], "cheddar": [200, 59, false], "cottage_cheese": [250, 33, false],
     "cream_33": [250, 39, false], "cream_cheese": [150, 39, false], "eggs": [10, 62, false], "feta": [200, 59, false], "tofu": [180, 45, false], "greek_yogurt": [400, 49, false], "halloumi": [225, 79, false], "hard_cheese": [250, 59, false],
     "kefir": [500, 29, false], "milk": [1000, 25, false], "oat_milk": [1000, 45, false], "parmesan": [150, 69, false], "plain_yogurt": [400, 29, false], "sour_cream": [200, 25, false], "soy_milk": [1000, 45, false], "minced_beef": [500, 159, false],
-    "chicken_breast": [500, 119, false], "chicken_thigh_fillet": [500, 115, false], "chicken_thighs": [1000, 99, false], "chorizo": [200, 69, false], "herring": [200, 49, false], "hot_smoked_salmon": [150, 99, false], "smoked_salmon": [100, 79, false], "mince_pork_beef": [500, 115, false],
+    "chicken_breast": [500, 119, false], "chicken_thigh_fillet": [500, 115, false], "chicken_thighs": [1000, 99, false], "turkey_fillet": [500, 169, false], "turkey_mince": [400, 99, false], "chicken_drumsticks": [1000, 109, false], "pork_neck": [1000, 189, false], "beef_stew": [500, 169, false], "sausages": [400, 69, false], "chorizo": [200, 69, false], "herring": [200, 49, false], "hot_smoked_salmon": [150, 99, false], "smoked_salmon": [100, 79, false], "mince_pork_beef": [500, 115, false],
     "mince_pork": [500, 99, false], "pork_ribs": [1000, 149, false], "ham": [100, 39, false], "bagels": [4, 55, false], "baguette": [250, 25, false], "pita": [4, 35, false], "rye_bread": [500, 45, false], "white_loaf": [500, 35, false],
     "sourdough": [500, 59, false], "tortillas": [6, 45, false], "wholemeal_bread": [500, 49, false], "crackers": [150, 39, false], "arborio": [500, 59, false], "basmati": [500, 49, false], "cornmeal": [500, 35, false], "egg_noodles": [250, 39, false],
     "granola": [500, 69, false], "linguine": [500, 45, false], "rice": [1000, 49, false], "millet": [500, 35, false], "red_lentils": [500, 45, false], "rice_noodles": [200, 45, false], "oats": [500, 29, false], "round_rice": [1000, 49, false],
@@ -5198,7 +5552,7 @@ const STORE_PRICES = {
     "sweet_potato": [1000, 49, true], "tomatoes": [500, 39, false], "cabbage": [1000, 19, false], "zucchini": [500, 35, false], "brynza": [250, 45, true], "butter": [250, 54, false], "cheddar": [200, 49, true], "cottage_cheese": [250, 28, false],
     "cream_33": [250, 34, false], "cream_cheese": [150, 35, false], "eggs": [10, 54, false], "feta": [200, 49, false], "tofu": [200, 39, true], "greek_yogurt": [400, 44, false], "halloumi": [225, 69, true], "hard_cheese": [250, 49, false],
     "kefir": [500, 25, false], "milk": [1000, 21, false], "oat_milk": [1000, 35, false], "parmesan": [150, 55, true], "plain_yogurt": [400, 24, false], "sour_cream": [200, 22, false], "soy_milk": [1000, 39, true], "minced_beef": [500, 139, false],
-    "chicken_breast": [500, 99, false], "chicken_thigh_fillet": [500, 95, true], "chicken_thighs": [1000, 89, false], "chorizo": [200, 59, true], "herring": [200, 45, false], "hot_smoked_salmon": [150, 89, true], "smoked_salmon": [100, 69, false], "mince_pork_beef": [500, 99, false],
+    "chicken_breast": [500, 99, false], "chicken_thigh_fillet": [500, 95, true], "chicken_thighs": [1000, 89, false], "turkey_fillet": [500, 149, false], "turkey_mince": [400, 89, true], "chicken_drumsticks": [1000, 99, false], "pork_neck": [1000, 169, false], "beef_stew": [500, 149, false], "sausages": [400, 59, false], "chorizo": [200, 59, true], "herring": [200, 45, false], "hot_smoked_salmon": [150, 89, true], "smoked_salmon": [100, 69, false], "mince_pork_beef": [500, 99, false],
     "mince_pork": [500, 89, false], "pork_ribs": [1000, 129, false], "ham": [100, 34, false], "bagels": [4, 49, true], "baguette": [250, 19, false], "pita": [4, 32, true], "rye_bread": [500, 37, false], "white_loaf": [500, 27, false],
     "sourdough": [500, 49, true], "tortillas": [6, 39, false], "wholemeal_bread": [500, 42, false], "crackers": [150, 35, true], "arborio": [500, 49, true], "basmati": [500, 45, false], "cornmeal": [500, 29, true], "egg_noodles": [250, 35, true],
     "granola": [500, 59, false], "linguine": [500, 39, true], "rice": [1000, 42, false], "millet": [500, 29, false], "red_lentils": [500, 39, false], "rice_noodles": [200, 39, true], "oats": [500, 24, false], "round_rice": [1000, 42, false],
@@ -5223,7 +5577,7 @@ const STORE_PRICES = {
     "sweet_potato": [1000, 52, false], "tomatoes": [500, 39, false], "cabbage": [1000, 17, false], "zucchini": [500, 35, false], "brynza": [250, 45, false], "butter": [250, 55, false], "cheddar": [200, 54, false], "cottage_cheese": [250, 29, false],
     "cream_33": [250, 35, false], "cream_cheese": [150, 35, false], "eggs": [10, 59, false], "feta": [200, 54, false], "tofu": [180, 39, false], "greek_yogurt": [400, 49, false], "halloumi": [200, 69, false], "hard_cheese": [250, 54, false],
     "kefir": [500, 25, false], "milk": [1000, 23, false], "oat_milk": [1000, 35, false], "parmesan": [150, 59, false], "plain_yogurt": [400, 25, false], "sour_cream": [200, 22, false], "soy_milk": [1000, 42, false], "minced_beef": [500, 145, false],
-    "chicken_breast": [500, 105, false], "chicken_thigh_fillet": [500, 95, false], "chicken_thighs": [1000, 92, false], "chorizo": [200, 59, false], "herring": [200, 49, false], "hot_smoked_salmon": [150, 95, false], "smoked_salmon": [100, 75, false], "mince_pork_beef": [500, 99, false],
+    "chicken_breast": [500, 105, false], "chicken_thigh_fillet": [500, 95, false], "chicken_thighs": [1000, 92, false], "turkey_fillet": [500, 149, false], "turkey_mince": [400, 89, false], "chicken_drumsticks": [1000, 99, false], "pork_neck": [1000, 169, false], "beef_stew": [500, 149, false], "sausages": [400, 59, false], "chorizo": [200, 59, false], "herring": [200, 49, false], "hot_smoked_salmon": [150, 95, false], "smoked_salmon": [100, 75, false], "mince_pork_beef": [500, 99, false],
     "mince_pork": [500, 95, false], "pork_ribs": [1000, 119, false], "ham": [100, 39, false], "bagels": [4, 54, false], "baguette": [250, 19, false], "pita": [4, 34, false], "rye_bread": [500, 39, false], "white_loaf": [500, 32, false],
     "sourdough": [500, 54, false], "tortillas": [6, 44, false], "wholemeal_bread": [500, 49, false], "crackers": [150, 39, false], "arborio": [500, 49, false], "basmati": [500, 45, false], "cornmeal": [500, 29, false], "egg_noodles": [250, 35, false],
     "granola": [500, 62, false], "linguine": [500, 42, false], "rice": [1000, 49, false], "millet": [500, 32, false], "red_lentils": [500, 39, false], "rice_noodles": [200, 42, false], "oats": [500, 25, false], "round_rice": [1000, 49, false],
@@ -5248,7 +5602,7 @@ const STORE_PRICES = {
     "sweet_potato": [1000, 55, false], "tomatoes": [500, 45, false], "cabbage": [1000, 24, false], "zucchini": [500, 42, false], "brynza": [250, 52, false], "butter": [250, 62, false], "cheddar": [200, 55, false], "cottage_cheese": [250, 35, false],
     "cream_33": [250, 39, false], "cream_cheese": [150, 39, false], "eggs": [10, 69, false], "feta": [200, 54, false], "tofu": [180, 45, false], "greek_yogurt": [400, 54, false], "halloumi": [225, 85, false], "hard_cheese": [250, 54, false],
     "kefir": [500, 29, false], "milk": [1000, 26, false], "oat_milk": [1000, 39, false], "parmesan": [150, 69, false], "plain_yogurt": [400, 29, false], "sour_cream": [200, 24, false], "soy_milk": [1000, 45, false], "minced_beef": [500, 165, false],
-    "chicken_breast": [500, 119, false], "chicken_thigh_fillet": [500, 109, false], "chicken_thighs": [1000, 99, false], "chorizo": [200, 69, false], "herring": [200, 52, false], "hot_smoked_salmon": [150, 109, false], "smoked_salmon": [100, 85, false], "mince_pork_beef": [500, 119, false],
+    "chicken_breast": [500, 119, false], "chicken_thigh_fillet": [500, 109, false], "chicken_thighs": [1000, 99, false], "turkey_fillet": [500, 169, false], "turkey_mince": [400, 99, false], "chicken_drumsticks": [1000, 109, false], "pork_neck": [1000, 189, false], "beef_stew": [500, 169, false], "sausages": [400, 69, false], "chorizo": [200, 69, false], "herring": [200, 52, false], "hot_smoked_salmon": [150, 109, false], "smoked_salmon": [100, 85, false], "mince_pork_beef": [500, 119, false],
     "mince_pork": [500, 99, false], "pork_ribs": [1000, 149, false], "ham": [100, 42, false], "bagels": [4, 55, false], "baguette": [250, 25, false], "pita": [4, 35, false], "rye_bread": [500, 49, false], "white_loaf": [500, 39, false],
     "sourdough": [500, 55, false], "tortillas": [6, 45, false], "wholemeal_bread": [500, 55, false], "crackers": [150, 39, false], "arborio": [500, 59, false], "basmati": [500, 54, false], "cornmeal": [500, 32, false], "egg_noodles": [250, 44, false],
     "granola": [500, 72, false], "linguine": [500, 44, false], "rice": [1000, 55, false], "millet": [500, 35, false], "red_lentils": [500, 49, false], "rice_noodles": [200, 45, false], "oats": [500, 29, false], "round_rice": [1000, 54, false],
@@ -5273,7 +5627,7 @@ const STORE_PRICES = {
     "sweet_potato": [1000, 55, false], "tomatoes": [500, 42, false], "cabbage": [1000, 22, false], "zucchini": [500, 42, false], "brynza": [250, 49, false], "butter": [250, 59, false], "cheddar": [200, 52, false], "cottage_cheese": [250, 32, false],
     "cream_33": [250, 35, false], "cream_cheese": [150, 35, false], "eggs": [10, 62, false], "feta": [200, 52, false], "tofu": [180, 42, false], "greek_yogurt": [400, 49, false], "halloumi": [225, 79, false], "hard_cheese": [250, 52, false],
     "kefir": [500, 25, false], "milk": [1000, 24, false], "oat_milk": [1000, 39, false], "parmesan": [150, 65, false], "plain_yogurt": [400, 25, false], "sour_cream": [200, 24, false], "soy_milk": [1000, 42, false], "minced_beef": [500, 155, false],
-    "chicken_breast": [500, 112, false], "chicken_thigh_fillet": [500, 99, false], "chicken_thighs": [1000, 92, false], "chorizo": [200, 65, false], "herring": [200, 52, false], "hot_smoked_salmon": [150, 99, false], "smoked_salmon": [100, 79, false], "mince_pork_beef": [500, 109, false],
+    "chicken_breast": [500, 112, false], "chicken_thigh_fillet": [500, 99, false], "chicken_thighs": [1000, 92, false], "turkey_fillet": [500, 159, false], "turkey_mince": [400, 89, false], "chicken_drumsticks": [1000, 109, false], "pork_neck": [1000, 179, false], "beef_stew": [500, 159, false], "sausages": [400, 59, false], "chorizo": [200, 65, false], "herring": [200, 52, false], "hot_smoked_salmon": [150, 99, false], "smoked_salmon": [100, 79, false], "mince_pork_beef": [500, 109, false],
     "mince_pork": [500, 92, false], "pork_ribs": [1000, 139, false], "ham": [100, 35, false], "bagels": [4, 55, false], "baguette": [250, 22, false], "pita": [4, 39, false], "rye_bread": [500, 42, false], "white_loaf": [500, 34, false],
     "sourdough": [500, 54, false], "tortillas": [6, 45, false], "wholemeal_bread": [500, 52, false], "crackers": [150, 39, false], "arborio": [500, 55, false], "basmati": [500, 52, false], "cornmeal": [500, 32, false], "egg_noodles": [250, 42, false],
     "granola": [500, 62, false], "linguine": [500, 45, false], "rice": [1000, 52, false], "millet": [500, 32, false], "red_lentils": [500, 42, false], "rice_noodles": [200, 44, false], "oats": [500, 29, false], "round_rice": [1000, 52, false],
@@ -5299,7 +5653,7 @@ const STORE_PRICES = {
     "sweet_potato": [1000, 4.40, false], "tomatoes": [500, 2.60, false], "cabbage": [1000, 2.80, false], "zucchini": [500, 2.20, false], "brynza": [200, 3.85, false], "butter": [200, 3.35, false], "cheddar": [200, 3.95, false], "cottage_cheese": [500, 2.45, false],
     "cream_33": [250, 2.70, false], "cream_cheese": [200, 2.20, false], "eggs": [10, 5.40, false], "feta": [200, 3.30, false], "tofu": [250, 3.00, false], "greek_yogurt": [500, 3.35, false], "halloumi": [200, 4.45, false], "hard_cheese": [250, 4.05, false],
     "kefir": [500, 2.40, false], "milk": [1000, 1.85, false], "oat_milk": [1000, 2.30, false], "parmesan": [200, 4.65, false], "plain_yogurt": [500, 1.55, false], "sour_cream": [180, 2.05, false], "soy_milk": [1000, 2.25, false], "minced_beef": [500, 10.35, false],
-    "chicken_breast": [500, 15.25, false], "chicken_thigh_fillet": [500, 11.10, false], "chicken_thighs": [1000, 13.60, false], "chorizo": [200, 4.95, false], "herring": [200, 3.50, false], "hot_smoked_salmon": [125, 5.60, false], "smoked_salmon": [100, 4.45, false], "mince_pork_beef": [500, 8.25, false],
+    "chicken_breast": [500, 15.25, false], "chicken_thigh_fillet": [500, 11.10, false], "chicken_thighs": [1000, 13.60, false], "turkey_fillet": [400, 12.75, false], "turkey_mince": [350, 7.50, false], "chicken_drumsticks": [600, 9.05, false], "pork_neck": [600, 17.80, false], "beef_stew": [500, 21.05, false], "sausages": [200, 4.55, false], "chorizo": [200, 4.95, false], "herring": [200, 3.50, false], "hot_smoked_salmon": [125, 5.60, false], "smoked_salmon": [100, 4.45, false], "mince_pork_beef": [500, 8.25, false],
     "mince_pork": [500, 7.50, false], "pork_ribs": [1000, 14.95, false], "ham": [150, 3.45, false], "bagels": [4, 3.45, false], "baguette": [250, 1.75, false], "pita": [4, 2.60, false], "rye_bread": [500, 3.90, false], "white_loaf": [500, 2.05, false],
     "sourdough": [500, 4.50, false], "tortillas": [8, 3.10, false], "wholemeal_bread": [500, 3.25, false], "crackers": [200, 3.10, false], "arborio": [1000, 3.45, false], "basmati": [1000, 4.35, false], "cornmeal": [500, 1.85, false], "egg_noodles": [250, 2.30, false],
     "granola": [500, 3.75, false], "linguine": [500, 2.05, false], "rice": [1000, 2.10, false], "millet": [500, 3.20, false], "red_lentils": [500, 2.70, false], "rice_noodles": [250, 2.45, false], "oats": [500, 1.15, false], "round_rice": [1000, 2.50, false],
@@ -5323,7 +5677,7 @@ const STORE_PRICES = {
     "sweet_potato": [1000, 3.75, false], "tomatoes": [500, 2.15, false], "cabbage": [1000, 2.05, false], "zucchini": [500, 2.00, false], "brynza": [200, 3.50, false], "butter": [200, 3.05, false], "cheddar": [200, 3.05, false], "cottage_cheese": [500, 2.15, false],
     "cream_33": [250, 2.10, false], "cream_cheese": [200, 2.10, false], "eggs": [6, 2.65, false], "feta": [200, 2.55, false], "tofu": [250, 2.70, false], "greek_yogurt": [500, 2.85, false], "halloumi": [200, 3.90, true], "hard_cheese": [300, 3.90, false],
     "kefir": [500, 2.05, true], "milk": [1000, 1.35, false], "oat_milk": [1000, 1.90, false], "parmesan": [200, 3.75, false], "plain_yogurt": [500, 1.40, false], "sour_cream": [180, 1.65, false], "soy_milk": [1000, 1.80, false], "minced_beef": [400, 6.25, false],
-    "chicken_breast": [400, 8.35, false], "chicken_thigh_fillet": [500, 9.00, false], "chicken_thighs": [1000, 11.15, false], "chorizo": [200, 3.60, false], "herring": [200, 2.65, false], "hot_smoked_salmon": [125, 5.45, true], "smoked_salmon": [100, 3.85, false], "mince_pork_beef": [500, 7.40, false],
+    "chicken_breast": [400, 8.35, false], "chicken_thigh_fillet": [500, 9.00, false], "chicken_thighs": [1000, 11.15, false], "turkey_fillet": [400, 10.60, false], "turkey_mince": [350, 6.25, false], "chicken_drumsticks": [600, 7.55, false], "pork_neck": [600, 14.85, false], "beef_stew": [500, 17.55, false], "sausages": [200, 3.80, false], "chorizo": [200, 3.60, false], "herring": [200, 2.65, false], "hot_smoked_salmon": [125, 5.45, true], "smoked_salmon": [100, 3.85, false], "mince_pork_beef": [500, 7.40, false],
     "mince_pork": [500, 6.90, false], "pork_ribs": [1000, 12.90, false], "ham": [150, 3.15, false], "bagels": [4, 2.95, false], "baguette": [300, 1.65, false], "pita": [4, 2.30, false], "rye_bread": [500, 2.95, false], "white_loaf": [500, 1.90, false],
     "sourdough": [500, 3.45, false], "tortillas": [8, 3.00, false], "wholemeal_bread": [500, 2.85, false], "crackers": [200, 2.35, false], "arborio": [1000, 2.80, false], "basmati": [1000, 3.55, false], "cornmeal": [500, 1.55, false], "egg_noodles": [250, 2.15, true],
     "granola": [500, 3.60, false], "linguine": [500, 1.60, false], "rice": [1000, 1.80, false], "millet": [500, 2.80, true], "red_lentils": [500, 2.05, false], "rice_noodles": [250, 2.20, true], "oats": [500, 1.00, false], "round_rice": [1000, 2.25, false],
@@ -5347,7 +5701,7 @@ const STORE_PRICES = {
     "sweet_potato": [1000, 3.95, false], "tomatoes": [500, 2.20, false], "cabbage": [1000, 2.20, false], "zucchini": [500, 1.85, false], "brynza": [200, 3.05, false], "butter": [250, 3.40, false], "cheddar": [200, 3.10, false], "cottage_cheese": [500, 1.95, false],
     "cream_33": [250, 1.95, false], "cream_cheese": [200, 2.10, false], "eggs": [10, 3.50, false], "feta": [200, 2.90, false], "tofu": [250, 2.35, false], "greek_yogurt": [500, 2.80, false], "halloumi": [200, 4.00, true], "hard_cheese": [400, 5.60, false],
     "kefir": [500, 1.80, true], "milk": [1000, 1.30, false], "oat_milk": [1000, 2.00, false], "parmesan": [200, 3.55, false], "plain_yogurt": [500, 1.35, false], "sour_cream": [180, 1.60, false], "soy_milk": [1000, 1.90, false], "minced_beef": [500, 7.15, false],
-    "chicken_breast": [600, 13.35, false], "chicken_thigh_fillet": [500, 9.20, false], "chicken_thighs": [1000, 10.55, false], "chorizo": [200, 3.45, false], "herring": [200, 2.85, true], "hot_smoked_salmon": [125, 4.80, false], "smoked_salmon": [100, 3.60, false], "mince_pork_beef": [500, 6.75, false],
+    "chicken_breast": [600, 13.35, false], "chicken_thigh_fillet": [500, 9.20, false], "chicken_thighs": [1000, 10.55, false], "turkey_fillet": [400, 9.20, false], "turkey_mince": [350, 5.40, true], "chicken_drumsticks": [600, 6.55, false], "pork_neck": [600, 12.85, false], "beef_stew": [500, 15.20, false], "sausages": [200, 3.30, false], "chorizo": [200, 3.45, false], "herring": [200, 2.85, true], "hot_smoked_salmon": [125, 4.80, false], "smoked_salmon": [100, 3.60, false], "mince_pork_beef": [500, 6.75, false],
     "mince_pork": [500, 5.75, false], "pork_ribs": [1000, 11.65, false], "ham": [150, 2.95, false], "bagels": [4, 3.10, false], "baguette": [250, 1.30, false], "pita": [4, 2.10, false], "rye_bread": [500, 2.85, false], "white_loaf": [500, 1.65, false],
     "sourdough": [500, 3.30, false], "tortillas": [8, 2.90, false], "wholemeal_bread": [500, 3.00, false], "crackers": [200, 2.25, false], "arborio": [1000, 2.75, false], "basmati": [1000, 3.25, false], "cornmeal": [500, 1.45, false], "egg_noodles": [250, 2.10, true],
     "granola": [500, 3.25, false], "linguine": [500, 1.50, false], "rice": [1000, 1.70, false], "millet": [500, 2.45, true], "red_lentils": [500, 2.00, false], "rice_noodles": [250, 2.20, false], "oats": [500, 1.00, false], "round_rice": [1000, 2.15, false],
@@ -5371,7 +5725,7 @@ const STORE_PRICES = {
     "sweet_potato": [1000, 4.15, false], "tomatoes": [500, 2.20, false], "cabbage": [1000, 2.05, false], "zucchini": [500, 2.00, false], "brynza": [200, 3.15, false], "butter": [250, 3.55, false], "cheddar": [200, 3.40, false], "cottage_cheese": [500, 2.05, false],
     "cream_33": [250, 1.95, false], "cream_cheese": [200, 1.80, false], "eggs": [10, 3.30, false], "feta": [200, 2.95, false], "tofu": [250, 2.35, false], "greek_yogurt": [500, 2.65, false], "halloumi": [200, 3.30, false], "hard_cheese": [400, 4.85, false],
     "kefir": [500, 2.10, true], "milk": [1000, 1.40, false], "oat_milk": [1000, 2.00, false], "parmesan": [200, 4.20, false], "plain_yogurt": [500, 1.20, false], "sour_cream": [180, 1.65, false], "soy_milk": [1000, 1.80, false], "minced_beef": [500, 7.35, false],
-    "chicken_breast": [500, 9.85, false], "chicken_thigh_fillet": [500, 8.85, false], "chicken_thighs": [1000, 10.00, false], "chorizo": [200, 4.10, false], "herring": [200, 2.90, false], "hot_smoked_salmon": [125, 5.00, false], "smoked_salmon": [100, 4.15, false], "mince_pork_beef": [500, 7.20, false],
+    "chicken_breast": [500, 9.85, false], "chicken_thigh_fillet": [500, 8.85, false], "chicken_thighs": [1000, 10.00, false], "turkey_fillet": [400, 9.45, false], "turkey_mince": [350, 5.55, false], "chicken_drumsticks": [600, 6.70, false], "pork_neck": [600, 13.20, false], "beef_stew": [500, 15.60, false], "sausages": [200, 3.35, false], "chorizo": [200, 4.10, false], "herring": [200, 2.90, false], "hot_smoked_salmon": [125, 5.00, false], "smoked_salmon": [100, 4.15, false], "mince_pork_beef": [500, 7.20, false],
     "mince_pork": [500, 6.05, false], "pork_ribs": [1000, 12.90, false], "ham": [150, 2.95, false], "bagels": [4, 2.80, false], "baguette": [250, 1.40, false], "pita": [4, 2.05, false], "rye_bread": [500, 2.75, false], "white_loaf": [500, 1.80, false],
     "sourdough": [500, 3.90, false], "tortillas": [8, 2.60, false], "wholemeal_bread": [500, 2.95, false], "crackers": [200, 2.25, false], "arborio": [1000, 2.65, false], "basmati": [1000, 3.00, false], "cornmeal": [500, 1.60, false], "egg_noodles": [250, 1.95, false],
     "granola": [500, 3.65, false], "linguine": [500, 1.70, false], "rice": [1000, 1.70, false], "millet": [500, 2.80, true], "red_lentils": [500, 2.30, false], "rice_noodles": [250, 2.05, false], "oats": [500, 1.05, false], "round_rice": [1000, 2.15, false],
@@ -5407,7 +5761,7 @@ const STORE_PRICES = {
     "kefir": [500, 2.45, true], "milk": [1000, 1.90, false], "oat_milk": [1000, 2.45, false],
     "parmesan": [150, 3.90, false], "plain_yogurt": [180, 0.70, false], "sour_cream": [180, 2.05, false],
     "soy_milk": [1000, 2.45, false], "minced_beef": [300, 6.60, false], "chicken_breast": [300, 9.25, false],
-    "chicken_thigh_fillet": [500, 12.90, true], "chicken_thighs": [500, 7.40, false], "chorizo": [200, 5.25, true],
+    "chicken_thigh_fillet": [500, 12.90, true], "chicken_thighs": [500, 7.40, false], "turkey_fillet": [400, 13.55, false], "turkey_mince": [350, 8.00, true], "chicken_drumsticks": [600, 9.65, false], "pork_neck": [600, 18.95, false], "beef_stew": [500, 22.40, true], "sausages": [200, 4.85, false], "chorizo": [200, 5.25, true],
     "herring": [200, 3.60, true], "hot_smoked_salmon": [125, 6.15, false], "smoked_salmon": [100, 4.90, false],
     "mince_pork_beef": [300, 5.80, false], "mince_pork": [500, 8.20, false], "pork_ribs": [1000, 15.60, false],
     "ham": [100, 2.65, false], "bagels": [4, 3.90, true], "baguette": [250, 1.80, false], "pita": [4, 2.80, false],
@@ -5465,7 +5819,7 @@ const STORE_PRICES = {
     "kefir": [500, 2.85, false], "milk": [1000, 2.00, false], "oat_milk": [1000, 2.75, false],
     "parmesan": [200, 5.85, false], "plain_yogurt": [500, 1.90, false], "sour_cream": [180, 2.40, false],
     "soy_milk": [1000, 2.75, false], "minced_beef": [500, 12.35, false], "chicken_breast": [500, 18.20, false],
-    "chicken_thigh_fillet": [500, 14.95, false], "chicken_thighs": [1000, 16.25, false],
+    "chicken_thigh_fillet": [500, 14.95, false], "chicken_thighs": [1000, 16.25, false], "turkey_fillet": [400, 14.75, false], "turkey_mince": [350, 8.70, false], "chicken_drumsticks": [600, 10.50, false], "pork_neck": [600, 20.60, false], "beef_stew": [500, 24.40, false], "sausages": [200, 5.25, false],
     "chorizo": [200, 5.85, false], "herring": [200, 4.15, false], "hot_smoked_salmon": [125, 7.15, false],
     "smoked_salmon": [100, 6.10, false], "mince_pork_beef": [500, 11.05, false], "mince_pork": [500, 9.75, false],
     "pork_ribs": [1000, 18.05, false], "ham": [150, 4.55, false], "bagels": [4, 4.55, false],
@@ -5524,7 +5878,7 @@ const STORE_PRICES = {
     "kefir": [500, 3.65, false], "milk": [1000, 2.35, false], "oat_milk": [1000, 3.50, false],
     "parmesan": [200, 8.30, false], "plain_yogurt": [500, 2.55, false], "sour_cream": [180, 3.05, false],
     "soy_milk": [1000, 3.50, false], "minced_beef": [500, 17.55, false], "chicken_breast": [500, 26.30, false],
-    "chicken_thigh_fillet": [500, 21.30, false], "chicken_thighs": [1000, 22.50, false],
+    "chicken_thigh_fillet": [500, 21.30, false], "chicken_thighs": [1000, 22.50, false], "turkey_fillet": [400, 18.90, false], "turkey_mince": [350, 11.10, false], "chicken_drumsticks": [600, 13.45, false], "pork_neck": [600, 26.40, false], "beef_stew": [500, 31.20, false], "sausages": [200, 6.70, false],
     "chorizo": [200, 8.30, false], "herring": [200, 5.60, false], "hot_smoked_salmon": [125, 10.45, false],
     "smoked_salmon": [100, 9.00, false], "mince_pork_beef": [500, 15.30, false], "mince_pork": [500, 13.50, false],
     "pork_ribs": [1000, 25.00, false], "ham": [150, 6.65, false], "bagels": [4, 5.95, false],
@@ -5616,7 +5970,7 @@ const NUTRITION = {
   brynza: [260, 17.9, 20.1, 0.4], butter: [745, 0.5, 82, 0.8], cheddar: [403, 25, 33, 1.3], cottage_cheese: [121, 17, 5, 1.8], cream_33: [322, 2.2, 33, 3], cream_cheese: [342, 6, 34, 4],
   eggs: [143, 12.6, 9.5, 0.7], feta: [264, 14, 21, 4], tofu: [144, 15.8, 8.7, 2.8], greek_yogurt: [97, 9, 5, 4], halloumi: [321, 21, 25, 2], hard_cheese: [356, 25, 27, 2.2],
   kefir: [50, 2.9, 2.5, 4], milk: [52, 2.9, 2.5, 4.7], oat_milk: [46, 1, 1.5, 6.7], parmesan: [392, 35.8, 25.8, 3.2], plain_yogurt: [61, 3.5, 3.3, 4.7], sour_cream: [158, 2.8, 15, 3.2],
-  soy_milk: [43, 3.3, 1.8, 3], minced_beef: [254, 17.2, 20, 0], chicken_breast: [120, 22.5, 2.6, 0], chicken_thigh_fillet: [177, 19, 11, 0], chicken_thighs: [160, 13, 12, 0], chorizo: [455, 24, 38, 2],
+  soy_milk: [43, 3.3, 1.8, 3], minced_beef: [254, 17.2, 20, 0], chicken_breast: [120, 22.5, 2.6, 0], turkey_fillet: [114, 24, 1.5, 0], turkey_mince: [160, 19, 9, 0], chicken_drumsticks: [120, 12.6, 7.6, 0], pork_neck: [260, 15, 22, 0], beef_stew: [180, 19, 11.5, 0], sausages: [260, 11, 23, 2.5], chicken_thigh_fillet: [177, 19, 11, 0], chicken_thighs: [160, 13, 12, 0], chorizo: [455, 24, 38, 2],
   herring: [260, 16, 21.5, 0.5], hot_smoked_salmon: [200, 23, 12, 0], smoked_salmon: [200, 21, 13, 0], mince_pork_beef: [263, 17, 22, 0], mince_pork: [263, 16.9, 21.2, 0], pork_ribs: [190, 11, 16, 0],
   ham: [145, 17, 7.5, 1.5], bagels: [257, 10, 1.6, 50], baguette: [270, 8.8, 1.8, 54], pita: [275, 9.1, 1.2, 55.7], rye_bread: [259, 8.5, 3.3, 48], white_loaf: [265, 8.9, 3.2, 49],
   sourdough: [289, 11.8, 1.8, 56], tortillas: [306, 8.4, 8, 50], wholemeal_bread: [247, 13, 3.4, 41], crackers: [440, 9, 15, 68], arborio: [350, 6.5, 0.6, 79], basmati: [350, 8, 0.7, 78],
@@ -5719,9 +6073,11 @@ const I18N = {
     store_migros: "Migros", store_coop: "Coop", store_denner: "Denner", store_aldi: "Aldi", store_lidl_ch: "Lidl", store_volg: "Volg", store_manor: "Manor", store_globus: "Globus",
     store_metro: "Metro", metroNote: "needs a free METRO card; packs are bigger", storeToast: x => `Prices for ${x}`, storeCheapest: "cheapest", storeDearer: n => `≈ +${n}%`, storeMetroCard: "METRO card",
     country_UA: "🇺🇦 Ukraine", country_CZ: "🇨🇿 Czechia", country_CH: "🇨🇭 Switzerland",
-    thisWeek: "This week", wk_light: "🥗 Light (≤ 500 kcal)", wk_nomeat: "🥦 No meat", wk_nofish: "🚫🐟 No fish", wk_quick: "⏱ Quick (≤ 30 min)", moodTitle: "Budget mood",
+    thisWeek: "This week", wk_meat: "🥩 More meat", meatAria: "Which meat", meat_chicken: "🐔 Chicken", meat_pork: "🐖 Pork", meat_beef: "🐄 Beef", meat_turkey: "🦃 Turkey", wk_light: "🥗 Light (≤ 500 kcal)", wk_nomeat: "🥦 No meat", wk_nofish: "🚫🐟 No fish", wk_quick: "⏱ Quick (≤ 30 min)", moodTitle: "Budget mood",
     mood_save: "💸 Thrifty", mood_normal: "🍽️ Everyday", mood_treat: "🥂 Festive",
-    moodNote_save: "The cheapest meals; the same dish may come back up to 3 times.", moodNote_normal: "A mix of good-value meals, no repeats.", moodNote_treat: "Nicer, dearer dishes for a special week.",
+    moodNote_save: "The cheapest meals; the same dish may come back up to 3 times.", moodNote_normal: "A varied mix that uses most of your budget, no repeats.", moodNote_treat: "Nicer, dearer dishes that use almost all of your budget.",
+    saveTitle: "Want to keep some money?", cheapestWeek: "💸 Show the cheapest week", perPortion: x => `≈ ${x} a portion`,
+    budgetRoom: x => `Even the dearest dishes that suit you leave ≈ ${x}. Add days, meals or people — or just keep it.`,
     myPrefs: "My preferences", city: "City", chooseCity: "Choose your city…", err_bad_city: "Please choose your city.",
     cityAsk: "📍 Which city are you in?", cityWhy: "Prices differ between cities. We'll use it for prices and nearby shops soon.",
     whatYouEat: "What do you eat?", dislikes: "Strong dislikes (optional)", changeLater: "You can change all of this later.", backPlan: "← Back to the plan", fewerOf: x => `${x}: fewer`, moreOf: x => `${x}: more`,
@@ -5767,6 +6123,9 @@ const I18N = {
     hint: type => `Press the button for your ${type} ✨`,
     empty: "🤔 Nothing fits all your filters — try more time, a different meal time, or fewer preferences.",
     anyDiet: "🍽️ Any diet", avoidPrefix: "no ", nothingAvoid: "nothing to avoid",
+    prefsChange: "Change", backupTitle: "Save my data to a file", backupSub: "profile, my recipes, photos, saved days", restoreTitle: "Bring my data back", restoreSub: "from a Pick Meal file", restoreWelcome: "📥 I have a saved Pick Meal file",
+    backupDone: "Saved 💾 Keep the file somewhere safe", backupFailed: "Couldn’t save the file", restoreBad: "That isn’t a Pick Meal file", restoreFailed: "Couldn’t bring the data back",
+    restoreAsk: "Bring this data back?", restoreAskText: d => `From the file saved on ${d}. It replaces what Pick Meal has on this phone now.`, restoreYes: "Bring it back", undo: "Undo", swappedToast: x => `Now: ${x}`, pcDiet: "Diet:", pcAvoid: "I don’t eat:", pcKitchen: "Kitchen:", pcAnyDiet: "anything", pcNothing: "nothing to avoid", pcAllTools: "everything’s there",
     diet_vegetarian: "🥕 Vegetarian", diet_vegan: "🌱 Vegan", diet_pescatarian: "🐟 Pescatarian", diet_light: "🪶 Light (under ~500 kcal)",
     avoid_gluten: "🌾 Gluten", avoid_dairy: "🥛 Dairy (lactose)", avoid_nuts: "🥜 Nuts & peanuts", avoid_eggs: "🥚 Eggs", avoid_fish: "🐟 Fish", avoid_shellfish: "🦐 Shellfish", avoid_soy: "🫘 Soy", avoid_sesame: "🌰 Sesame",
     a_gluten: "gluten", a_dairy: "dairy", a_nuts: "nuts", a_eggs: "eggs", a_fish: "fish", a_shellfish: "shellfish", a_soy: "soy", a_sesame: "sesame",
@@ -5839,9 +6198,11 @@ const I18N = {
     store_migros: "Migros", store_coop: "Coop", store_denner: "Denner", store_aldi: "Aldi", store_lidl_ch: "Lidl", store_volg: "Volg", store_manor: "Manor", store_globus: "Globus",
     store_metro: "Metro", metroNote: "потрібна безкоштовна картка METRO; упаковки більші", storeToast: x => `Ціни для: ${x}`, storeCheapest: "найдешевше", storeDearer: n => `≈ +${n}%`, storeMetroCard: "картка METRO",
     country_UA: "🇺🇦 Україна", country_CZ: "🇨🇿 Чехія", country_CH: "🇨🇭 Швейцарія",
-    thisWeek: "Цього тижня", wk_light: "🥗 Легке (≤ 500 ккал)", wk_nomeat: "🥦 Без м’яса", wk_nofish: "🚫🐟 Без риби", wk_quick: "⏱ Швидко (≤ 30 хв)", moodTitle: "Бюджет",
+    thisWeek: "Цього тижня", wk_meat: "🥩 Більше м’яса", meatAria: "Яке м’ясо", meat_chicken: "🐔 Курка", meat_pork: "🐖 Свинина", meat_beef: "🐄 Яловичина", meat_turkey: "🦃 Індичка", wk_light: "🥗 Легке (≤ 500 ккал)", wk_nomeat: "🥦 Без м’яса", wk_nofish: "🚫🐟 Без риби", wk_quick: "⏱ Швидко (≤ 30 хв)", moodTitle: "Бюджет",
     mood_save: "💸 Економно", mood_normal: "🍽️ Звичайно", mood_treat: "🥂 Святково",
-    moodNote_save: "Найдешевші страви; одна страва може повторитися до 3 разів.", moodNote_normal: "Мікс вигідних страв без повторів.", moodNote_treat: "Смачніші й дорожчі страви для особливого тижня.",
+    moodNote_save: "Найдешевші страви; одна страва може повторитися до 3 разів.", moodNote_normal: "Різноманітні страви на більшу частину бюджету, без повторів.", moodNote_treat: "Смачніші й дорожчі страви майже на весь бюджет.",
+    saveTitle: "Хочеш заощадити?", cheapestWeek: "💸 Показати найдешевший тиждень", perPortion: x => `≈ ${x} за порцію`,
+    budgetRoom: x => `Навіть найдорожчі страви, що тобі підходять, лишають ≈ ${x}. Додай дні, страви чи людей — або просто збережи ці гроші.`,
     myPrefs: "Мої вподобання", city: "Місто", chooseCity: "Обери своє місто…", err_bad_city: "Будь ласка, обери місто.",
     cityAsk: "📍 У якому ти місті?", cityWhy: "Ціни в різних містах різні. Скоро використаємо це для цін і найближчих магазинів.",
     whatYouEat: "Що ти їси?", dislikes: "Що зовсім не любиш (необов’язково)", changeLater: "Усе це можна змінити пізніше.", backPlan: "← Назад до плану", fewerOf: x => `${x}: менше`, moreOf: x => `${x}: більше`,
@@ -5887,6 +6248,9 @@ const I18N = {
     hint: type => `Натисни кнопку, щоб обрати ${UK_MEAL[type]} ✨`,
     empty: "🤔 Жодна страва не підходить — додай часу, обери інший прийом їжі або зменш кількість уподобань.",
     anyDiet: "🍽️ Будь-який раціон", avoidPrefix: "уникаю: ", nothingAvoid: "нічого не уникаю",
+    prefsChange: "Змінити", backupTitle: "Зберегти мої дані у файл", backupSub: "профіль, мої рецепти, фото, збережені дні", restoreTitle: "Повернути мої дані", restoreSub: "з файлу Pick Meal", restoreWelcome: "📥 У мене є збережений файл Pick Meal",
+    backupDone: "Збережено 💾 Тримай файл у надійному місці", backupFailed: "Не вдалося зберегти файл", restoreBad: "Це не файл Pick Meal", restoreFailed: "Не вдалося повернути дані",
+    restoreAsk: "Повернути ці дані?", restoreAskText: d => `З файлу, збереженого ${d}. Він замінить те, що Pick Meal має на цьому телефоні зараз.`, restoreYes: "Повернути", undo: "Скасувати", swappedToast: x => `Тепер: ${x}`, pcDiet: "Раціон:", pcAvoid: "Не їм:", pcKitchen: "Кухня:", pcAnyDiet: "будь-який", pcNothing: "нічого не уникаю", pcAllTools: "усе є",
     diet_vegetarian: "🥕 Вегетаріанське", diet_vegan: "🌱 Веганське", diet_pescatarian: "🐟 Пескатаріанське", diet_light: "🪶 Легке (до ~500 ккал)",
     avoid_gluten: "🌾 Глютен", avoid_dairy: "🥛 Молочне (лактоза)", avoid_nuts: "🥜 Горіхи й арахіс", avoid_eggs: "🥚 Яйця", avoid_fish: "🐟 Риба", avoid_shellfish: "🦐 Морепродукти", avoid_soy: "🫘 Соя", avoid_sesame: "🌰 Кунжут",
     a_gluten: "глютен", a_dairy: "молочне", a_nuts: "горіхи", a_eggs: "яйця", a_fish: "риба", a_shellfish: "морепродукти", a_soy: "соя", a_sesame: "кунжут",
@@ -5908,7 +6272,7 @@ let BRAIN = "server";   // who keeps profiles: "server" (server.py on the Mac) o
 const KITCHEN_OPTS = ["gas", "electric", "oven", "blender", "mixer", "microwave"];   // "My kitchen"; null = not told (everything)
 // CITIES-START (server.py reads this list too, so there is only one: [id, Ukrainian, English, country, Swiss shelf language])
 // Cities where FORKCAST has a price book: Ukraine (АТБ…), Czechia (Lidl…) and Switzerland (Migros…), each with an "other" city.
-// The city decides the country. Swiss cities also say which language the shop shelves use: de, fr or it (no Italian names yet).
+// The city decides the country. Swiss cities also say which language the shop shelves use: de, fr or it.
 const CITY_LIST = [
   ["kyiv", "Київ", "Kyiv", "UA"],
   ["lviv", "Львів", "Lviv", "UA"],
@@ -6388,12 +6752,30 @@ $("close").addEventListener("click", closePanels);
 $("backdrop").addEventListener("click", closePanels);
 document.addEventListener("keydown", e => { if (e.key === "Escape") closePanels(); });
 
-function toast(msg) {
-  const t = $("toast");
-  t.textContent = msg;
-  t.classList.add("show");
+// A short message at the bottom; with undo it carries a «Скасувати» button and stays 6 s (Olena, 2026-12-14)
+function toast(msg, undo) {
+  const el = $("toast");
+  el.textContent = msg;
+  el.classList.toggle("has-undo", !!undo);
+  if (undo) {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "toast-undo"; b.textContent = t("undo");
+    b.addEventListener("click", () => { clearTimeout(toast.timer); el.classList.remove("show"); undo(); });
+    el.append(" ", b);
+  }
+  el.classList.add("show");
   clearTimeout(toast.timer);
-  toast.timer = setTimeout(() => t.classList.remove("show"), 2000);
+  toast.timer = setTimeout(() => el.classList.remove("show"), undo ? 6000 : 2000);
+}
+// Undo for changes in the plan: remember the places and agreed days just before, put them back on «Скасувати»
+function planSnapshot() {
+  const snap = JSON.stringify({ slots: plan.slots, chosen: plan.chosen, agreed: plan.agreed, replace: plan.replace });
+  return () => {
+    Object.assign(plan, JSON.parse(snap));
+    optCache = {}; savePlan();
+    if (sheetOpen) renderSheet(sheetOpen); else renderPlanResult();
+    renderPlanDock(); renderPlanForm();
+  };
 }
 
 $("copy").addEventListener("click", async () => {
@@ -6485,6 +6867,16 @@ function fitsPrefs(m) {
   return !words.some(w => avoidHit(m, w));
 }
 
+// The "What I eat" card on the planner (Olena, 2026-12-14: the thin pill was easy to miss): three short rows and a clear ✎ Змінити
+function prefsCardHTML() {
+  const diet = FILTERS.diet.map(d => t("diet_" + d).replace(/ \(.*\)/, "").replace(/^\S+\s/, ""));
+  const avoid = [...FILTERS.avoid.map(a => t("a_" + a)), ...otherWords()];
+  const lacks = [...(hasTool("hob") ? [] : ["hob"]), ...["oven", "blender", "mixer", "microwave"].filter(k => !hasTool(k))].map(k => t("kn_" + k));
+  const row = (emo, label, text) => `<span class="pc-row"><span aria-hidden="true">${emo}</span><span><small>${esc(label)}</small> ${esc(text)}</span></span>`;
+  return row("🥗", t("pcDiet"), diet.length ? diet.join(", ") : t("pcAnyDiet")) +
+    row("🚫", t("pcAvoid"), avoid.length ? avoid.join(", ") : t("pcNothing")) +
+    row("🍳", t("pcKitchen"), lacks.length ? t("kitchenLacks", lacks.join(", ")) : t("pcAllTools"));
+}
 function prefsSummary() {
   const diet = FILTERS.diet.map(d => t("diet_" + d).replace(/ \(.*\)/, ""));
   const avoid = [...FILTERS.avoid.map(a => t("a_" + a)), ...otherWords()];
@@ -6499,7 +6891,7 @@ function renderHead() {
   $("cb-badge").textContent = cookbook.length;
   $("cb-badge").hidden = cookbook.length === 0;
   $("open-cookbook").setAttribute("aria-label", t("cookbookAria", cookbook.length));
-  $("plan-prefs").textContent = prefsSummary();
+  $("plan-prefs").innerHTML = prefsCardHTML();
 }
 
 function renderPrefs() {
@@ -6542,6 +6934,60 @@ async function api(method, path, body) {
   if (!res.ok) throw { status: res.status, code: data.error || "server" };
   return data;
 }
+// ---------- 💾 Save my data to a file / 📥 bring it back (phone edition, Olena 2026-12-14) ----------
+// Everything Pick Meal keeps in this browser: profile, my recipes, photos, saved days, ticks, fixed prices, theme.
+// So a re-added home-screen icon or a new phone never loses anything. The file stays with the person; nothing is sent anywhere.
+const blobToData = b => new Promise((ok, fail) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = fail; r.readAsDataURL(b); });
+async function allOf(store) {
+  return idb(store, "readonly", (st, done) => new Promise((ok, fail) => {
+    const out = [], req = st.openCursor();
+    req.onsuccess = () => { const c = req.result; if (c) { out.push([c.key, c.value]); c.continue(); } else { done(out); ok(); } };
+    req.onerror = () => fail(req.error);
+  }));
+}
+async function saveMyData() {
+  try {
+    const kv = await allOf("kv"), cookbookRows = await allOf("cookbook"), photos = [];
+    for (const [k, v] of await allOf("photos")) photos.push([k, { type: v.type, updated: v.updated, data: await blobToData(v.blob) }]);
+    const local = Object.keys(localStorage).filter(k => k.startsWith("forkcast")).map(k => [k, localStorage.getItem(k)]);
+    const file = new File([JSON.stringify({ app: "pick-meal", version: 1, saved: nowISO(), kv, cookbook: cookbookRows.map(r => r[1]), photos, local })],
+      `pick-meal-${dateKey(today0())}.json`, { type: "application/json" });
+    // Phones: the share sheet (Save to Files, AirDrop, Telegram…); elsewhere: a normal download
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: "Pick Meal" }); toast(t("backupDone")); return; } catch (e) { if (e.name === "AbortError") return; } }
+    const a = document.createElement("a"); a.href = URL.createObjectURL(file); a.download = file.name;
+    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    toast(t("backupDone"));
+  } catch (e) { toast(t("backupFailed")); }
+}
+// Bring a saved file back: checked first, then it replaces what this phone has (asks before)
+async function restoreMyData(file) {
+  let d;
+  try { d = JSON.parse(await file.text()); } catch (e) { d = null; }
+  const okPhoto = p => Array.isArray(p) && typeof p[0] === "string" && RECIPE_ID.test(p[0]) && p[1] && /^data:image\/(jpeg|png|webp);base64,/.test(p[1].data || "") && p[1].data.length < 6e6;
+  const valid = d && d.app === "pick-meal" && d.version === 1 && Array.isArray(d.kv) && Array.isArray(d.cookbook) && Array.isArray(d.photos) && Array.isArray(d.local) &&
+    d.kv.every(([k, v]) => k === "me" && v && typeof v === "object") &&
+    d.cookbook.every(e => e && typeof e.recipeId === "string" && RECIPE_ID.test(e.recipeId) && e.recipe && typeof e.recipe === "object") &&
+    d.photos.every(okPhoto) && d.local.every(([k, v]) => typeof k === "string" && /^forkcast[-a-z0-9:@._]*$/i.test(k) && typeof v === "string" && v.length < 2e6);
+  if (!valid) { toast(t("restoreBad")); return; }
+  const prof = d.kv.find(([k]) => k === "me");
+  try { if (prof) cleanProfile(prof[1], true); } catch (e) { toast(t("restoreBad")); return; }
+  if (await askUser({ title: t("restoreAsk"), text: t("restoreAskText", d.saved ? new Date(d.saved).toLocaleDateString(lang === "uk" ? "uk-UA" : "en-GB") : "?"), yes: t("restoreYes"), no: t("cancel") }) !== "yes") return;
+  try {
+    for (const store of ["kv", "cookbook", "photos"]) await idb(store, "readwrite", st => st.clear());
+    await idb("kv", "readwrite", st => d.kv.forEach(([k, v]) => st.put(v, k)));
+    await idb("cookbook", "readwrite", st => d.cookbook.forEach(e => st.put(e)));
+    for (const [k, v] of d.photos) {
+      const blob = await (await fetch(v.data)).blob();
+      await idb("photos", "readwrite", st => st.put({ type: v.type, blob, updated: v.updated || nowISO() }, k));
+    }
+    Object.keys(localStorage).filter(k => k.startsWith("forkcast")).forEach(k => localStorage.removeItem(k));
+    d.local.forEach(([k, v]) => localStorage.setItem(k, v));
+    location.reload();
+  } catch (e) { toast(t("restoreFailed")); }
+}
+$("restore-file").addEventListener("change", e => { const f = e.target.files[0]; e.target.value = ""; if (f) restoreMyData(f); });
+$("restore-welcome").addEventListener("click", () => $("restore-file").click());
+
 // ---------- The device brain: profile, cookbook and photos saved only in this browser (IndexedDB) ----------
 // Same paths, answers and rules as server.py, so the rest of the page doesn't need to know which brain it has.
 let deviceDB = null;
@@ -6877,6 +7323,7 @@ function useDeviceBrain() {
   authMode = "signup";
   document.documentElement.classList.add("device-brain");
   $("practice-note").dataset.i18n = "deviceNote";
+  $("restore-welcome").hidden = false;
   applyStatic();
 }
 async function initBrain() {
@@ -7452,13 +7899,13 @@ const book = () => COUNTRY_BOOKS[countryCode()];
 // The store this plan shops at (each person picks one; the first store of the country until they do)
 const currentStore = () => plan && book().stores.includes(plan.store) ? plan.store : book().stores[0];
 const storeName = () => t("store_" + currentStore());
-// The language of the shelf labels where this person lives: Czech, or German / French by Swiss city (none in Ticino yet)
+// The language of the shelf labels where this person lives: Czech, or German / French / Italian by Swiss city
 function shelfLang() {
   const c = countryCode();
   if (c === "CZ") return "cs";
   if (c !== "CH") return "";
   const city = me && CITIES.find(x => x.id === me.city);
-  return city && city.shelf ? (city.shelf === "it" ? "" : city.shelf) : "de";
+  return city && city.shelf ? city.shelf : "de";
 }
 // A product as this store's shelf has it: pack size, price, "not always there", and its name on the shelf (local, localLang)
 function shelf(item) {
@@ -7472,7 +7919,18 @@ const packOf = item => shelf(item).pack;
 const priceKey = item => currentStore() === book().stores[0]
   ? (countryCode() === "UA" ? item.k : countryCode() + ":" + item.k)
   : `${countryCode()}:${currentStore()}:${item.k}`;
-const WEEK_OPTS = ["light", "nomeat", "nofish", "quick", "nopower"];       // this week only, not saved to the profile
+const WEEK_OPTS = ["meat", "light", "nomeat", "nofish", "quick", "nopower"];
+const MEAT_KINDS = ["chicken", "pork", "beef", "turkey"];   // 🥩 More meat: which ones (none chosen = any meat)
+// Which meats a dish has, from its ingredients (ham, bacon and sausages count as pork; liver as chicken)
+const MEAT_WORDS = { chicken: /chicken/i, turkey: /turkey/i, pork: /pork|\bham\b|bacon|chorizo|sausage|frankfurter/i, beef: /beef/i };
+const meatKinds = m => (m.diet || []).includes("pescatarian") ? [] : MEAT_KINDS.filter(k => m.ing.some(i => MEAT_WORDS[k].test(i.n)));
+// With 🥩 on, a place gets a meat dish (of the chosen kinds) whenever its meal time has one that fits
+function meatFirst(list) {
+  if (!plan.week.includes("meat")) return list;
+  const want = plan.meats && plan.meats.length ? plan.meats : MEAT_KINDS;
+  const meaty = list.filter(m => meatKinds(m).some(k => want.includes(k)));
+  return meaty.length ? meaty : list;
+}       // this week only, not saved to the profile
 const MOODS = ["save", "normal", "treat"];   // budget mood: 💸 cheapest (repeats allowed) · 🍽️ a mix · 🥂 nicer, dearer dishes
 let plan = null;        // settings + slots [{ d, type, id, cut }] + cart / home / buy (item keys) + paid
 let planVisit = null;   // while a recipe from the plan is open in the picker: { saved: the picker's own portions }
@@ -7495,6 +7953,7 @@ function loadPlan() {
     budget: whole(p.budget, 1, 100000, book().budget),
     people: whole(p.people ?? (p.adults > 0 ? p.adults + (p.kids || 0) / 2 : null), 1, 10, PLAN_DEFAULT.people),
     week: Array.isArray(p.week) ? p.week.filter(w => WEEK_OPTS.includes(w)) : [],
+    meats: Array.isArray(p.meats) ? p.meats.filter(w => MEAT_KINDS.includes(w)) : [],
     span: p.span === "today" ? "today" : "week",
     agreed: p.agreed && typeof p.agreed === "object" ? Object.fromEntries(Object.keys(p.agreed).filter(d => /^[0-6]$/.test(d)).map(d => [d, 1])) : {},
     chosen: p.chosen && typeof p.chosen === "object" ? Object.fromEntries(Object.keys(p.chosen).filter(k => /^[0-6]\|[a-z]+$/.test(k)).map(k => [k, 1])) : {},
@@ -7516,7 +7975,7 @@ function loadPlan() {
     if (/^\d{4}-\d\d-\d\d$/.test(k) && k >= now && meals.length) plan.saved[k] = { people: whole(v.people, 1, 10, 2), meals };
   }
   if (!p.saved) Object.keys(plan.agreed).forEach(d => saveDay(Number(d)));   // days agreed before saved days existed
-  freshStart();   // every visit starts from the start: only saved days and the shops stay (Olena, 2026-12-07)
+  freshStart(true);   // every visit starts with no dishes; saved days, the shops and the usual week stay (Olena, 2026-12-07, 2026-12-14)
 }
 function savePlan() { try { localStorage.setItem(planKey(), JSON.stringify(plan)); } catch (e) {} }
 function savePrices() { try { localStorage.setItem("forkcast-prices", JSON.stringify(myPrices)); } catch (e) {} }
@@ -7612,7 +8071,7 @@ function chooseMeal(type, used, b, k, not) {
   // a new meal still wins unless the repeat saves more than ~15 ₴
   const times = id => plan.slots.filter(s => s.id === id).length;
   const fresh = fit.filter(m => !used.has(m.id));
-  const list = cheap ? fit.filter(m => times(m.id) < 3) : fresh.length ? fresh : fit;
+  const list = meatFirst(cheap ? fit.filter(m => times(m.id) < 3) : fresh.length ? fresh : fit);
   if (!list.length) return null;
   // 🥂 Святково: any of the dearer half (by what one portion costs at this store), for a nicer week
   if (plan.mood === "treat") {
@@ -7654,6 +8113,7 @@ function makePlan() {
     plan.mood = down; fillSlots(); squeezeToBudget(); plan.mood = mood;
     if (costOfMeals(planMeals()) > costOfMeals(planMeals(mine))) plan.slots = mine;
   }
+  if (costOfMeals(planMeals()) <= plan.budget) spendToBudget();
   plan.cart = []; plan.paid = null;
   editingPrice = null; moveFrom = null; addFor = null; moreFor = null; moreCount = 8;
   optCache = {};
@@ -7661,19 +8121,24 @@ function makePlan() {
   savePlan();
 }
 // Other meals that could take place i (same meal time, fits the person and this week; no repeats, except 💸 Економно up to 3×)
-function altsFor(i, repeats = plan.mood === "save") {
+function altsFor(i, repeats = plan.mood === "save", anyMeat = false) {
   const s = plan.slots[i], had = repeats ? new Set() : savedDishes(), times = id => plan.slots.filter(x => x.id === id).length;
-  return MEALS.filter(m => m.type === s.type && m.id !== s.id && fitsPrefs(m) && fitsWeek(m) &&
+  const all = MEALS.filter(m => m.type === s.type && m.id !== s.id && fitsPrefs(m) && fitsWeek(m) &&
     (repeats ? times(m.id) < 3 : !times(m.id) && !had.has(m.id)));
+  // 🥩 More meat: a meat place only swaps for another meat dish (a place without meat options is free to change)
+  const cur = s.id && mealById(s.id);
+  return !anyMeat && plan.week.includes("meat") && cur && meatFirst([cur]).length && meatFirst(all) !== all ? meatFirst(all) : all;
 }
 const costWith = (i, id) => costOfMeals(plan.slots.map((x, j) => j === i ? id : x.id).map(id => id && mealById(id)).filter(Boolean));
 // The budget is strict: while the plan costs more than the budget, swap in the cheaper meal that saves the most.
 // First without repeats; if that can't fit, a cheap meal may come back (up to 3 times a week), like in 💸 Економно.
 function squeezeToBudget() {
   squeezeOnce(plan.mood === "save");
-  if (costOfMeals(planMeals()) > plan.budget) squeezeOnce(true);
+  // 🥩 a tight budget: a meat place may take a cheaper dish without meat before any dish repeats
+  if (costOfMeals(planMeals()) > plan.budget && plan.week.includes("meat")) squeezeOnce(plan.mood === "save", true);
+  if (costOfMeals(planMeals()) > plan.budget) squeezeOnce(true, true);
 }
-function squeezeOnce(repeats) {
+function squeezeOnce(repeats, anyMeat = false) {
   for (let round = 0; round < 80; round++) {
     const now = costOfMeals(planMeals());
     if (now <= plan.budget) return;
@@ -7681,10 +8146,47 @@ function squeezeOnce(repeats) {
     const need = now - plan.budget;
     const better = (a, b) => plan.mood === "treat" && a >= need ? b < need || a < b : plan.mood === "treat" && b >= need ? false : a > b;
     let best = null;
-    plan.slots.forEach((s, i) => { if (s.id && !isLocked(s)) altsFor(i, repeats).forEach(m => { const save = now - costWith(i, m.id); if (save > 0.5 && (!best || better(save, best.save))) best = { i, id: m.id, save }; }); });
+    plan.slots.forEach((s, i) => { if (s.id && !isLocked(s)) altsFor(i, repeats, anyMeat).forEach(m => { const save = now - costWith(i, m.id); if (save > 0.5 && (!best || better(save, best.save))) best = { i, id: m.id, save }; }); });
     if (!best) return;   // even the cheapest meals don't fit: the budget tile says so honestly
     plan.slots[best.i].id = best.id;
   }
+}
+// The budget is also a goal (Olena, 2026-12-14: "I gave 5000 ₴ and it used 2000"): 🍽️ Звичайно aims for about 88 % of it,
+// 🥂 Святково for almost all, 💸 Економно stays as cheap as it can. Bigger swaps first, a random one each time, so weeks vary.
+const budgetAim = () => plan.mood === "save" ? 0 : plan.budget * (plan.mood === "treat" ? 0.98 : 0.88);
+function spendToBudget() {
+  const aim = budgetAim();
+  if (!aim) return;
+  for (let round = 0; round < plan.slots.length * 2; round++) {
+    const now = costOfMeals(planMeals());
+    if (now >= aim) return;
+    const all = [];
+    plan.slots.forEach((s, i) => { if (s.id && !isLocked(s)) altsFor(i).forEach(m => { const c = costWith(i, m.id); if (c > now + 0.5 && c <= aim) all.push({ i, id: m.id, more: c - now }); }); });
+    if (!all.length) return;   // even the dearest dishes that fit can't use more: the budget tile says so
+    all.sort((a, b) => b.more - a.more);
+    const top = all.slice(0, plan.mood === "treat" ? 3 : Math.max(1, Math.ceil(all.length / 2)));
+    const u = top[Math.floor(Math.random() * top.length)];
+    plan.slots[u.i].id = u.id;
+  }
+}
+// Want to keep some money? The 3 biggest savings (each a different place and meal)
+function savingsFor() {
+  const now = costOfMeals(planMeals()), all = [];
+  plan.slots.forEach((s, i) => { if (s.id && !plan.agreed[s.d]) altsFor(i).forEach(m => { const less = now - costWith(i, m.id); if (less >= (book().cents ? 0.5 : 5)) all.push({ i, id: m.id, less }); }); });
+  all.sort((a, b) => b.less - a.less);
+  const out = [], places = new Set(), meals = new Set();
+  for (const u of all) { if (places.has(u.i) || meals.has(u.id)) continue; out.push(u); places.add(u.i); meals.add(u.id); if (out.length === 3) break; }
+  return out;
+}
+function savingsHTML() {
+  if (plan.mood === "save") return "";
+  const downs = savingsFor();
+  if (!downs.length) return "";
+  return `<div class="upgrades"><p class="label">${esc(t("saveTitle"))}</p>` + downs.map(u => {
+    const from = loc(mealById(plan.slots[u.i].id)).name, to = loc(mealById(u.id)).name;
+    return `<div class="up-row"><span><b>−${esc(fmtMoney(u.less))}</b> · ${esc(t("upRow", { to, from, day: plan.span === "today" ? "" : dayShort(plan.slots[u.i].d) }))}</span>
+      <button type="button" class="soft-btn" data-up="${u.i}" data-upid="${esc(u.id)}">${esc(t("upTake"))}</button></div>`;
+  }).join("") + `<button type="button" class="soft-btn" data-act="cheapest">${esc(t("cheapestWeek"))}</button></div>`;
 }
 // A little more for a nicer meal: the 3 smallest price steps up (each a different place and a different meal)
 function upgradesFor() {
@@ -7727,14 +8229,14 @@ function swapSlots(i, j) {
 function removeMeal(i) {
   const s = plan.slots[i];
   if (!s || !s.id) return;
-  const name = loc(mealById(s.id) || { name: "" }).name;
+  const name = loc(mealById(s.id) || { name: "" }).name, undo = planSnapshot();
   s.id = null; s.cut = false; s.removed = true;
   plan.chosen[slotKey(s)] = 1;
   if (plan.agreed[s.d]) { delete plan.agreed[s.d]; plan.replace[s.d] = 1; }
   moveFrom = null; addFor = null; optCache = {};
   savePlan();
   renderPlanResult(); renderPlanDock();
-  toast(t("removedToast", name));
+  toast(t("removedToast", name), undo);
   const li = document.querySelector(`#plan-days [data-slot="${i}"]`);
   if (li) { li.querySelector("button").focus({ preventScroll: true }); if (!reduceMotion) li.animate([{ opacity: .3, transform: "scale(.94)" }, { opacity: 1, transform: "none" }], { duration: 420, easing: SPRING }); }
 }
@@ -7840,6 +8342,8 @@ function renderPlanForm() {
   $("week-chips").innerHTML = WEEK_OPTS.map(w =>
     `<button type="button" class="chip" data-week="${w}" aria-pressed="${plan.week.includes(w)}">${esc(t("wk_" + w))}</button>`).join("");
   renderWeekNote();
+  $("meat-chips").hidden = !plan.week.includes("meat");
+  $("meat-chips").innerHTML = MEAT_KINDS.map(k => `<button type="button" class="chip" data-meat="${k}" aria-pressed="${(plan.meats || []).includes(k)}">${esc(t("meat_" + k))}</button>`).join("");
   $("mood-chips").innerHTML = MOODS.map(md =>
     `<button type="button" role="radio" data-mood="${md}" aria-checked="${plan.mood === md}" aria-pressed="${plan.mood === md}">${esc(t("mood_" + md))}</button>`).join("");
   // All three notes sit in one spot and only the chosen one shows, so the screen never jumps (Olena, 2026-12-10)
@@ -7850,7 +8354,7 @@ function renderPlanForm() {
     return `<button type="button" class="chip${sv ? " saved" : ""}" data-day="${d}" aria-pressed="${plan.days.includes(d)}" aria-label="${esc(longDate(dt))}${sv ? ", " + esc(t("agreedBadge")) : ""}">${esc(dayShort(d))}<small>${dt.getDate()}</small></button>`; }).join("");
   $("plan-type-chips").innerHTML = TYPES.map(v =>
     `<button type="button" class="chip" data-ptype="${v}" aria-pressed="${plan.types.includes(v)}">${esc(t("type_" + v))}</button>`).join("");
-  $("plan-prefs").textContent = prefsSummary();
+  $("plan-prefs").innerHTML = prefsCardHTML();
   $("span-switch").innerHTML = ["week", "today"].map(v =>
     `<button type="button" role="radio" data-span="${v}" aria-checked="${plan.span === v}">${esc(t("span_" + v))}</button>`).join("");
   $("days-group").hidden = plan.span === "today";
@@ -7867,8 +8371,12 @@ function budgetHTML() {
   const filled = planMeals(), total = costOfMeals(filled), over = total > plan.budget;
   const meta = t("planMeta", { meals: filled.length, p: decimal(portionsOf(plan)) });
   const remix = `<button type="button" class="soft-btn" data-act="remix">${esc(t("remix"))}</button>`;
+  const portions = filled.length * portionsOf(plan);
+  const each = portions ? `<p class="budget-meta">${esc(t("perPortion", fmtMoney(total / portions)))}</p>` : "";
+  // Lots left even after the dearest fitting dishes: say so honestly and how to use it (or keep it)
+  const room = plan.mood !== "save" && filled.length && total < plan.budget * 0.6 ? `<p>${esc(t("budgetRoom", fmtMoney(plan.budget - total)))}</p>` : "";
   if (!over) return { over, html: `<p class="label">${esc(t("yourBudget", fmtMoney(plan.budget)))}</p><span class="big diff">${esc(t("budgetLeft", fmtMoney(plan.budget - total)))}</span>
-    <p class="budget-meta">${esc(meta)}</p><div class="budget-actions">${remix}</div>${upgradesHTML()}` };
+    ${room}<p class="budget-meta">${esc(meta)}</p>${each}<div class="budget-actions">${remix}</div>${upgradesHTML()}${savingsHTML()}` };
   const fit = fitToBudget().length;
   const text = fit ? t("overText", { budget: fmtMoney(plan.budget), fit, all: filled.length, need: fmtMoney(total) })
     : t("overNone", fmtMoney(Math.min(...filled.map(m => costOfMeals([m])))));
@@ -7939,10 +8447,13 @@ async function unsaveDay(key) {
 }
 // "Start over": a clean main screen. Saved days and the chosen shops stay
 const unsavedDays = () => deckDays().filter(d => !plan.agreed[d]);
-function freshStart() {
+// usual = opening the app: the usual week (budget, people, days, meal times, mood) is remembered; «↺ Спочатку» resets it too
+function freshStart(usual) {
   dockOpen = false;
-  Object.assign(plan, { slots: [], agreed: {}, chosen: {}, replace: {}, home: [], cart: [], buy: [], listStep: "home", week: [], mood: "normal", span: "week", people: PLAN_DEFAULT.people, budget: book().budget, types: [...PLAN_DEFAULT.types] });
-  plan.days = PLAN_DEFAULT.days.filter(d => !savedOn(d));
+  if (usual && plan.span === "today") { const r = book().step / 10; plan.budget = Math.round(plan.budget * 4 / (5 * r)) * (5 * r); }   // back to a week's money
+  Object.assign(plan, { slots: [], agreed: {}, chosen: {}, replace: {}, home: [], cart: [], buy: [], listStep: "home", week: [], meats: [], span: "week" });
+  if (!usual || !plan.types.length) Object.assign(plan, { mood: "normal", people: PLAN_DEFAULT.people, budget: book().budget, types: [...PLAN_DEFAULT.types] });
+  plan.days = (usual && plan.days.length ? plan.days : PLAN_DEFAULT.days).filter(d => !savedOn(d));
 }
 async function startOver() {
   if (unsavedDays().length && (await askUser({ title: t("askOver"), text: t("askOverText") + (savedKeys().length ? "\n" + t("savedStay") : ""), yes: t("askOverYes"), no: t("cancel") })) !== "yes") return;
@@ -8065,6 +8576,19 @@ function openSheet(name, { push = true } = {}) {
   requestAnimationFrame(() => sh.classList.add("open"));
   setTimeout(() => { const f = sh.querySelector("[data-close-sheet]"); if (f) f.focus({ preventScroll: true }); }, 350);
 }
+// Jump between 🍽️ Рецепти and 🛒 Покупки without closing: the pill slides, then the other sheet takes its place
+function switchSheet(name) {
+  if (!sheetOpen || sheetOpen === name) return;
+  const from = $("sheet-" + sheetOpen), tabs = from.querySelector(".sheet-tabs");
+  if (tabs) tabs.style.setProperty("--i", name === "shop" ? 1 : 0);
+  if (history.state && history.state.sheet) history.replaceState({ ...history.state, sheet: name }, "");
+  setTimeout(() => {
+    from.setAttribute("aria-hidden", "true");
+    openSheet(name, { push: false });
+    $("sheet-" + name).querySelectorAll("[data-switch]").forEach(b => { if (b.dataset.switch === name) b.focus({ preventScroll: true }); });
+  }, reduceMotion ? 0 : 160);
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-switch]"); if (b) switchSheet(b.dataset.switch); });
 function closeSheetUI() {
   closeChooser();
   if (!sheetOpen) return;
@@ -8111,10 +8635,12 @@ function closeChooser() {
 function chooseMealFor(i, id) {
   const s = plan.slots[i];
   if (!s || !mealById(id)) return;
+  const undo = planSnapshot(), was = s.id;
   s.id = id; s.cut = false; s.removed = false;
   plan.chosen[slotKey(s)] = 1;
   optCache = {};
-  if (plan.agreed[s.d]) { delete plan.agreed[s.d]; plan.replace[s.d] = 1; toast(t("changedUnagree")); }
+  if (plan.agreed[s.d]) { delete plan.agreed[s.d]; plan.replace[s.d] = 1; toast(t("changedUnagree"), undo); }
+  else if (was && was !== id) toast(t("swappedToast", loc(mealById(id)).name), undo);
   savePlan(); closeChooser();
   setTimeout(() => {
     renderPlanResult(); renderPlanDock();
@@ -8156,6 +8682,7 @@ function replanKeep(keepAll = false) {
   plan.slots.forEach((s, i) => { if (!s.id && dropped.has(s.d)) { optCache = {}; s.id = (optionsFor(i)[0] || {}).id || null; } });
   Object.keys(plan.agreed).forEach(d => { if (!plan.slots.some(s => s.d === Number(d))) delete plan.agreed[d]; });
   squeezeToBudget();
+  if (costOfMeals(planMeals()) <= plan.budget) spendToBudget();
   optCache = {};
   deckAt = Math.max(0, deckDays().indexOf(at));
   Object.keys(plan.agreed).forEach(d => saveDay(Number(d), false));   // the number of people may have changed
@@ -8185,7 +8712,8 @@ function profileHTML() {
     <div class="menu">${n ? row("my-recipes", "📂", t("myRecipes"), t("myRecipesSub", n)) : `<p class="pbox">${esc(t("myRecipesHint"))}</p>`}
       ${row("my-plan", "📅", t("myPlan"), a ? t("myPlanSub", a) : t("myPlanNone"))}
       ${row("what-i-eat", "🥗", t("whatIEat"), t("whatIEatSub"))}
-      ${row("edit-profile", "✎", t("editProfile"), t("editProfileSub"))}</div>`;
+      ${row("edit-profile", "✎", t("editProfile"), t("editProfileSub"))}
+      ${BRAIN === "device" ? row("backup", "💾", t("backupTitle"), t("backupSub")) + row("restore", "📥", t("restoreTitle"), t("restoreSub")) : ""}</div>`;
 }
 // 📂 My recipes: folders lying on top of each other, breakfast at the bottom; tap one and it grows to the full sheet
 const FOLDER_ORDER = ["dessert", "snack", "dinner", "lunch", "brunch", "breakfast"];
@@ -8458,7 +8986,14 @@ $("plan-view").addEventListener("click", async e => {
     if (again) again.focus({ preventScroll: true });
   } else if (d.week) {
     plan.week = toggleKey(plan.week, d.week, !plan.week.includes(d.week));
-    savePlan(); el.setAttribute("aria-pressed", plan.week.includes(d.week)); renderWeekNote(); replanKeep();
+    // 🥩 More meat and 🥦 No meat can't both be on
+    const other = { meat: "nomeat", nomeat: "meat" }[d.week];
+    if (other && plan.week.includes(d.week)) plan.week = plan.week.filter(w => w !== other);
+    savePlan(); renderPlanForm(); replanKeep();
+    const again = document.querySelector(`[data-week="${d.week}"]`); if (again) again.focus({ preventScroll: true });
+  } else if (d.meat) {
+    plan.meats = toggleKey(plan.meats || [], d.meat, !(plan.meats || []).includes(d.meat));
+    savePlan(); el.setAttribute("aria-pressed", plan.meats.includes(d.meat)); replanKeep();
   } else if (d.ptype) {
     plan.types = toggleKey(plan.types, d.ptype, !plan.types.includes(d.ptype));
     savePlan(); el.setAttribute("aria-pressed", plan.types.includes(d.ptype)); if (plan.types.length) replanKeep(true);
@@ -8474,6 +9009,7 @@ $("plan-view").addEventListener("click", async e => {
   } else if (d.deck !== undefined) { const k = Number(d.deck); if (k !== deckAt) { const dir = k > deckAt ? 1 : -1; deckAt = k; renderDeck(dir); document.querySelector(`[data-deck="${k}"]`).focus({ preventScroll: true }); } }
   else if (d.deckStep) stepDay(Number(d.deckStep));
   else if (d.opt !== undefined) { stepOption(Number(d.opt), Number(d.dir)); const b = document.querySelector(`[data-opt="${d.opt}"][data-dir="${d.dir}"]`); if (b) b.focus({ preventScroll: true }); }
+  else if (d.act === "cheapest") { plan.mood = "save"; plan.chosen = {}; savePlan(); renderPlanForm(); replanKeep(); toast(t("mood_save")); }
   else if (d.act === "remix") { if (unsavedDays().length) { plan.chosen = {}; replanKeep(); } else toast(t("allAgreed")); }
   else if (d.act === "start-over") startOver();
   else if (d.act === "saved-shop") openSheet("buy");
@@ -8482,7 +9018,7 @@ $("plan-view").addEventListener("click", async e => {
   else if (d.saved) { const [k, n] = d.saved.split("|"), sv = plan.saved[k]; if (sv) openMeal(mealById(sv.meals[n][1]), sv.people); }
   else if (d.up !== undefined) {
     const i = Number(d.up);
-    if (plan.slots[i] && mealById(d.upid)) { plan.slots[i].id = d.upid; plan.slots[i].cut = false; optCache = {}; deckAt = Math.max(0, deckDays().indexOf(plan.slots[i].d)); savePlan(); renderPlanResult(); toast(t("upDone")); }
+    if (plan.slots[i] && mealById(d.upid)) { const undo = planSnapshot(); plan.slots[i].id = d.upid; plan.slots[i].cut = false; optCache = {}; deckAt = Math.max(0, deckDays().indexOf(plan.slots[i].d)); savePlan(); renderPlanResult(); renderPlanDock(); toast(t("upDone"), undo); }
   }
   else if (d.act === "fit") {
     squeezeToBudget();
@@ -8605,6 +9141,8 @@ $("plan-view").addEventListener("click", e => {
   else if (d.act === "my-plan") openSheet("myplan");
   else if (d.act === "what-i-eat") { renderPrefs(); openPanel("prefs", "close-prefs"); }
   else if (d.act === "edit-profile") openProfilePanel();
+  else if (d.act === "backup") saveMyData();
+  else if (d.act === "restore") $("restore-file").click();
 });
 $("plan-view").addEventListener("keydown", e => {
   const f = e.target.closest && e.target.closest("[data-fold]");
