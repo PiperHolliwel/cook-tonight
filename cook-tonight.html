@@ -1277,6 +1277,10 @@
   .pay-main { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-size: 1.1rem; font-weight: 800; }
   .pay-main b { font-size: clamp(1.8rem, 8vw, 2.3rem); font-weight: 900; letter-spacing: -.02em; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .pay-small { font-size: .84rem; font-weight: 600; }
+  .ai-box { display: grid; gap: 8px; margin-top: 16px; padding: 16px; border-radius: 22px; background: var(--sky); color: var(--on-color); }
+  .ai-box .ai-cart { width: 100%; justify-content: center; }
+  .ai-box .note { margin: 0; color: var(--on-color); }
+  .ai-box a { color: inherit; font-weight: 800; }
   .pay-bar .pick { width: 100%; padding: 12px 16px; border-color: var(--on-color); box-shadow: 3px 3px 0 var(--on-color); }
 
   /* Calendar strip and the day card */
@@ -6136,6 +6140,9 @@ const I18N = {
     needBuy: "Need to buy", alreadyHave: "Already have", copy: "📋 Copy what I need", haveAll: "Nothing — you have it all! 🎉", tickHint: "Tick what's already in your kitchen",
     allSet: "All set — time to cook! 👩‍🍳", thingsToBuy: n => `${n} ${n === 1 ? "thing" : "things"} to buy`,
     listFor: name => `Shopping list for ${name}:`, copied: "Copied! 📋 Paste it into Notes or a message",
+    aiCart: shop => `🤖 Fill my ${shop} cart with AI`, aiCartNote: shop => `Copies a message for ChatGPT or Claude with ${shop} connected: it puts everything in your cart, and you check and pay in the ${shop} app.`, aiCartHow: "How to connect ↗",
+    aiAsk: shop => `Please add these groceries to my ${shop} cart. For each one pick the closest pack size at the best price; if something is missing, suggest a similar product. Only fill the cart: don't place or pay for an order.`,
+    aiAskEnd: "When you're done, show me what you added and the total.", aiCopied: shop => `Copied! 🤖 Paste it into ChatGPT or Claude with ${shop} connected`,
     prefsTitle: "My preferences", prefsSub: "Saved in your profile. Every plan respects them.", myDiet: "My diet", iAvoid: "I avoid", other: "Anything else?",
     otherPh: "e.g. sesame, mushrooms, shellfish",
     medical: "⚠️ A helper, not medical advice — always check the labels on what you buy.", done: "Done",
@@ -6261,6 +6268,9 @@ const I18N = {
     needBuy: "Треба купити", alreadyHave: "Уже є", copy: "📋 Копіювати, що треба", haveAll: "Нічого — у тебе все є! 🎉", tickHint: "Познач те, що вже є на кухні",
     allSet: "Усе готово — час готувати! 👩‍🍳", thingsToBuy: n => `Купити: ${n}`,
     listFor: name => `Список покупок для ${name}:`, copied: "Скопійовано! 📋 Встав у Нотатки чи повідомлення",
+    aiCart: shop => `🤖 Зібрати кошик у ${shop} через AI`, aiCartNote: shop => `Скопіює повідомлення для ChatGPT чи Claude з підключеним ${shop}: помічник покладе все в твій кошик, а перевіряєш і оплачуєш ти в застосунку ${shop}.`, aiCartHow: "Як підключити ↗",
+    aiAsk: shop => `Додай, будь ласка, ці продукти в мій кошик ${shop}. Для кожного обери найближчий розмір пакування за найкращою ціною; якщо чогось немає, запропонуй схоже. Тільки кошик: не оформлюй і не оплачуй замовлення.`,
+    aiAskEnd: "Наприкінці покажи, що ти додав, і загальну суму.", aiCopied: shop => `Скопійовано! 🤖 Встав у ChatGPT чи Claude з підключеним ${shop}`,
     prefsTitle: "Мої вподобання", prefsSub: "Зберігається в профілі. Кожен план їх враховує.", myDiet: "Мій раціон", iAvoid: "Я уникаю", other: "Ще щось?",
     otherPh: "напр.: кунжут, гриби, морепродукти",
     medical: "⚠️ Це підказка, а не медична порада — завжди перевіряй етикетки на продуктах.", done: "Готово",
@@ -8814,6 +8824,8 @@ function listHTML(b) {
     ${groups}
     ${pantryHTML}
     <p class="note">${esc(t("priceHint"))}</p>
+    ${!atHomeStep && AI_SHOP[countryCode()] && buying.length ? `<div class="ai-box"><button type="button" class="soft-btn ai-cart" data-act="copy-ai">${esc(t("aiCart", AI_SHOP[countryCode()].name))}</button>
+      <p class="note">${esc(t("aiCartNote", AI_SHOP[countryCode()].name))} <a href="${AI_SHOP[countryCode()].help}" target="_blank" rel="noopener">${esc(t("aiCartHow"))}</a></p></div>` : ""}
     <div class="pay-bar" aria-live="polite">
       <p class="pay-main"><span>${esc(t("toPay"))}</span><b>≈&nbsp;${esc(fmtMoney(total))}</b></p>
       <p class="pay-small">${esc(atHome ? t("payWhole", { all: fmtMoney(total + atHome), home: fmtMoney(atHome) }) : t("payNoHome"))}</p>
@@ -8908,11 +8920,22 @@ function commitPrice(input, keep) {
   const b = document.querySelector(`[data-price="${CSS.escape(k)}"]`);
   if (b) b.focus({ preventScroll: true });
 }
-async function copyPlanList() {
+// 🤖 Shops with an official door for AI assistants (MCP; Olena 2026-12-14): the person connects the shop in ChatGPT or Claude,
+// pastes this message, and the assistant fills their cart. Pick Meal itself never talks to the shop or sees their account.
+const AI_SHOP = {
+  UA: { name: "Сільпо", help: "https://ai-factory.silpo.ua/", label: i => i.uk },
+  CZ: { name: "Rohlík", help: "https://www.rohlik.cz/stranka/mcp-server", label: i => (LOCAL_BOOKS.CZ[i.k] || {}).cs || i.en }
+};
+async function copyPlanList(ai) {
   const saved = sheetOpen === "buy", b = saved ? savedBasket() : basketOf(planMeals(), planK());
   // Only what still has to be bought: not at home, not already in the cart, no pantry basics
   const toBuy = () => [...b.values()].filter(r => counts(r.item) && !ticks().cart.includes(r.item.k));
   const rows = saved ? withSaved(toBuy) : toBuy();
+  const shop = ai && AI_SHOP[countryCode()];
+  if (shop) {
+    const items = rows.map(r => `- ${shop.label(r.item)} — ${r.packs} × ${fmtAmount(packOf(r.item), r.item.unit)}`);
+    return copyText([t("aiAsk", shop.name), "", ...items, "", t("aiAskEnd")].join("\n"), t("aiCopied", shop.name));
+  }
   const lines = [t("listHeader") + " (" + storeName() + ")"];
   for (const sec of SECTIONS) {
     const list = rows.filter(r => r.item.sec === sec);
@@ -8921,10 +8944,12 @@ async function copyPlanList() {
     list.forEach(r => lines.push(`☐ ${itemName(r.item)}${shelf(r.item).local ? ` (${shelf(r.item).local})` : ""} — ${r.packs} × ${fmtAmount(packOf(r.item), r.item.unit)} (≈ ${fmtMoney(r.cost)})`));
   }
   lines.push("", t("toBuyTotal", fmtMoney(rows.reduce((sum, r) => sum + r.cost, 0))));
-  const text = lines.join("\n");
+  copyText(lines.join("\n"), t("copied"));
+}
+async function copyText(text, done) {
   try { await navigator.clipboard.writeText(text); }
   catch (e) { const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); }
-  toast(t("copied"));
+  toast(done);
 }
 // Tick a product in the list that's open. "I already have it" also takes it out of the cart. Agreed days' own list follows along
 function tickProduct(list, k, on) {
@@ -9027,6 +9052,7 @@ $("plan-view").addEventListener("click", async e => {
     optCache = {}; savePlan(); renderPlanResult(); popPlan();
   } else if (d.act === "budget") { $("plan-budget").focus(); $("plan-budget").select(); }
   else if (d.act === "copy") copyPlanList();
+  else if (d.act === "copy-ai") copyPlanList(true);
   else if (d.listStep) {
     (sheetOpen === "buy" ? plan.savedTicks : plan).listStep = d.listStep; savePlan(); renderPlanResult();
     document.querySelector(".list-steps").closest(".plan-list").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
