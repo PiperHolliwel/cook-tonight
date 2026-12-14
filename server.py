@@ -47,7 +47,7 @@ AVOIDS = {"gluten", "dairy", "nuts", "eggs", "fish", "shellfish", "soy", "sesame
 # My kitchen: what the person can cook with. Empty means "not told yet" (the planner then assumes everything).
 KITCHEN = {"gas", "electric", "oven", "blender", "mixer", "microwave"}
 # Cities live in the page (between CITIES-START and CITIES-END), so the phone edition has them too and there is one list.
-# Each row: [id, Ukrainian, English, country]. The city decides the country (and so the prices and currency).
+# Each row: [id, Ukrainian, English, country, Swiss shelf language]. The city decides the country (and so the prices and currency).
 def read_cities():
     text = PAGE.read_text(encoding="utf-8")
     block = re.search(r"// CITIES-START.*?const CITY_LIST = (\[.*?\n\]);", text, re.S)
@@ -406,7 +406,7 @@ class Handler(BaseHTTPRequestHandler):
         return {"countries": COUNTRIES}, 200
 
     def cities(self, db):
-        return {"cities": [{"id": r[0], "uk": r[1], "en": r[2], "country": r[3]} for r in CITY_ROWS]}, 200
+        return {"cities": [{"id": r[0], "uk": r[1], "en": r[2], "country": r[3], "shelf": r[4] if len(r) > 4 else None} for r in CITY_ROWS]}, 200
 
     def signup(self, db):
         data = self.read_json()

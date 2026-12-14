@@ -2035,7 +2035,7 @@ const KEYWORDS = {
   eggs: { has: ["egg", "mayonnaise", "mayo"], not: ["eggplant"] },
   honey: { has: ["honey"], not: [] },
   gluten: { has: ["flour", "bread", "pita", "bagel", "pasta", "spaghetti", "linguine", "penne", "noodle", "tortilla", "bun", "wrap", "couscous",
-      "bulgur", "barley", "oat", "granola", "soy sauce", "dumpling", "flatbread", "cracker", "croissant", "seitan", "wheat", "semolina", "rye", "spelt",
+      "bulgur", "barley", "oat", "granola", "soy sauce", "dumpling", "flatbread", "cracker", "croissant", "seitan", "wheat", "semolina", "rye", "spelt", "pastry",
       "stock"],   // stock cubes often contain wheat (checker, 2026-12-04)
     not: ["rice noodle", "corn tortilla", "rice flour", "almond flour", "gluten-free", "bunch", "buckwheat"] },
   nuts: { has: ["peanut", "almond", "cashew", "walnut", "hazelnut", "pecan", "pistachio", "macadamia", "nut butter", "pine nut"], not: [] },
@@ -4203,7 +4203,238 @@ const STARTER_MEALS = [
         "Злий і промий квасолю та злегка розімни її виделкою.",
         "Виклади 2 тортильї, намаж квасолею, зверху поклади курку, чедер і половину сальси; накрий двома іншими тортильями.",
         "Протри сковорідку й підсмаж кожну кесадилью на середньому вогні по 2–3 хв з кожного боку, доки не зарум’яниться й сир не розтане.",
-        "Наріж трикутниками й подавай із рештою сальси."] } }
+        "Наріж трикутниками й подавай із рештою сальси."] } },
+  // 🇨🇭 Swiss dishes (2026-12-14): 2 per meal time, famous and everyday, written and checked by helpers
+  { e: "🥣", name: "Birchermüesli (Swiss Bircher Muesli with Grated Apple)", d: "Oats, yogurt and lots of freshly grated apple — the breakfast a Zurich doctor invented and the whole world copied.", t: 20,
+    type: "breakfast", tools: [], cuisine: "swiss", country: "CH", src: "Swissmilk (swissmilk.ch)", url: "https://www.swissmilk.ch/de/rezepte-kochideen/rezepte/LM200806_89/birchermueesli/", kcal: 400, diet: VEGGIE, contains: ["gluten", "dairy", "nuts"],
+    ing: [{ n: "Rolled oats", q: "60 g" }, { n: "Milk", q: "100 ml" }, { n: "Plain yogurt", q: "250 g" }, { n: "Lemon juice", q: "1 tbsp" },
+      { n: "Ground cinnamon", q: "¼ tsp" }, { n: "Apples", q: "2 (300 g)" }, { n: "Berries", q: "100 g" }, { n: "Ground almonds", q: "2 tbsp" },
+      { n: "Honey", q: "1 tbsp" }],
+    steps: ["Mix the oats with the milk in a bowl and leave them to soften for 10 min.",
+      "Stir in the yogurt, lemon juice and cinnamon.",
+      "Grate the apples with their skin on a coarse grater straight into the bowl, leaving the core behind, and stir at once so they stay pale.",
+      "Fold in the berries (thaw frozen ones first) and the ground almonds; add a splash of milk if it's too thick.",
+      "Sweeten with the honey, spoon into two bowls and eat straight away."],
+    uk: { name: "Бірхермюслі (швейцарські мюслі з тертим яблуком)", d: "Вівсянка, йогурт і багато свіжотертого яблука — сніданок, який вигадав цюрихський лікар, а підхопив увесь світ.",
+      ing: [{ n: "Вівсяні пластівці", q: "60 г" }, { n: "Молоко", q: "100 мл" }, { n: "Йогурт натуральний", q: "250 г" }, { n: "Лимонний сік", q: "1 ст. л." },
+        { n: "Мелена кориця", q: "¼ ч. л." }, { n: "Яблука", q: "2 (300 г)" }, { n: "Ягоди", q: "100 г" }, { n: "Мелений мигдаль", q: "2 ст. л." },
+        { n: "Мед", q: "1 ст. л." }],
+      steps: ["Змішай пластівці з молоком у мисці й залиш на 10 хв, щоб набухли.",
+        "Вмішай йогурт, лимонний сік і корицю.",
+        "Натри яблука зі шкіркою на крупній тертці просто в миску, серцевину залиш, і одразу перемішай, щоб не потемніли.",
+        "Додай ягоди (заморожені спершу розморозь) і мелений мигдаль; якщо надто густо, долий трохи молока.",
+        "Підсолоди медом, розклади у дві миски й одразу їж."] } },
+  { e: "🥚", name: "Swiss Zmorge (Bread, Butter, Jam, Emmental & a Soft-Boiled Egg)", d: "The everyday Swiss breakfast table: crusty bread, butter and jam, a slice of cheese, an egg and a mug of hot cocoa.", t: 15,
+    type: "breakfast", tools: ["hob"], cuisine: "swiss", country: "CH", src: "Swiss home cooking", kcal: 640, diet: VEGGIE, contains: ["gluten", "dairy", "eggs"],
+    ing: [{ n: "Eggs", q: "2" }, { n: "Milk", q: "300 ml" }, { n: "Cocoa powder", q: "2 tsp" }, { n: "Sugar", q: "2 tsp" },
+      { n: "Crusty bread", q: "160 g" }, { n: "Butter", q: "20 g" }, { n: "Apricot jam", q: "40 g" }, { n: "Emmental or vegetarian hard cheese", q: "60 g" },
+      { n: "Salt", q: "1 pinch" }],
+    steps: ["Bring a small saucepan of water to the boil, lower in the eggs and boil them for 6 min for a soft, runny yolk.",
+      "Meanwhile warm the milk in another small saucepan on medium heat until steaming, then whisk in the cocoa and sugar.",
+      "Cut the bread into thick slices and the cheese into thin slices.",
+      "Cool the eggs under cold water for 30 seconds and set them in egg cups with a pinch of salt.",
+      "Put everything on the table: spread the bread with butter and jam, eat the cheese on the side and drink the hot cocoa."],
+    uk: { name: "Швейцарський сніданок цморге (хліб, масло, джем, емменталь і яйце некруто)", d: "Звичайний швейцарський сніданок: хрусткий хліб, масло й джем, скибочка сиру, яйце й чашка гарячого какао.",
+      ing: [{ n: "Яйця", q: "2" }, { n: "Молоко", q: "300 мл" }, { n: "Какао-порошок", q: "2 ч. л." }, { n: "Цукор", q: "2 ч. л." },
+        { n: "Хрусткий хліб", q: "160 г" }, { n: "Вершкове масло", q: "20 г" }, { n: "Абрикосовий джем", q: "40 г" }, { n: "Сир емменталь (або вегетаріанський твердий сир)", q: "60 г" },
+        { n: "Сіль", q: "дрібка" }],
+      steps: ["Закип’яти воду в невеликій каструлі, опусти яйця й вари 6 хв, щоб жовток лишився рідким.",
+        "Тим часом нагрій молоко в іншій каструльці на середньому вогні, доки не піде пара, і вмішай віничком какао й цукор.",
+        "Наріж хліб товстими скибками, а сир — тонкими.",
+        "Остуди яйця під холодною водою 30 секунд і постав у підставки для яєць; посоли дрібкою солі.",
+        "Неси все на стіл: намащуй хліб маслом і джемом, сир їж поруч і запивай гарячим какао."] } },
+  { e: "🥔", name: "Berner Rösti with Bacon & Fried Eggs", d: "A golden, crisp potato cake with smoky bacon, the way they make it in Bern, with two fried eggs on top.", t: 80,
+    type: "brunch", tools: ["hob"], cuisine: "swiss", country: "CH", src: "Swissmilk (swissmilk.ch)", url: "https://www.swissmilk.ch/de/rezepte-kochideen/rezepte/LM200905_89/berner-roesti/", kcal: 540, diet: [], contains: ["dairy", "eggs"],
+    ing: [{ n: "Potatoes", q: "600 g" }, { n: "Salt", q: "½ tsp" }, { n: "Smoked bacon", q: "60 g" }, { n: "Butter", q: "30 g" },
+      { n: "Eggs", q: "2" }, { n: "Black pepper", q: "1 pinch" }, { n: "Chives", q: "5 g" }],
+    steps: ["Boil the potatoes in their skins for 15–20 min, until just soft. Let them cool completely, at least 30 min (or boil them the day before).",
+      "Peel the potatoes and grate them on a coarse grater into a bowl. Dice the bacon and mix it in with the salt.",
+      "Melt 20 g of the butter in a wide non-stick frying pan on medium heat. Add the potato and fry for 5 min, turning it now and then.",
+      "Press it into a flat, even cake and fry on low heat for 10 min without stirring.",
+      "Slide the rösti onto a large plate, flip it back into the pan and fry the other side on low heat for 12–15 min, until golden and crisp.",
+      "Meanwhile fry the eggs in the rest of the butter in a second pan on medium heat for 3–4 min. Cut the rösti in half, top each half with an egg, pepper and chopped chives."],
+    uk: { name: "Бернський рьошті з беконом і яєчнею", d: "Золотистий хрусткий картопляний корж із копченим беконом, як у Берні, і два яйця зверху.",
+      ing: [{ n: "Картопля", q: "600 г" }, { n: "Сіль", q: "½ ч. л." }, { n: "Копчений бекон", q: "60 г" }, { n: "Вершкове масло", q: "30 г" },
+        { n: "Яйця", q: "2" }, { n: "Чорний перець", q: "дрібка" }, { n: "Зелена цибуля", q: "5 г" }],
+      steps: ["Відвари картоплю в шкірці 15–20 хв, доки не стане ледь м’якою. Повністю остуди, щонайменше 30 хв (або звари її напередодні).",
+        "Очисть картоплю й натри на крупній тертці в миску. Наріж бекон кубиками й вмішай разом із сіллю.",
+        "Розтопи 20 г масла на широкій сковорідці з антипригарним покриттям на середньому вогні. Виклади картоплю й смаж 5 хв, час від часу перевертаючи.",
+        "Притисни її в рівний плаский корж і смаж на слабкому вогні 10 хв, не мішаючи.",
+        "Зсунь рьошті на велику тарілку, переверни назад у сковорідку й смаж другий бік на слабкому вогні 12–15 хв, до золотистої скоринки.",
+        "Тим часом підсмаж яйця на решті масла в другій сковорідці на середньому вогні 3–4 хв. Розріж рьошті навпіл, поклади на кожну половину яйце, поперчи й посип нарізаною зеленою цибулею."] } },
+  { e: "🍞", name: "Butterzopf (Swiss Sunday Braided Bread) with Butter & Jam", d: "A soft, golden plaited loaf that Swiss families bake for Sunday brunch, torn warm and spread with butter and jam.", t: 150,
+    type: "brunch", tools: ["oven"], cuisine: "swiss", country: "CH", src: "Swissmilk (swissmilk.ch)", url: "https://www.swissmilk.ch/de/rezepte-kochideen/rezepte/KB_BZ2000_176/butterzopf/", kcal: 810, diet: VEGGIE, contains: ["gluten", "dairy", "eggs"],
+    ing: [{ n: "Wheat flour", q: "250 g" }, { n: "Salt", q: "1 tsp" }, { n: "Sugar", q: "1 tsp" }, { n: "Dried yeast", q: "4 g" },
+      { n: "Butter", q: "50 g" }, { n: "Milk", q: "150 ml" }, { n: "Egg", q: "1" }, { n: "Apricot jam", q: "60 g" }],
+    steps: ["Mix the flour, salt, sugar and yeast in a bowl. Add 30 g of the butter in small pieces and pour in the lukewarm milk.",
+      "Knead by hand for 10 min, until the dough is smooth and springy.",
+      "Cover the bowl with a damp cloth and leave the dough to rise somewhere warm for 1 hour, until doubled.",
+      "Halve the dough, roll each half into a 40 cm rope (thicker in the middle) and plait the two ropes into a loaf (or roll 3 thinner ropes and plait them like hair). Lay it on a baking tray lined with baking paper and leave for 15 min.",
+      "Heat the oven to 200°C. Beat the egg and brush it over the loaf.",
+      "Bake on the lowest shelf for 30–35 min, until deep golden and hollow-sounding underneath.",
+      "Cool for 10 min, then slice and serve with the rest of the butter and the jam."],
+    uk: { name: "Буттерцопф (швейцарська недільна плетінка) з маслом і джемом", d: "М’яка золотиста плетінка, яку швейцарські родини печуть до недільного бранчу й їдять теплою з маслом і джемом.",
+      ing: [{ n: "Пшеничне борошно", q: "250 г" }, { n: "Сіль", q: "1 ч. л." }, { n: "Цукор", q: "1 ч. л." }, { n: "Сухі дріжджі", q: "4 г" },
+        { n: "Вершкове масло", q: "50 г" }, { n: "Молоко", q: "150 мл" }, { n: "Яйце", q: "1" }, { n: "Абрикосовий джем", q: "60 г" }],
+      steps: ["Змішай у мисці борошно, сіль, цукор і дріжджі. Додай 30 г масла шматочками й влий ледь тепле молоко.",
+        "Вимішуй руками 10 хв, доки тісто не стане гладким і пружним.",
+        "Накрий миску вологим рушником і залиш тісто в теплому місці на 1 год, щоб збільшилося вдвічі.",
+        "Поділи тісто навпіл, розкачай кожну половину в джгут 40 см (товщий посередині) і сплети з двох джгутів плетінку (або скачай 3 тонші джгути й заплети, як косу). Виклади на деко з пергаментом і залиш на 15 хв.",
+        "Розігрій духовку до 200 °C. Збий яйце й змасти ним плетінку.",
+        "Печи на найнижчому рівні 30–35 хв, до насиченого золотистого кольору й глухого звуку, коли постукаєш по дну.",
+        "Остуди 10 хв, наріж і подавай із рештою масла та джемом."] } },
+  { e: "🍝", name: "Älplermagronen (Alpine Macaroni with Potatoes, Cheese & Applesauce)", d: "The Swiss herdsman's pot: pasta and potatoes with melted cheese, cream and crispy onions, with warm applesauce on the side.", t: 40,
+    type: "lunch", tools: ["hob"], cuisine: "swiss", country: "CH", src: "Swissmilk (swissmilk.ch)", url: "https://www.swissmilk.ch/de/rezepte-kochideen/rezepte/LM200309_57_A/aelplermagronen/", kcal: 840, diet: VEGGIE, contains: ["gluten", "dairy"],
+    ing: [{ n: "Apples", q: "2 (300 g)" }, { n: "Water", q: "50 ml" }, { n: "Sugar", q: "1 tbsp" }, { n: "Potatoes", q: "300 g" },
+      { n: "Pasta", q: "125 g" }, { n: "Salt", q: "1 tsp" }, { n: "Gruyère or vegetarian hard cheese", q: "100 g" }, { n: "Double cream", q: "50 ml" },
+      { n: "Onion", q: "1" }, { n: "Butter", q: "20 g" }],
+    steps: ["Peel, core and chop the apples. Simmer them with the water and sugar in a covered small saucepan on low heat for 10–15 min, until soft, then mash with a fork.",
+      "Peel the potatoes and cut them into 1 cm cubes. Boil them in a large pot of salted water for 5 min.",
+      "Add the pasta to the potatoes and boil together for 8–10 min, until both are tender. Drain.",
+      "Grate the cheese. Put the hot pasta and potatoes back in the pot, layer in the cheese, pour over the cream and keep on very low heat with the lid on for 2–3 min, until the cheese melts.",
+      "Meanwhile slice the onion into thin rings and fry them in the butter on medium heat for 8–10 min, until golden and crisp.",
+      "Spoon the macaroni onto plates, scatter the onions on top and serve the applesauce on the side."],
+    uk: { name: "Ельплермагронен (альпійські макарони з картоплею, сиром і яблучним пюре)", d: "Страва альпійських пастухів: макарони й картопля з розтопленим сиром, вершками й хрусткою цибулею, а поруч тепле яблучне пюре.",
+      ing: [{ n: "Яблука", q: "2 (300 г)" }, { n: "Вода", q: "50 мл" }, { n: "Цукор", q: "1 ст. л." }, { n: "Картопля", q: "300 г" },
+        { n: "Макарони (ріжки)", q: "125 г" }, { n: "Сіль", q: "1 ч. л." }, { n: "Сир грюєр (або вегетаріанський твердий сир)", q: "100 г" }, { n: "Вершки 33%", q: "50 мл" },
+        { n: "Цибуля", q: "1" }, { n: "Вершкове масло", q: "20 г" }],
+      steps: ["Очисть яблука, виріж серцевину й поріж. Туши їх із водою й цукром у невеликій каструлі під кришкою на слабкому вогні 10–15 хв, доки не зм’якнуть, тоді розімни виделкою.",
+        "Очисть картоплю й наріж кубиками 1 см. Вари у великій каструлі в підсоленій воді 5 хв.",
+        "Додай до картоплі макарони й вари разом 8–10 хв, доки все не стане м’яким. Злий воду.",
+        "Натри сир. Поверни гарячі макарони з картоплею в каструлю, перекладаючи шарами сиру, залий вершками й тримай під кришкою на дуже слабкому вогні 2–3 хв, доки сир не розтопиться.",
+        "Тим часом наріж цибулю тонкими кільцями й смаж на маслі на середньому вогні 8–10 хв, доки вона не стане золотистою й хрусткою.",
+        "Розклади макарони по тарілках, посип зверху цибулею, а яблучне пюре подай поруч."] } },
+  { e: "🍲", name: "Bündner Gerstensuppe (Graubünden Barley Soup with Bacon)", d: "A thick, creamy mountain soup of pearl barley, smoky bacon and winter vegetables.", t: 75,
+    type: "lunch", tools: ["hob"], cuisine: "swiss", country: "CH", src: "Swissmilk (swissmilk.ch)", url: "https://www.swissmilk.ch/de/rezepte-kochideen/rezepte/LM201401_54/buendner-gerstensuppe/", kcal: 530, diet: [], contains: ["gluten", "dairy"],
+    ing: [{ n: "Onion", q: "1" }, { n: "Butter", q: "10 g" }, { n: "Smoked bacon", q: "80 g" }, { n: "Leek", q: "100 g" },
+      { n: "Celery", q: "1 stalk" }, { n: "Carrot", q: "1" }, { n: "Potatoes", q: "150 g" }, { n: "Pearl barley", q: "60 g" },
+      { n: "Vegetable stock", q: "800 ml" }, { n: "Double cream", q: "50 ml" }],
+    steps: ["Chop the onion and dice the bacon. Fry them in the butter in a large pot on medium heat for 4–5 min.",
+      "Slice the leek and dice the celery, carrot and peeled potatoes into small cubes. Add them to the pot and stir for 3 min.",
+      "Rinse the barley, stir it in, then pour in the hot stock and bring to the boil.",
+      "Turn the heat to low, cover and simmer for 50–60 min, stirring now and then, until the barley is soft.",
+      "Stir in the cream and simmer for 3–4 more min, until the soup is creamy. Taste for salt (the bacon and stock are salty) and serve hot."],
+    uk: { name: "Граубюнденський ячмінний суп з беконом (Бюнднер Герстенсуппе)", d: "Густий вершковий гірський суп з перловки, копченого бекону й зимових овочів.",
+      ing: [{ n: "Цибуля", q: "1" }, { n: "Вершкове масло", q: "10 г" }, { n: "Копчений бекон", q: "80 г" }, { n: "Цибуля-порей", q: "100 г" },
+        { n: "Селера черешкова", q: "1 стебло" }, { n: "Морква", q: "1" }, { n: "Картопля", q: "150 г" }, { n: "Перлова крупа", q: "60 г" },
+        { n: "Овочевий бульйон", q: "800 мл" }, { n: "Вершки 33%", q: "50 мл" }],
+      steps: ["Наріж цибулю й бекон кубиками. Обсмаж їх на маслі у великій каструлі на середньому вогні 4–5 хв.",
+        "Наріж порей кружальцями, а селеру, моркву й очищену картоплю — дрібними кубиками. Додай у каструлю й помішуй 3 хв.",
+        "Промий перловку, вмішай її, влий гарячий бульйон і доведи до кипіння.",
+        "Зменш вогонь до слабкого, накрий кришкою й вари 50–60 хв, час від часу помішуючи, доки перловка не стане м’якою.",
+        "Вмішай вершки й вари ще 3–4 хв, доки суп не стане кремовим. Скуштуй, чи досить солі (бекон і бульйон солоні), і подавай гарячим."] } },
+  { e: "🧀", name: "Chäschüechli (Little Swiss Cheese Tarts)", d: "Small puff-pastry tarts with a wobbly, cheesy Gruyère filling — a favourite at Swiss bakeries and fairs.", t: 40,
+    type: "snack", tools: ["oven"], cuisine: "swiss", country: "CH", src: "Swissmilk (swissmilk.ch)", url: "https://www.swissmilk.ch/de/rezepte-kochideen/rezepte/LM200910_51/chaeschueechli/", kcal: 440, diet: VEGGIE, contains: ["gluten", "dairy", "eggs"],
+    ing: [{ n: "Butter", q: "5 g" }, { n: "Ready-rolled puff pastry", q: "120 g" }, { n: "Milk", q: "80 ml" }, { n: "Flour", q: "1 tsp" },
+      { n: "Egg", q: "1" }, { n: "Gruyère or vegetarian hard cheese", q: "60 g" }, { n: "Salt", q: "1 pinch" }, { n: "Black pepper", q: "1 pinch" }],
+    steps: ["Heat the oven to 220°C. Grease 4 holes of a muffin tin with the butter.",
+      "Cut 4 circles of about 10 cm from the pastry and press them into the tin, letting the edges stand up. Prick the bases with a fork.",
+      "Whisk the flour with 2 tbsp of the milk until smooth, then whisk in the rest of the milk and the egg.",
+      "Grate the cheese, stir it into the milk with the salt and pepper, and pour into the pastry cases.",
+      "Bake on a low shelf for 18–20 min, until puffed and golden. Cool for 5 min before lifting them out; eat warm or cold."],
+    uk: { name: "Хесхюехлі (маленькі швейцарські сирні тарталетки)", d: "Маленькі тарталетки з листкового тіста з ніжною сирною начинкою з грюєру — улюблені в швейцарських пекарнях і на ярмарках.",
+      ing: [{ n: "Вершкове масло", q: "5 г" }, { n: "Листкове тісто (готове, розкатане)", q: "120 г" }, { n: "Молоко", q: "80 мл" }, { n: "Борошно", q: "1 ч. л." },
+        { n: "Яйце", q: "1" }, { n: "Сир грюєр (або вегетаріанський твердий сир)", q: "60 г" }, { n: "Сіль", q: "дрібка" }, { n: "Чорний перець", q: "дрібка" }],
+      steps: ["Розігрій духовку до 220 °C. Змасти маслом 4 комірки форми для мафінів.",
+        "Виріж із тіста 4 кружки приблизно по 10 см і виклади у форму, щоб краї стояли бортиком. Поколи дно виделкою.",
+        "Розмішай борошно з 2 ст. л. молока до гладкості, тоді вмішай віничком решту молока й яйце.",
+        "Натри сир, вмішай його в молочну суміш разом із сіллю й перцем і розлий по кошичках.",
+        "Печи на нижньому рівні 18–20 хв, доки не піднімуться й не зарум’яняться. Дай охолонути 5 хв і вийми з форми; їж теплими чи холодними."] } },
+  { e: "🥐", name: "Schinkengipfeli (Swiss Ham Croissants)", d: "Flaky little crescents filled with ham, soft cheese and parsley — a classic Swiss apéro and lunchbox snack.", t: 35,
+    type: "snack", tools: ["oven"], cuisine: "swiss", country: "CH", src: "Swissmilk (swissmilk.ch)", url: "https://www.swissmilk.ch/de/rezepte-kochideen/rezepte/LM201207_73/schinkengipfeli/", kcal: 440, diet: [], contains: ["gluten", "dairy", "eggs"],
+    ing: [{ n: "Ham", q: "80 g" }, { n: "Onion", q: "½" }, { n: "Parsley", q: "5 g" }, { n: "Cottage cheese (tvorog)", q: "40 g" },
+      { n: "Black pepper", q: "1 pinch" }, { n: "Smoked paprika", q: "1 pinch" }, { n: "Ready-rolled puff pastry", q: "150 g" }, { n: "Egg", q: "1" }],
+    steps: ["Heat the oven to 220°C and line a baking tray with baking paper.",
+      "Chop the ham, onion and parsley very finely and mix them with the cottage cheese, pepper and paprika.",
+      "Cut the pastry into 6 long triangles. Separate the egg; brush the edges of the triangles with the egg white.",
+      "Spread a spoon of filling on the wide end of each triangle, leaving the edges free, roll up loosely towards the tip and bend into a crescent.",
+      "Lay them tip-side down on the tray, brush with the beaten yolk and bake for 15–18 min, until golden. Eat warm or cold."],
+    uk: { name: "Шинкенгіпфелі (швейцарські рогалики з шинкою)", d: "Листкові ріжки з шинкою, м’яким сиром і петрушкою — класична швейцарська закуска до аперитиву й у ланчбокс.",
+      ing: [{ n: "Шинка", q: "80 г" }, { n: "Цибуля", q: "½" }, { n: "Петрушка", q: "5 г" }, { n: "Кисломолочний сир", q: "40 г" },
+        { n: "Чорний перець", q: "дрібка" }, { n: "Копчена паприка", q: "дрібка" }, { n: "Листкове тісто (готове, розкатане)", q: "150 г" }, { n: "Яйце", q: "1" }],
+      steps: ["Розігрій духовку до 220 °C і застели деко пергаментом.",
+        "Дуже дрібно поріж шинку, цибулю й петрушку та змішай із кисломолочним сиром, перцем і паприкою.",
+        "Наріж тісто на 6 довгих трикутників. Відокрем білок від жовтка; змасти краї трикутників білком.",
+        "Поклади ложку начинки на широкий край кожного трикутника, лишивши краї вільними, нещільно згорни до кінчика й зігни рогаликом.",
+        "Виклади на деко кінчиком донизу, змасти збитим жовтком і печи 15–18 хв, до золотистого кольору. Їж теплими чи холодними."] } },
+  { e: "🫕", name: "Swiss Cheese Fondue with Gruyère & Emmental (in an Ordinary Pot)", d: "Gruyère and Emmental melted with white wine and garlic, made in a heavy pot on the stove and eaten from the pot with bread.", t: 25,
+    type: "dinner", tools: ["hob"], cuisine: "swiss", country: "CH", src: "Swissmilk (swissmilk.ch)", url: "https://www.swissmilk.ch/de/rezepte-kochideen/rezepte/LM200701_32/fondue-klassisch/", kcal: 1280, diet: VEGGIE, contains: ["gluten", "dairy"],
+    ing: [{ n: "Crusty bread", q: "300 g" }, { n: "Garlic", q: "1 clove" }, { n: "Gruyère or vegetarian hard cheese", q: "200 g" }, { n: "Emmental or vegetarian hard cheese", q: "200 g" },
+      { n: "Potato starch", q: "2 tsp" }, { n: "White wine", q: "180 ml" }, { n: "Lemon juice", q: "1 tsp" }, { n: "Black pepper", q: "1 pinch" }],
+    steps: ["Cut the bread into 3 cm cubes, each with a bit of crust, and grate both cheeses. Toss the cheese with the starch.",
+      "Halve the garlic and rub it all over the inside of a heavy, thick-bottomed saucepan (cast iron is best).",
+      "Pour in the wine and lemon juice and warm on medium heat until small bubbles appear.",
+      "Add the cheese a handful at a time, stirring in a figure of eight with a wooden spoon, until it is all melted and creamy, about 8–10 min. Don't let it boil hard. Season with pepper.",
+      "Set the hot pot on a wooden board in the middle of the table (hold it with an oven glove) and dip the bread on forks, stirring as you go. Never put an ordinary saucepan over a spirit or gel fondue burner. When it thickens, warm it again on low heat for 1–2 min (or keep it over a tea-light warmer if you have one)."],
+    uk: { name: "Швейцарське сирне фондю з грюєру й емменталю (у звичайній каструлі)", d: "Грюєр і емменталь, розтоплені з білим вином і часником, у важкій каструлі на плиті — їдять просто з каструлі з хлібом.",
+      ing: [{ n: "Хрусткий хліб", q: "300 г" }, { n: "Часник", q: "1 зубчик" }, { n: "Сир грюєр (або вегетаріанський твердий сир)", q: "200 г" }, { n: "Сир емменталь (або вегетаріанський твердий сир)", q: "200 г" },
+        { n: "Картопляний крохмаль", q: "2 ч. л." }, { n: "Біле вино", q: "180 мл" }, { n: "Лимонний сік", q: "1 ч. л." }, { n: "Чорний перець", q: "дрібка" }],
+      steps: ["Наріж хліб кубиками 3 см, щоб на кожному була скоринка, і натри обидва сири. Перемішай сир із крохмалем.",
+        "Розріж часник навпіл і натри ним усю внутрішню поверхню важкої каструлі з товстим дном (найкраще чавунної).",
+        "Влий вино й лимонний сік і нагрівай на середньому вогні, доки не з’являться дрібні бульбашки.",
+        "Додавай сир жменями, помішуючи дерев’яною ложкою вісімкою, доки весь не розтопиться й не стане кремовим, 8–10 хв. Не давай йому бурхливо кипіти. Поперчи.",
+        "Постав гарячу каструлю на дерев’яну дошку посеред столу (бери її прихваткою), настромлюй хліб на виделки й умочуй, весь час помішуючи. Не стави звичайну каструлю на спиртовий чи гелевий пальник для фондю. Коли фондю загусне, підігрій його на слабкому вогні 1–2 хв (або тримай над підігрівачем зі свічкою, якщо маєш)."] } },
+  { e: "🥘", name: "Zürcher Geschnetzeltes with Chicken & Noodles", d: "Strips of chicken and mushrooms in a creamy white-wine sauce, Zurich style, over buttery noodles.", t: 30,
+    type: "dinner", tools: ["hob"], cuisine: "swiss", country: "CH", src: "Swissmilk (swissmilk.ch)", url: "https://www.swissmilk.ch/de/rezepte-kochideen/rezepte/LM200206_07/pouletgeschnetzeltes-nach-zuercher-art/", kcal: 760, diet: [], contains: ["gluten", "dairy", "eggs"],
+    ing: [{ n: "Egg noodles", q: "150 g" }, { n: "Salt", q: "1 tsp" }, { n: "Chicken breast", q: "300 g" }, { n: "Butter", q: "20 g" },
+      { n: "Onion", q: "1 small" }, { n: "Mushrooms (champignons)", q: "150 g" }, { n: "White wine", q: "50 ml" }, { n: "Double cream", q: "100 ml" },
+      { n: "Lemon juice", q: "1 tsp" }, { n: "Parsley", q: "5 g" }],
+    steps: ["Put a pot of salted water on to boil for the noodles. Cut the chicken into thin strips and slice the mushrooms; chop the onion finely.",
+      "Melt half the butter in a wide frying pan on high heat and fry the chicken for 3–4 min, until cooked through with no pink inside. Lift it onto a plate.",
+      "Melt the rest of the butter in the same pan on medium heat. Soften the onion for 3 min, add the mushrooms and fry for 4 min.",
+      "Pour in the wine and let it bubble for 2 min. Add the cream and simmer for 3–4 min, until it coats a spoon.",
+      "Meanwhile boil the noodles for 6–8 min (see the packet) and drain.",
+      "Return the chicken and its juices to the sauce, add the lemon juice and a pinch of salt and warm through for 1 min without boiling. Sprinkle with chopped parsley and serve over the noodles."],
+    uk: { name: "Цюрихський гешнетцельтес з куркою й локшиною", d: "Смужки курки й печериці у вершковому соусі з білим вином, по-цюрихськи, на масляній локшині.",
+      ing: [{ n: "Яєчна локшина", q: "150 г" }, { n: "Сіль", q: "1 ч. л." }, { n: "Куряче філе", q: "300 г" }, { n: "Вершкове масло", q: "20 г" },
+        { n: "Цибуля", q: "1 невелика" }, { n: "Печериці", q: "150 г" }, { n: "Біле вино", q: "50 мл" }, { n: "Вершки 33%", q: "100 мл" },
+        { n: "Лимонний сік", q: "1 ч. л." }, { n: "Петрушка", q: "5 г" }],
+      steps: ["Постав каструлю з підсоленою водою для локшини. Наріж курку тонкими смужками, печериці — пластинками, цибулю — дрібно.",
+        "Розтопи половину масла в широкій сковорідці на сильному вогні й смаж курку 3–4 хв, доки не просмажиться всередині (без рожевого). Переклади на тарілку.",
+        "Розтопи решту масла в тій самій сковорідці на середньому вогні. Пасеруй цибулю 3 хв, додай печериці й смаж 4 хв.",
+        "Влий вино й дай покипіти 2 хв. Додай вершки й вари 3–4 хв, доки соус не обволікатиме ложку.",
+        "Тим часом відвари локшину 6–8 хв (дивись на упаковці) і злий воду.",
+        "Поверни курку з соком у соус, додай лимонний сік і дрібку солі й прогрій 1 хв, не доводячи до кипіння. Посип нарізаною петрушкою й подавай на локшині."] } },
+  { e: "🥧", name: "Apfelwähe (Swiss Apple Tart with Custard)", d: "A thin, crisp tart of apple slices set in a creamy vanilla custard — the Swiss Friday-lunch and coffee-time favourite.", t: 50,
+    type: "dessert", tools: ["oven"], cuisine: "swiss", country: "CH", src: "Swissmilk (swissmilk.ch)", url: "https://www.swissmilk.ch/de/rezepte-kochideen/rezepte/KB_BZ2000_041/apfelwaehe/", kcal: 630, diet: VEGGIE, contains: ["gluten", "dairy", "eggs", "nuts"],
+    ing: [{ n: "Ready-rolled puff pastry", q: "150 g" }, { n: "Ground almonds", q: "2 tbsp" }, { n: "Apples", q: "2 (300 g)" }, { n: "Milk", q: "50 ml" },
+      { n: "Double cream", q: "50 ml" }, { n: "Egg", q: "1" }, { n: "Sugar", q: "2 tbsp" }, { n: "Potato starch", q: "1 tsp" },
+      { n: "Vanilla sugar", q: "1 tsp" }],
+    steps: ["Heat the oven to 220°C. Line a 20 cm round tin with the pastry, trim the edge and prick the base all over with a fork.",
+      "Sprinkle the ground almonds over the base. Core the apples, cut them into thin wedges and arrange them in a circle, slightly overlapping.",
+      "Whisk the milk, cream, egg, sugar, starch and vanilla sugar until smooth, and pour it over the apples.",
+      "Bake on a low shelf for 30–35 min, until the custard is set and the edges are golden.",
+      "Cool for at least 15 min, then cut into slices; it's lovely warm or cold."],
+    uk: { name: "Апфельвее (швейцарський яблучний пиріг із заливкою)", d: "Тонкий хрусткий пиріг з яблучними часточками в ніжній ванільній заливці — улюблений у Швейцарії на п’ятничний обід і до кави.",
+      ing: [{ n: "Листкове тісто (готове, розкатане)", q: "150 г" }, { n: "Мелений мигдаль", q: "2 ст. л." }, { n: "Яблука", q: "2 (300 г)" }, { n: "Молоко", q: "50 мл" },
+        { n: "Вершки 33%", q: "50 мл" }, { n: "Яйце", q: "1" }, { n: "Цукор", q: "2 ст. л." }, { n: "Картопляний крохмаль", q: "1 ч. л." },
+        { n: "Ванільний цукор", q: "1 ч. л." }],
+      steps: ["Розігрій духовку до 220 °C. Виклади круглу форму 20 см тістом, обріж край і густо поколи дно виделкою.",
+        "Посип дно меленим мигдалем. Виріж з яблук серцевину, наріж їх тонкими часточками й виклади по колу внахлест.",
+        "Збий віничком молоко, вершки, яйце, цукор, крохмаль і ванільний цукор до гладкості й залий яблука.",
+        "Печи на нижньому рівні 30–35 хв, доки заливка не схопиться, а краї не зарум’яняться.",
+        "Остуди щонайменше 15 хв, тоді наріж; смачний і теплим, і холодним."] } },
+  { e: "🥕", name: "Rüeblitorte (Aargau Carrot & Almond Cake)", d: "A moist, nutty Swiss carrot cake made with ground almonds and topped with a lemony white glaze.", t: 65,
+    type: "dessert", tools: ["oven"], cuisine: "swiss", country: "CH", src: "Swissmilk (swissmilk.ch)", url: "https://www.swissmilk.ch/de/rezepte-kochideen/rezepte/LM201205_60/aargauer-rueeblitorte/", kcal: 690, diet: VEGGIE, contains: ["gluten", "dairy", "eggs", "nuts"],
+    ing: [{ n: "Butter", q: "5 g" }, { n: "Eggs", q: "2" }, { n: "Sugar", q: "80 g" }, { n: "Lemon", q: "1" },
+      { n: "Ground almonds", q: "80 g" }, { n: "Carrots", q: "100 g" }, { n: "Flour", q: "40 g" }, { n: "Baking powder", q: "½ tsp" },
+      { n: "Ground cinnamon", q: "¼ tsp" }, { n: "Icing sugar", q: "40 g" }],
+    steps: ["Heat the oven to 180°C. Grease a small round tin (18 cm) with the butter and line the base with baking paper.",
+      "Separate the eggs. Beat the yolks with the sugar and the finely grated zest of the lemon for 3–4 min, until pale and thick.",
+      "Grate the carrots finely and stir them in with the ground almonds. Sift in the flour, baking powder and cinnamon and fold gently.",
+      "Whisk the egg whites until they hold stiff peaks and fold them in, in two goes, without knocking out the air. Pour into the tin.",
+      "Bake for 35–40 min, until a skewer comes out clean. Cool for 10 min, then turn out onto a rack and let it cool completely.",
+      "Stir the icing sugar with 2–3 tsp of lemon juice into a thick glaze and spread it over the top. Leave for 10 min to set."],
+    uk: { name: "Рюеблі-торте (аргауський морквяно-мигдальний торт)", d: "Вологий горіховий швейцарський морквяний торт на меленому мигдалі з лимонною білою глазур’ю.",
+      ing: [{ n: "Вершкове масло", q: "5 г" }, { n: "Яйця", q: "2" }, { n: "Цукор", q: "80 г" }, { n: "Лимон", q: "1" },
+        { n: "Мелений мигдаль", q: "80 г" }, { n: "Морква", q: "100 г" }, { n: "Борошно", q: "40 г" }, { n: "Розпушувач", q: "½ ч. л." },
+        { n: "Мелена кориця", q: "¼ ч. л." }, { n: "Цукрова пудра", q: "40 г" }],
+      steps: ["Розігрій духовку до 180 °C. Змасти маслом невелику круглу форму (18 см) і застели дно пергаментом.",
+        "Відокрем жовтки від білків. Збий жовтки з цукром і дрібно натертою цедрою лимона 3–4 хв, доки маса не посвітлішає й не загусне.",
+        "Дрібно натри моркву й вмішай її разом із меленим мигдалем. Просій борошно, розпушувач і корицю та обережно перемішай.",
+        "Збий білки в стійку піну й вмішай їх за два рази, не осаджуючи. Вилий тісто у форму.",
+        "Печи 35–40 хв, доки дерев’яна шпажка не виходитиме сухою. Дай постояти 10 хв, вийми на решітку й остуди повністю.",
+        "Розмішай цукрову пудру з 2–3 ч. л. лимонного соку в густу глазур і розподіли зверху. Залиш на 10 хв, щоб застигла."] } },
 ];
 // MEALS-END
 
@@ -4391,6 +4622,15 @@ const PRICES = [
   { k: "chicken_liver", en: "Chicken liver, chilled", uk: "Печінка куряча охолоджена", sec: "meat", unit: "g", pack: 500, price: 60, piece: 0, spoon: 0, pantry: false, rare: false, aka: ["Chicken liver"] },
   { k: "pollock_fillet", en: "Pollock fillet, frozen", uk: "Філе минтаю заморожене", sec: "frozen", unit: "g", pack: 500, price: 115, piece: 0, spoon: 0, pantry: false, rare: false, aka: ["Pollock fillet"] },
   { k: "red_beans", en: "Red kidney beans, canned", uk: "Квасоля червона консервована", sec: "tins", unit: "g", pack: 400, price: 45, piece: 400, spoon: 0, pantry: false, rare: false, aka: ["Canned red kidney beans"] },
+  // added with the Swiss dishes (2026-12-14)
+  { k: "swiss_cheese", en: "Swiss hard cheese (Gruyère / Emmental)", uk: "Сир швейцарський твердий (грюєр / емменталь)", sec: "dairy", unit: "g", pack: 200, price: 119, piece: 0, spoon: 0, pantry: false, rare: false, aka: ["Gruyère or vegetarian hard cheese", "Emmental or vegetarian hard cheese"] },
+  { k: "apricot_jam", en: "Apricot jam", uk: "Джем абрикосовий", sec: "dry", unit: "g", pack: 350, price: 62, piece: 0, spoon: 20, pantry: false, rare: false, aka: ["Apricot jam"] },
+  { k: "pearl_barley", en: "Pearl barley", uk: "Крупа перлова", sec: "grains", unit: "g", pack: 1000, price: 26, piece: 0, spoon: 12, pantry: false, rare: false, aka: ["Pearl barley"] },
+  { k: "leek", en: "Leek", uk: "Цибуля-порей", sec: "veg", unit: "g", pack: 1000, price: 119, piece: 250, spoon: 0, pantry: false, rare: true, aka: ["Leek"] },
+  { k: "smoked_bacon", en: "Smoked bacon", uk: "Бекон копчений", sec: "meat", unit: "g", pack: 150, price: 79, piece: 0, spoon: 0, pantry: false, rare: false, aka: ["Smoked bacon"] },
+  { k: "puff_pastry", en: "Puff pastry", uk: "Тісто листкове", sec: "frozen", unit: "g", pack: 500, price: 59, piece: 0, spoon: 0, pantry: false, rare: false, aka: ["Ready-rolled puff pastry"] },
+  { k: "ground_almonds", en: "Ground almonds", uk: "Мигдаль мелений", sec: "dry", unit: "g", pack: 200, price: 129, piece: 0, spoon: 8, pantry: false, rare: true, aka: ["Ground almonds"] },
+  { k: "dried_yeast", en: "Dried yeast", uk: "Дріжджі сухі", sec: "dry", unit: "g", pack: 11, price: 12, piece: 0, spoon: 3, pantry: false, rare: false, aka: ["Dried yeast"] },
 ];
 // The same products in Czechia (Lidl & co.), in Kč: k → { cs: Czech shelf name, pack, price, rare }. Same units as above.
 const PRICES_CZ = {
@@ -4557,12 +4797,197 @@ const PRICES_CZ = {
   "pasta": { cs: "Těstoviny kolínka", pack: 500, price: 25, rare: false },  "chicken_liver": { cs: "Kuřecí játra", pack: 500, price: 45, rare: false },
   "pollock_fillet": { cs: "Filety z aljašské tresky, mražené", pack: 400, price: 85, rare: false },
   "red_beans": { cs: "Červené fazole v plechovce", pack: 400, price: 25, rare: false },
+  "swiss_cheese": { cs: "Ementál (blok)", pack: 250, price: 59, rare: false },
+  "apricot_jam": { cs: "Meruňkový džem", pack: 340, price: 45, rare: false },
+  "pearl_barley": { cs: "Kroupy", pack: 500, price: 19, rare: false },
+  "leek": { cs: "Pórek", pack: 250, price: 22, rare: false },
+  "smoked_bacon": { cs: "Slanina anglická, plátky", pack: 150, price: 39, rare: false },
+  "puff_pastry": { cs: "Listové těsto, mražené", pack: 400, price: 35, rare: false },
+  "ground_almonds": { cs: "Mandle mleté", pack: 200, price: 69, rare: false },
+  "dried_yeast": { cs: "Sušené droždí", pack: 7, price: 8, rare: false },
+};
+// The same products in Switzerland at Migros, in CHF (rappen allowed): k → { de, fr: shelf names, pack, price, rare }.
+// Estimates (2026-12), never scraped. German names show in German-speaking cities, French ones in Romandy.
+const PRICES_CH = {
+  "apples": { de: "Äpfel", fr: "Pommes", pack: 1000, price: 3.95, rare: false },
+  "avocado": { de: "Avocado", fr: "Avocat", pack: 1, price: 1.80, rare: false },
+  "baby_potatoes": { de: "Baby-Kartoffeln", fr: "Pommes de terre grenaille", pack: 1000, price: 3.50, rare: false },
+  "bananas": { de: "Bananen", fr: "Bananes", pack: 1000, price: 2.70, rare: false },
+  "beetroot": { de: "Randen roh", fr: "Betteraves rouges crues", pack: 1000, price: 3.50, rare: false },
+  "broccoli": { de: "Broccoli", fr: "Brocoli", pack: 500, price: 2.50, rare: false },
+  "carrots": { de: "Karotten", fr: "Carottes", pack: 1000, price: 1.95, rare: false },
+  "celery": { de: "Stangensellerie", fr: "Céleri branche", pack: 500, price: 2.95, rare: false },
+  "mushrooms": { de: "Champignons weiss", fr: "Champignons de Paris blancs", pack: 250, price: 2.50, rare: false },
+  "cherry_tomatoes": { de: "Cherrytomaten", fr: "Tomates cerises", pack: 250, price: 2.50, rare: false },
+  "coriander": { de: "Koriander", fr: "Coriandre", pack: 20, price: 2.20, rare: false },
+  "cucumbers": { de: "Gurke", fr: "Concombre", pack: 400, price: 1.20, rare: false },
+  "dill": { de: "Dill", fr: "Aneth", pack: 20, price: 2.20, rare: false },
+  "mint": { de: "Pfefferminze", fr: "Menthe", pack: 20, price: 2.20, rare: false },
+  "spinach": { de: "Babyspinat", fr: "Jeunes pousses d’épinards", pack: 125, price: 2.50, rare: false },
+  "garlic": { de: "Knoblauch", fr: "Ail", pack: 250, price: 2.40, rare: false },
+  "ginger": { de: "Ingwer", fr: "Gingembre", pack: 100, price: 1.10, rare: false },
+  "grapes": { de: "Trauben weiss", fr: "Raisin blanc", pack: 500, price: 3.50, rare: false },
+  "green_onion": { de: "Frühlingszwiebeln", fr: "Oignons nouveaux", pack: 100, price: 1.50, rare: false },
+  "kiwi": { de: "Kiwi", fr: "Kiwis", pack: 500, price: 2.80, rare: false },
+  "lemons": { de: "Zitronen", fr: "Citrons", pack: 500, price: 2.50, rare: false },
+  "lime": { de: "Limette", fr: "Citron vert", pack: 1, price: 0.70, rare: false },
+  "onions": { de: "Zwiebeln", fr: "Oignons", pack: 1000, price: 2.30, rare: false },
+  "parsley": { de: "Petersilie glatt", fr: "Persil plat", pack: 30, price: 1.80, rare: false },
+  "pears": { de: "Birnen", fr: "Poires", pack: 1000, price: 4.50, rare: false },
+  "potatoes": { de: "Kartoffeln festkochend", fr: "Pommes de terre fermes", pack: 2500, price: 4.50, rare: false },
+  "raspberries": { de: "Himbeeren", fr: "Framboises", pack: 125, price: 3.50, rare: false },
+  "red_onion": { de: "Rote Zwiebeln", fr: "Oignons rouges", pack: 500, price: 2.20, rare: false },
+  "rocket": { de: "Rucola", fr: "Roquette", pack: 100, price: 2.50, rare: false },
+  "strawberries": { de: "Erdbeeren", fr: "Fraises", pack: 500, price: 4.95, rare: false },
+  "snap_peas": { de: "Zuckerschoten", fr: "Pois mange-tout", pack: 200, price: 3.50, rare: false },
+  "bell_pepper": { de: "Peperoni rot", fr: "Poivron rouge", pack: 500, price: 3.20, rare: false },
+  "sweet_potato": { de: "Süsskartoffeln", fr: "Patates douces", pack: 1000, price: 4.50, rare: false },
+  "tomatoes": { de: "Rispentomaten", fr: "Tomates en grappe", pack: 500, price: 2.40, rare: false },
+  "cabbage": { de: "Weisskabis", fr: "Chou blanc", pack: 1000, price: 2.60, rare: false },
+  "zucchini": { de: "Zucchetti", fr: "Courgettes", pack: 500, price: 2.20, rare: false },
+  "brynza": { de: "Schafskäse in Salzlake", fr: "Fromage de brebis en saumure", pack: 200, price: 3.80, rare: false },
+  "butter": { de: "Vorzugsbutter", fr: "Beurre de choix", pack: 200, price: 3.40, rare: false },
+  "cheddar": { de: "Cheddar", fr: "Cheddar", pack: 200, price: 3.80, rare: false },
+  "cottage_cheese": { de: "Halbfettquark", fr: "Séré mi-gras", pack: 500, price: 2.40, rare: false },
+  "cream_33": { de: "Vollrahm", fr: "Crème entière", pack: 250, price: 2.50, rare: false },
+  "cream_cheese": { de: "Frischkäse nature", fr: "Fromage frais nature", pack: 200, price: 2.30, rare: false },
+  "eggs": { de: "Eier Bodenhaltung", fr: "Œufs d’élevage au sol", pack: 10, price: 4.95, rare: false },
+  "feta": { de: "Feta", fr: "Feta", pack: 200, price: 3.20, rare: false },
+  "tofu": { de: "Tofu nature", fr: "Tofu nature", pack: 250, price: 2.95, rare: false },
+  "greek_yogurt": { de: "Griechischer Joghurt nature", fr: "Yogourt grec nature", pack: 500, price: 3.20, rare: false },
+  "halloumi": { de: "Halloumi", fr: "Halloumi", pack: 200, price: 4.20, rare: false },
+  "hard_cheese": { de: "Gouda mild", fr: "Gouda doux", pack: 250, price: 3.90, rare: false },
+  "kefir": { de: "Kefir nature", fr: "Kéfir nature", pack: 500, price: 2.20, rare: false },
+  "milk": { de: "Milch Drink", fr: "Lait drink", pack: 1000, price: 1.75, rare: false },
+  "oat_milk": { de: "Haferdrink", fr: "Boisson à l’avoine", pack: 1000, price: 2.20, rare: false },
+  "parmesan": { de: "Grana Padano", fr: "Grana Padano", pack: 200, price: 4.50, rare: false },
+  "plain_yogurt": { de: "Joghurt nature", fr: "Yogourt nature", pack: 500, price: 1.50, rare: false },
+  "sour_cream": { de: "Sauerrahm", fr: "Crème acidulée", pack: 180, price: 1.90, rare: false },
+  "soy_milk": { de: "Sojadrink", fr: "Boisson au soja", pack: 1000, price: 2.20, rare: false },
+  "minced_beef": { de: "Rindshackfleisch", fr: "Viande hachée de bœuf", pack: 500, price: 9.50, rare: false },
+  "chicken_breast": { de: "Pouletbrust", fr: "Poitrine de poulet", pack: 500, price: 13.50, rare: false },
+  "chicken_thigh_fillet": { de: "Pouletschenkelfilet ohne Knochen", fr: "Filet de cuisse de poulet", pack: 500, price: 11.50, rare: false },
+  "chicken_thighs": { de: "Pouletschenkel", fr: "Cuisses de poulet", pack: 1000, price: 12.50, rare: false },
+  "chorizo": { de: "Chorizo", fr: "Chorizo", pack: 200, price: 4.50, rare: false },
+  "herring": { de: "Heringsfilets", fr: "Filets de hareng", pack: 200, price: 3.20, rare: false },
+  "hot_smoked_salmon": { de: "Heissgeräucherter Lachs", fr: "Saumon fumé à chaud", pack: 125, price: 5.50, rare: false },
+  "smoked_salmon": { de: "Rauchlachs, geschnitten", fr: "Saumon fumé, en tranches", pack: 100, price: 4.50, rare: false },
+  "mince_pork_beef": { de: "Hackfleisch gemischt", fr: "Viande hachée mélangée", pack: 500, price: 8.50, rare: false },
+  "mince_pork": { de: "Schweinshackfleisch", fr: "Viande hachée de porc", pack: 500, price: 7.50, rare: false },
+  "pork_ribs": { de: "Schweinsrippli", fr: "Travers de porc", pack: 1000, price: 13.90, rare: false },
+  "ham": { de: "Hinterschinken, geschnitten", fr: "Jambon, en tranches", pack: 150, price: 3.50, rare: false },
+  "bagels": { de: "Bagels", fr: "Bagels", pack: 4, price: 3.50, rare: false },
+  "baguette": { de: "Baguette", fr: "Baguette", pack: 250, price: 1.60, rare: false },
+  "pita": { de: "Pitabrot", fr: "Pain pita", pack: 4, price: 2.50, rare: false },
+  "rye_bread": { de: "Roggenbrot", fr: "Pain de seigle", pack: 500, price: 3.60, rare: false },
+  "white_loaf": { de: "Toastbrot", fr: "Pain toast", pack: 500, price: 2.10, rare: false },
+  "sourdough": { de: "Sauerteigbrot", fr: "Pain au levain", pack: 500, price: 4.20, rare: false },
+  "tortillas": { de: "Weizentortillas", fr: "Tortillas de blé", pack: 8, price: 3.20, rare: false },
+  "wholemeal_bread": { de: "Vollkornbrot", fr: "Pain complet", pack: 500, price: 3.40, rare: false },
+  "crackers": { de: "Vollkorncracker", fr: "Crackers complets", pack: 200, price: 2.90, rare: false },
+  "arborio": { de: "Risottoreis Arborio", fr: "Riz pour risotto Arborio", pack: 1000, price: 3.40, rare: false },
+  "basmati": { de: "Basmatireis", fr: "Riz basmati", pack: 1000, price: 4.20, rare: false },
+  "cornmeal": { de: "Polenta (Maisgriess)", fr: "Polenta (semoule de maïs)", pack: 500, price: 1.80, rare: false },
+  "egg_noodles": { de: "Mie-Nudeln", fr: "Nouilles mie", pack: 250, price: 2.20, rare: false },
+  "granola": { de: "Knuspermüesli", fr: "Muesli croustillant", pack: 500, price: 3.90, rare: false },
+  "linguine": { de: "Linguine", fr: "Linguine", pack: 500, price: 1.90, rare: false },
+  "rice": { de: "Langkornreis", fr: "Riz long grain", pack: 1000, price: 2.00, rare: false },
+  "millet": { de: "Hirse", fr: "Millet", pack: 500, price: 2.90, rare: false },
+  "red_lentils": { de: "Rote Linsen", fr: "Lentilles corail", pack: 500, price: 2.50, rare: false },
+  "rice_noodles": { de: "Reisnudeln", fr: "Nouilles de riz", pack: 250, price: 2.40, rare: false },
+  "oats": { de: "Haferflocken", fr: "Flocons d’avoine", pack: 500, price: 1.20, rare: false },
+  "round_rice": { de: "Rundkornreis (Milchreis)", fr: "Riz rond (riz au lait)", pack: 1000, price: 2.60, rare: false },
+  "semolina": { de: "Weichweizengriess", fr: "Semoule de blé tendre", pack: 500, price: 1.40, rare: false },
+  "spaghetti": { de: "Spaghetti", fr: "Spaghetti", pack: 500, price: 0.95, rare: false },
+  "flour": { de: "Weissmehl", fr: "Farine blanche", pack: 1000, price: 1.30, rare: false },
+  "black_beans": { de: "Schwarze Bohnen, Dose", fr: "Haricots noirs, en boîte", pack: 400, price: 1.50, rare: false },
+  "capers": { de: "Kapern", fr: "Câpres", pack: 100, price: 2.50, rare: false },
+  "chicken_stock": { de: "Hühnerbouillon, Würfel (8 = 4 l)", fr: "Bouillon de poule, cubes (8 = 4 l)", pack: 4000, price: 2.90, rare: false },
+  "chickpeas": { de: "Kichererbsen, Dose", fr: "Pois chiches, en boîte", pack: 400, price: 1.40, rare: false },
+  "canned_tomatoes": { de: "Gehackte Tomaten, Dose", fr: "Tomates concassées, en boîte", pack: 400, price: 0.95, rare: false },
+  "coconut_milk": { de: "Kokosmilch", fr: "Lait de coco", pack: 400, price: 2.20, rare: false },
+  "dijon": { de: "Dijon-Senf", fr: "Moutarde de Dijon", pack: 200, price: 2.40, rare: false },
+  "white_wine": { de: "Weisswein trocken", fr: "Vin blanc sec", pack: 750, price: 6.95, rare: true },
+  "green_peas": { de: "Erbsen fein, Dose", fr: "Petits pois fins, en boîte", pack: 400, price: 1.80, rare: false },
+  "hummus": { de: "Hummus", fr: "Houmous", pack: 200, price: 2.70, rare: false },
+  "peanut_butter": { de: "Erdnussbutter", fr: "Beurre de cacahuètes", pack: 350, price: 3.50, rare: false },
+  "pickles": { de: "Essiggurken", fr: "Cornichons", pack: 400, price: 2.50, rare: false },
+  "black_olives": { de: "Schwarze Oliven ohne Stein", fr: "Olives noires dénoyautées", pack: 300, price: 2.50, rare: false },
+  "green_olives": { de: "Grüne Oliven ohne Stein", fr: "Olives vertes dénoyautées", pack: 300, price: 2.50, rare: false },
+  "salsa": { de: "Salsa-Sauce", fr: "Sauce salsa", pack: 300, price: 3.20, rare: false },
+  "sauerkraut": { de: "Sauerkraut", fr: "Choucroute", pack: 500, price: 2.40, rare: false },
+  "sorrel": { de: "Sauerampfer, frisch", fr: "Oseille, fraîche", pack: 100, price: 3.90, rare: true },
+  "soy_sauce": { de: "Sojasauce", fr: "Sauce soja", pack: 250, price: 2.50, rare: false },
+  "tikka_paste": { de: "Tikka-Masala-Paste", fr: "Pâte tikka masala", pack: 165, price: 4.20, rare: false },
+  "tomato_paste": { de: "Tomatenpüree, Tube", fr: "Purée de tomates, tube", pack: 200, price: 1.60, rare: false },
+  "tuna": { de: "Thon in Wasser", fr: "Thon à l’eau", pack: 155, price: 1.80, rare: false },
+  "veg_stock": { de: "Gemüsebouillon, Würfel (8 = 4 l)", fr: "Bouillon de légumes, cubes (8 = 4 l)", pack: 4000, price: 2.60, rare: false },
+  "white_beans": { de: "Weisse Bohnen, Dose", fr: "Haricots blancs, en boîte", pack: 400, price: 1.40, rare: false },
+  "green_beans": { de: "Bohnen, tiefgekühlt", fr: "Haricots verts, surgelés", pack: 500, price: 2.60, rare: false },
+  "frozen_berries": { de: "Beerenmischung, tiefgekühlt", fr: "Mélange de baies, surgelé", pack: 500, price: 4.20, rare: false },
+  "shrimp": { de: "Crevetten geschält, tiefgekühlt", fr: "Crevettes décortiquées, surgelées", pack: 400, price: 9.50, rare: false },
+  "frozen_cherries": { de: "Kirschen entsteint, tiefgekühlt", fr: "Cerises dénoyautées, surgelées", pack: 500, price: 5.50, rare: false },
+  "veg_dumplings": { de: "Gemüse-Gyoza, tiefgekühlt", fr: "Gyozas aux légumes, surgelés", pack: 300, price: 5.90, rare: false },
+  "baking_powder": { de: "Backpulver", fr: "Poudre à lever", pack: 60, price: 1.50, rare: false },
+  "baking_soda": { de: "Natron", fr: "Bicarbonate de soude", pack: 100, price: 1.50, rare: false },
+  "brown_sugar": { de: "Rohrzucker", fr: "Sucre de canne", pack: 500, price: 1.95, rare: false },
+  "chia": { de: "Chiasamen", fr: "Graines de chia", pack: 200, price: 2.95, rare: false },
+  "cocoa": { de: "Kakaopulver ungezuckert", fr: "Cacao en poudre non sucré", pack: 250, price: 3.90, rare: false },
+  "dark_chocolate": { de: "Dunkle Schokolade 70 %", fr: "Chocolat noir 70 %", pack: 100, price: 1.80, rare: false },
+  "flaked_almonds": { de: "Mandeln gehobelt", fr: "Amandes effilées", pack: 100, price: 2.20, rare: false },
+  "honey": { de: "Blütenhonig", fr: "Miel de fleurs", pack: 500, price: 5.95, rare: false },
+  "icing_sugar": { de: "Puderzucker", fr: "Sucre glace", pack: 500, price: 1.95, rare: false },
+  "maple_syrup": { de: "Ahornsirup", fr: "Sirop d’érable", pack: 250, price: 6.90, rare: false },
+  "meringue": { de: "Meringues", fr: "Meringues", pack: 100, price: 2.90, rare: false },
+  "poppy_seeds": { de: "Mohnsamen", fr: "Graines de pavot", pack: 100, price: 2.80, rare: false },
+  "potato_starch": { de: "Kartoffelstärke", fr: "Fécule de pommes de terre", pack: 250, price: 2.50, rare: true },
+  "pumpkin_seeds": { de: "Kürbiskerne", fr: "Graines de courge", pack: 200, price: 3.20, rare: false },
+  "raisins": { de: "Sultaninen", fr: "Raisins secs", pack: 250, price: 1.90, rare: false },
+  "sunflower_seeds": { de: "Sonnenblumenkerne", fr: "Graines de tournesol", pack: 200, price: 1.80, rare: false },
+  "vanilla_extract": { de: "Vanilleextrakt", fr: "Extrait de vanille", pack: 50, price: 5.90, rare: false },
+  "vanilla_sugar": { de: "Vanillinzucker", fr: "Sucre vanilliné", pack: 50, price: 1.30, rare: false },
+  "walnuts": { de: "Baumnusskerne", fr: "Cerneaux de noix", pack: 200, price: 3.90, rare: false },
+  "sugar": { de: "Kristallzucker", fr: "Sucre cristallisé", pack: 1000, price: 1.30, rare: false },
+  "bay_leaves": { de: "Lorbeerblätter", fr: "Feuilles de laurier", pack: 10, price: 2.20, rare: false },
+  "chili_flakes": { de: "Chiliflocken", fr: "Piment en flocons", pack: 30, price: 2.50, rare: false },
+  "chili_oil": { de: "Chiliöl", fr: "Huile pimentée", pack: 100, price: 3.90, rare: false },
+  "curry": { de: "Currypulver", fr: "Curry en poudre", pack: 40, price: 2.20, rare: false },
+  "oregano": { de: "Oregano getrocknet", fr: "Origan séché", pack: 15, price: 1.90, rare: false },
+  "olive_oil": { de: "Olivenöl extra vergine", fr: "Huile d’olive extra vierge", pack: 500, price: 5.95, rare: false },
+  "black_pepper": { de: "Pfeffer schwarz gemahlen", fr: "Poivre noir moulu", pack: 40, price: 2.50, rare: false },
+  "cinnamon": { de: "Zimt gemahlen", fr: "Cannelle moulue", pack: 40, price: 2.20, rare: false },
+  "cumin": { de: "Kreuzkümmel gemahlen", fr: "Cumin moulu", pack: 35, price: 2.40, rare: false },
+  "turmeric": { de: "Kurkuma gemahlen", fr: "Curcuma moulu", pack: 35, price: 2.30, rare: false },
+  "red_wine_vinegar": { de: "Rotweinessig", fr: "Vinaigre de vin rouge", pack: 500, price: 1.50, rare: false },
+  "sunflower_oil": { de: "Sonnenblumenöl", fr: "Huile de tournesol", pack: 1000, price: 3.20, rare: false },
+  "rice_vinegar": { de: "Reisessig", fr: "Vinaigre de riz", pack: 250, price: 3.20, rare: false },
+  "salt": { de: "Kochsalz", fr: "Sel de cuisine", pack: 1000, price: 1.10, rare: false },
+  "sesame_oil": { de: "Sesamöl", fr: "Huile de sésame", pack: 250, price: 4.90, rare: false },
+  "shawarma_spice": { de: "Kebab-Gewürzmischung", fr: "Mélange d’épices kebab", pack: 40, price: 2.90, rare: false },
+  "smoked_paprika": { de: "Paprika geräuchert", fr: "Paprika fumé", pack: 40, price: 2.80, rare: false },
+  "sunflower_oil_unref": { de: "Sonnenblumenöl kaltgepresst", fr: "Huile de tournesol pressée à froid", pack: 500, price: 5.50, rare: false },
+  "buckwheat": { de: "Buchweizen", fr: "Sarrasin", pack: 500, price: 3.50, rare: false },
+  "table_vinegar": { de: "Tafelessig", fr: "Vinaigre de table", pack: 1000, price: 1.50, rare: false },
+  "split_peas": { de: "Gelbe Erbsen, halbiert", fr: "Pois cassés jaunes", pack: 500, price: 2.20, rare: false },
+  "pasta": { de: "Hörnli", fr: "Cornettes", pack: 500, price: 0.95, rare: false },
+  "chicken_liver": { de: "Pouletleber", fr: "Foie de poulet", pack: 250, price: 3.50, rare: false },
+  "pollock_fillet": { de: "Alaska-Seelachsfilet, tiefgekühlt", fr: "Filets de colin d’Alaska, surgelés", pack: 400, price: 5.50, rare: false },
+  "red_beans": { de: "Kidneybohnen, Dose", fr: "Haricots rouges, en boîte", pack: 400, price: 1.40, rare: false },
+  "swiss_cheese": { de: "Le Gruyère AOP mild", fr: "Le Gruyère AOP doux", pack: 250, price: 5.90, rare: false },
+  "apricot_jam": { de: "Aprikosenkonfitüre", fr: "Confiture d’abricots", pack: 500, price: 3.20, rare: false },
+  "pearl_barley": { de: "Rollgerste", fr: "Orge perlé", pack: 500, price: 1.90, rare: false },
+  "leek": { de: "Lauch", fr: "Poireau", pack: 1000, price: 4.40, rare: false },
+  "smoked_bacon": { de: "Speckwürfeli", fr: "Lardons fumés", pack: 150, price: 3.30, rare: false },
+  "puff_pastry": { de: "Blätterteig, ausgewallt, rund", fr: "Pâte feuilletée abaissée, ronde", pack: 230, price: 2.20, rare: false },
+  "ground_almonds": { de: "Mandeln gemahlen", fr: "Amandes moulues", pack: 200, price: 3.50, rare: false },
+  "dried_yeast": { de: "Trockenhefe", fr: "Levure sèche", pack: 21, price: 1.60, rare: false },
 };
 // Other stores: store → k → [pack, price, rare], in that country's money and the same units. The first store of each
 // country (АТБ, Lidl) uses PRICES / PRICES_CZ above. Estimates, like everything here.
 const STORES_BY_COUNTRY = {
   UA: ["atb", "silpo", "fora", "kyshenia", "novus", "metro", "varus", "auchan"],
-  CZ: ["lidl", "albert", "penny", "kaufland", "billa", "tesco"]
+  CZ: ["lidl", "albert", "penny", "kaufland", "billa", "tesco"],
+  CH: ["migros", "coop", "denner", "aldi", "lidl_ch", "volg", "manor", "globus"]
 };
 const STORE_PRICES = {
   silpo: {
@@ -4587,7 +5012,8 @@ const STORE_PRICES = {
     "olive_oil": [500, 319, false], "black_pepper": [20, 19, false], "cinnamon": [15, 19, false], "cumin": [15, 25, false], "turmeric": [20, 19, false], "red_wine_vinegar": [500, 52, false], "sunflower_oil": [850, 72, false], "rice_vinegar": [250, 115, false],
     "salt": [1000, 15, false], "sesame_oil": [250, 149, false], "shawarma_spice": [30, 19, false], "smoked_paprika": [20, 32, false], "sunflower_oil_unref": [500, 65, false], "buckwheat": [1000, 65, false], "table_vinegar": [500, 19, false], "split_peas": [1000, 42, false],
     "pasta": [400, 35, false],
-    "chicken_liver": [500, 72, false], "pollock_fillet": [500, 139, false], "red_beans": [400, 52, false]
+    "chicken_liver": [500, 72, false], "pollock_fillet": [500, 139, false], "red_beans": [400, 52, false],
+    "swiss_cheese": [200, 149, false], "apricot_jam": [350, 78, false], "pearl_barley": [1000, 32, false], "leek": [1000, 149, false], "smoked_bacon": [150, 99, false], "puff_pastry": [500, 74, false], "ground_almonds": [200, 161, false], "dried_yeast": [11, 15, false]
   },
   fora: {
     "apples": [1000, 39, false], "avocado": [1, 49, false], "baby_potatoes": [1000, 62, false], "bananas": [1000, 69, false], "beetroot": [1000, 20, false], "broccoli": [400, 67, false], "carrots": [1000, 25, false], "celery": [500, 78, false],
@@ -4611,7 +5037,8 @@ const STORE_PRICES = {
     "olive_oil": [500, 299, false], "black_pepper": [20, 16, false], "cinnamon": [15, 16, false], "cumin": [15, 22, false], "turmeric": [20, 16, false], "red_wine_vinegar": [500, 44, false], "sunflower_oil": [850, 72, false], "rice_vinegar": [250, 120, true],
     "salt": [1000, 13, false], "sesame_oil": [250, 155, true], "shawarma_spice": [30, 16, false], "smoked_paprika": [20, 28, false], "sunflower_oil_unref": [500, 61, false], "buckwheat": [1000, 60, false], "table_vinegar": [500, 18, false], "split_peas": [1000, 39, false],
     "pasta": [400, 31, false],
-    "chicken_liver": [500, 68, false], "pollock_fillet": [500, 129, false], "red_beans": [400, 49, false]
+    "chicken_liver": [500, 68, false], "pollock_fillet": [500, 129, false], "red_beans": [400, 49, false],
+    "swiss_cheese": [200, 129, false], "apricot_jam": [350, 67, false], "pearl_barley": [1000, 28, false], "leek": [1000, 129, false], "smoked_bacon": [150, 85, false], "puff_pastry": [500, 64, false], "ground_almonds": [200, 139, true], "dried_yeast": [11, 13, false]
   },
   novus: {
     "apples": [1000, 42, false], "avocado": [1, 52, false], "baby_potatoes": [1000, 65, false], "bananas": [1000, 75, false], "beetroot": [1000, 24, false], "broccoli": [400, 79, false], "carrots": [1000, 27, false], "celery": [500, 89, false],
@@ -4635,7 +5062,8 @@ const STORE_PRICES = {
     "olive_oil": [500, 335, false], "black_pepper": [20, 21, false], "cinnamon": [15, 21, false], "cumin": [15, 27, false], "turmeric": [20, 21, false], "red_wine_vinegar": [500, 55, false], "sunflower_oil": [850, 75, false], "rice_vinegar": [250, 119, false],
     "salt": [1000, 16, false], "sesame_oil": [250, 155, false], "shawarma_spice": [30, 21, false], "smoked_paprika": [20, 34, false], "sunflower_oil_unref": [500, 69, false], "buckwheat": [1000, 69, false], "table_vinegar": [500, 21, false], "split_peas": [1000, 45, false],
     "pasta": [400, 37, false],
-    "chicken_liver": [500, 75, false], "pollock_fillet": [500, 145, false], "red_beans": [400, 55, false]
+    "chicken_liver": [500, 75, false], "pollock_fillet": [500, 145, false], "red_beans": [400, 55, false],
+    "swiss_cheese": [200, 155, false], "apricot_jam": [350, 81, false], "pearl_barley": [1000, 34, false], "leek": [1000, 155, false], "smoked_bacon": [150, 103, false], "puff_pastry": [500, 77, false], "ground_almonds": [200, 168, false], "dried_yeast": [11, 16, false]
   },
   metro: {
     "apples": [2000, 64, false], "avocado": [1, 42, false], "baby_potatoes": [2000, 95, false], "bananas": [1000, 62, false], "beetroot": [5000, 80, false], "broccoli": [500, 68, false], "carrots": [5000, 95, false], "celery": [500, 65, false],
@@ -4659,7 +5087,8 @@ const STORE_PRICES = {
     "olive_oil": [1000, 500, false], "black_pepper": [500, 210, false], "cinnamon": [400, 130, false], "cumin": [400, 180, false], "turmeric": [400, 120, false], "red_wine_vinegar": [1000, 75, false], "sunflower_oil": [5000, 340, false], "rice_vinegar": [500, 140, false],
     "salt": [1000, 11, false], "sesame_oil": [500, 250, false], "shawarma_spice": [400, 140, false], "smoked_paprika": [400, 190, false], "sunflower_oil_unref": [1000, 95, false], "buckwheat": [1000, 52, false], "table_vinegar": [1000, 28, false], "split_peas": [1000, 33, false],
     "pasta": [1000, 62, false],
-    "chicken_liver": [1000, 105, false], "pollock_fillet": [1000, 210, false], "red_beans": [800, 75, false]
+    "chicken_liver": [1000, 105, false], "pollock_fillet": [1000, 210, false], "red_beans": [800, 75, false],
+    "swiss_cheese": [1000, 520, false], "apricot_jam": [700, 105, false], "pearl_barley": [1000, 23, false], "leek": [1000, 99, false], "smoked_bacon": [500, 235, false], "puff_pastry": [1000, 99, false], "ground_almonds": [500, 285, false], "dried_yeast": [100, 79, false]
   },
   // Кишеня (Olena, 2026-12-07): a rough estimate, halfway between Фора and Varus
   kyshenia: {
@@ -4683,7 +5112,8 @@ const STORE_PRICES = {
     "vanilla_sugar": [10, 9, false], "walnuts": [200, 122, false], "sugar": [1000, 34, false], "bay_leaves": [10, 11, false], "chili_flakes": [10, 20, false], "chili_oil": [100, 132, true], "curry": [20, 20, false], "oregano": [10, 16, false],
     "olive_oil": [500, 297, false], "black_pepper": [20, 16, false], "cinnamon": [15, 16, false], "cumin": [15, 22, false], "turmeric": [20, 16, false], "red_wine_vinegar": [500, 44, false], "sunflower_oil": [850, 71, false], "rice_vinegar": [250, 119, true],
     "salt": [1000, 13, false], "sesame_oil": [250, 152, true], "shawarma_spice": [30, 16, false], "smoked_paprika": [20, 28, false], "sunflower_oil_unref": [500, 62, false], "buckwheat": [1000, 59, false], "table_vinegar": [500, 18, false], "split_peas": [1000, 38, false],
-    "pasta": [400, 31, false], "chicken_liver": [500, 66, false], "pollock_fillet": [500, 127, false], "red_beans": [400, 48, false]
+    "pasta": [400, 31, false], "chicken_liver": [500, 66, false], "pollock_fillet": [500, 127, false], "red_beans": [400, 48, false],
+    "swiss_cheese": [200, 130, false], "apricot_jam": [350, 68, false], "pearl_barley": [1000, 28, false], "leek": [1000, 130, false], "smoked_bacon": [150, 86, false], "puff_pastry": [500, 64, false], "ground_almonds": [200, 141, true], "dried_yeast": [11, 13, false]
   },
   varus: {
     "apples": [1000, 38, false], "avocado": [1, 48, false], "baby_potatoes": [1000, 59, false], "bananas": [1000, 68, false], "beetroot": [1000, 19, false], "broccoli": [400, 65, false], "carrots": [1000, 24, false], "celery": [500, 76, false],
@@ -4707,7 +5137,8 @@ const STORE_PRICES = {
     "olive_oil": [500, 295, false], "black_pepper": [20, 17, false], "cinnamon": [15, 17, false], "cumin": [15, 22, false], "turmeric": [20, 17, false], "red_wine_vinegar": [500, 45, false], "sunflower_oil": [850, 70, false], "rice_vinegar": [250, 118, true],
     "salt": [1000, 13, false], "sesame_oil": [250, 150, true], "shawarma_spice": [30, 17, false], "smoked_paprika": [20, 28, false], "sunflower_oil_unref": [500, 62, false], "buckwheat": [1000, 58, false], "table_vinegar": [500, 18, false], "split_peas": [1000, 38, false],
     "pasta": [400, 31, false],
-    "chicken_liver": [500, 65, false], "pollock_fillet": [500, 125, false], "red_beans": [400, 48, false]
+    "chicken_liver": [500, 65, false], "pollock_fillet": [500, 125, false], "red_beans": [400, 48, false],
+    "swiss_cheese": [200, 129, false], "apricot_jam": [350, 67, false], "pearl_barley": [1000, 28, false], "leek": [1000, 129, false], "smoked_bacon": [150, 85, false], "puff_pastry": [500, 64, false], "ground_almonds": [200, 139, true], "dried_yeast": [11, 13, false]
   },
   auchan: {
     "apples": [1000, 34, false], "avocado": [1, 42, false], "baby_potatoes": [1000, 54, false], "bananas": [1000, 62, false], "beetroot": [1000, 18, false], "broccoli": [400, 59, false], "carrots": [1000, 21, false], "celery": [500, 69, false],
@@ -4731,7 +5162,8 @@ const STORE_PRICES = {
     "olive_oil": [500, 269, false], "black_pepper": [20, 15, false], "cinnamon": [15, 15, false], "cumin": [15, 19, false], "turmeric": [20, 15, false], "red_wine_vinegar": [500, 39, false], "sunflower_oil": [850, 63, false], "rice_vinegar": [250, 95, false],
     "salt": [1000, 11, false], "sesame_oil": [250, 125, false], "shawarma_spice": [30, 15, false], "smoked_paprika": [20, 24, false], "sunflower_oil_unref": [500, 53, false], "buckwheat": [1000, 54, false], "table_vinegar": [500, 16, false], "split_peas": [1000, 34, false],
     "pasta": [500, 32, false],
-    "chicken_liver": [500, 59, false], "pollock_fillet": [500, 112, false], "red_beans": [400, 43, false]
+    "chicken_liver": [500, 59, false], "pollock_fillet": [500, 112, false], "red_beans": [400, 43, false],
+    "swiss_cheese": [200, 123, false], "apricot_jam": [350, 64, false], "pearl_barley": [1000, 27, false], "leek": [1000, 123, false], "smoked_bacon": [150, 81, false], "puff_pastry": [500, 61, false], "ground_almonds": [200, 133, false], "dried_yeast": [11, 12, false]
   },
   albert: {
     "apples": [1000, 44, false], "avocado": [1, 29, false], "baby_potatoes": [1000, 54, false], "bananas": [1000, 39, false], "beetroot": [1000, 34, false], "broccoli": [500, 45, false], "carrots": [1000, 29, false], "celery": [500, 45, false],
@@ -4755,7 +5187,8 @@ const STORE_PRICES = {
     "olive_oil": [500, 199, false], "black_pepper": [20, 29, false], "cinnamon": [20, 25, false], "cumin": [20, 35, false], "turmeric": [20, 25, false], "red_wine_vinegar": [500, 55, false], "sunflower_oil": [1000, 49, false], "rice_vinegar": [250, 69, false],
     "salt": [1000, 14, false], "sesame_oil": [150, 79, false], "shawarma_spice": [30, 25, false], "smoked_paprika": [20, 39, false], "sunflower_oil_unref": [500, 99, true], "buckwheat": [500, 49, false], "table_vinegar": [1000, 17, false], "split_peas": [500, 32, false],
     "pasta": [500, 29, false],
-    "chicken_liver": [500, 55, false], "pollock_fillet": [400, 99, false], "red_beans": [400, 29, false]
+    "chicken_liver": [500, 55, false], "pollock_fillet": [400, 99, false], "red_beans": [400, 29, false],
+    "swiss_cheese": [250, 68, false], "apricot_jam": [340, 52, false], "pearl_barley": [500, 22, false], "leek": [250, 25, false], "smoked_bacon": [150, 45, false], "puff_pastry": [400, 40, false], "ground_almonds": [200, 79, false], "dried_yeast": [7, 9, false]
   },
   penny: {
     "apples": [1000, 37, false], "avocado": [1, 25, false], "baby_potatoes": [1000, 45, true], "bananas": [1000, 34, false], "beetroot": [1000, 27, false], "broccoli": [400, 35, false], "carrots": [1000, 24, false], "celery": [500, 39, true],
@@ -4779,7 +5212,8 @@ const STORE_PRICES = {
     "olive_oil": [500, 179, false], "black_pepper": [20, 25, false], "cinnamon": [20, 19, false], "cumin": [20, 29, true], "turmeric": [20, 22, true], "red_wine_vinegar": [500, 45, true], "sunflower_oil": [1000, 44, false], "rice_vinegar": [250, 59, true],
     "salt": [1000, 11, false], "sesame_oil": [150, 69, true], "shawarma_spice": [30, 22, false], "smoked_paprika": [20, 35, true], "sunflower_oil_unref": [500, 89, true], "buckwheat": [500, 45, false], "table_vinegar": [1000, 14, false], "split_peas": [500, 27, false],
     "pasta": [500, 24, false],
-    "chicken_liver": [500, 45, false], "pollock_fillet": [400, 85, false], "red_beans": [400, 22, false]
+    "chicken_liver": [500, 45, false], "pollock_fillet": [400, 85, false], "red_beans": [400, 22, false],
+    "swiss_cheese": [250, 58, false], "apricot_jam": [340, 44, false], "pearl_barley": [500, 19, false], "leek": [250, 22, false], "smoked_bacon": [150, 38, false], "puff_pastry": [400, 34, false], "ground_almonds": [200, 68, false], "dried_yeast": [7, 8, false]
   },
   kaufland: {
     "apples": [1000, 35, false], "avocado": [1, 29, false], "baby_potatoes": [1000, 45, false], "bananas": [1000, 32, false], "beetroot": [1000, 29, false], "broccoli": [400, 35, false], "carrots": [1000, 22, false], "celery": [500, 42, false],
@@ -4803,7 +5237,8 @@ const STORE_PRICES = {
     "olive_oil": [500, 189, false], "black_pepper": [20, 29, false], "cinnamon": [20, 22, false], "cumin": [20, 32, false], "turmeric": [20, 24, false], "red_wine_vinegar": [500, 45, false], "sunflower_oil": [1000, 49, false], "rice_vinegar": [150, 69, false],
     "salt": [1000, 10, false], "sesame_oil": [150, 72, false], "shawarma_spice": [30, 24, false], "smoked_paprika": [20, 35, false], "sunflower_oil_unref": [500, 99, true], "buckwheat": [500, 45, false], "table_vinegar": [1000, 16, false], "split_peas": [500, 29, false],
     "pasta": [500, 25, false],
-    "chicken_liver": [500, 45, false], "pollock_fillet": [400, 89, false], "red_beans": [400, 25, false]
+    "chicken_liver": [500, 45, false], "pollock_fillet": [400, 89, false], "red_beans": [400, 25, false],
+    "swiss_cheese": [250, 61, false], "apricot_jam": [340, 47, false], "pearl_barley": [500, 20, false], "leek": [250, 23, false], "smoked_bacon": [150, 41, false], "puff_pastry": [400, 36, false], "ground_almonds": [200, 72, false], "dried_yeast": [7, 8, false]
   },
   billa: {
     "apples": [1000, 45, false], "avocado": [1, 35, false], "baby_potatoes": [1000, 52, false], "bananas": [1000, 37, false], "beetroot": [1000, 32, false], "broccoli": [400, 42, false], "carrots": [1000, 29, false], "celery": [500, 49, false],
@@ -4827,7 +5262,8 @@ const STORE_PRICES = {
     "olive_oil": [500, 219, false], "black_pepper": [20, 29, false], "cinnamon": [20, 24, false], "cumin": [20, 34, false], "turmeric": [20, 25, false], "red_wine_vinegar": [500, 55, false], "sunflower_oil": [1000, 55, false], "rice_vinegar": [150, 79, false],
     "salt": [1000, 13, false], "sesame_oil": [150, 84, false], "shawarma_spice": [30, 29, false], "smoked_paprika": [20, 39, false], "sunflower_oil_unref": [500, 119, true], "buckwheat": [500, 52, false], "table_vinegar": [1000, 19, false], "split_peas": [500, 35, false],
     "pasta": [500, 32, false],
-    "chicken_liver": [500, 59, false], "pollock_fillet": [400, 109, false], "red_beans": [400, 32, false]
+    "chicken_liver": [500, 59, false], "pollock_fillet": [400, 109, false], "red_beans": [400, 32, false],
+    "swiss_cheese": [250, 68, false], "apricot_jam": [340, 52, false], "pearl_barley": [500, 22, false], "leek": [250, 26, false], "smoked_bacon": [150, 45, false], "puff_pastry": [400, 41, false], "ground_almonds": [200, 80, false], "dried_yeast": [7, 9, false]
   },
   tesco: {
     "apples": [1000, 42, false], "avocado": [1, 30, false], "baby_potatoes": [1000, 52, false], "bananas": [1000, 36, false], "beetroot": [1000, 34, false], "broccoli": [400, 42, false], "carrots": [1000, 26, false], "celery": [500, 42, false],
@@ -4851,8 +5287,282 @@ const STORE_PRICES = {
     "olive_oil": [500, 199, false], "black_pepper": [20, 29, false], "cinnamon": [20, 22, false], "cumin": [20, 34, false], "turmeric": [20, 25, false], "red_wine_vinegar": [500, 49, false], "sunflower_oil": [1000, 52, false], "rice_vinegar": [150, 72, false],
     "salt": [1000, 12, false], "sesame_oil": [150, 75, false], "shawarma_spice": [30, 24, false], "smoked_paprika": [20, 42, false], "sunflower_oil_unref": [500, 109, true], "buckwheat": [500, 49, false], "table_vinegar": [1000, 17, false], "split_peas": [500, 32, false],
     "pasta": [500, 29, false],
-    "chicken_liver": [500, 52, false], "pollock_fillet": [400, 95, false], "red_beans": [400, 29, false]
+    "chicken_liver": [500, 52, false], "pollock_fillet": [400, 95, false], "red_beans": [400, 29, false],
+    "swiss_cheese": [250, 65, false], "apricot_jam": [340, 50, false], "pearl_barley": [500, 21, false], "leek": [250, 24, false], "smoked_bacon": [150, 43, false], "puff_pastry": [400, 38, false], "ground_almonds": [200, 76, false], "dried_yeast": [7, 9, false]
   },
+  // Switzerland (CHF, estimates 2026-12; Migros is in PRICES_CH)
+  coop: {
+    "apples": [1000, 3.80, false], "avocado": [1, 1.80, false], "baby_potatoes": [1000, 3.75, false], "bananas": [1000, 2.75, false], "beetroot": [1000, 3.55, false], "broccoli": [500, 2.60, false], "carrots": [1000, 1.90, false], "celery": [500, 3.15, false],
+    "mushrooms": [250, 2.65, false], "cherry_tomatoes": [250, 2.40, false], "coriander": [20, 2.15, false], "cucumbers": [400, 1.20, false], "dill": [20, 2.30, false], "mint": [20, 2.20, false], "spinach": [100, 2.00, false], "garlic": [250, 2.55, false],
+    "ginger": [100, 1.05, false], "grapes": [500, 3.75, false], "green_onion": [100, 1.65, false], "kiwi": [500, 3.05, false], "lemons": [500, 2.60, false], "lime": [1, 0.70, false], "onions": [1000, 2.45, false], "parsley": [25, 1.60, false],
+    "pears": [1000, 4.60, false], "potatoes": [2500, 4.65, false], "raspberries": [125, 3.50, false], "red_onion": [500, 2.25, false], "rocket": [100, 2.70, false], "strawberries": [500, 5.05, false], "snap_peas": [200, 3.65, false], "bell_pepper": [500, 3.10, false],
+    "sweet_potato": [1000, 4.40, false], "tomatoes": [500, 2.60, false], "cabbage": [1000, 2.80, false], "zucchini": [500, 2.20, false], "brynza": [200, 3.85, false], "butter": [200, 3.35, false], "cheddar": [200, 3.95, false], "cottage_cheese": [500, 2.45, false],
+    "cream_33": [250, 2.70, false], "cream_cheese": [200, 2.20, false], "eggs": [10, 5.40, false], "feta": [200, 3.30, false], "tofu": [250, 3.00, false], "greek_yogurt": [500, 3.35, false], "halloumi": [200, 4.45, false], "hard_cheese": [250, 4.05, false],
+    "kefir": [500, 2.40, false], "milk": [1000, 1.85, false], "oat_milk": [1000, 2.30, false], "parmesan": [200, 4.65, false], "plain_yogurt": [500, 1.55, false], "sour_cream": [180, 2.05, false], "soy_milk": [1000, 2.25, false], "minced_beef": [500, 10.35, false],
+    "chicken_breast": [500, 15.25, false], "chicken_thigh_fillet": [500, 11.10, false], "chicken_thighs": [1000, 13.60, false], "chorizo": [200, 4.95, false], "herring": [200, 3.50, false], "hot_smoked_salmon": [125, 5.60, false], "smoked_salmon": [100, 4.45, false], "mince_pork_beef": [500, 8.25, false],
+    "mince_pork": [500, 7.50, false], "pork_ribs": [1000, 14.95, false], "ham": [150, 3.45, false], "bagels": [4, 3.45, false], "baguette": [250, 1.75, false], "pita": [4, 2.60, false], "rye_bread": [500, 3.90, false], "white_loaf": [500, 2.05, false],
+    "sourdough": [500, 4.50, false], "tortillas": [8, 3.10, false], "wholemeal_bread": [500, 3.25, false], "crackers": [200, 3.10, false], "arborio": [1000, 3.45, false], "basmati": [1000, 4.35, false], "cornmeal": [500, 1.85, false], "egg_noodles": [250, 2.30, false],
+    "granola": [500, 3.75, false], "linguine": [500, 2.05, false], "rice": [1000, 2.10, false], "millet": [500, 3.20, false], "red_lentils": [500, 2.70, false], "rice_noodles": [250, 2.45, false], "oats": [500, 1.15, false], "round_rice": [1000, 2.50, false],
+    "semolina": [500, 1.45, false], "spaghetti": [500, 1.00, false], "flour": [1000, 1.35, false], "black_beans": [400, 1.50, false], "capers": [100, 2.70, false], "chicken_stock": [4000, 3.10, false], "chickpeas": [400, 1.45, false], "canned_tomatoes": [400, 1.00, false],
+    "coconut_milk": [400, 2.30, false], "dijon": [200, 2.35, false], "white_wine": [750, 7.20, false], "green_peas": [400, 1.90, false], "hummus": [200, 2.90, false], "peanut_butter": [350, 3.85, false], "pickles": [400, 2.60, false], "black_olives": [300, 2.55, false],
+    "green_olives": [300, 2.65, false], "salsa": [300, 3.50, false], "sauerkraut": [500, 2.50, false], "sorrel": [100, 4.00, true], "soy_sauce": [250, 2.70, false], "tikka_paste": [165, 4.15, false], "tomato_paste": [200, 1.75, false], "tuna": [155, 1.75, false],
+    "veg_stock": [4000, 2.75, false], "white_beans": [400, 1.40, false], "green_beans": [500, 2.70, false], "frozen_berries": [500, 4.10, false], "shrimp": [400, 9.95, false], "frozen_cherries": [500, 5.70, false], "veg_dumplings": [300, 5.90, false], "baking_powder": [60, 1.55, false],
+    "baking_soda": [100, 1.45, false], "brown_sugar": [500, 1.95, false], "chia": [200, 3.20, false], "cocoa": [250, 4.00, false], "dark_chocolate": [100, 1.75, false], "flaked_almonds": [100, 2.30, false], "honey": [500, 6.50, false], "icing_sugar": [500, 1.95, false],
+    "maple_syrup": [250, 6.70, false], "meringue": [100, 3.05, false], "poppy_seeds": [100, 2.90, false], "potato_starch": [250, 2.40, false], "pumpkin_seeds": [200, 3.45, false], "raisins": [250, 1.85, false], "sunflower_seeds": [200, 1.80, false], "vanilla_extract": [50, 5.80, false],
+    "vanilla_sugar": [50, 1.40, false], "walnuts": [200, 4.00, false], "sugar": [1000, 1.25, false], "bay_leaves": [10, 2.30, false], "chili_flakes": [30, 2.40, false], "chili_oil": [100, 3.80, false], "curry": [40, 2.25, false], "oregano": [15, 2.05, false],
+    "olive_oil": [500, 6.25, false], "black_pepper": [40, 2.70, false], "cinnamon": [40, 2.35, false], "cumin": [35, 2.45, false], "turmeric": [35, 2.50, false], "red_wine_vinegar": [500, 1.55, false], "sunflower_oil": [1000, 3.35, false], "rice_vinegar": [250, 3.25, false],
+    "salt": [1000, 1.15, false], "sesame_oil": [250, 4.95, false], "shawarma_spice": [40, 3.05, false], "smoked_paprika": [40, 3.05, false], "sunflower_oil_unref": [500, 5.50, false], "buckwheat": [500, 3.75, false], "table_vinegar": [1000, 1.45, false], "split_peas": [500, 2.15, false],
+    "pasta": [500, 0.85, false], "chicken_liver": [250, 3.70, false], "pollock_fillet": [400, 5.30, false], "red_beans": [400, 1.45, false],
+    "swiss_cheese": [250, 6.15, false], "apricot_jam": [500, 3.35, false], "pearl_barley": [500, 2.00, false], "leek": [1000, 4.60, false], "smoked_bacon": [150, 3.45, false], "puff_pastry": [230, 2.30, false], "ground_almonds": [200, 3.65, false], "dried_yeast": [21, 1.65, false]
+  },
+  denner: {
+    "apples": [1500, 5.40, false], "avocado": [1, 1.50, false], "baby_potatoes": [1000, 2.90, false], "bananas": [1000, 2.30, false], "beetroot": [1000, 3.40, true], "broccoli": [500, 2.00, false], "carrots": [1000, 1.60, false], "celery": [500, 2.90, true],
+    "mushrooms": [250, 2.30, false], "cherry_tomatoes": [250, 2.10, false], "coriander": [20, 2.00, true], "cucumbers": [400, 1.00, false], "dill": [20, 2.20, true], "mint": [20, 2.05, true], "spinach": [125, 2.15, false], "garlic": [250, 1.95, false],
+    "ginger": [100, 1.00, false], "grapes": [500, 3.25, false], "green_onion": [100, 1.30, false], "kiwi": [500, 2.30, false], "lemons": [500, 2.05, false], "lime": [1, 0.60, false], "onions": [1000, 2.05, false], "parsley": [30, 1.40, false],
+    "pears": [1000, 3.90, false], "potatoes": [2500, 3.85, false], "raspberries": [125, 2.90, false], "red_onion": [500, 2.00, false], "rocket": [100, 2.10, false], "strawberries": [500, 4.15, false], "snap_peas": [200, 3.10, true], "bell_pepper": [500, 2.85, false],
+    "sweet_potato": [1000, 3.75, false], "tomatoes": [500, 2.15, false], "cabbage": [1000, 2.05, false], "zucchini": [500, 2.00, false], "brynza": [200, 3.50, false], "butter": [200, 3.05, false], "cheddar": [200, 3.05, false], "cottage_cheese": [500, 2.15, false],
+    "cream_33": [250, 2.10, false], "cream_cheese": [200, 2.10, false], "eggs": [6, 2.65, false], "feta": [200, 2.55, false], "tofu": [250, 2.70, false], "greek_yogurt": [500, 2.85, false], "halloumi": [200, 3.90, true], "hard_cheese": [300, 3.90, false],
+    "kefir": [500, 2.05, true], "milk": [1000, 1.35, false], "oat_milk": [1000, 1.90, false], "parmesan": [200, 3.75, false], "plain_yogurt": [500, 1.40, false], "sour_cream": [180, 1.65, false], "soy_milk": [1000, 1.80, false], "minced_beef": [400, 6.25, false],
+    "chicken_breast": [400, 8.35, false], "chicken_thigh_fillet": [500, 9.00, false], "chicken_thighs": [1000, 11.15, false], "chorizo": [200, 3.60, false], "herring": [200, 2.65, false], "hot_smoked_salmon": [125, 5.45, true], "smoked_salmon": [100, 3.85, false], "mince_pork_beef": [500, 7.40, false],
+    "mince_pork": [500, 6.90, false], "pork_ribs": [1000, 12.90, false], "ham": [150, 3.15, false], "bagels": [4, 2.95, false], "baguette": [300, 1.65, false], "pita": [4, 2.30, false], "rye_bread": [500, 2.95, false], "white_loaf": [500, 1.90, false],
+    "sourdough": [500, 3.45, false], "tortillas": [8, 3.00, false], "wholemeal_bread": [500, 2.85, false], "crackers": [200, 2.35, false], "arborio": [1000, 2.80, false], "basmati": [1000, 3.55, false], "cornmeal": [500, 1.55, false], "egg_noodles": [250, 2.15, true],
+    "granola": [500, 3.60, false], "linguine": [500, 1.60, false], "rice": [1000, 1.80, false], "millet": [500, 2.80, true], "red_lentils": [500, 2.05, false], "rice_noodles": [250, 2.20, true], "oats": [500, 1.00, false], "round_rice": [1000, 2.25, false],
+    "semolina": [500, 1.30, false], "spaghetti": [500, 0.75, false], "flour": [1000, 1.05, false], "black_beans": [400, 1.30, false], "capers": [100, 2.10, false], "chicken_stock": [4000, 2.65, false], "chickpeas": [400, 1.30, false], "canned_tomatoes": [400, 0.80, false],
+    "coconut_milk": [400, 1.85, false], "dijon": [200, 1.90, false], "white_wine": [750, 5.10, false], "green_peas": [400, 1.45, false], "hummus": [200, 2.35, false], "peanut_butter": [350, 2.75, false], "pickles": [400, 2.05, false], "black_olives": [300, 2.35, false],
+    "green_olives": [300, 2.20, false], "salsa": [300, 2.65, false], "sauerkraut": [500, 1.95, false], "sorrel": [100, 3.80, true], "soy_sauce": [250, 2.10, false], "tikka_paste": [165, 3.90, true], "tomato_paste": [200, 1.30, false], "tuna": [155, 1.50, false],
+    "veg_stock": [4000, 2.40, false], "white_beans": [400, 1.15, false], "green_beans": [500, 2.15, false], "frozen_berries": [500, 3.30, false], "shrimp": [400, 8.05, false], "frozen_cherries": [500, 4.30, false], "veg_dumplings": [300, 5.40, true], "baking_powder": [60, 1.30, false],
+    "baking_soda": [100, 1.30, true], "brown_sugar": [500, 1.65, false], "chia": [200, 2.70, true], "cocoa": [250, 3.40, false], "dark_chocolate": [100, 1.40, false], "flaked_almonds": [100, 1.85, false], "honey": [500, 5.15, false], "icing_sugar": [500, 1.55, false],
+    "maple_syrup": [250, 6.00, true], "meringue": [100, 2.60, true], "poppy_seeds": [100, 2.45, true], "potato_starch": [250, 2.35, true], "pumpkin_seeds": [200, 2.95, false], "raisins": [250, 1.65, false], "sunflower_seeds": [200, 1.45, false], "vanilla_extract": [50, 5.40, true],
+    "vanilla_sugar": [50, 1.15, false], "walnuts": [200, 3.60, false], "sugar": [1000, 1.05, false], "bay_leaves": [10, 1.80, false], "chili_flakes": [30, 2.30, false], "chili_oil": [100, 3.65, true], "curry": [40, 2.00, false], "oregano": [15, 1.70, false],
+    "olive_oil": [750, 7.50, false], "black_pepper": [50, 2.75, false], "cinnamon": [40, 2.00, false], "cumin": [35, 1.95, false], "turmeric": [35, 2.10, false], "red_wine_vinegar": [500, 1.30, false], "sunflower_oil": [1000, 2.85, false], "rice_vinegar": [250, 2.70, true],
+    "salt": [1000, 0.85, false], "sesame_oil": [250, 4.10, true], "shawarma_spice": [40, 2.85, true], "smoked_paprika": [40, 2.40, false], "sunflower_oil_unref": [500, 5.25, true], "buckwheat": [500, 3.35, true], "table_vinegar": [1000, 1.40, false], "split_peas": [500, 1.95, true],
+    "pasta": [500, 0.80, false], "chicken_liver": [250, 3.30, true], "pollock_fillet": [400, 4.30, false], "red_beans": [400, 1.30, false],
+    "swiss_cheese": [250, 5.45, false], "apricot_jam": [500, 2.95, false], "pearl_barley": [500, 1.75, true], "leek": [1000, 3.95, false], "smoked_bacon": [150, 3.05, false], "puff_pastry": [230, 2.00, false], "ground_almonds": [200, 3.20, false], "dried_yeast": [21, 1.45, false]
+  },
+  aldi: {
+    "apples": [1000, 3.65, false], "avocado": [1, 1.60, false], "baby_potatoes": [1000, 2.70, false], "bananas": [1000, 2.35, false], "beetroot": [1000, 2.90, false], "broccoli": [500, 2.20, false], "carrots": [1000, 1.65, false], "celery": [500, 2.45, true],
+    "mushrooms": [250, 2.15, false], "cherry_tomatoes": [250, 2.00, false], "coriander": [20, 1.90, false], "cucumbers": [400, 1.00, false], "dill": [20, 2.05, true], "mint": [20, 2.10, true], "spinach": [125, 2.00, false], "garlic": [250, 2.00, false],
+    "ginger": [100, 1.00, false], "grapes": [500, 3.15, false], "green_onion": [100, 1.35, false], "kiwi": [500, 2.35, false], "lemons": [500, 2.05, false], "lime": [1, 0.65, false], "onions": [1000, 2.05, false], "parsley": [30, 1.45, false],
+    "pears": [1000, 3.60, false], "potatoes": [2500, 4.00, false], "raspberries": [125, 2.80, false], "red_onion": [500, 1.85, false], "rocket": [100, 2.25, false], "strawberries": [500, 4.20, false], "snap_peas": [200, 3.25, true], "bell_pepper": [500, 2.95, false],
+    "sweet_potato": [1000, 3.95, false], "tomatoes": [500, 2.20, false], "cabbage": [1000, 2.20, false], "zucchini": [500, 1.85, false], "brynza": [200, 3.05, false], "butter": [250, 3.40, false], "cheddar": [200, 3.10, false], "cottage_cheese": [500, 1.95, false],
+    "cream_33": [250, 1.95, false], "cream_cheese": [200, 2.10, false], "eggs": [10, 3.50, false], "feta": [200, 2.90, false], "tofu": [250, 2.35, false], "greek_yogurt": [500, 2.80, false], "halloumi": [200, 4.00, true], "hard_cheese": [400, 5.60, false],
+    "kefir": [500, 1.80, true], "milk": [1000, 1.30, false], "oat_milk": [1000, 2.00, false], "parmesan": [200, 3.55, false], "plain_yogurt": [500, 1.35, false], "sour_cream": [180, 1.60, false], "soy_milk": [1000, 1.90, false], "minced_beef": [500, 7.15, false],
+    "chicken_breast": [600, 13.35, false], "chicken_thigh_fillet": [500, 9.20, false], "chicken_thighs": [1000, 10.55, false], "chorizo": [200, 3.45, false], "herring": [200, 2.85, true], "hot_smoked_salmon": [125, 4.80, false], "smoked_salmon": [100, 3.60, false], "mince_pork_beef": [500, 6.75, false],
+    "mince_pork": [500, 5.75, false], "pork_ribs": [1000, 11.65, false], "ham": [150, 2.95, false], "bagels": [4, 3.10, false], "baguette": [250, 1.30, false], "pita": [4, 2.10, false], "rye_bread": [500, 2.85, false], "white_loaf": [500, 1.65, false],
+    "sourdough": [500, 3.30, false], "tortillas": [8, 2.90, false], "wholemeal_bread": [500, 3.00, false], "crackers": [200, 2.25, false], "arborio": [1000, 2.75, false], "basmati": [1000, 3.25, false], "cornmeal": [500, 1.45, false], "egg_noodles": [250, 2.10, true],
+    "granola": [500, 3.25, false], "linguine": [500, 1.50, false], "rice": [1000, 1.70, false], "millet": [500, 2.45, true], "red_lentils": [500, 2.00, false], "rice_noodles": [250, 2.20, false], "oats": [500, 1.00, false], "round_rice": [1000, 2.15, false],
+    "semolina": [500, 1.10, false], "spaghetti": [500, 0.75, false], "flour": [1000, 1.00, false], "black_beans": [400, 1.35, false], "capers": [100, 2.20, false], "chicken_stock": [4000, 2.45, false], "chickpeas": [400, 1.25, false], "canned_tomatoes": [400, 0.80, false],
+    "coconut_milk": [400, 2.00, false], "dijon": [200, 1.85, false], "white_wine": [750, 4.20, false], "green_peas": [400, 1.65, false], "hummus": [200, 2.25, false], "peanut_butter": [350, 2.85, false], "pickles": [400, 2.20, false], "black_olives": [300, 2.15, false],
+    "green_olives": [300, 2.00, false], "salsa": [300, 2.80, false], "sauerkraut": [500, 1.85, false], "sorrel": [100, 3.85, true], "soy_sauce": [250, 2.20, false], "tikka_paste": [165, 3.40, true], "tomato_paste": [200, 1.50, false], "tuna": [155, 1.50, false],
+    "veg_stock": [4000, 2.15, false], "white_beans": [400, 1.20, false], "green_beans": [500, 2.30, false], "frozen_berries": [500, 3.65, false], "shrimp": [400, 8.30, false], "frozen_cherries": [500, 4.45, false], "veg_dumplings": [300, 5.35, true], "baking_powder": [60, 1.25, false],
+    "baking_soda": [100, 1.45, true], "brown_sugar": [500, 1.70, false], "chia": [200, 2.70, false], "cocoa": [250, 2.90, false], "dark_chocolate": [100, 1.05, false], "flaked_almonds": [100, 1.80, false], "honey": [500, 4.60, false], "icing_sugar": [500, 1.75, false],
+    "maple_syrup": [250, 6.05, true], "meringue": [100, 2.35, false], "poppy_seeds": [100, 2.60, true], "potato_starch": [250, 2.05, true], "pumpkin_seeds": [200, 2.55, false], "raisins": [250, 1.65, false], "sunflower_seeds": [200, 1.65, false], "vanilla_extract": [50, 5.60, true],
+    "vanilla_sugar": [50, 1.20, false], "walnuts": [200, 3.20, false], "sugar": [1000, 1.10, false], "bay_leaves": [10, 1.75, false], "chili_flakes": [30, 1.95, false], "chili_oil": [100, 3.50, true], "curry": [40, 2.05, false], "oregano": [15, 1.50, false],
+    "olive_oil": [750, 6.60, false], "black_pepper": [40, 2.05, false], "cinnamon": [40, 2.00, false], "cumin": [35, 2.00, false], "turmeric": [35, 1.85, false], "red_wine_vinegar": [500, 1.20, false], "sunflower_oil": [1000, 2.75, false], "rice_vinegar": [250, 2.90, true],
+    "salt": [1000, 1.00, false], "sesame_oil": [250, 4.05, true], "shawarma_spice": [40, 2.45, true], "smoked_paprika": [40, 2.55, false], "sunflower_oil_unref": [500, 5.20, true], "buckwheat": [500, 3.00, true], "table_vinegar": [1000, 1.25, false], "split_peas": [500, 2.05, true],
+    "pasta": [500, 0.70, false], "chicken_liver": [250, 3.10, true], "pollock_fillet": [400, 4.60, false], "red_beans": [400, 1.25, false],
+    "swiss_cheese": [300, 5.95, false], "apricot_jam": [500, 2.70, false], "pearl_barley": [500, 1.60, false], "leek": [1000, 3.70, false], "smoked_bacon": [150, 2.75, false], "puff_pastry": [230, 1.85, false], "ground_almonds": [200, 2.95, false], "dried_yeast": [21, 1.35, false]
+  },
+  lidl_ch: {
+    "apples": [1000, 3.20, false], "avocado": [1, 1.50, false], "baby_potatoes": [1000, 3.15, false], "bananas": [1000, 2.20, false], "beetroot": [1000, 2.90, false], "broccoli": [500, 2.00, false], "carrots": [1000, 1.70, false], "celery": [500, 2.75, false],
+    "mushrooms": [400, 3.10, false], "cherry_tomatoes": [250, 2.00, false], "coriander": [20, 2.00, false], "cucumbers": [400, 0.95, false], "dill": [20, 1.80, true], "mint": [20, 2.00, true], "spinach": [125, 2.25, false], "garlic": [250, 1.85, false],
+    "ginger": [100, 0.90, false], "grapes": [500, 2.70, false], "green_onion": [100, 1.30, false], "kiwi": [500, 2.30, false], "lemons": [500, 2.25, false], "lime": [1, 0.65, false], "onions": [1000, 2.15, false], "parsley": [30, 1.45, false],
+    "pears": [1000, 3.60, false], "potatoes": [2500, 3.65, false], "raspberries": [125, 3.20, false], "red_onion": [500, 1.80, false], "rocket": [100, 2.15, false], "strawberries": [500, 4.50, false], "snap_peas": [200, 3.10, false], "bell_pepper": [500, 2.95, false],
+    "sweet_potato": [1000, 4.15, false], "tomatoes": [500, 2.20, false], "cabbage": [1000, 2.05, false], "zucchini": [500, 2.00, false], "brynza": [200, 3.15, false], "butter": [250, 3.55, false], "cheddar": [200, 3.40, false], "cottage_cheese": [500, 2.05, false],
+    "cream_33": [250, 1.95, false], "cream_cheese": [200, 1.80, false], "eggs": [10, 3.30, false], "feta": [200, 2.95, false], "tofu": [250, 2.35, false], "greek_yogurt": [500, 2.65, false], "halloumi": [200, 3.30, false], "hard_cheese": [400, 4.85, false],
+    "kefir": [500, 2.10, true], "milk": [1000, 1.40, false], "oat_milk": [1000, 2.00, false], "parmesan": [200, 4.20, false], "plain_yogurt": [500, 1.20, false], "sour_cream": [180, 1.65, false], "soy_milk": [1000, 1.80, false], "minced_beef": [500, 7.35, false],
+    "chicken_breast": [500, 9.85, false], "chicken_thigh_fillet": [500, 8.85, false], "chicken_thighs": [1000, 10.00, false], "chorizo": [200, 4.10, false], "herring": [200, 2.90, false], "hot_smoked_salmon": [125, 5.00, false], "smoked_salmon": [100, 4.15, false], "mince_pork_beef": [500, 7.20, false],
+    "mince_pork": [500, 6.05, false], "pork_ribs": [1000, 12.90, false], "ham": [150, 2.95, false], "bagels": [4, 2.80, false], "baguette": [250, 1.40, false], "pita": [4, 2.05, false], "rye_bread": [500, 2.75, false], "white_loaf": [500, 1.80, false],
+    "sourdough": [500, 3.90, false], "tortillas": [8, 2.60, false], "wholemeal_bread": [500, 2.95, false], "crackers": [200, 2.25, false], "arborio": [1000, 2.65, false], "basmati": [1000, 3.00, false], "cornmeal": [500, 1.60, false], "egg_noodles": [250, 1.95, false],
+    "granola": [500, 3.65, false], "linguine": [500, 1.70, false], "rice": [1000, 1.70, false], "millet": [500, 2.80, true], "red_lentils": [500, 2.30, false], "rice_noodles": [250, 2.05, false], "oats": [500, 1.05, false], "round_rice": [1000, 2.15, false],
+    "semolina": [500, 1.15, false], "spaghetti": [500, 0.70, false], "flour": [1000, 1.05, false], "black_beans": [400, 1.35, false], "capers": [100, 2.05, false], "chicken_stock": [4000, 2.55, false], "chickpeas": [400, 1.15, false], "canned_tomatoes": [400, 0.75, false],
+    "coconut_milk": [400, 2.00, false], "dijon": [200, 1.95, false], "white_wine": [750, 4.50, false], "green_peas": [400, 1.45, false], "hummus": [200, 2.30, false], "peanut_butter": [350, 3.15, false], "pickles": [400, 2.20, false], "black_olives": [300, 2.05, false],
+    "green_olives": [300, 2.00, false], "salsa": [300, 2.65, false], "sauerkraut": [500, 2.10, false], "sorrel": [100, 3.35, true], "soy_sauce": [250, 2.25, false], "tikka_paste": [165, 3.65, true], "tomato_paste": [200, 1.35, false], "tuna": [155, 1.45, false],
+    "veg_stock": [4000, 2.40, false], "white_beans": [400, 1.10, false], "green_beans": [500, 2.00, false], "frozen_berries": [750, 5.40, false], "shrimp": [300, 5.65, false], "frozen_cherries": [500, 4.70, false], "veg_dumplings": [300, 5.85, true], "baking_powder": [60, 1.30, false],
+    "baking_soda": [100, 1.25, true], "brown_sugar": [500, 1.70, false], "chia": [200, 2.70, false], "cocoa": [250, 3.35, false], "dark_chocolate": [100, 1.05, false], "flaked_almonds": [100, 1.90, false], "honey": [500, 4.95, false], "icing_sugar": [500, 1.60, false],
+    "maple_syrup": [250, 5.65, false], "meringue": [100, 2.55, false], "poppy_seeds": [100, 2.55, true], "potato_starch": [250, 2.10, true], "pumpkin_seeds": [200, 2.95, false], "raisins": [250, 1.60, false], "sunflower_seeds": [200, 1.45, false], "vanilla_extract": [50, 5.35, true],
+    "vanilla_sugar": [50, 1.05, false], "walnuts": [200, 3.25, false], "sugar": [1000, 1.10, false], "bay_leaves": [10, 2.00, false], "chili_flakes": [30, 2.05, false], "chili_oil": [100, 3.40, true], "curry": [40, 1.75, false], "oregano": [15, 1.55, false],
+    "olive_oil": [750, 7.45, false], "black_pepper": [40, 1.90, false], "cinnamon": [40, 1.80, false], "cumin": [35, 2.05, false], "turmeric": [35, 1.95, false], "red_wine_vinegar": [500, 1.25, false], "sunflower_oil": [1000, 2.85, false], "rice_vinegar": [250, 2.65, true],
+    "salt": [1000, 0.90, false], "sesame_oil": [250, 4.60, true], "shawarma_spice": [40, 2.65, true], "smoked_paprika": [40, 2.45, false], "sunflower_oil_unref": [500, 4.90, true], "buckwheat": [500, 3.20, true], "table_vinegar": [1000, 1.35, false], "split_peas": [500, 2.20, true],
+    "pasta": [500, 0.70, false], "chicken_liver": [250, 2.95, true], "pollock_fillet": [400, 4.90, false], "red_beans": [400, 1.20, false],
+    "swiss_cheese": [300, 6.10, false], "apricot_jam": [500, 2.75, false], "pearl_barley": [500, 1.65, false], "leek": [1000, 3.80, false], "smoked_bacon": [150, 2.85, false], "puff_pastry": [230, 1.90, false], "ground_almonds": [200, 3.00, false], "dried_yeast": [21, 1.40, false]
+  },
+  volg: {
+    "apples": [1000, 4.30, false], "avocado": [1, 2.10, false], "baby_potatoes": [750, 2.90, false],
+    "bananas": [1000, 2.85, false], "beetroot": [500, 2.10, false], "broccoli": [500, 2.80, false],
+    "carrots": [1000, 2.20, false], "celery": [500, 3.15, false], "mushrooms": [250, 2.80, false],
+    "cherry_tomatoes": [250, 2.80, false], "coriander": [20, 2.35, true], "cucumbers": [400, 1.35, false],
+    "dill": [20, 2.35, false], "mint": [20, 2.35, false], "spinach": [125, 2.80, false],
+    "garlic": [100, 1.15, false], "ginger": [100, 1.30, false], "grapes": [500, 3.80, false],
+    "green_onion": [100, 1.70, false], "kiwi": [500, 3.15, false], "lemons": [500, 2.80, false],
+    "lime": [1, 0.80, false], "onions": [500, 1.30, false], "parsley": [30, 1.95, false],
+    "pears": [1000, 4.90, false], "potatoes": [1000, 2.15, false], "raspberries": [125, 3.80, false],
+    "red_onion": [500, 2.40, false], "rocket": [100, 2.80, false], "strawberries": [500, 5.30, false],
+    "snap_peas": [200, 3.90, true], "bell_pepper": [500, 3.50, false], "sweet_potato": [1000, 5.05, false],
+    "tomatoes": [500, 2.70, false], "cabbage": [1000, 2.85, false], "zucchini": [500, 2.40, false],
+    "brynza": [200, 4.35, true], "butter": [200, 3.60, false], "cheddar": [200, 4.45, false],
+    "cottage_cheese": [250, 1.40, false], "cream_33": [250, 2.70, false], "cream_cheese": [200, 2.50, false],
+    "eggs": [6, 3.40, false], "feta": [200, 3.60, false], "tofu": [250, 3.45, true],
+    "greek_yogurt": [150, 1.25, false], "halloumi": [200, 4.70, true], "hard_cheese": [250, 4.35, false],
+    "kefir": [500, 2.45, true], "milk": [1000, 1.90, false], "oat_milk": [1000, 2.45, false],
+    "parmesan": [150, 3.90, false], "plain_yogurt": [180, 0.70, false], "sour_cream": [180, 2.05, false],
+    "soy_milk": [1000, 2.45, false], "minced_beef": [300, 6.60, false], "chicken_breast": [300, 9.25, false],
+    "chicken_thigh_fillet": [500, 12.90, true], "chicken_thighs": [500, 7.40, false], "chorizo": [200, 5.25, true],
+    "herring": [200, 3.60, true], "hot_smoked_salmon": [125, 6.15, false], "smoked_salmon": [100, 4.90, false],
+    "mince_pork_beef": [300, 5.80, false], "mince_pork": [500, 8.20, false], "pork_ribs": [1000, 15.60, false],
+    "ham": [100, 2.65, false], "bagels": [4, 3.90, true], "baguette": [250, 1.80, false], "pita": [4, 2.80, false],
+    "rye_bread": [500, 4.05, false], "white_loaf": [500, 2.30, false], "sourdough": [500, 4.70, true],
+    "tortillas": [6, 2.80, false], "wholemeal_bread": [500, 3.70, false], "crackers": [200, 3.25, false],
+    "arborio": [1000, 3.80, false], "basmati": [1000, 4.70, false], "cornmeal": [500, 2.00, false],
+    "egg_noodles": [250, 2.45, false], "granola": [375, 3.25, false], "linguine": [500, 2.20, false],
+    "rice": [1000, 2.25, false], "millet": [500, 3.25, true], "red_lentils": [500, 2.80, false],
+    "rice_noodles": [250, 2.80, true], "oats": [500, 1.35, false], "round_rice": [1000, 2.90, false],
+    "semolina": [500, 1.55, false], "spaghetti": [500, 1.20, false], "flour": [1000, 1.45, false],
+    "black_beans": [400, 1.70, true], "capers": [100, 2.80, false], "chicken_stock": [4000, 3.10, false],
+    "chickpeas": [400, 1.55, false], "canned_tomatoes": [400, 1.10, false], "coconut_milk": [400, 2.45, false],
+    "dijon": [200, 2.70, false], "white_wine": [750, 7.45, false], "green_peas": [400, 2.00, false],
+    "hummus": [200, 3.05, false], "peanut_butter": [350, 3.90, false], "pickles": [400, 2.80, false],
+    "black_olives": [300, 2.80, false], "green_olives": [300, 2.80, false], "salsa": [300, 3.60, true],
+    "sauerkraut": [500, 2.55, false], "sorrel": [100, 4.20, true], "soy_sauce": [250, 2.80, false],
+    "tikka_paste": [165, 4.70, true], "tomato_paste": [200, 1.80, false], "tuna": [155, 2.00, false],
+    "veg_stock": [4000, 2.80, false], "white_beans": [400, 1.55, false], "green_beans": [500, 2.90, false],
+    "frozen_berries": [500, 4.60, false], "shrimp": [400, 10.65, true], "frozen_cherries": [500, 6.00, true],
+    "veg_dumplings": [300, 6.60, true], "baking_powder": [60, 1.70, false], "baking_soda": [100, 1.70, false],
+    "brown_sugar": [500, 2.20, false], "chia": [200, 3.30, true], "cocoa": [250, 4.35, false],
+    "dark_chocolate": [100, 2.00, false], "flaked_almonds": [100, 2.45, false], "honey": [500, 6.40, false],
+    "icing_sugar": [500, 2.20, false], "maple_syrup": [250, 7.75, true], "meringue": [100, 3.15, false],
+    "poppy_seeds": [100, 3.15, false], "potato_starch": [250, 2.80, true], "pumpkin_seeds": [200, 3.60, false],
+    "raisins": [250, 2.15, false], "sunflower_seeds": [200, 2.00, false], "vanilla_extract": [50, 6.35, true],
+    "vanilla_sugar": [50, 1.45, false], "walnuts": [200, 4.25, false], "sugar": [1000, 1.45, false],
+    "bay_leaves": [10, 2.45, false], "chili_flakes": [30, 2.80, false], "chili_oil": [100, 4.35, true],
+    "curry": [40, 2.45, false], "oregano": [15, 2.15, false], "olive_oil": [500, 6.50, false],
+    "black_pepper": [40, 2.80, false], "cinnamon": [40, 2.45, false], "cumin": [35, 2.70, true],
+    "turmeric": [35, 2.60, true], "red_wine_vinegar": [500, 1.70, false], "sunflower_oil": [500, 1.85, false],
+    "rice_vinegar": [250, 3.60, true], "salt": [1000, 1.25, false], "sesame_oil": [250, 5.50, true],
+    "shawarma_spice": [40, 3.25, true], "smoked_paprika": [40, 3.15, false],
+    "sunflower_oil_unref": [500, 6.15, true], "buckwheat": [500, 3.90, true], "table_vinegar": [1000, 1.70, false],
+    "split_peas": [500, 2.45, true], "pasta": [500, 1.20, false], "chicken_liver": [250, 3.90, true],
+    "pollock_fillet": [400, 6.15, true], "red_beans": [400, 1.55, false],
+    "swiss_cheese": [250, 6.60, false], "apricot_jam": [500, 3.60, false], "pearl_barley": [500, 2.15, false], "leek": [1000, 4.95, false], "smoked_bacon": [150, 3.70, false], "puff_pastry": [230, 2.45, false], "ground_almonds": [200, 3.90, false], "dried_yeast": [21, 1.80, false]
+  },
+  manor: {
+    "apples": [1000, 4.95, false], "avocado": [1, 2.35, false], "baby_potatoes": [1000, 4.50, false],
+    "bananas": [1000, 3.20, false], "beetroot": [1000, 4.55, false], "broccoli": [500, 3.10, false],
+    "carrots": [1000, 2.55, false], "celery": [500, 3.85, false], "mushrooms": [250, 3.25, false],
+    "cherry_tomatoes": [250, 3.10, false], "coriander": [20, 2.65, false], "cucumbers": [400, 1.50, false],
+    "dill": [20, 2.75, false], "mint": [20, 2.75, false], "spinach": [125, 3.10, false],
+    "garlic": [250, 3.10, false], "ginger": [100, 1.45, false], "grapes": [500, 4.55, false],
+    "green_onion": [100, 1.90, false], "kiwi": [500, 3.65, false], "lemons": [500, 3.10, false],
+    "lime": [1, 0.90, false], "onions": [1000, 2.90, false], "parsley": [30, 2.15, false],
+    "pears": [1000, 5.85, false], "potatoes": [2500, 5.60, false], "raspberries": [125, 4.40, false],
+    "red_onion": [500, 2.75, false], "rocket": [100, 3.25, false], "strawberries": [500, 6.20, false],
+    "snap_peas": [200, 4.40, false], "bell_pepper": [500, 4.00, false], "sweet_potato": [1000, 5.85, false],
+    "tomatoes": [500, 3.10, false], "cabbage": [1000, 3.25, false], "zucchini": [500, 2.75, false],
+    "brynza": [200, 4.95, false], "butter": [200, 3.90, false], "cheddar": [200, 4.75, false],
+    "cottage_cheese": [500, 3.10, false], "cream_33": [250, 3.00, false], "cream_cheese": [200, 3.00, false],
+    "eggs": [10, 5.95, false], "feta": [200, 4.00, false], "tofu": [250, 4.00, false],
+    "greek_yogurt": [500, 4.00, false], "halloumi": [200, 5.25, false], "hard_cheese": [250, 4.90, false],
+    "kefir": [500, 2.85, false], "milk": [1000, 2.00, false], "oat_milk": [1000, 2.75, false],
+    "parmesan": [200, 5.85, false], "plain_yogurt": [500, 1.90, false], "sour_cream": [180, 2.40, false],
+    "soy_milk": [1000, 2.75, false], "minced_beef": [500, 12.35, false], "chicken_breast": [500, 18.20, false],
+    "chicken_thigh_fillet": [500, 14.95, false], "chicken_thighs": [1000, 16.25, false],
+    "chorizo": [200, 5.85, false], "herring": [200, 4.15, false], "hot_smoked_salmon": [125, 7.15, false],
+    "smoked_salmon": [100, 6.10, false], "mince_pork_beef": [500, 11.05, false], "mince_pork": [500, 9.75, false],
+    "pork_ribs": [1000, 18.05, false], "ham": [150, 4.55, false], "bagels": [4, 4.55, false],
+    "baguette": [300, 2.55, false], "pita": [4, 3.25, false], "rye_bread": [500, 4.70, false],
+    "white_loaf": [500, 2.60, false], "sourdough": [500, 5.65, false], "tortillas": [8, 4.00, false],
+    "wholemeal_bread": [500, 4.40, false], "crackers": [200, 3.60, false], "arborio": [1000, 4.25, false],
+    "basmati": [1000, 5.25, false], "cornmeal": [500, 2.25, false], "egg_noodles": [250, 2.75, false],
+    "granola": [500, 4.90, false], "linguine": [500, 2.55, false], "rice": [1000, 2.60, false],
+    "millet": [500, 3.75, false], "red_lentils": [500, 3.10, false], "rice_noodles": [250, 3.00, false],
+    "oats": [500, 1.55, false], "round_rice": [1000, 3.25, false], "semolina": [500, 1.75, false],
+    "spaghetti": [500, 1.40, false], "flour": [1000, 1.70, false], "black_beans": [400, 1.90, false],
+    "capers": [100, 3.10, false], "chicken_stock": [4000, 3.50, false], "chickpeas": [400, 1.80, false],
+    "canned_tomatoes": [400, 1.30, false], "coconut_milk": [400, 2.75, false], "dijon": [200, 3.00, false],
+    "white_wine": [750, 9.05, false], "green_peas": [400, 2.25, false], "hummus": [200, 3.40, false],
+    "peanut_butter": [350, 4.40, false], "pickles": [400, 3.10, false], "black_olives": [300, 3.25, false],
+    "green_olives": [300, 3.25, false], "salsa": [300, 4.00, false], "sauerkraut": [500, 3.00, false],
+    "sorrel": [100, 4.90, true], "soy_sauce": [250, 3.10, false], "tikka_paste": [165, 5.05, false],
+    "tomato_paste": [200, 2.10, false], "tuna": [155, 2.35, false], "veg_stock": [4000, 3.10, false],
+    "white_beans": [400, 1.80, false], "green_beans": [500, 3.40, false], "frozen_berries": [500, 5.25, false],
+    "shrimp": [400, 12.35, false], "frozen_cherries": [500, 6.90, false], "veg_dumplings": [300, 7.40, false],
+    "baking_powder": [60, 1.90, false], "baking_soda": [100, 1.90, false], "brown_sugar": [500, 2.55, false],
+    "chia": [200, 3.70, false], "cocoa": [250, 4.90, false], "dark_chocolate": [100, 2.25, false],
+    "flaked_almonds": [100, 2.75, false], "honey": [500, 7.45, false], "icing_sugar": [500, 2.45, false],
+    "maple_syrup": [250, 8.30, false], "meringue": [100, 3.50, false], "poppy_seeds": [100, 3.50, false],
+    "potato_starch": [250, 3.10, false], "pumpkin_seeds": [200, 4.00, false], "raisins": [250, 2.40, false],
+    "sunflower_seeds": [200, 2.25, false], "vanilla_extract": [50, 7.10, false],
+    "vanilla_sugar": [50, 1.60, false], "walnuts": [200, 4.90, false], "sugar": [1000, 1.70, false],
+    "bay_leaves": [10, 2.75, false], "chili_flakes": [30, 3.10, false], "chili_oil": [100, 4.90, false],
+    "curry": [40, 2.75, false], "oregano": [15, 2.40, false], "olive_oil": [500, 7.45, false],
+    "black_pepper": [40, 3.10, false], "cinnamon": [40, 2.75, false], "cumin": [35, 3.00, false],
+    "turmeric": [35, 2.90, false], "red_wine_vinegar": [500, 1.95, false], "sunflower_oil": [1000, 4.15, false],
+    "rice_vinegar": [250, 4.00, false], "salt": [1000, 1.45, false], "sesame_oil": [250, 6.10, false],
+    "shawarma_spice": [40, 3.60, false], "smoked_paprika": [40, 3.50, false],
+    "sunflower_oil_unref": [500, 6.90, false], "buckwheat": [500, 4.40, true],
+    "table_vinegar": [1000, 1.95, false], "split_peas": [500, 2.75, false], "pasta": [500, 1.40, false],
+    "chicken_liver": [250, 4.55, false], "pollock_fillet": [400, 7.15, false], "red_beans": [400, 1.80, false],
+    "swiss_cheese": [250, 7.20, false], "apricot_jam": [500, 3.90, false], "pearl_barley": [500, 2.30, false], "leek": [1000, 5.35, false], "smoked_bacon": [150, 4.05, false], "puff_pastry": [230, 2.70, false], "ground_almonds": [200, 4.25, false], "dried_yeast": [21, 1.95, false]
+  },
+  globus: {
+    "apples": [1000, 6.70, false], "avocado": [1, 3.15, false], "baby_potatoes": [500, 3.25, false],
+    "bananas": [1000, 3.90, false], "beetroot": [500, 3.35, false], "broccoli": [500, 4.25, false],
+    "carrots": [1000, 3.60, false], "celery": [500, 5.00, false], "mushrooms": [250, 4.50, false],
+    "cherry_tomatoes": [250, 4.40, false], "coriander": [20, 3.40, false], "cucumbers": [400, 2.00, false],
+    "dill": [20, 3.50, false], "mint": [20, 3.40, false], "spinach": [125, 4.25, false],
+    "garlic": [250, 4.20, false], "ginger": [100, 2.00, false], "grapes": [500, 6.30, false],
+    "green_onion": [100, 2.45, false], "kiwi": [500, 4.75, false], "lemons": [500, 4.25, false],
+    "lime": [1, 1.20, false], "onions": [500, 2.00, false], "parsley": [30, 2.90, false],
+    "pears": [1000, 7.90, false], "potatoes": [1000, 3.30, false], "raspberries": [125, 5.75, false],
+    "red_onion": [500, 3.85, false], "rocket": [100, 4.25, false], "strawberries": [500, 7.90, false],
+    "snap_peas": [200, 5.60, false], "bell_pepper": [500, 5.45, false], "sweet_potato": [500, 4.05, false],
+    "tomatoes": [500, 4.30, false], "cabbage": [1000, 4.40, false], "zucchini": [500, 3.85, false],
+    "brynza": [200, 6.85, false], "butter": [200, 4.75, false], "cheddar": [200, 6.65, false],
+    "cottage_cheese": [250, 2.20, false], "cream_33": [250, 3.75, false], "cream_cheese": [200, 3.90, false],
+    "eggs": [6, 5.05, false], "feta": [200, 5.45, false], "tofu": [250, 5.30, false],
+    "greek_yogurt": [500, 5.45, false], "halloumi": [200, 7.15, false], "hard_cheese": [250, 7.00, false],
+    "kefir": [500, 3.65, false], "milk": [1000, 2.35, false], "oat_milk": [1000, 3.50, false],
+    "parmesan": [200, 8.30, false], "plain_yogurt": [500, 2.55, false], "sour_cream": [180, 3.05, false],
+    "soy_milk": [1000, 3.50, false], "minced_beef": [500, 17.55, false], "chicken_breast": [500, 26.30, false],
+    "chicken_thigh_fillet": [500, 21.30, false], "chicken_thighs": [1000, 22.50, false],
+    "chorizo": [200, 8.30, false], "herring": [200, 5.60, false], "hot_smoked_salmon": [125, 10.45, false],
+    "smoked_salmon": [100, 9.00, false], "mince_pork_beef": [500, 15.30, false], "mince_pork": [500, 13.50, false],
+    "pork_ribs": [1000, 25.00, false], "ham": [150, 6.65, false], "bagels": [4, 5.95, false],
+    "baguette": [300, 3.50, false], "pita": [4, 4.10, false], "rye_bread": [500, 6.50, false],
+    "white_loaf": [500, 3.55, false], "sourdough": [500, 7.75, false], "tortillas": [8, 5.30, false],
+    "wholemeal_bread": [500, 6.10, false], "crackers": [200, 4.65, false], "arborio": [500, 3.35, false],
+    "basmati": [1000, 7.15, false], "cornmeal": [500, 3.05, false], "egg_noodles": [250, 3.65, false],
+    "granola": [500, 6.80, false], "linguine": [500, 3.60, false], "rice": [1000, 3.50, false],
+    "millet": [500, 4.80, false], "red_lentils": [500, 4.25, false], "rice_noodles": [250, 3.95, false],
+    "oats": [500, 2.10, false], "round_rice": [1000, 4.30, false], "semolina": [500, 2.25, false],
+    "spaghetti": [500, 2.00, false], "flour": [1000, 2.20, false], "black_beans": [400, 2.55, false],
+    "capers": [100, 4.10, false], "chicken_stock": [4000, 4.35, false], "chickpeas": [400, 2.45, false],
+    "canned_tomatoes": [400, 1.80, false], "coconut_milk": [400, 3.65, false], "dijon": [200, 4.10, false],
+    "white_wine": [750, 12.50, false], "green_peas": [400, 2.90, false], "hummus": [200, 4.60, false],
+    "peanut_butter": [350, 5.60, false], "pickles": [400, 4.10, false], "black_olives": [300, 4.50, false],
+    "green_olives": [300, 4.50, false], "salsa": [300, 5.10, false], "sauerkraut": [500, 3.95, false],
+    "sorrel": [100, 6.25, true], "soy_sauce": [250, 4.10, false], "tikka_paste": [165, 6.50, false],
+    "tomato_paste": [200, 2.80, false], "tuna": [155, 3.35, false], "veg_stock": [4000, 3.90, false],
+    "white_beans": [400, 2.45, false], "green_beans": [500, 4.40, false], "frozen_berries": [500, 6.95, false],
+    "shrimp": [400, 17.55, false], "frozen_cherries": [500, 8.80, false], "veg_dumplings": [300, 9.45, false],
+    "baking_powder": [60, 2.40, false], "baking_soda": [100, 2.40, false], "brown_sugar": [500, 3.40, false],
+    "chia": [200, 4.85, false], "cocoa": [250, 6.65, false], "dark_chocolate": [100, 3.05, false],
+    "flaked_almonds": [100, 3.75, false], "honey": [500, 9.80, false], "icing_sugar": [500, 3.10, false],
+    "maple_syrup": [250, 10.35, false], "meringue": [100, 4.50, false], "poppy_seeds": [100, 4.50, false],
+    "potato_starch": [250, 4.00, true], "pumpkin_seeds": [200, 5.10, false], "raisins": [250, 3.15, false],
+    "sunflower_seeds": [200, 2.95, false], "vanilla_extract": [50, 8.85, false],
+    "vanilla_sugar": [50, 2.10, false], "walnuts": [200, 6.65, false], "sugar": [1000, 2.20, false],
+    "bay_leaves": [10, 3.50, false], "chili_flakes": [30, 4.00, false], "chili_oil": [100, 6.05, false],
+    "curry": [40, 3.50, false], "oregano": [15, 3.05, false], "olive_oil": [500, 10.10, false],
+    "black_pepper": [40, 4.00, false], "cinnamon": [40, 3.50, false], "cumin": [35, 3.85, false],
+    "turmeric": [35, 3.70, false], "red_wine_vinegar": [500, 2.60, false], "sunflower_oil": [1000, 5.60, false],
+    "rice_vinegar": [250, 5.10, false], "salt": [1000, 2.00, false], "sesame_oil": [250, 7.85, false],
+    "shawarma_spice": [40, 4.65, false], "smoked_paprika": [40, 4.50, false],
+    "sunflower_oil_unref": [500, 8.50, false], "buckwheat": [500, 5.60, true],
+    "table_vinegar": [1000, 2.55, false], "split_peas": [500, 3.50, false], "pasta": [500, 1.90, false],
+    "chicken_liver": [250, 6.30, false], "pollock_fillet": [400, 9.90, false], "red_beans": [400, 2.45, false],
+    "swiss_cheese": [250, 10.05, false], "apricot_jam": [500, 5.45, false], "pearl_barley": [500, 3.25, false], "leek": [1000, 7.50, false], "smoked_bacon": [150, 5.60, false], "puff_pastry": [230, 3.75, false], "ground_almonds": [200, 5.95, false], "dried_yeast": [21, 2.70, false]
+  }
 };
 const PRICE_BY_NAME = {};
 PRICES.forEach(p => p.aka.forEach(a => { PRICE_BY_NAME[a.toLowerCase()] = p; }));
@@ -4924,7 +5634,8 @@ const NUTRITION = {
   olive_oil: [884, 0, 100, 0], black_pepper: [251, 10, 3.3, 64], cinnamon: [247, 4, 1.2, 81], cumin: [375, 18, 22, 44], turmeric: [312, 9.7, 3.3, 67], red_wine_vinegar: [19, 0, 0, 0.3],
   sunflower_oil: [884, 0, 100, 0], rice_vinegar: [18, 0, 0, 0.8], salt: [0, 0, 0, 0], sesame_oil: [884, 0, 100, 0], shawarma_spice: [300, 10, 8, 55], smoked_paprika: [282, 14, 13, 54],
   sunflower_oil_unref: [884, 0, 100, 0], buckwheat: [343, 13.3, 3.4, 71.5], table_vinegar: [12, 0, 0, 0], split_peas: [341, 24.5, 1.2, 60], pasta: [371, 13, 1.5, 75], chicken_liver: [119, 16.9, 4.8, 0.7],
-  pollock_fillet: [72, 16, 0.9, 0], red_beans: [105, 7, 0.5, 18]
+  pollock_fillet: [72, 16, 0.9, 0], red_beans: [105, 7, 0.5, 18],
+  swiss_cheese: [390, 28, 30, 0.5], apricot_jam: [250, 0.4, 0.1, 62], pearl_barley: [352, 9.9, 1.2, 77.7], leek: [31, 1.5, 0.3, 7.6], smoked_bacon: [400, 14, 38, 1], puff_pastry: [400, 6, 25, 37], ground_almonds: [600, 21, 53, 7], dried_yeast: [325, 40, 7.6, 41]
 };
 // One portion (recipes serve 2): { kcal, p, f, c } in kcal and grams
 function nutritionOf(m) {
@@ -5005,8 +5716,9 @@ const I18N = {
     portionsLine: n => `${n} ${n === 1 ? "portion" : "portions"} of every meal`, storeTitle: "Store", soon: "soon",
     store_atb: "ATB", store_silpo: "Silpo", store_fora: "Fora", store_novus: "Novus", store_varus: "Varus", store_auchan: "Auchan",
     store_lidl: "Lidl", store_albert: "Albert", store_kaufland: "Kaufland", store_penny: "Penny", store_billa: "Billa", store_tesco: "Tesco",
+    store_migros: "Migros", store_coop: "Coop", store_denner: "Denner", store_aldi: "Aldi", store_lidl_ch: "Lidl", store_volg: "Volg", store_manor: "Manor", store_globus: "Globus",
     store_metro: "Metro", metroNote: "needs a free METRO card; packs are bigger", storeToast: x => `Prices for ${x}`, storeCheapest: "cheapest", storeDearer: n => `≈ +${n}%`, storeMetroCard: "METRO card",
-    country_UA: "🇺🇦 Ukraine", country_CZ: "🇨🇿 Czechia",
+    country_UA: "🇺🇦 Ukraine", country_CZ: "🇨🇿 Czechia", country_CH: "🇨🇭 Switzerland",
     thisWeek: "This week", wk_light: "🥗 Light (≤ 500 kcal)", wk_nomeat: "🥦 No meat", wk_nofish: "🚫🐟 No fish", wk_quick: "⏱ Quick (≤ 30 min)", moodTitle: "Budget mood",
     mood_save: "💸 Thrifty", mood_normal: "🍽️ Everyday", mood_treat: "🥂 Festive",
     moodNote_save: "The cheapest meals; the same dish may come back up to 3 times.", moodNote_normal: "A mix of good-value meals, no repeats.", moodNote_treat: "Nicer, dearer dishes for a special week.",
@@ -5124,8 +5836,9 @@ const I18N = {
     portionsLine: n => `${n} ${ukCount(n, "порція", "порції", "порцій")} кожної страви`, storeTitle: "Магазин", soon: "скоро",
     store_atb: "АТБ", store_silpo: "Сільпо", store_fora: "Фора", store_novus: "Novus", store_varus: "Varus", store_auchan: "Ашан",
     store_lidl: "Lidl", store_albert: "Albert", store_kaufland: "Kaufland", store_penny: "Penny", store_billa: "Billa", store_tesco: "Tesco",
+    store_migros: "Migros", store_coop: "Coop", store_denner: "Denner", store_aldi: "Aldi", store_lidl_ch: "Lidl", store_volg: "Volg", store_manor: "Manor", store_globus: "Globus",
     store_metro: "Metro", metroNote: "потрібна безкоштовна картка METRO; упаковки більші", storeToast: x => `Ціни для: ${x}`, storeCheapest: "найдешевше", storeDearer: n => `≈ +${n}%`, storeMetroCard: "картка METRO",
-    country_UA: "🇺🇦 Україна", country_CZ: "🇨🇿 Чехія",
+    country_UA: "🇺🇦 Україна", country_CZ: "🇨🇿 Чехія", country_CH: "🇨🇭 Швейцарія",
     thisWeek: "Цього тижня", wk_light: "🥗 Легке (≤ 500 ккал)", wk_nomeat: "🥦 Без м’яса", wk_nofish: "🚫🐟 Без риби", wk_quick: "⏱ Швидко (≤ 30 хв)", moodTitle: "Бюджет",
     mood_save: "💸 Економно", mood_normal: "🍽️ Звичайно", mood_treat: "🥂 Святково",
     moodNote_save: "Найдешевші страви; одна страва може повторитися до 3 разів.", moodNote_normal: "Мікс вигідних страв без повторів.", moodNote_treat: "Смачніші й дорожчі страви для особливого тижня.",
@@ -5193,8 +5906,9 @@ const I18N = {
 let me = null, authMode = "signup", cookbook = [];
 let BRAIN = "server";   // who keeps profiles: "server" (server.py on the Mac) or "device" (the phone edition)
 const KITCHEN_OPTS = ["gas", "electric", "oven", "blender", "mixer", "microwave"];   // "My kitchen"; null = not told (everything)
-// CITIES-START (server.py reads this list too, so there is only one: [id, Ukrainian, English, country])
-// Cities where FORKCAST has a price book: Ukraine (АТБ…) and Czechia (Lidl…), each with an "other" city. The city decides the country.
+// CITIES-START (server.py reads this list too, so there is only one: [id, Ukrainian, English, country, Swiss shelf language])
+// Cities where FORKCAST has a price book: Ukraine (АТБ…), Czechia (Lidl…) and Switzerland (Migros…), each with an "other" city.
+// The city decides the country. Swiss cities also say which language the shop shelves use: de, fr or it (no Italian names yet).
 const CITY_LIST = [
   ["kyiv", "Київ", "Kyiv", "UA"],
   ["lviv", "Львів", "Lviv", "UA"],
@@ -5280,10 +5994,40 @@ const CITY_LIST = [
   ["trutnov", "Трутнов", "Trutnov", "CZ"],
   ["pisek", "Пісек", "Písek", "CZ"],
   ["kromeriz", "Кромержиж", "Kroměříž", "CZ"],
-  ["other-cz", "Інше місто в Чехії", "Other city in Czechia", "CZ"]
+  ["other-cz", "Інше місто в Чехії", "Other city in Czechia", "CZ"],
+  ["zurich", "Цюрих", "Zurich", "CH", "de"],
+  ["geneve", "Женева", "Geneva", "CH", "fr"],
+  ["basel", "Базель", "Basel", "CH", "de"],
+  ["lausanne", "Лозанна", "Lausanne", "CH", "fr"],
+  ["bern", "Берн", "Bern", "CH", "de"],
+  ["winterthur", "Вінтертур", "Winterthur", "CH", "de"],
+  ["luzern", "Люцерн", "Lucerne", "CH", "de"],
+  ["st-gallen", "Санкт-Галлен", "St. Gallen", "CH", "de"],
+  ["lugano", "Лугано", "Lugano", "CH", "it"],
+  ["biel", "Біль", "Biel/Bienne", "CH", "de"],
+  ["thun", "Тун", "Thun", "CH", "de"],
+  ["bellinzona", "Беллінцона", "Bellinzona", "CH", "it"],
+  ["koniz", "Кеніц", "Köniz", "CH", "de"],
+  ["la-chaux-de-fonds", "Ла-Шо-де-Фон", "La Chaux-de-Fonds", "CH", "fr"],
+  ["fribourg", "Фрібур", "Fribourg", "CH", "fr"],
+  ["schaffhausen", "Шаффгаузен", "Schaffhausen", "CH", "de"],
+  ["chur", "Кур", "Chur", "CH", "de"],
+  ["vernier", "Верньє", "Vernier", "CH", "fr"],
+  ["neuchatel", "Невшатель", "Neuchâtel", "CH", "fr"],
+  ["uster", "Устер", "Uster", "CH", "de"],
+  ["sion", "Сьйон", "Sion", "CH", "fr"],
+  ["lancy", "Лансі", "Lancy", "CH", "fr"],
+  ["emmen", "Еммен", "Emmen", "CH", "de"],
+  ["zug", "Цуг", "Zug", "CH", "de"],
+  ["yverdon", "Івердон-ле-Бен", "Yverdon-les-Bains", "CH", "fr"],
+  ["montreux", "Монтре", "Montreux", "CH", "fr"],
+  ["aarau", "Аарау", "Aarau", "CH", "de"],
+  ["baden", "Баден", "Baden", "CH", "de"],
+  ["locarno", "Локарно", "Locarno", "CH", "it"],
+  ["other-ch", "Інше місто у Швейцарії", "Other city in Switzerland", "CH", "de"]
 ];
 // CITIES-END
-let CITIES = CITY_LIST.map(([id, uk, en, country]) => ({ id, uk, en, country }));
+let CITIES = CITY_LIST.map(([id, uk, en, country, shelf]) => ({ id, uk, en, country, shelf }));
 let signup = { diet: [], avoid: [], kitchen: [...KITCHEN_OPTS] };  // chips chosen while signing up
 // How the greeting addresses someone. Ukrainian calls people with a changed ending (Олена → Олено);
 // only the two endings that are safe to change are changed, other names stay as typed.
@@ -5962,7 +6706,7 @@ function fillCities(id) {
   const sel = $(id), keep = sel.value;
   const group = c => CITIES.filter(x => (x.country || "UA") === c).map(x => `<option value="${esc(x.id)}">${esc(lang === "uk" ? x.uk : x.en)}</option>`).join("");
   sel.innerHTML = `<option value="">${esc(t("chooseCity"))}</option>` +
-    ["UA", "CZ"].map(c => `<optgroup label="${esc(t("country_" + c))}">${group(c)}</optgroup>`).join("");
+    ["UA", "CZ", "CH"].map(c => `<optgroup label="${esc(t("country_" + c))}">${group(c)}</optgroup>`).join("");
   sel.value = keep;
 }
 // Sign-up preferences: diet and allergy chips (the same choices as ✎ My preferences)
@@ -6097,7 +6841,10 @@ $("profile-form").addEventListener("submit", async e => {
   e.preventDefault();
   $("profile-error").hidden = true;
   try {
+    const was = countryCode();
     me = await api("PUT", "/api/me", { name: $("p-name").value, city: $("p-city").value });
+    // A new country means new money: 1500 ₴ must not become 1500 CHF
+    if (plan && countryCode() !== was) { plan.budget = book().budget; savePlan(); }
     renderHead();
     if (view === "plan") renderPlan();
     closePanels();
@@ -6688,21 +7435,35 @@ const PLAN_DEFAULT = { budget: 1500, people: 2, days: [0, 1, 2, 3, 4], types: ["
 const STORE_LOOK = {
   atb: ["#1d4f9f", "#e2382f", "#1d4f9f"], silpo: ["#f58220", "#fffaf0", "#f58220"], fora: ["#3fae5a", "#fffaf0", "#e0402f"], kyshenia: ["#4f9e3e", "#f3b632", "#f3b632"],
   novus: ["#3cab5a", "#fffaf0", "#3cab5a"], metro: ["#1c3f8f", "#ffe22d", "#1c3f8f"], varus: ["#f36f21", "#b9dc3c", "#f36f21"], auchan: ["#e0262b", "#fffaf0", "#2a8b44"],
-  lidl: ["#0050aa", "#ffe600", "#e2231a"], albert: ["#1c75bc", "#fffaf0", "#8cc04b"], penny: ["#cd1719", "#fffaf0", "#ffd500"], kaufland: ["#e10915", "#fffaf0", "#e10915"], billa: ["#ffd42e", "#e2001a", "#ffd42e"], tesco: ["#00539f", "#fffaf0", "#e1251b"]
+  lidl: ["#0050aa", "#ffe600", "#e2231a"], albert: ["#1c75bc", "#fffaf0", "#8cc04b"], penny: ["#cd1719", "#fffaf0", "#ffd500"], kaufland: ["#e10915", "#fffaf0", "#e10915"], billa: ["#ffd42e", "#e2001a", "#ffd42e"], tesco: ["#00539f", "#fffaf0", "#e1251b"],
+  migros: ["#ff6600", "#fffaf0", "#ff6600"], coop: ["#e3531c", "#fffaf0", "#2b2b2b"], denner: ["#e30613", "#fffaf0", "#e30613"], aldi: ["#00205b", "#f9b000", "#00a0e2"],
+  lidl_ch: ["#0050aa", "#ffe600", "#e2231a"], volg: ["#e2001a", "#ffe14d", "#e2001a"], manor: ["#d0021b", "#fffaf0", "#1f1f1f"], globus: ["#1f1f1f", "#fffaf0", "#1f1f1f"]
 };
+// step: what − / + on the budget adds; cents: prices have rappen (Switzerland), so money shows 2 decimals
 const COUNTRY_BOOKS = {
-  UA: { currency: "₴", stores: STORES_BY_COUNTRY.UA, budget: 1500 },
-  CZ: { currency: "Kč", stores: STORES_BY_COUNTRY.CZ, budget: 1000 }
+  UA: { currency: "₴", stores: STORES_BY_COUNTRY.UA, budget: 1500, step: 100 },
+  CZ: { currency: "Kč", stores: STORES_BY_COUNTRY.CZ, budget: 1000, step: 100 },
+  CH: { currency: "CHF", stores: STORES_BY_COUNTRY.CH, budget: 150, step: 10, cents: true }
 };
+// Each country's own shelf book for its first store (Lidl, Migros): k → pack, price, rare and the shelf name(s)
+const LOCAL_BOOKS = { CZ: PRICES_CZ, CH: PRICES_CH };
 const countryCode = () => me && COUNTRY_BOOKS[me.country] ? me.country : "UA";
 const book = () => COUNTRY_BOOKS[countryCode()];
 // The store this plan shops at (each person picks one; the first store of the country until they do)
 const currentStore = () => plan && book().stores.includes(plan.store) ? plan.store : book().stores[0];
 const storeName = () => t("store_" + currentStore());
-// A product as this store's shelf has it: pack size, price, "not always there", Czech name
+// The language of the shelf labels where this person lives: Czech, or German / French by Swiss city (none in Ticino yet)
+function shelfLang() {
+  const c = countryCode();
+  if (c === "CZ") return "cs";
+  if (c !== "CH") return "";
+  const city = me && CITIES.find(x => x.id === me.city);
+  return city && city.shelf ? (city.shelf === "it" ? "" : city.shelf) : "de";
+}
+// A product as this store's shelf has it: pack size, price, "not always there", and its name on the shelf (local, localLang)
 function shelf(item) {
-  const cz = countryCode() === "CZ" && PRICES_CZ[item.k];
-  const base = cz ? { pack: cz.pack, price: cz.price, rare: !!cz.rare, cs: cz.cs } : { pack: item.pack, price: item.price, rare: !!item.rare, cs: "" };
+  const loc = LOCAL_BOOKS[countryCode()] && LOCAL_BOOKS[countryCode()][item.k], sl = shelfLang();
+  const base = loc ? { pack: loc.pack, price: loc.price, rare: !!loc.rare, local: (sl && loc[sl]) || "", localLang: sl } : { pack: item.pack, price: item.price, rare: !!item.rare, local: "", localLang: "" };
   const own = STORE_PRICES[currentStore()] && STORE_PRICES[currentStore()][item.k];
   return own ? { ...base, pack: own[0], price: own[1], rare: !!own[2] } : base;
 }
@@ -6723,6 +7484,8 @@ let myPrices = {};      // prices fixed by hand on this device: { itemKey: ₴ p
 try { const v = JSON.parse(localStorage.getItem("forkcast-prices") || "{}"); if (v && typeof v === "object") myPrices = v; } catch (e) {}
 const planKey = () => "forkcast-plan-" + (me ? me.email : "");
 const whole = (v, min, max, fallback) => { const n = Math.round(Number(v)); return Number.isFinite(n) && n >= min && n <= max ? n : fallback; };
+// A Swiss price typed by hand ("3,5" or "3.45"), rounded to 5 rappen like the shelves; null if it isn't a price
+const cents = v => { const n = Math.round(Number(String(v).replace(",", ".")) * 20) / 20; return Number.isFinite(n) && n >= 0.05 && n <= 100000 ? n : null; };
 function loadPlan() {
   let p = null;
   try { p = JSON.parse(localStorage.getItem(planKey()) || "null"); } catch (e) {}
@@ -6759,7 +7522,9 @@ function savePlan() { try { localStorage.setItem(planKey(), JSON.stringify(plan)
 function savePrices() { try { localStorage.setItem("forkcast-prices", JSON.stringify(myPrices)); } catch (e) {} }
 const portionsOf = p => p.people;
 const planK = () => portionsOf(plan) / 2;   // recipes are written for 2
-const fmtMoney = v => new Intl.NumberFormat(lang === "uk" ? "uk-UA" : "en-GB", { maximumFractionDigits: 0 }).format(Math.round(v)) + "\u00a0" + book().currency;   // a no-break space: "₴" never lands on its own line
+const fmtMoney = v => (book().cents
+  ? new Intl.NumberFormat(lang === "uk" ? "uk-UA" : "en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Math.round(v * 100) / 100)
+  : new Intl.NumberFormat(lang === "uk" ? "uk-UA" : "en-GB", { maximumFractionDigits: 0 }).format(Math.round(v))) + "\u00a0" + book().currency;   // a no-break space: "₴" never lands on its own line
 const itemName = item => lang === "uk" ? item.uk : item.en;
 const mealById = id => MEALS.find(m => m.id === id);
 function priceOf(item) { const v = Number(myPrices[priceKey(item)]); return v > 0 ? v : shelf(item).price; }
@@ -7022,8 +7787,8 @@ function storeLevels() {
   const c = countryCode();
   if (levelCache[c]) return levelCache[c];
   const shelfAt = (st, item) => {
-    const cz = c === "CZ" && PRICES_CZ[item.k];
-    let pack = cz ? cz.pack : item.pack, price = cz ? cz.price : item.price;
+    const loc = LOCAL_BOOKS[c] && LOCAL_BOOKS[c][item.k];
+    let pack = loc ? loc.pack : item.pack, price = loc ? loc.price : item.price;
     const own = STORE_PRICES[st] && STORE_PRICES[st][item.k];
     if (own) { pack = own[0]; price = own[1]; }
     return { pack, price };
@@ -7491,9 +8256,9 @@ function listHTML(b) {
   const inCart = buying.filter(r => ticks().cart.includes(r.item.k));
   const packs = r => `${r.packs} × ${fmtAmount(packOf(r.item), r.item.unit)}`;
   const name = r => { const sh = shelf(r.item);
-    return `<span class="buy-name"><span>${esc(itemName(r.item))}</span>${sh.cs ? `<small class="cs-name" lang="cs">${esc(sh.cs)}</small>` : ""}<small>${esc(t("needLine", { need: fmtAmount(r.need, r.item.unit), packs: packs(r) }))}${sh.rare ? " · " + esc(t("rareNote", storeName())) : ""}</small></span>`; };
+    return `<span class="buy-name"><span>${esc(itemName(r.item))}</span>${sh.local ? `<small class="cs-name" lang="${sh.localLang}">${esc(sh.local)}</small>` : ""}<small>${esc(t("needLine", { need: fmtAmount(r.need, r.item.unit), packs: packs(r) }))}${sh.rare ? " · " + esc(t("rareNote", storeName())) : ""}</small></span>`; };
   const price = r => editingPrice === r.item.k
-    ? `<input class="price-edit" type="number" inputmode="numeric" min="1" max="100000" data-price-edit="${esc(r.item.k)}" value="${priceOf(r.item)}" aria-label="${esc(t("priceEditAria", book().currency))}">`
+    ? `<input class="price-edit" type="number" inputmode="${book().cents ? "decimal" : "numeric"}" min="${book().cents ? 0.05 : 1}" step="${book().cents ? 0.05 : 1}" max="100000" data-price-edit="${esc(r.item.k)}" value="${priceOf(r.item)}" aria-label="${esc(t("priceEditAria", book().currency))}">`
     : `<button type="button" class="price-btn${myPrices[priceKey(r.item)] > 0 ? " mine" : ""}" data-price="${esc(r.item.k)}" aria-label="${esc(t("priceAria", fmtMoney(priceOf(r.item))))}">≈&nbsp;${esc(fmtMoney(r.cost))}</button>`;
   // Two steps, one tick each (Olena, 2026-12-07: 🏠 and the cart circle side by side were easy to mix up).
   // "home": tick what you already have, it's crossed out and not paid for. "buy": only what's left; tick = in the cart.
@@ -7606,7 +8371,7 @@ function commitPrice(input, keep) {
   const k = input.dataset.priceEdit, item = PRICES.find(p => p.k === k);
   editingPrice = null;
   if (keep && item) {
-    const v = whole(input.value, 1, 100000, null);
+    const v = book().cents ? cents(input.value) : whole(input.value, 1, 100000, null);
     const key = priceKey(item), base = shelf(item).price;
     if (v && v !== base) myPrices[key] = v; else if (v === base || input.value === "") delete myPrices[key];
     savePrices();
@@ -7625,7 +8390,7 @@ async function copyPlanList() {
     const list = rows.filter(r => r.item.sec === sec);
     if (!list.length) continue;
     lines.push("", t("sec_" + sec) + ":");
-    list.forEach(r => lines.push(`☐ ${itemName(r.item)}${shelf(r.item).cs ? ` (${shelf(r.item).cs})` : ""} — ${r.packs} × ${fmtAmount(packOf(r.item), r.item.unit)} (≈ ${fmtMoney(r.cost)})`));
+    list.forEach(r => lines.push(`☐ ${itemName(r.item)}${shelf(r.item).local ? ` (${shelf(r.item).local})` : ""} — ${r.packs} × ${fmtAmount(packOf(r.item), r.item.unit)} (≈ ${fmtMoney(r.cost)})`));
   }
   lines.push("", t("toBuyTotal", fmtMoney(rows.reduce((sum, r) => sum + r.cost, 0))));
   const text = lines.join("\n");
@@ -7684,7 +8449,8 @@ $("plan-view").addEventListener("click", async e => {
     const again = document.querySelector(`[data-day="${n}"]`);
     if (again) again.focus({ preventScroll: true });
   } else if (d.bud) {   // − / + on the budget tile (prototype "Pick Meal", 2026-12-10)
-    plan.budget = Math.max(50, Math.min(100000, (whole($("plan-budget").value, 1, 100000, null) || plan.budget) + Number(d.bud)));
+    const step = book().step / 100;   // − / + move by 100 ₴ or Kč, 10 CHF
+    plan.budget = Math.max(step * 50, Math.min(100000, (whole($("plan-budget").value, 1, 100000, null) || plan.budget) + Number(d.bud) * step));
     $("plan-budget").value = plan.budget; fitBudget(); savePlan(); planError(null); replanKeep();
   } else if (d.mood) {
     plan.mood = d.mood; savePlan(); renderPlanForm(); replanKeep();
@@ -7699,7 +8465,8 @@ $("plan-view").addEventListener("click", async e => {
   } else if (d.span) {
     if (d.span === plan.span) return;
     // A day costs about a quarter of a week: whole packs are bought even for one day
-    plan.budget = d.span === "today" ? Math.max(50, Math.round(plan.budget / 4 / 10) * 10) : Math.round(plan.budget * 4 / 50) * 50;
+    const r = book().step / 10;   // round to 10 ₴ / Kč (1 CHF) for a day, 50 (5 CHF) for a week
+    plan.budget = d.span === "today" ? Math.max(5 * r, Math.round(plan.budget / 4 / r) * r) : Math.round(plan.budget * 4 / (5 * r)) * (5 * r);
     plan.span = d.span; savePlan(); renderPlanForm();
     if (dockOpen) newPlan();
     const again = document.querySelector(`[data-span="${d.span}"]`);

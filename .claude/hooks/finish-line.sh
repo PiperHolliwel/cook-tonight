@@ -36,7 +36,7 @@ function run() {
   try { new Function(read("page.js")); } catch (e) { out.push("The page script has a problem: " + e); }
   var M = [], check = null, got = {};
   try {
-    got = (0, eval)(read("meals.js") + "\n({ M: STARTER_MEALS, check: labelProblems, types: TYPES, tools: typeof toolProblems === 'function' ? toolProblems : null, P: PRICES, CZ: typeof PRICES_CZ === 'object' ? PRICES_CZ : null, SP: typeof STORE_PRICES === 'object' ? STORE_PRICES : null, SBC: typeof STORES_BY_COUNTRY === 'object' ? STORES_BY_COUNTRY : null, S: SECTIONS, free: FREE_INGREDIENTS, item: priceItemFor, amount: amountIn, NUT: typeof NUTRITION === 'object' ? NUTRITION : null, nut: typeof nutritionOf === 'function' ? nutritionOf : null })");
+    got = (0, eval)(read("meals.js") + "\n({ M: STARTER_MEALS, check: labelProblems, types: TYPES, tools: typeof toolProblems === 'function' ? toolProblems : null, P: PRICES, CZ: typeof PRICES_CZ === 'object' ? PRICES_CZ : null, CH: typeof PRICES_CH === 'object' ? PRICES_CH : null, SP: typeof STORE_PRICES === 'object' ? STORE_PRICES : null, SBC: typeof STORES_BY_COUNTRY === 'object' ? STORES_BY_COUNTRY : null, S: SECTIONS, free: FREE_INGREDIENTS, item: priceItemFor, amount: amountIn, NUT: typeof NUTRITION === 'object' ? NUTRITION : null, nut: typeof nutritionOf === 'function' ? nutritionOf : null })");
     M = got.M; check = got.check;
   } catch (e) { out.push("STARTER_MEALS or the label rules cannot be read: " + e); }
   var TYPES_ = got.types || [];
@@ -112,6 +112,16 @@ function run() {
       if (!(c.pack > 0) || !(c.price > 0) || !c.cs) out.push("Czech price book: " + p.k + " needs cs, a pack and a price above 0.");
     });
     Object.keys(got.CZ).forEach(function (k) { if (!keys[k]) out.push("Czech price book: " + k + " isn't a product in PRICES."); });
+  }
+  // Switzerland: every product needs a Migros pack, price (CHF) and a German and French shelf name, and nothing extra
+  if (!got.CH) out.push("The Swiss price book (PRICES_CH) is missing.");
+  else {
+    P.forEach(function (p) {
+      var c = got.CH[p.k];
+      if (!c) { out.push("Swiss price book: no entry for " + p.k + "."); return; }
+      if (!(c.pack > 0) || !(c.price > 0) || !c.de || !c.fr) out.push("Swiss price book: " + p.k + " needs de, fr, a pack and a price above 0.");
+    });
+    Object.keys(got.CH).forEach(function (k) { if (!keys[k]) out.push("Swiss price book: " + k + " isn't a product in PRICES."); });
   }
   // Every store after the first in each country needs a complete book: k → [pack, price, rare]
   if (got.SBC && got.SP) Object.keys(got.SBC).forEach(function (c) {
