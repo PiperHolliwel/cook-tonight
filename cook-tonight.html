@@ -1281,6 +1281,13 @@
   .ai-box .ai-cart { width: 100%; justify-content: center; }
   .ai-box .note { margin: 0; color: var(--on-color); }
   .ai-box a { color: inherit; font-weight: 800; }
+  .silpo-box { background: var(--mint); }
+  #ask-text { white-space: pre-line; }
+  .silpo-title { margin: 0; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+  .silpo-title .pill { font-size: .72rem; padding: 2px 8px; border-radius: 99px; background: var(--paper); color: var(--on-color); }
+  .silpo-result { display: grid; gap: 6px; } .silpo-result p { margin: 0; }
+  .silpo-box .silpo-open { text-align: center; text-decoration: none; color: var(--on-accent); }
+  .link-btn { background: none; border: 0; padding: 0; font: inherit; font-weight: 800; text-decoration: underline; color: inherit; cursor: pointer; }
   .pay-bar .pick { width: 100%; padding: 12px 16px; border-color: var(--on-color); box-shadow: 3px 3px 0 var(--on-color); }
 
   /* Calendar strip and the day card */
@@ -6140,6 +6147,13 @@ const I18N = {
     needBuy: "Need to buy", alreadyHave: "Already have", copy: "📋 Copy what I need", haveAll: "Nothing — you have it all! 🎉", tickHint: "Tick what's already in your kitchen",
     allSet: "All set — time to cook! 👩‍🍳", thingsToBuy: n => `${n} ${n === 1 ? "thing" : "things"} to buy`,
     listFor: name => `Shopping list for ${name}:`, copied: "Copied! 📋 Paste it into Notes or a message",
+    silpoTitle: "🔗 My Silpo cart", silpoTest: "test", silpoConnect: "Connect my Silpo account", silpoWaiting: "⏳ Waiting for Silpo sign-in…",
+    silpoConnectNote: "Signs in on Silpo’s own page; then Pick Meal can put this list straight into your Silpo cart.",
+    silpoAskTitle: "Connect Silpo?", silpoAskText: "Pick Meal will: search Silpo for the products on your list and put them in your Silpo cart.\nPick Meal won’t: see your password, place an order, pay, or look at your orders, bonuses or profile.\nYou sign in on Silpo’s own page (phone + SMS). The key stays on this Mac, and you can disconnect any time.", silpoAskYes: "Agree and sign in",
+    silpoConnectedToast: "Silpo connected ✓", silpoFill: "🛒 Put this list in my Silpo cart", silpoFilling: "⏳ Filling your Silpo cart…",
+    silpoFillNote: "Picks the closest pack at the best price. You check and pay in the Silpo app.", silpoOff: "Disconnect Silpo",
+    silpoAdded: (n, all) => `Added ${n} of ${all} to your Silpo cart`, silpoMissing: "Not found, add them yourself:", silpoOpen: "Open my Silpo cart ↗",
+    silpoFailed: "Silpo didn’t answer. Try again in a minute", silpoOffAsk: "Disconnect Silpo?", silpoOffText: "Pick Meal forgets the key and Silpo cancels it. Your Silpo cart stays as it is.", silpoOffDone: "Silpo disconnected", silpoNoCart: "First open the Silpo app and choose your address and delivery, then try again",
     aiCart: shop => `🤖 Fill my ${shop} cart with AI`, aiCartNote: shop => `Copies a message for ChatGPT or Claude with ${shop} connected: it puts everything in your cart, and you check and pay in the ${shop} app.`, aiCartHow: "How to connect ↗",
     aiAsk: shop => `Please add these groceries to my ${shop} cart. For each one pick the closest pack size at the best price; if something is missing, suggest a similar product. Only fill the cart: don't place or pay for an order.`,
     aiAskEnd: "When you're done, show me what you added and the total.", aiCopied: shop => `Copied! 🤖 Paste it into ChatGPT or Claude with ${shop} connected`,
@@ -6268,6 +6282,13 @@ const I18N = {
     needBuy: "Треба купити", alreadyHave: "Уже є", copy: "📋 Копіювати, що треба", haveAll: "Нічого — у тебе все є! 🎉", tickHint: "Познач те, що вже є на кухні",
     allSet: "Усе готово — час готувати! 👩‍🍳", thingsToBuy: n => `Купити: ${n}`,
     listFor: name => `Список покупок для ${name}:`, copied: "Скопійовано! 📋 Встав у Нотатки чи повідомлення",
+    silpoTitle: "🔗 Мій кошик Сільпо", silpoTest: "тест", silpoConnect: "Підключити мій акаунт Сільпо", silpoWaiting: "⏳ Чекаємо на вхід у Сільпо…",
+    silpoConnectNote: "Вхід — на сторінці самого Сільпо; потім Pick Meal зможе покласти цей список одразу в твій кошик.",
+    silpoAskTitle: "Підключити Сільпо?", silpoAskText: "Pick Meal буде: шукати в Сільпо продукти з твого списку й класти їх у твій кошик.\nPick Meal не буде: бачити твій пароль, оформлювати чи оплачувати замовлення, дивитися твої замовлення, бонуси чи профіль.\nВходиш на сторінці самого Сільпо (телефон + SMS). Ключ зберігається лише на цьому Mac, і відключити можна будь-коли.", silpoAskYes: "Погоджуюсь, увійти",
+    silpoConnectedToast: "Сільпо підключено ✓", silpoFill: "🛒 Покласти список у мій кошик Сільпо", silpoFilling: "⏳ Наповнюємо твій кошик Сільпо…",
+    silpoFillNote: "Бере найближче пакування за найкращою ціною. Перевіряєш і оплачуєш ти в застосунку Сільпо.", silpoOff: "Відключити Сільпо",
+    silpoAdded: (n, all) => `Додано ${n} з ${all} у кошик Сільпо`, silpoMissing: "Не знайшли, додай сам(а):", silpoOpen: "Відкрити мій кошик Сільпо ↗",
+    silpoFailed: "Сільпо не відповів. Спробуй ще раз за хвилину", silpoOffAsk: "Відключити Сільпо?", silpoOffText: "Pick Meal забуде ключ, а Сільпо його скасує. Твій кошик у Сільпо лишиться як є.", silpoOffDone: "Сільпо відключено", silpoNoCart: "Спершу відкрий застосунок Сільпо й обери адресу та доставку, потім спробуй ще раз",
     aiCart: shop => `🤖 Зібрати кошик у ${shop} через AI`, aiCartNote: shop => `Скопіює повідомлення для ChatGPT чи Claude з підключеним ${shop}: помічник покладе все в твій кошик, а перевіряєш і оплачуєш ти в застосунку ${shop}.`, aiCartHow: "Як підключити ↗",
     aiAsk: shop => `Додай, будь ласка, ці продукти в мій кошик ${shop}. Для кожного обери найближчий розмір пакування за найкращою ціною; якщо чогось немає, запропонуй схоже. Тільки кошик: не оформлюй і не оплачуй замовлення.`,
     aiAskEnd: "Наприкінці покажи, що ти додав, і загальну суму.", aiCopied: shop => `Скопійовано! 🤖 Встав у ChatGPT чи Claude з підключеним ${shop}`,
@@ -8826,6 +8847,7 @@ function listHTML(b) {
     <p class="note">${esc(t("priceHint"))}</p>
     ${!atHomeStep && AI_SHOP[countryCode()] && buying.length ? `<div class="ai-box"><button type="button" class="soft-btn ai-cart" data-act="copy-ai">${esc(t("aiCart", AI_SHOP[countryCode()].name))}</button>
       <p class="note">${esc(t("aiCartNote", AI_SHOP[countryCode()].name))} <a href="${AI_SHOP[countryCode()].help}" target="_blank" rel="noopener">${esc(t("aiCartHow"))}</a></p></div>` : ""}
+    ${!atHomeStep && buying.length ? silpoHTML() : ""}
     <div class="pay-bar" aria-live="polite">
       <p class="pay-main"><span>${esc(t("toPay"))}</span><b>≈&nbsp;${esc(fmtMoney(total))}</b></p>
       <p class="pay-small">${esc(atHome ? t("payWhole", { all: fmtMoney(total + atHome), home: fmtMoney(atHome) }) : t("payNoHome"))}</p>
@@ -8920,6 +8942,57 @@ function commitPrice(input, keep) {
   const b = document.querySelector(`[data-price="${CSS.escape(k)}"]`);
   if (b) b.focus({ preventScroll: true });
 }
+// 🔗 Сільпо, connected straight to Pick Meal (test on the Mac's server.py only, Olena 2026-12-14). The person agrees,
+// signs in on Сільпо's own page in a new tab, and server.py keeps the key. Pick Meal only searches and fills the cart.
+const silpo = { connected: null, busy: false, result: null, waiting: false };
+const silpoOn = () => BRAIN === "server" && countryCode() === "UA";
+async function silpoCheck() {
+  try { const r = await api("GET", "/api/silpo"); const was = silpo.connected; silpo.connected = r.connected;
+    if (silpo.waiting && r.connected) { silpo.waiting = false; toast(t("silpoConnectedToast")); }
+    if (was !== r.connected) renderPlanResult();
+  } catch (e) { silpo.connected = false; }
+}
+function silpoHTML() {
+  if (!silpoOn()) return "";
+  if (silpo.connected === null) { silpoCheck(); return ""; }
+  const r = silpo.result;
+  const result = r ? `<div class="silpo-result" role="status"><p><b>${esc(t("silpoAdded", r.added.length, r.added.length + r.missing.length))}</b></p>
+      ${r.missing.length ? `<p class="note">${esc(t("silpoMissing"))} ${esc(r.missing.join(", "))}</p>` : ""}
+      ${r.link ? `<a class="pick silpo-open" href="${esc(r.link)}" target="_blank" rel="noopener">${esc(t("silpoOpen"))}</a>` : ""}</div>` : "";
+  return `<div class="ai-box silpo-box"><p class="silpo-title">${esc(t("silpoTitle"))} <span class="pill">${esc(t("silpoTest"))}</span></p>
+    ${silpo.connected
+      ? `<button type="button" class="soft-btn ai-cart" data-act="silpo-fill" ${silpo.busy ? "disabled" : ""}>${esc(silpo.busy ? t("silpoFilling") : t("silpoFill"))}</button>${result}
+         <p class="note">${esc(t("silpoFillNote"))} <button type="button" class="link-btn" data-act="silpo-off">${esc(t("silpoOff"))}</button></p>`
+      : `<button type="button" class="soft-btn ai-cart" data-act="silpo-connect">${esc(silpo.waiting ? t("silpoWaiting") : t("silpoConnect"))}</button>
+         <p class="note">${esc(t("silpoConnectNote"))}</p>`}</div>`;
+}
+async function silpoConnect() {
+  if (await askUser({ title: t("silpoAskTitle"), text: t("silpoAskText"), yes: t("silpoAskYes"), no: t("cancel") }) !== "yes") return;
+  const tab = window.open("", "_blank");   // opened right away so the browser doesn't block it
+  try {
+    const r = await api("POST", "/api/silpo/connect", {});
+    if (tab) tab.location.href = r.url; else location.assign(r.url);
+    silpo.waiting = true; renderPlanResult();
+    const until = Date.now() + 10 * 60 * 1000;
+    const poll = async () => { await silpoCheck(); if (silpo.waiting && !silpo.connected && Date.now() < until) setTimeout(poll, 2500); else { silpo.waiting = false; renderPlanResult(); } };
+    setTimeout(poll, 2500);
+  } catch (e) { if (tab) tab.close(); toast(t("silpoFailed")); }
+}
+async function silpoFill() {
+  const b = basketOf(planMeals(), planK());
+  const items = [...b.values()].filter(r => counts(r.item) && !ticks().cart.includes(r.item.k))
+    .map(r => ({ q: r.item.uk, packs: r.packs, size: packOf(r.item), unit: r.item.unit }));
+  silpo.busy = true; silpo.result = null; renderPlanResult();
+  try { silpo.result = await api("POST", "/api/silpo/fill", { items }); toast(t("silpoAdded", silpo.result.added.length, items.length)); }
+  catch (e) { if (e && e.code === "silpo_not_connected") silpo.connected = false; toast(t(e && e.code === "silpo_no_cart" ? "silpoNoCart" : "silpoFailed")); }
+  silpo.busy = false; renderPlanResult();
+}
+async function silpoOff() {
+  if (await askUser({ title: t("silpoOffAsk"), text: t("silpoOffText"), yes: t("silpoOff"), no: t("cancel") }) !== "yes") return;
+  try { await api("DELETE", "/api/silpo"); } catch (e) {}
+  Object.assign(silpo, { connected: false, result: null }); renderPlanResult(); toast(t("silpoOffDone"));
+}
+
 // 🤖 Shops with an official door for AI assistants (MCP; Olena 2026-12-14): the person connects the shop in ChatGPT or Claude,
 // pastes this message, and the assistant fills their cart. Pick Meal itself never talks to the shop or sees their account.
 const AI_SHOP = {
@@ -9053,6 +9126,9 @@ $("plan-view").addEventListener("click", async e => {
   } else if (d.act === "budget") { $("plan-budget").focus(); $("plan-budget").select(); }
   else if (d.act === "copy") copyPlanList();
   else if (d.act === "copy-ai") copyPlanList(true);
+  else if (d.act === "silpo-connect") silpoConnect();
+  else if (d.act === "silpo-fill") silpoFill();
+  else if (d.act === "silpo-off") silpoOff();
   else if (d.listStep) {
     (sheetOpen === "buy" ? plan.savedTicks : plan).listStep = d.listStep; savePlan(); renderPlanResult();
     document.querySelector(".list-steps").closest(".plan-list").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });

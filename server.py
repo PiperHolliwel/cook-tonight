@@ -7,15 +7,19 @@ real sign-in before it ever goes online.
 
 Run it with:  python3 server.py
 """
+import base64
+import hashlib
 import json
 import re
 import secrets
 import sqlite3
 import time
+import urllib.error
+import urllib.request
 from http.cookies import SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlencode, urlsplit
 
 HOST = "127.0.0.1"
 PORT = 8765
@@ -95,6 +99,27 @@ CREATE TABLE IF NOT EXISTS cookbook (
   note TEXT NOT NULL DEFAULT '',
   visibility TEXT NOT NULL DEFAULT 'private',
   UNIQUE (user_id, recipe_id)
+);
+-- 🛒 Сільпо test (Olena, 2026-12-14): the key Сільпо gives after the person signs in on Сільпо's own page.
+-- Kept only here (Сільпо's rule: tokens stay on the server), never sent to the page.
+CREATE TABLE IF NOT EXISTS silpo_tokens (
+  user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+  access TEXT NOT NULL,
+  refresh TEXT NOT NULL DEFAULT '',
+  expires REAL NOT NULL DEFAULT 0,
+  connected_at TEXT NOT NULL
+);
+-- A sign-in that has started: the random state ties Сільпо's answer to the person who asked, for 10 minutes
+CREATE TABLE IF NOT EXISTS silpo_pending (
+  state TEXT PRIMARY KEY,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  verifier TEXT NOT NULL,
+  started REAL NOT NULL
+);
+CREATE TABLE IF NOT EXISTS silpo_client (
+  id INTEGER PRIMARY KEY CHECK (id = 1),
+  client_id TEXT NOT NULL,
+  redirect TEXT NOT NULL
 );
 CREATE TABLE IF NOT EXISTS photos (
   user_id INTEGER NOT NULL,
@@ -237,6 +262,266 @@ def public(user):
     }
 
 
+# ---------- 🛒 Сільпо test connection (Olena, 2026-12-14; this Mac only) ----------
+# Сільпо's official door for apps (MCP, https://ai-factory.silpo.ua/). The person signs in on Сільпо's own page
+# (phone + SMS code); we never see their password. The key stays in forkcast.db. Pick Meal only searches products
+# and fills the cart: it never orders, pays, or reads orders, profile or bonuses. Сільпо's rules: act only for the
+# person who signed in, no price comparison between shops, no bulk collection of prices.
+SILPO = "https://mcp.silpo.ua"
+SILPO_MCP = SILPO + "/mcp"
+SILPO_REDIRECT = f"http://localhost:{PORT}/api/silpo/callback"
+SILPO_UA = "PickMeal-local-test/0.1"
+
+
+def silpo_http(url, data=None, headers=None, form=False):
+    """One HTTPS call to mcp.silpo.ua only. Returns (status, headers, body text)."""
+    if not url.startswith(SILPO + "/"):
+        raise ApiError(400, "bad_request")
+    h = {"User-Agent": SILPO_UA, **(headers or {})}
+    body = None
+    if data is not None:
+        body = urlencode(data).encode() if form else json.dumps(data).encode()
+        h["Content-Type"] = "application/x-www-form-urlencoded" if form else "application/json"
+    req = urllib.request.Request(url, data=body, headers=h, method="POST" if body is not None else "GET")
+    try:
+        with urllib.request.urlopen(req, timeout=40) as r:
+            return r.status, r.headers, r.read().decode("utf-8", "replace")
+    except urllib.error.HTTPError as e:
+        return e.code, e.headers, e.read().decode("utf-8", "replace")
+    except (urllib.error.URLError, TimeoutError, OSError):
+        raise ApiError(502, "silpo_unreachable")
+
+
+def silpo_client_id(db):
+    row = db.execute("SELECT * FROM silpo_client WHERE id = 1").fetchone()
+    if row and row["redirect"] == SILPO_REDIRECT:
+        return row["client_id"]
+    status, _, text = silpo_http(SILPO + "/register", {
+        "client_name": "Pick Meal (local test)", "redirect_uris": [SILPO_REDIRECT],
+        "grant_types": ["authorization_code", "refresh_token"], "response_types": ["code"],
+        "token_endpoint_auth_method": "none"})
+    try:
+        client_id = json.loads(text)["client_id"]
+    except (ValueError, KeyError, TypeError):
+        print(f"Сільпо register failed: {status} {text[:300]}", flush=True)
+        raise ApiError(502, "silpo_register")
+    db.execute("INSERT OR REPLACE INTO silpo_client (id, client_id, redirect) VALUES (1, ?, ?)", (client_id, SILPO_REDIRECT))
+    return client_id
+
+
+def silpo_save_tokens(db, user_id, t):
+    if not isinstance(t, dict) or not t.get("access_token"):
+        raise ApiError(502, "silpo_token")
+    db.execute("""INSERT OR REPLACE INTO silpo_tokens (user_id, access, refresh, expires, connected_at)
+                  VALUES (?, ?, ?, ?, COALESCE((SELECT connected_at FROM silpo_tokens WHERE user_id = ?), ?))""",
+               (user_id, t["access_token"], t.get("refresh_token") or "", time.time() + float(t.get("expires_in") or 3600) - 60, user_id, now()))
+
+
+def silpo_access(db, user_id, force=False):
+    row = db.execute("SELECT * FROM silpo_tokens WHERE user_id = ?", (user_id,)).fetchone()
+    if row is None:
+        raise ApiError(409, "silpo_not_connected")
+    if not force and row["expires"] > time.time():
+        return row["access"]
+    if not row["refresh"]:
+        raise ApiError(409, "silpo_not_connected")
+    status, _, text = silpo_http(SILPO + "/token", {"grant_type": "refresh_token", "refresh_token": row["refresh"],
+                                                    "client_id": silpo_client_id(db), "resource": SILPO_MCP}, form=True)
+    if status != 200:
+        db.execute("DELETE FROM silpo_tokens WHERE user_id = ?", (user_id,))
+        raise ApiError(409, "silpo_not_connected")
+    silpo_save_tokens(db, user_id, json.loads(text))
+    return db.execute("SELECT access FROM silpo_tokens WHERE user_id = ?", (user_id,)).fetchone()["access"]
+
+
+def clean_silpo_items(value):
+    """The shopping list the page sends: at most 60 products, each a name, how many packs, and the pack size."""
+    if not isinstance(value, list) or not 1 <= len(value) <= 60:
+        raise ApiError(400, "bad_request")
+    out = []
+    for it in value:
+        if not isinstance(it, dict):
+            raise ApiError(400, "bad_request")
+        q, packs, size, unit = it.get("q"), it.get("packs"), it.get("size"), it.get("unit")
+        if not isinstance(q, str) or not 1 <= len(q.strip()) <= 80 or re.search(r"[\x00-\x1f]", q):
+            raise ApiError(400, "bad_request")
+        if not isinstance(packs, int) or isinstance(packs, bool) or not 1 <= packs <= 20:
+            raise ApiError(400, "bad_request")
+        if not isinstance(size, (int, float)) or isinstance(size, bool) or not 0 < size <= 100000 or unit not in ("g", "ml", "pcs"):
+            raise ApiError(400, "bad_request")
+        out.append({"q": q.strip(), "packs": packs, "size": float(size), "unit": unit})
+    return out
+
+
+RATIO = re.compile(r"(\d+(?:[.,]\d+)?)\s*(кг|г|мл|л|шт)", re.I)
+
+
+def silpo_pack(text):
+    """'870г' → (870, 'g'), '1,5л' → (1500, 'ml'), '10шт' → (10, 'pcs'); None if it can't be read."""
+    m = RATIO.search(text or "")
+    if not m:
+        return None
+    n, u = float(m.group(1).replace(",", ".")), m.group(2).lower()
+    return {"кг": (n * 1000, "g"), "г": (n, "g"), "л": (n * 1000, "ml"), "мл": (n, "ml"), "шт": (n, "pcs")}[u]
+
+
+def silpo_pick(item, found):
+    """From Сільпо's own search results (its order = how well they match), choose the product that covers the
+    amount we need for the least money. Only Сільпо's own products are compared with each other."""
+    need = item["packs"] * item["size"]
+    stem = item["q"].split()[0].lower()[:4]
+    best = None
+    for rank, p in enumerate(found[:6]):
+        if not isinstance(p, dict) or not p.get("id") or p.get("available") is False or (p.get("stock") is not None and p.get("stock") <= 0):
+            continue
+        if rank > 0 and stem not in str(p.get("name", "")).lower():
+            continue   # beyond the top result, only products whose name starts like ours
+        price = float(p.get("displayPrice") or p.get("price") or 0)
+        if p.get("weighted"):   # sold by weight: quantity in kg, rounded up to Сільпо's step
+            step = float(p.get("step") or 0.1)
+            if item["unit"] != "g":
+                continue
+            qty = max(step, -(-need / 1000 // step) * step)
+            cost = qty * float(p.get("price") or 0)
+        else:
+            pack = silpo_pack(p.get("displayRatio") or p.get("name"))
+            if pack and pack[1] == item["unit"] and pack[0] > 0:
+                qty = max(1, int(-(-need // pack[0])))
+            else:
+                qty = item["packs"]
+            cost = qty * price
+        cand = (cost + rank * 0.01, {"productId": p["id"], "companyId": p.get("companyId"), "branchId": p.get("branchId"), "quantity": round(qty, 3)}, p.get("name"))
+        if best is None or cand[0] < best[0]:
+            best = cand
+    return best
+
+
+def silpo_fill_cart(sess, items):
+    names = {t.get("name") for t in (sess.rpc("tools/list", {}) or {}).get("tools", [])}
+    mine = sess.tool("silpo_get_my_shopping_cart", {})
+    if not mine.get("exists") or not mine.get("shoppingCartId"):
+        raise ApiError(409, "silpo_no_cart")   # the person sets an address and delivery in the Сільпо app first
+    cart_id = mine["shoppingCartId"]
+    cart = (sess.tool("silpo_get_shopping_cart_by_id", {"shoppingCartId": cart_id}) or {}).get("cart") or {}
+    ships = cart.get("shipments") or []
+    branch = (ships[0].get("branchId") if ships else None) or cart.get("branchId")
+    dtype = cart.get("deliveryType")
+    if not branch or not dtype:
+        print("Сільпо cart without branch/delivery:", sorted(cart.keys()), flush=True)
+        raise ApiError(409, "silpo_no_cart")
+    slot = cart.get("timeslot") or {}
+    try:   # a fresh delivery slot just for searching (the cart's own slot is left as the person set it)
+        slots = sess.tool("silpo_get_time_slots", {"branchId": branch, "deliveryTypes": [dtype],
+                                                   "start": time.strftime("%Y-%m-%dT%H:%M:%S.000Z", time.gmtime()), "limit": 10}).get("slots") or []
+        slot = next((x for x in slots if x.get("available")), slot)
+    except ApiError:
+        pass
+    picks, missing = [], []
+    for i in range(0, len(items), 30):
+        part = items[i:i + 30]
+        res = sess.tool("silpo_find_products_batch", {"branchId": branch, "deliveryType": dtype, "timeslotStart": slot.get("start"),
+                                                      "timeslotEnd": slot.get("end"), "products": [x["q"] for x in part], "limit": 6})
+        by_q = {q.get("query"): q.get("products") or [] for q in res.get("queries") or [] if isinstance(q, dict)}
+        for x in part:
+            best = silpo_pick(x, by_q.get(x["q"], []))
+            if best:
+                picks.append((x["q"], best[1]))
+            else:
+                missing.append(x["q"])
+    if picks:
+        products = [dict(p, companyId=p["companyId"] or (ships[0].get("companyId") if ships else None), branchId=p["branchId"] or branch) for _, p in picks]
+        if "silpo_add_cart_products" in names:
+            sess.tool("silpo_add_cart_products", {"shoppingCartId": cart_id, "products": products})
+        else:
+            sess.tool("silpo_add_or_update_cart_products", {"shoppingCartId": cart_id, "products": products, "addQuantity": False})
+    # Re-read the cart: say only what really went in
+    after = sess.tool("silpo_get_shopping_cart_by_id", {"shoppingCartId": cart_id}) or {}
+    in_cart = {str(p.get("productId")) for s_ in (after.get("cart") or {}).get("shipments") or [] for p in s_.get("products") or []}
+    added = [q for q, p in picks if str(p["productId"]) in in_cart]
+    missing += [q for q, p in picks if str(p["productId"]) not in in_cart]
+    link = after.get("checkoutWebLink") or "https://silpo.ua/"
+    if not str(link).startswith("https://"):
+        link = "https://silpo.ua/"
+    return {"added": added, "missing": missing, "link": link}
+
+
+class SilpoSession:
+    """A short MCP conversation with Сільпо for one person: initialize once, then call tools."""
+    def __init__(self, db, user_id):
+        self.db, self.user_id, self.sid, self.n = db, user_id, None, 0
+        self.access = silpo_access(db, user_id)
+        self.rpc("initialize", {"protocolVersion": "2025-06-18", "capabilities": {},
+                                "clientInfo": {"name": "pick-meal-local", "version": "0.1"}})
+        self.rpc("notifications/initialized", None, note=True)
+
+    def rpc(self, method, params, note=False, retried=False):
+        msg = {"jsonrpc": "2.0", "method": method}
+        if params is not None:
+            msg["params"] = params
+        if not note:
+            self.n += 1
+            msg["id"] = self.n
+        h = {"Authorization": "Bearer " + self.access, "Accept": "application/json, text/event-stream",
+             "MCP-Protocol-Version": "2025-06-18"}
+        if self.sid:
+            h["Mcp-Session-Id"] = self.sid
+        for attempt in range(3):
+            status, headers, text = silpo_http(SILPO_MCP, msg, h)
+            if status != 429:
+                break
+            time.sleep(1.5 * (attempt + 1))   # Сільпо asks for a gentle back-off
+        if status == 401 and not retried:
+            self.access = silpo_access(self.db, self.user_id, force=True)
+            return self.rpc(method, params, note, retried=True)
+        if status == 401:
+            raise ApiError(409, "silpo_not_connected")
+        if headers and headers.get("Mcp-Session-Id"):
+            self.sid = headers.get("Mcp-Session-Id")
+        if note:
+            return None
+        if status >= 400:
+            print(f"Сільпо {method}: {status} {text[:300]}", flush=True)
+            raise ApiError(502, "silpo_error")
+        reply = None
+        if "text/event-stream" in (headers.get("Content-Type") or ""):
+            for line in text.splitlines():
+                if line.startswith("data:"):
+                    try:
+                        m = json.loads(line[5:].strip())
+                    except ValueError:
+                        continue
+                    if isinstance(m, dict) and m.get("id") == msg["id"]:
+                        reply = m
+        else:
+            try:
+                reply = json.loads(text)
+            except ValueError:
+                reply = None
+        if not isinstance(reply, dict):
+            raise ApiError(502, "silpo_error")
+        if "error" in reply:
+            print(f"Сільпо {method}: {reply['error']}", flush=True)
+            raise ApiError(502, "silpo_error")
+        return reply.get("result")
+
+    def tool(self, name, args):
+        """Call one Сільпо tool; returns its JSON answer (structured or parsed from text)."""
+        result = self.rpc("tools/call", {"name": name, "arguments": args}) or {}
+        if result.get("isError"):
+            text = " ".join(c.get("text", "") for c in result.get("content", []) if isinstance(c, dict))
+            print(f"Сільпо tool {name} said: {text[:400]}", flush=True)
+            raise ApiError(502, "silpo_error")
+        if result.get("structuredContent") is not None:
+            return result["structuredContent"]
+        texts = [c.get("text", "") for c in result.get("content", []) if isinstance(c, dict) and c.get("type") == "text"]
+        for t in texts:
+            try:
+                return json.loads(t)
+            except ValueError:
+                pass
+        return {"text": "\n".join(texts)}
+
+
 class Handler(BaseHTTPRequestHandler):
     server_version = "Forkcast"
     sys_version = ""
@@ -289,6 +574,11 @@ class Handler(BaseHTTPRequestHandler):
                 ("GET", "/api/cookbook/*/photo"): self.get_photo,
                 ("PUT", "/api/cookbook/*/photo"): self.put_photo,
                 ("DELETE", "/api/cookbook/*/photo"): self.remove_photo,
+                ("GET", "/api/silpo"): self.silpo_status,
+                ("POST", "/api/silpo/connect"): self.silpo_connect,
+                ("GET", "/api/silpo/callback"): self.silpo_callback,
+                ("POST", "/api/silpo/fill"): self.silpo_fill,
+                ("DELETE", "/api/silpo"): self.silpo_disconnect,
             }.get((method, key))
             if action is None:
                 raise ApiError(404, "not_found")
@@ -298,6 +588,22 @@ class Handler(BaseHTTPRequestHandler):
                     reply = action(db) if arg is None else action(db, arg)
             finally:
                 db.close()
+            if isinstance(reply, tuple) and reply[0] == "done":   # the little "you can close this tab" page after Сільпо sign-in
+                ok = reply[1]
+                body = ("<!doctype html><meta charset=utf-8><meta name=viewport content='width=device-width'><title>Pick Meal</title>"
+                        "<body style='font:600 18px system-ui;background:#fdf6ec;color:#1c1a17;display:grid;place-items:center;min-height:90vh;text-align:center;padding:24px'>"
+                        + ("<div><p style='font-size:48px;margin:0'>✅</p><p>Сільпо підключено до Pick Meal.<br>Можеш закрити цю вкладку й повернутися до списку.</p>"
+                           "<p style='font-weight:400'>Silpo is connected. You can close this tab.</p></div>" if ok else
+                           "<div><p style='font-size:48px;margin:0'>⚠️</p><p>Не вдалося підключити Сільпо. Закрий вкладку й спробуй ще раз.</p>"
+                           "<p style='font-weight:400'>Couldn’t connect Silpo. Close this tab and try again.</p></div>")
+                        + "<script>try{window.opener&&window.opener.postMessage('silpo-done',location.origin)}catch(e){}</script></body>").encode()
+                self.send_response(200)
+                self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.send_header("Content-Length", str(len(body)))
+                self.send_header("Cache-Control", "no-store")
+                self.end_headers()
+                self.wfile.write(body)
+                return
             if isinstance(reply, bytes) or (isinstance(reply, tuple) and isinstance(reply[0], bytes)):
                 return self.send_photo(*reply)
             self.send_json(*reply)
@@ -535,6 +841,66 @@ class Handler(BaseHTTPRequestHandler):
         recipe_id = clean_recipe_id(recipe_id)
         db.execute("DELETE FROM photos WHERE user_id = ? AND recipe_id = ?", (user["id"], recipe_id))
         return public_entry(self.entry(db, user, recipe_id)), 200
+
+    # ---------- 🛒 Сільпо test (this Mac only) ----------
+    def silpo_status(self, db):
+        user = self.current_user(db)
+        row = db.execute("SELECT connected_at FROM silpo_tokens WHERE user_id = ?", (user["id"],)).fetchone()
+        return {"connected": row is not None, "since": row["connected_at"] if row else None}, 200
+
+    def silpo_connect(self, db):
+        user = self.current_user(db)
+        self.read_json()
+        db.execute("DELETE FROM silpo_pending WHERE started < ?", (time.time() - 600,))
+        verifier = secrets.token_urlsafe(48)
+        challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).rstrip(b"=").decode()
+        state = secrets.token_urlsafe(24)
+        client_id = silpo_client_id(db)
+        db.execute("INSERT INTO silpo_pending (state, user_id, verifier, started) VALUES (?, ?, ?, ?)", (state, user["id"], verifier, time.time()))
+        url = SILPO + "/authorize?" + urlencode({"response_type": "code", "client_id": client_id, "redirect_uri": SILPO_REDIRECT,
+                                                 "state": state, "code_challenge": challenge, "code_challenge_method": "S256", "resource": SILPO_MCP})
+        return {"url": url}, 200
+
+    def silpo_callback(self, db):
+        # Сільпо sends the browser back here after sign-in. No cookie arrives on this hop, so the random state
+        # (made a moment ago for one person, valid 10 minutes, used once) says whose key this is.
+        q = parse_qs(urlsplit(self.path).query)
+        state, code = (q.get("state") or [""])[0], (q.get("code") or [""])[0]
+        row = db.execute("SELECT * FROM silpo_pending WHERE state = ? AND started > ?", (state, time.time() - 600)).fetchone() if state else None
+        if row is not None:
+            db.execute("DELETE FROM silpo_pending WHERE state = ?", (state,))
+        if row is None or not code:
+            return ("done", False)
+        status, _, text = silpo_http(SILPO + "/token", {"grant_type": "authorization_code", "code": code, "redirect_uri": SILPO_REDIRECT,
+                                                        "client_id": silpo_client_id(db), "code_verifier": row["verifier"], "resource": SILPO_MCP}, form=True)
+        if status != 200:
+            print(f"Сільпо token failed: {status} {text[:300]}", flush=True)
+            return ("done", False)
+        silpo_save_tokens(db, row["user_id"], json.loads(text))
+        try:   # for the test: list Сільпо's tools in the server window, so we can see what they expect
+            tools = SilpoSession(db, row["user_id"]).rpc("tools/list", {}) or {}
+            for t in tools.get("tools", []):
+                if any(w in t.get("name", "") for w in ("cart", "find_products", "branch", "delivery")):
+                    print("Сільпо tool", t.get("name"), json.dumps(t.get("inputSchema"), ensure_ascii=False)[:1500], flush=True)
+        except ApiError:
+            pass
+        return ("done", True)
+
+    def silpo_disconnect(self, db):
+        user = self.current_user(db)
+        row = db.execute("SELECT * FROM silpo_tokens WHERE user_id = ?", (user["id"],)).fetchone()
+        if row is not None:
+            try:   # tell Сільпо to cancel the key too
+                silpo_http(SILPO + "/token", {"token": row["refresh"] or row["access"], "client_id": silpo_client_id(db)}, form=True)
+            except ApiError:
+                pass
+            db.execute("DELETE FROM silpo_tokens WHERE user_id = ?", (user["id"],))
+        return {"connected": False}, 200
+
+    def silpo_fill(self, db):
+        user = self.current_user(db)
+        items = clean_silpo_items(self.read_json().get("items"))
+        return silpo_fill_cart(SilpoSession(db, user["id"]), items), 200
 
 
 def main():
