@@ -1780,6 +1780,30 @@
   .pcal { margin-bottom: 16px; }   /* the day buttons never touch the day card */
   .pchange { margin: 12px 4px 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: .9rem; font-weight: 600; color: var(--ink); }
   .pchange span { min-width: 0; overflow-wrap: anywhere; }
+  /* Each sheet wears the colour of the card it came from (Recipes green, Shopping yellow): you always see where you are */
+  #sheet-recipes { --c: var(--mint); } #sheet-shop { --c: var(--butter); }
+  #sheet-recipes .grab, #sheet-shop .grab { background: var(--c); color: var(--on-color); border-radius: 28px 28px 0 0; padding-bottom: 12px; transition: background .3s; }
+  #sheet-recipes .grab::before, #sheet-shop .grab::before { background: var(--line-on-color); }
+  #sheet-recipes .sheet-tabs, #sheet-shop .sheet-tabs { background: rgba(28, 26, 23, .1); }
+  #sheet-recipes .sheet-tabs::before, #sheet-shop .sheet-tabs::before { background: var(--paper); }
+  #sheet-recipes .sheet-tabs button, #sheet-shop .sheet-tabs button { color: rgba(28, 26, 23, .62); }
+  #sheet-recipes .sheet-tabs button[aria-pressed="true"], #sheet-shop .sheet-tabs button[aria-pressed="true"] { color: var(--on-color); }
+  #sheet-recipes .round, #sheet-shop .round { background: var(--paper); color: var(--on-color); border: 0; }
+  .sheet-how { margin: 10px 4px 0; font-size: .86rem; font-weight: 600; line-height: 1.35; color: var(--on-color); }
+  .pnext { display: block; width: 100%; margin: 14px 0 6px; min-height: 48px; border: 0; border-radius: 999px; background: var(--butter); color: var(--on-color); font: inherit; font-weight: 800; font-size: 1rem; cursor: pointer; box-shadow: var(--soft); }
+  .pnext:active { transform: scale(.97); }
+  .swap-tiles { display: flex; gap: 8px; margin-top: 12px; } .swap-tiles > .swap-tile { flex: 1 1 0; }
+  .swap-tile { display: grid; justify-items: start; gap: 2px; min-width: 0; padding: 10px 10px 9px; border: 0; border-radius: 18px; background: var(--paper); color: var(--on-color); font: inherit; text-align: left; cursor: pointer; transition: transform .2s var(--spring); }
+  .swap-tile:active { transform: scale(.96); }
+  .swap-tile .swap-ic { width: auto; height: auto; background: none; font-size: 1.15rem; }
+  .swap-tile b { font-size: .9rem; } .swap-tile small { font-size: .74rem; font-weight: 700; opacity: .75; }
+  .swap-tile.on { box-shadow: 0 0 0 2.5px var(--on-color); }
+  .swap-what { margin: 10px 0 2px; font-size: .84rem; font-weight: 700; }
+  .pantry-box { margin: 4px 0 10px; border-radius: 18px; background: var(--row); padding: 8px 12px; }
+  .pantry-box summary { list-style: none; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; cursor: pointer; }
+  .pantry-box summary::-webkit-details-marker { display: none; }
+  .pantry-box[open] .swap-more { transform: rotate(180deg); }
+  .swap-more { color: var(--on-color); }
   .swapbox { margin-top: 12px; border-top: 1.5px dashed var(--line-on-color); padding-top: 10px; }
   .swapbox + .swapbox { margin-top: 6px; }
   .swapbox summary { list-style: none; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; cursor: pointer; padding: 4px 0; }
@@ -1796,7 +1820,7 @@
   .pdrop { display: block; margin: 2px auto 0; border: 0; padding: 8px 12px; background: none; color: var(--muted); font: inherit; font-size: .84rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
   .pundo { border: 0; padding: 6px 0; background: none; color: var(--accent-ink); font: inherit; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
   /* the bubble wraps long text instead of spilling out */
-  .toast { max-width: min(92vw, 440px); overflow-wrap: anywhere; border-radius: 20px; }
+  .toast { max-width: min(92vw, 440px); overflow-wrap: break-word; border-radius: 20px; }
   .toast.has-undo { border-radius: 20px; }
   /* Seven days, seven colours (Olena, 2026-12-21: with 5 colours two days looked the same). Same in light and dark. */
   .d-0 { --tile: #ffb4a2; } .d-1 { --tile: #ffd166; } .d-2 { --tile: #bdea90; } .d-3 { --tile: #8fe3d2; }
@@ -1989,11 +2013,11 @@
       <div class="pdock" id="plan-dock" hidden></div>
       <div class="pscrim" id="plan-scrim"></div>
       <section class="psheet" id="sheet-recipes" role="dialog" aria-modal="true" aria-labelledby="st-recipes" aria-hidden="true">
-        <div class="grab" data-grab><div class="psheet-head"><h2 id="st-recipes" class="sr-only" data-i18n="recipesWord"></h2><div class="sheet-tabs" style="--i:0"><button type="button" data-switch="recipes" aria-pressed="true">🍽️ <span data-i18n="recipesWord"></span></button><button type="button" data-switch="shop" aria-pressed="false">🛒 <span data-i18n="shopWord"></span></button></div><button type="button" class="round" data-close-sheet data-i18n-aria="closeWord"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M7 7l10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div></div>
+        <div class="grab" data-grab><div class="psheet-head"><h2 id="st-recipes" class="sr-only" data-i18n="recipesWord"></h2><div class="sheet-tabs" style="--i:0"><button type="button" data-switch="recipes" aria-pressed="true">🍽️ <span data-i18n="recipesWord"></span></button><button type="button" data-switch="shop" aria-pressed="false">🛒 <span data-i18n="shopWord"></span></button></div><button type="button" class="round" data-close-sheet data-i18n-aria="closeWord"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M7 7l10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div><p class="sheet-how" data-i18n="sheetHowRecipes"></p></div>
         <div class="psheet-body"><div id="plan-days" class="plan-days"></div><section id="more-recipes" class="tile more-tile" aria-labelledby="more-title" hidden></section></div>
       </section>
       <section class="psheet" id="sheet-shop" role="dialog" aria-modal="true" aria-labelledby="st-shop" aria-hidden="true">
-        <div class="grab" data-grab><div class="psheet-head"><h2 id="st-shop" class="sr-only" data-i18n="shopWord"></h2><div class="sheet-tabs" style="--i:1"><button type="button" data-switch="recipes" aria-pressed="false">🍽️ <span data-i18n="recipesWord"></span></button><button type="button" data-switch="shop" aria-pressed="true">🛒 <span data-i18n="shopWord"></span></button></div><button type="button" class="round" data-close-sheet data-i18n-aria="closeWord"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M7 7l10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div></div>
+        <div class="grab" data-grab><div class="psheet-head"><h2 id="st-shop" class="sr-only" data-i18n="shopWord"></h2><div class="sheet-tabs" style="--i:1"><button type="button" data-switch="recipes" aria-pressed="false">🍽️ <span data-i18n="recipesWord"></span></button><button type="button" data-switch="shop" aria-pressed="true">🛒 <span data-i18n="shopWord"></span></button></div><button type="button" class="round" data-close-sheet data-i18n-aria="closeWord"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M7 7l10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div><p class="sheet-how" data-i18n="sheetHowShop"></p></div>
         <div class="psheet-body"><div id="plan-budget-tile" class="tile budget-tile" role="status" hidden></div><section id="plan-list" class="tile plan-list" aria-labelledby="plan-list-title" hidden></section></div>
       </section>
       <section class="psheet" id="sheet-myplan" role="dialog" aria-modal="true" aria-labelledby="st-myplan" aria-hidden="true">
@@ -6548,7 +6572,7 @@ const I18N = {
     errDays: "Choose at least one day and one meal.", errBudget: c => `Enter your budget in ${c}.`, errNoMeals: "No meals fit your preferences for these meal times. Try other meals or change your preferences.",
     planCost: "This week’s shopping", planCostDay: "Today’s shopping", ofBudget: b => `of your ${b}`, youKeep: x => `you keep ≈ ${x} 🎉`, planMeta: o => `${o.meals} meals · ${o.p} portions each`,
     overText: o => `With ${o.budget} we can cover ${o.fit} of ${o.all} meals. For all ${o.all}, you’d need ≈ ${o.need}.`,
-    overNone: x => `That budget doesn’t cover even one meal. The cheapest needs ≈ ${x}.`, planFits: "Plan what fits", changeBudget: "Change budget", span_week: "Week", span_today: "Today", spanAria: "Plan for", todayTitle: d => `Today · ${d}`, dayPrev: "Previous day", dayNext: "Next day", optPrev: x => `Cheaper ${x.toLowerCase()}`, optNext: x => `Another ${x.toLowerCase()} (dearer)`, allOf: x => `All ${x} dishes`, upTitle: "A little more for something nicer", upSub: "Swap a dish for a slightly dearer, tastier one", saveSub: "Swap a dish for a cheaper one and see how much you keep", cheapestWeekSub: "Or make the whole week as cheap as it can be (dishes may repeat):", showMore: "Show ›", showLess: "Hide", insteadOf: x => `instead of ${x}`, upRow: o => `${o.to} instead of ${o.from}${o.day ? ` (${o.day})` : ""}`, upOver: "over budget", upTake: "Take it", upDone: "Swapped",
+    overNone: x => `That budget doesn’t cover even one meal. The cheapest needs ≈ ${x}.`, planFits: "Plan what fits", changeBudget: "Change budget", span_week: "Week", span_today: "Today", spanAria: "Plan for", todayTitle: d => `Today · ${d}`, dayPrev: "Previous day", dayNext: "Next day", optPrev: x => `Cheaper ${x.toLowerCase()}`, optNext: x => `Another ${x.toLowerCase()} (dearer)`, allOf: x => `All ${x} dishes`, tileCheaper: "Cheaper", tileNicer: "Nicer", tileMix: "Again", tileMixSub: "other dishes", tileUpTo: x => `up to ${x}`, tileFrom: x => `from ${x}`, sheetHowRecipes: "Check each day’s dishes, swap what you don’t like and agree the day.", sheetHowShop: "Step 1: tick what you have at home. Step 2: tick what’s in your basket.", nextShop: "Next: 🛒 what to buy", upTitle: "A little more for something nicer", upSub: "Swap a dish for a slightly dearer, tastier one", saveSub: "Swap a dish for a cheaper one and see how much you keep", cheapestWeekSub: "Or make the whole week as cheap as it can be (dishes may repeat):", showMore: "Show ›", showLess: "Hide", insteadOf: x => `instead of ${x}`, upRow: o => `${o.to} instead of ${o.from}${o.day ? ` (${o.day})` : ""}`, upOver: "over budget", upTake: "Take it", upDone: "Swapped",
     cutSlot: "Skipped to fit the budget", noMealSlot: "No meal fits here", addMeal: "+ Add", swapAria: "Swap for another meal", noSwap: "No other meal fits here.",
     ready: "✓ Ready to cook",
     listTitle: "🛒 Shopping list", toBuyTotal: x => `To buy ≈ ${x}`, inCartTotal: x => `in cart ≈ ${x}`, allInCart: "Everything is in the cart ✓",
@@ -6688,7 +6712,7 @@ const I18N = {
     errDays: "Обери хоча б один день і одну страву.", errBudget: c => `Вкажи бюджет (${c}).`, errNoMeals: "Під твої вподобання немає страв на ці прийоми їжі. Обери інші або зміни вподобання.",
     planCost: "Покупки на тиждень", planCostDay: "Покупки на сьогодні", ofBudget: b => `із ${b} бюджету`, youKeep: x => `залишиться ≈ ${x} 🎉`, planMeta: o => `${o.meals} ${ukCount(o.meals, "страва", "страви", "страв")} · порцій на страву: ${o.p}`,
     overText: o => `За ${o.budget} вийде ${o.fit} з ${o.all} страв. На всі ${o.all} треба ≈ ${o.need}.`,
-    overNone: x => `Цього бюджету не вистачить навіть на одну страву. Найдешевша — ≈ ${x}.`, planFits: "План у межах бюджету", changeBudget: "Змінити бюджет", span_week: "Тиждень", span_today: "Сьогодні", spanAria: "План на", todayTitle: d => `Сьогодні · ${d}`, dayPrev: "Попередній день", dayNext: "Наступний день", optPrev: x => `${x}: дешевший варіант`, optNext: x => `${x}: інший варіант (дорожчий)`, allOf: x => `Усі страви: ${x}`, upTitle: "Трохи більше — і смачніше", upSub: "Заміни страву на трохи дорожчу й смачнішу", saveSub: "Заміни страву на дешевшу — побачиш, скільки заощадиш", cheapestWeekSub: "Або зроби весь тиждень якомога дешевшим (страви можуть повторюватись):", showMore: "Показати ›", showLess: "Сховати", insteadOf: x => `замість «${x}»`, upRow: o => `${o.to} замість «${o.from}»${o.day ? ` (${o.day})` : ""}`, upOver: "понад бюджет", upTake: "Взяти", upDone: "Замінено",
+    overNone: x => `Цього бюджету не вистачить навіть на одну страву. Найдешевша — ≈ ${x}.`, planFits: "План у межах бюджету", changeBudget: "Змінити бюджет", span_week: "Тиждень", span_today: "Сьогодні", spanAria: "План на", todayTitle: d => `Сьогодні · ${d}`, dayPrev: "Попередній день", dayNext: "Наступний день", optPrev: x => `${x}: дешевший варіант`, optNext: x => `${x}: інший варіант (дорожчий)`, allOf: x => `Усі страви: ${x}`, tileCheaper: "Дешевше", tileNicer: "Смачніше", tileMix: "Ще раз", tileMixSub: "інші страви", tileUpTo: x => `до ${x}`, tileFrom: x => `від ${x}`, sheetHowRecipes: "Переглянь страви на кожен день, заміни, що не до смаку, і погодь день.", sheetHowShop: "Крок 1: познач, що є вдома. Крок 2: познач, що вже в кошику.", nextShop: "Далі: 🛒 що купити", upTitle: "Трохи більше — і смачніше", upSub: "Заміни страву на трохи дорожчу й смачнішу", saveSub: "Заміни страву на дешевшу — побачиш, скільки заощадиш", cheapestWeekSub: "Або зроби весь тиждень якомога дешевшим (страви можуть повторюватись):", showMore: "Показати ›", showLess: "Сховати", insteadOf: x => `замість «${x}»`, upRow: o => `${o.to} замість «${o.from}»${o.day ? ` (${o.day})` : ""}`, upOver: "понад бюджет", upTake: "Взяти", upDone: "Замінено",
     cutSlot: "Пропущено, щоб вкластися в бюджет", noMealSlot: "Немає відповідної страви", addMeal: "+ Додати", swapAria: "Замінити на іншу страву", noSwap: "Іншої відповідної страви немає.",
     ready: "✓ Можна готувати",
     listTitle: "🛒 Список покупок", toBuyTotal: x => `Купити ≈ ${x}`, inCartTotal: x => `у кошику ≈ ${x}`, allInCart: "Усе в кошику ✓",
@@ -8681,8 +8705,7 @@ function savingsHTML() {
   if (plan.mood === "save") return "";
   const downs = savingsFor();
   if (!downs.length) return "";
-  return swapBox("save", "💸", t("saveTitle"), t("saveSub"), downs.map(u => swapRow(u, "−" + fmtMoney(u.less))).join("") +
-    `<p class="swap-cheap-note">${esc(t("cheapestWeekSub"))}</p><button type="button" class="soft-btn" data-act="cheapest">${esc(t("cheapestWeek"))}</button>`);
+  return "";
 }
 // A little more for a nicer meal: the 3 smallest price steps up (each a different place and a different meal)
 function upgradesFor() {
@@ -8696,15 +8719,23 @@ function upgradesFor() {
 function upgradesHTML() {
   const ups = upgradesFor(), now = costOfMeals(planMeals());
   if (!ups.length) return "";
-  return swapBox("up", "✨", t("upTitle"), t("upSub"), ups.map(u => swapRow(u, "+" + fmtMoney(u.more), now + u.more > plan.budget)).join(""));
+  return "";
 }
-// Both offers fold away (Olena, 2026-12-21: the long boxes were confusing): a title, one line saying what it does, «Показати».
-// They swap a whole dish for a dearer / cheaper one; they don't add groceries. Open or closed is remembered while the app is open.
-const swapOpen = { up: false, save: false };
-function swapBox(kind, icon, title, sub, rows) {
-  return `<details class="swapbox" data-swapbox="${kind}"${swapOpen[kind] ? " open" : ""}><summary><span class="swap-ic" aria-hidden="true">${icon}</span>
-    <span class="swap-t"><b>${esc(title)}</b><small>${esc(sub)}</small></span><span class="swap-more" aria-hidden="true">⌄</span></summary>
-    <div class="swap-rows">${rows}</div></details>`;
+// Money tiles (Olena, 2026-12-21: the long boxes made the budget tile long): three small tiles side by side —
+// 💸 Дешевше, ✨ Смачніше (each swaps a whole dish; they don't add groceries) and 🎲 Перемішати. Tapping 💸 or ✨ opens
+// its offers under the tiles; only one is open at a time. Remembered while the app is open.
+let swapOpen = null;
+function swapTilesHTML() {
+  const downs = plan.mood === "save" ? [] : savingsFor(), ups = upgradesFor(), now = costOfMeals(planMeals());
+  const tile = (kind, icon, title, sub, n) => n ? `<button type="button" class="swap-tile${swapOpen === kind ? " on" : ""}" data-swap="${kind}" aria-expanded="${swapOpen === kind}">
+    <span class="swap-ic" aria-hidden="true">${icon}</span><b>${esc(title)}</b><small>${esc(sub)}</small></button>` : "";
+  const rows = swapOpen === "save" && downs.length ? `<p class="swap-what">${esc(t("saveSub"))}</p>` + downs.map(u => swapRow(u, "−" + fmtMoney(u.less))).join("") +
+      `<p class="swap-cheap-note">${esc(t("cheapestWeekSub"))}</p><button type="button" class="soft-btn" data-act="cheapest">${esc(t("cheapestWeek"))}</button>`
+    : swapOpen === "up" && ups.length ? `<p class="swap-what">${esc(t("upSub"))}</p>` + ups.map(u => swapRow(u, "+" + fmtMoney(u.more), now + u.more > plan.budget)).join("") : "";
+  return `<div class="swap-tiles">${tile("save", "💸", t("tileCheaper"), downs.length ? t("tileUpTo", "−" + fmtMoney(downs[0].less)) : "", downs.length)}
+    ${tile("up", "✨", t("tileNicer"), ups.length ? t("tileFrom", "+" + fmtMoney(ups[0].more)) : "", ups.length)}
+    <button type="button" class="swap-tile" data-act="remix"><span class="swap-ic" aria-hidden="true">🎲</span><b>${esc(t("tileMix"))}</b><small>${esc(t("tileMixSub"))}</small></button></div>
+    ${rows ? `<div class="swap-rows">${rows}</div>` : ""}`;
 }
 function swapRow(u, money, over) {
   const s = plan.slots[u.i], from = loc(mealById(s.id)).name, to = loc(mealById(u.id)).name;
@@ -8890,7 +8921,7 @@ function budgetHTML() {
   // Lots left even after the dearest fitting dishes: say so honestly and how to use it (or keep it)
   const room = plan.mood !== "save" && filled.length && total < plan.budget * 0.6 ? `<p>${esc(t("budgetRoom", fmtMoney(plan.budget - total)))}</p>` : "";
   if (!over) return { over, html: `<p class="label">${esc(t("yourBudget", fmtMoney(plan.budget)))}</p><span class="big diff">${esc(t("budgetLeft", fmtMoney(plan.budget - total)))}</span>
-    ${room}<p class="budget-meta">${esc(meta)}</p>${each}<div class="budget-actions">${remix}</div>${upgradesHTML()}${savingsHTML()}` };
+    ${room}<p class="budget-meta">${esc(meta)}${portions ? " · " + esc(t("perPortion", fmtMoney(total / portions))) : ""}</p>${swapTilesHTML()}` };
   const fit = fitToBudget().length;
   const text = fit ? t("overText", { budget: fmtMoney(plan.budget), fit, all: filled.length, need: fmtMoney(total) })
     : t("overNone", fmtMoney(Math.min(...filled.map(m => costOfMeals([m])))));
@@ -9059,7 +9090,8 @@ function renderDeck(dir = 0) {
     </article></div>
     ${deckNote && deckNote.d === d ? `<p class="pchange" role="status"><span>${esc(deckNote.msg)}</span>${deckNote.undo ? ` <button type="button" class="pundo" data-act="deck-undo">↶ ${esc(t("undo"))}</button>` : ""}</p>` : ""}
     <p class="note pcount">${esc(plan.span === "week" ? t("agreedCount", { a: days.filter(x => plan.agreed[x]).length, n }) : t("agreedCountToday"))}</p>
-    ${plan.span === "week" && n > 1 ? `<button type="button" class="pdrop" data-drop-day="${d}">✕ ${esc(t("dropDay"))}</button>` : ""}`;
+    ${plan.span === "week" && n > 1 ? `<button type="button" class="pdrop" data-drop-day="${d}">✕ ${esc(t("dropDay"))}</button>` : ""}
+    <button type="button" class="pnext" data-switch="shop">${esc(t("nextShop"))} →</button>`;
   if (dir && !reduceMotion) $("day-card").animate([{ transform: `translateX(${dir * 60}px) rotate(${dir * 2}deg)`, opacity: .3 }, { transform: "none", opacity: 1 }], { duration: 480, easing: SPRING });
 }
 // A change on the day card: a plain note under the card with «Скасувати», not a bubble (Olena, 2026-12-21:
@@ -9128,7 +9160,8 @@ function openSheet(name, { push = true } = {}) {
   renderSheet(name);
   if (push) history.pushState({ view: "plan", sheet: name, d: ++navDepth }, "");
   $("plan-scrim").classList.add("on");
-  const sh = $("sheet-" + name);
+  const sh = $("sheet-" + name), tabs = sh.querySelector(".sheet-tabs");
+  if (tabs) tabs.style.setProperty("--i", name === "shop" ? 1 : 0);   // the pill sat on the wrong word after a switch (2026-12-21)
   sh.setAttribute("aria-hidden", "false");
   requestAnimationFrame(() => sh.classList.add("open"));
   setTimeout(() => { const f = sh.querySelector("[data-close-sheet]"); if (f) f.focus({ preventScroll: true }); }, 350);
@@ -9337,6 +9370,8 @@ function moreHTML() {
     ${list.length ? `<ul class="more-grid">${list.slice(0, moreCount).map(card).join("")}</ul>` : `<p class="hint">${esc(t("noMore"))}</p>`}
     ${list.length > moreCount ? `<button type="button" class="soft-btn more-show" data-act="more-show">${esc(t("moreShow", list.length - moreCount))}</button>` : ""}`;
 }
+let pantryOpen = false;
+document.addEventListener("toggle", e => { if (e.target.classList && e.target.classList.contains("pantry-box")) pantryOpen = e.target.open; }, true);
 function listHTML(b) {
   const rows = [...b.values()].sort((x, y) => SECTIONS.indexOf(x.item.sec) - SECTIONS.indexOf(y.item.sec) || itemName(x.item).localeCompare(itemName(y.item), lang));
   const pantryLeft = r => r.item.pantry && !ticks().buy.includes(r.item.k);
@@ -9366,16 +9401,19 @@ function listHTML(b) {
     const list = visible.filter(r => r.item.sec === sec);
     return list.length ? `<p class="group-title">${esc(t("sec_" + sec))}</p><ul class="buy-list">${list.map(buyRow).join("")}</ul>` : "";
   }).join("") || `<p class="hint">${esc(t("nothingToBuy"))}</p>`;
-  const pantryHTML = atHomeStep && pantry.length ? `<p class="group-title">${esc(t("pantryTitle"))}</p><p class="note list-note">${esc(t("pantryNote"))}</p>
-    <ul class="buy-list">${pantry.map(r => `<li class="buy-row side at-home">${name(r)}<button type="button" class="icon-btn" data-buy="${esc(r.item.k)}" aria-label="${esc(t("buyAria"))}" title="${esc(t("buyAria"))}">＋</button></li>`).join("")}</ul>` : "";
+  // Basics fold into one small row (Olena, 2026-12-21: the list was long); open it to ＋ buy one
+  const pantryHTML = atHomeStep && pantry.length ? `<details class="pantry-box"${pantryOpen ? " open" : ""}><summary><span class="swap-ic" aria-hidden="true">🧂</span>
+    <span class="swap-t"><b>${esc(t("pantryTitle"))} · ${pantry.length}</b><small>${esc(pantry.slice(0, 3).map(r => itemName(r.item).toLowerCase()).join(", ") + (pantry.length > 3 ? "…" : ""))}</small></span><span class="swap-more" aria-hidden="true">⌄</span></summary>
+    <p class="note list-note">${esc(t("pantryNote"))}</p>
+    <ul class="buy-list">${pantry.map(r => `<li class="buy-row side at-home">${name(r)}<button type="button" class="icon-btn" data-buy="${esc(r.item.k)}" aria-label="${esc(t("buyAria"))}" title="${esc(t("buyAria"))}">＋</button></li>`).join("")}</ul></details>` : "";
   const total = sum(buying), got = sum(inCart), left = total - got;
   const atHome = sum(shown.filter(r => ticks().home.includes(r.item.k)));
   const stepBtn = v => `<button type="button" data-list-step="${v}" aria-pressed="${step === v}">${esc(t("step_" + v))}</button>`;
   return `<div class="list-head"><h2 id="plan-list-title">${esc(t("listTitle"))}</h2></div>
     <div class="list-steps" role="group" aria-label="${esc(t("listTitle"))}">${stepBtn("home")}${stepBtn("buy")}</div>
     <p class="note list-note">${esc(t("stepHint_" + step))}</p>
-    ${groups}
     ${pantryHTML}
+    ${groups}
     <p class="note">${esc(t("priceHint"))}</p>
     ${!atHomeStep && buying.length ? `<button type="button" class="soft-btn save-list" data-act="save-list">${esc(t("saveList"))}</button>` : ""}
     ${!atHomeStep && buying.length && currentStore() === "silpo" ? silpoHTML() : ""}
@@ -9775,6 +9813,8 @@ $("plan-view").addEventListener("click", async e => {
     if (dockOpen) newPlan();
     const again = document.querySelector(`[data-span="${d.span}"]`);
     if (again) again.focus({ preventScroll: true });
+  } else if (d.swap) { swapOpen = swapOpen === d.swap ? null : d.swap; renderPlanResult();
+    const again = document.querySelector(`[data-swap="${d.swap}"]`); if (again) again.focus({ preventScroll: true });
   } else if (d.dropDay !== undefined) { dropDay(Number(d.dropDay));
   } else if (d.deck !== undefined) { const k = Number(d.deck); if (k === deckAt) dropDay(deckDays()[k]); else { const dir = k > deckAt ? 1 : -1; deckAt = k; renderDeck(dir); document.querySelector(`[data-deck="${k}"]`).focus({ preventScroll: true }); } }
   else if (d.deckStep) stepDay(Number(d.deckStep));
