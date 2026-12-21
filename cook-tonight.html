@@ -1785,7 +1785,24 @@
   .pchange { margin: 12px 4px 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: .9rem; font-weight: 600; color: var(--ink); }
   .pchange span { min-width: 0; overflow-wrap: anywhere; }
   /* Each sheet wears the colour of the card it came from (Recipes green, Shopping yellow): you always see where you are */
-  #sheet-recipes { --c: var(--mint); } #sheet-shop { --c: var(--butter); }
+  #sheet-recipes { --c: var(--mint); } #sheet-shop { --c: var(--butter); } #sheet-mylist { --c: var(--lav); }
+  #sheet-mylist .grab { background: var(--c); color: var(--on-color); border-radius: 28px 28px 0 0; padding-bottom: 12px; }
+  #sheet-mylist .grab::before { background: var(--line-on-color); } #sheet-mylist .grab h2 { color: var(--on-color); }
+  #sheet-mylist .round { background: var(--paper); color: var(--on-color); border: 0; }
+  /* 📝 My list: the list sits straight on the cream sheet so each white row stands out; the shops are a lilac tile, all 8 visible, no hidden scrolling (Olena 2026-12-21) */
+  .my-list.tile { background: transparent; box-shadow: none; padding: 0; }
+  .ml-shopbox { margin: 4px 0 18px; padding: 14px 12px 12px; border-radius: 22px; background: var(--lav); color: var(--on-color); }
+  .ml-step { margin: 18px 2px 8px; font-weight: 800; font-size: 1.02rem; }
+  .ml-shopbox .ml-step { margin: 0 2px 2px; }
+  .ml-step-sub { margin: 0 2px 10px; font-size: .84rem; font-weight: 600; opacity: .85; }
+  .ml-stalls { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding-top: 0; }
+  .ml-stalls .stall { height: 70px; padding: 25px 2px 0; border-radius: 14px; font-size: .8rem; box-shadow: 0 4px 10px -6px rgba(40, 22, 8, .45); }
+  .ml-stalls .stall::before { height: 17px; border-radius: 0 0 9px 9px; }
+  .ml-stalls .stall::after { width: 12px; height: 9px; margin-left: -6px; }
+  .ml-stalls .stall .stall-level { font-size: .62rem; white-space: normal; line-height: 1.05; }
+  .ml-stalls .stall { height: 74px; }
+  .ml-stalls .stall-link { display: none; }
+  .ml-stalls .stall[aria-pressed="true"] { transform: translateY(-2px); box-shadow: 0 0 0 2.5px var(--on-color), 0 6px 14px -6px rgba(40, 22, 8, .5); }
   #sheet-recipes .grab, #sheet-shop .grab { background: var(--c); color: var(--on-color); border-radius: 28px 28px 0 0; padding-bottom: 12px; transition: background .3s; }
   #sheet-recipes .grab::before, #sheet-shop .grab::before { background: var(--line-on-color); }
   #sheet-recipes .sheet-tabs, #sheet-shop .sheet-tabs { background: rgba(28, 26, 23, .1); }
@@ -2033,7 +2050,7 @@
         <div class="psheet-body" id="buy-body"></div>
       </section>
       <section class="psheet" id="sheet-mylist" role="dialog" aria-modal="true" aria-labelledby="st-mylist" aria-hidden="true">
-        <div class="grab" data-grab><div class="psheet-head"><h2 id="st-mylist" data-i18n="myListTitle"></h2><button type="button" class="round" data-close-sheet data-i18n-aria="closeWord"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div></div>
+        <div class="grab" data-grab><div class="psheet-head"><h2 id="st-mylist" data-i18n="myListTitle"></h2><button type="button" class="round" data-close-sheet data-i18n-aria="closeWord"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div><p class="sheet-how" data-i18n="sheetHowMyList"></p></div>
         <div class="psheet-body" id="mylist-body"></div>
       </section>
       <section class="psheet" id="sheet-stores" role="dialog" aria-modal="true" aria-labelledby="st-stores" aria-hidden="true" data-grab data-grab-all>
@@ -6629,7 +6646,7 @@ const I18N = {
     listFor: name => `Shopping list for ${name}:`, copied: "Copied! 📋 Paste it into Notes or a message",
     myListTitle: "My list", myListLeft: ({ n, m }) => `${n} left · ≈ ${m}`, myListDone: "All in the basket ✓", myListEmpty: "No saved list yet.",
     saveList: "📝 Save as my list", listSaved: "Saved 📝 It’s at the bottom: My list", listAsk: "You already have a list", listAskText: "Add these products to it, or start a new list?", listAdd: "Add to my list", listReplace: "New list",
-    myListSub: d => `Saved ${d}. Tick what’s in your basket; tap a price to fix it.`, myListShop: "Which shop?", myListAllGot: "Everything is in your basket 🎉",
+    myListSub: d => `Saved ${d}. Tap a price to fix it.`, myListShop: "1. Which shop?", myListShopSub: "Tap a shop: packs and prices recount for it.", myListTick: "2. Tick what’s in your basket", sheetHowMyList: "Your saved list. Pick a shop, then tick things off as you shop.", myListAllGot: "Everything is in your basket 🎉",
     myListGot: n => `In the basket (${n})`, myOwn: "my own", myOwnTitle: "My own", addPrice: "＋ price", mlDelAria: name => `Take ${name} off the list`,
     mlAddName: "Add something, e.g. coffee", mlAddPrice: "Price (optional)", mlAdd: "＋ Add", myListHint: "Prices are estimates (≈) for this shop. Changing the shop recounts the packs and the prices.",
     stillToPay: "Still to pay", mlBasketLine: o => `In the basket ≈ ${o.got} · whole list ≈ ${o.all} at ${o.shop}`, mlClear: "Clear the list", mlClearAsk: "Clear my list?", mlClearText: "The saved list and its ticks are deleted.",
@@ -6769,7 +6786,7 @@ const I18N = {
     listFor: name => `Список покупок для ${name}:`, copied: "Скопійовано! 📋 Встав у Нотатки чи повідомлення",
     myListTitle: "Мій список", myListLeft: ({ n, m }) => `лишилось ${n} · ≈ ${m}`, myListDone: "Усе в кошику ✓", myListEmpty: "Збереженого списку поки немає.",
     saveList: "📝 Зберегти як мій список", listSaved: "Збережено 📝 Він унизу: «Мій список»", listAsk: "У тебе вже є список", listAskText: "Додати ці продукти до нього чи почати новий список?", listAdd: "Додати до списку", listReplace: "Новий список",
-    myListSub: d => `Збережено ${d}. Познач, що вже в кошику; натисни на ціну, щоб виправити.`, myListShop: "Який магазин?", myListAllGot: "Усе вже в кошику 🎉",
+    myListSub: d => `Збережено ${d}. Натисни на ціну, щоб виправити.`, myListShop: "1. Який магазин?", myListShopSub: "Торкнись магазину — пакування й ціни перерахуються.", myListTick: "2. Познач, що вже в кошику", sheetHowMyList: "Твій збережений список. Обери магазин і відмічай, що вже в кошику.", myListAllGot: "Усе вже в кошику 🎉",
     myListGot: n => `У кошику (${n})`, myOwn: "моє", myOwnTitle: "Моє", addPrice: "＋ ціна", mlDelAria: name => `Прибрати «${name}» зі списку`,
     mlAddName: "Додай щось, напр. кава", mlAddPrice: "Ціна (можна без неї)", mlAdd: "＋ Додати", myListHint: "Ціни орієнтовні (≈) для цього магазину. Інший магазин — і пакування та ціни перераховуються.",
     stillToPay: "Ще заплатити", mlBasketLine: o => `У кошику ≈ ${o.got} · увесь список ≈ ${o.all} у ${o.shop}`, mlClear: "Очистити список", mlClearAsk: "Очистити мій список?", mlClearText: "Збережений список і позначки буде видалено.",
@@ -9581,11 +9598,12 @@ function renderMyList() {
     const list = left.filter(r => r.sec === sec);
     return list.length ? `<p class="group-title">${esc(sec === "extra" ? t("myOwnTitle") : t("sec_" + sec))}</p><ul class="buy-list">${list.map(row).join("")}</ul>` : "";
   }).join("");
-  const stores = book().stores.map(x => `<button type="button" class="chip ml-store" data-ml-store="${esc(x)}" aria-pressed="${x === st}">${esc(t("store_" + x))}</button>`).join("");
+  const stores = book().stores.map(x => stallHTML(x, `data-ml-store="${esc(x)}" aria-pressed="${x === st}"`)).join("");
   body.innerHTML = `<section class="tile plan-list my-list">
     <p class="note">${esc(t("myListSub", L.at ? longDate(keyDate(L.at)) : ""))}</p>
-    <p class="group-title">${esc(t("myListShop"))}</p>
-    <div class="ml-stores" role="group" aria-label="${esc(t("myListShop"))}">${stores}</div>
+    <div class="ml-shopbox"><p class="ml-step">${esc(t("myListShop"))}</p><p class="ml-step-sub">${esc(t("myListShopSub"))}</p>
+    <div class="stalls ml-stalls" role="group" aria-label="${esc(t("myListShop"))}">${stores}</div></div>
+    <p class="ml-step">${esc(t("myListTick"))}</p>
     ${secs || `<p class="hint">${esc(t("myListAllGot"))}</p>`}
     ${got.length ? `<p class="group-title">${esc(t("myListGot", got.length))}</p><ul class="buy-list">${got.map(row).join("")}</ul>` : ""}
     <form class="ml-add" data-ml-form><input type="text" maxlength="60" placeholder="${esc(t("mlAddName"))}" aria-label="${esc(t("mlAddName"))}" data-ml-name>
