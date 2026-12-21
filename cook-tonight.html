@@ -1778,6 +1778,29 @@
   .stall { flex-direction: column; align-items: center; justify-content: flex-start; }
   .stall .stall-level { display: block; margin-top: 2px; font-size: .72rem; font-weight: 700; color: var(--muted); letter-spacing: 0; text-transform: none; white-space: nowrap; }
   .pcal { margin-bottom: 16px; }   /* the day buttons never touch the day card */
+  .pchange { margin: 12px 4px 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: .9rem; font-weight: 600; color: var(--ink); }
+  .pchange span { min-width: 0; overflow-wrap: anywhere; }
+  .swapbox { margin-top: 12px; border-top: 1.5px dashed var(--line-on-color); padding-top: 10px; }
+  .swapbox + .swapbox { margin-top: 6px; }
+  .swapbox summary { list-style: none; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; cursor: pointer; padding: 4px 0; }
+  .swapbox summary::-webkit-details-marker { display: none; }
+  .swap-ic { width: 36px; height: 36px; border-radius: 50%; background: var(--paper); display: grid; place-items: center; font-size: 1.1rem; }
+  .swap-t { display: grid; gap: 2px; min-width: 0; } .swap-t b { font-size: .98rem; } .swap-t small { font-size: .8rem; font-weight: 600; opacity: .8; }
+  .swap-more { width: 32px; height: 32px; border-radius: 50%; background: var(--paper); display: grid; place-items: center; font-weight: 800; line-height: 1; padding-bottom: 6px; box-sizing: border-box; transition: transform .3s var(--spring); }
+  .swapbox[open] .swap-more { transform: rotate(180deg); padding: 0 0 6px; }
+  .swap-rows { display: grid; gap: 2px; padding: 6px 0 2px; }
+  .swapbox .up-row { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line-on-color); }
+  .up-what { display: grid; gap: 1px; min-width: 0; } .up-what small { font-size: .76rem; font-weight: 600; opacity: .75; } .up-what b { font-size: .92rem; overflow-wrap: anywhere; }
+  .up-cost { font-weight: 800; white-space: nowrap; text-align: right; display: grid; } .up-cost small { font-size: .68rem; font-weight: 700; opacity: .75; }
+  .swap-cheap-note { margin: 10px 0 6px; font-size: .82rem; font-weight: 600; opacity: .85; }
+  .pdrop { display: block; margin: 2px auto 0; border: 0; padding: 8px 12px; background: none; color: var(--muted); font: inherit; font-size: .84rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .pundo { border: 0; padding: 6px 0; background: none; color: var(--accent-ink); font: inherit; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  /* the bubble wraps long text instead of spilling out */
+  .toast { max-width: min(92vw, 440px); overflow-wrap: anywhere; border-radius: 20px; }
+  .toast.has-undo { border-radius: 20px; }
+  /* Seven days, seven colours (Olena, 2026-12-21: with 5 colours two days looked the same). Same in light and dark. */
+  .d-0 { --tile: #ffb4a2; } .d-1 { --tile: #ffd166; } .d-2 { --tile: #bdea90; } .d-3 { --tile: #8fe3d2; }
+  .d-4 { --tile: #a3d9ff; } .d-5 { --tile: #dcc2ff; } .d-6 { --tile: #ffa3c8; }
   .plan-form .plan-types { grid-auto-rows: 1fr; align-items: stretch; }
   .plan-form .plan-types .chip { height: 100%; }
   .plan-form .form-end { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; }
@@ -6467,7 +6490,7 @@ const I18N = {
     recipesWord: "Recipes", shopWord: "Shopping", myPlan: "My plan", pullUp: "Pull up", ofWord: "of",
     dockRec: o => `${o.n} days · agreed ${o.a} of ${o.n}`, dockToday: "for today", otherRecipe: "Another recipe", recipeLink: "recipe ›",
     dayDishes: "This day's dishes", agreeDay: "✓ Agree this day", agreedDay: "✓ In my plan", agreedBadge: "✓ agreed", daySwipe: "‹ swipe ›",
-    agreedToast: d => `${d} is in 📅 My plan`, allAgreed: "Every day is agreed 🎉 Open 📅 My plan", agreedCount: o => `Agreed ${o.a} of ${o.n}. Agreed days go to 📅 My plan.`,
+    agreedToast: d => `${d} is in 📅 My plan`, allAgreed: "Every day is agreed 🎉 Open 📅 My plan", agreedCount: o => `Agreed ${o.a} of ${o.n}. Agreed days go to 📅 My plan.`, dropDay: "Take this day out of the plan", tapAgainDrop: "Tap again to take this day out", lastDayStays: "That’s the only day in the plan. To start differently, use ↺ Start over.", dayDropped: d => `${d} is out of the plan.`, dayAdded: d => `${d} added. Tap it again in the calendar to take it out.`,
     agreedCountToday: "Agreed dishes go to 📅 My plan.", changedUnagree: "Dish changed: agree the day again", droppedDays: d => `${d}: a dish no longer fits, so agree the day again`,
     chooseTitle: x => `${x}: another recipe`, chooseSub: d => `${d} · cheapest first`, nowTag: "✓ now", sameTag: "same",
     nothingFits: "Nothing fits", nothingFitsHint: "Change the settings above", myPlanEmpty: "Agreed days appear here. Open 🍽️ Recipes below and tap “✓ Agree this day”.",
@@ -6525,7 +6548,7 @@ const I18N = {
     errDays: "Choose at least one day and one meal.", errBudget: c => `Enter your budget in ${c}.`, errNoMeals: "No meals fit your preferences for these meal times. Try other meals or change your preferences.",
     planCost: "This week’s shopping", planCostDay: "Today’s shopping", ofBudget: b => `of your ${b}`, youKeep: x => `you keep ≈ ${x} 🎉`, planMeta: o => `${o.meals} meals · ${o.p} portions each`,
     overText: o => `With ${o.budget} we can cover ${o.fit} of ${o.all} meals. For all ${o.all}, you’d need ≈ ${o.need}.`,
-    overNone: x => `That budget doesn’t cover even one meal. The cheapest needs ≈ ${x}.`, planFits: "Plan what fits", changeBudget: "Change budget", span_week: "Week", span_today: "Today", spanAria: "Plan for", todayTitle: d => `Today · ${d}`, dayPrev: "Previous day", dayNext: "Next day", optPrev: x => `Cheaper ${x.toLowerCase()}`, optNext: x => `Another ${x.toLowerCase()} (dearer)`, allOf: x => `All ${x} dishes`, upTitle: "A little more for something nicer", upRow: o => `${o.to} instead of ${o.from}${o.day ? ` (${o.day})` : ""}`, upOver: "over budget", upTake: "Take it", upDone: "Swapped",
+    overNone: x => `That budget doesn’t cover even one meal. The cheapest needs ≈ ${x}.`, planFits: "Plan what fits", changeBudget: "Change budget", span_week: "Week", span_today: "Today", spanAria: "Plan for", todayTitle: d => `Today · ${d}`, dayPrev: "Previous day", dayNext: "Next day", optPrev: x => `Cheaper ${x.toLowerCase()}`, optNext: x => `Another ${x.toLowerCase()} (dearer)`, allOf: x => `All ${x} dishes`, upTitle: "A little more for something nicer", upSub: "Swap a dish for a slightly dearer, tastier one", saveSub: "Swap a dish for a cheaper one and see how much you keep", cheapestWeekSub: "Or make the whole week as cheap as it can be (dishes may repeat):", showMore: "Show ›", showLess: "Hide", insteadOf: x => `instead of ${x}`, upRow: o => `${o.to} instead of ${o.from}${o.day ? ` (${o.day})` : ""}`, upOver: "over budget", upTake: "Take it", upDone: "Swapped",
     cutSlot: "Skipped to fit the budget", noMealSlot: "No meal fits here", addMeal: "+ Add", swapAria: "Swap for another meal", noSwap: "No other meal fits here.",
     ready: "✓ Ready to cook",
     listTitle: "🛒 Shopping list", toBuyTotal: x => `To buy ≈ ${x}`, inCartTotal: x => `in cart ≈ ${x}`, allInCart: "Everything is in the cart ✓",
@@ -6607,7 +6630,7 @@ const I18N = {
     recipesWord: "Рецепти", shopWord: "Покупки", myPlan: "Мій план", pullUp: "Потягни вгору", ofWord: "із",
     dockRec: o => `${o.n} дн. · погоджено ${o.a} з ${o.n}`, dockToday: "на сьогодні", otherRecipe: "Інший рецепт", recipeLink: "рецепт ›",
     dayDishes: "Страви цього дня", agreeDay: "✓ Погодити день", agreedDay: "✓ День у моєму плані", agreedBadge: "✓ погоджено", daySwipe: "‹ гортай ›",
-    agreedToast: d => `${d} — у «📅 Мій план»`, allAgreed: "Усі дні погоджено 🎉 Відкрий «📅 Мій план»", agreedCount: o => `Погоджено ${o.a} з ${o.n}. Погоджені дні — у «📅 Мій план».`,
+    agreedToast: d => `${d} — у «📅 Мій план»`, allAgreed: "Усі дні погоджено 🎉 Відкрий «📅 Мій план»", agreedCount: o => `Погоджено ${o.a} з ${o.n}. Погоджені дні — у «📅 Мій план».`, dropDay: "Прибрати цей день з плану", tapAgainDrop: "Торкнись ще раз, щоб прибрати цей день", lastDayStays: "Це єдиний день у плані. Щоб почати інакше, натисни «↺ Спочатку».", dayDropped: d => `${d} — прибрано з плану.`, dayAdded: d => `${d} — додано. Торкнись дня в календарі ще раз, щоб прибрати.`,
     agreedCountToday: "Погоджені страви — у «📅 Мій план».", changedUnagree: "Страву змінено — погодь день ще раз", droppedDays: d => `${d}: страва більше не підходить — погодь день ще раз`,
     chooseTitle: x => `${x}: інший рецепт`, chooseSub: d => `${d} · від найдешевшого`, nowTag: "✓ зараз", sameTag: "так само",
     nothingFits: "Нічого не підходить", nothingFitsHint: "Зміни налаштування вгорі", myPlanEmpty: "Тут зʼявляться погоджені дні. Відкрий «🍽️ Рецепти» внизу й натисни «✓ Погодити день».",
@@ -6665,7 +6688,7 @@ const I18N = {
     errDays: "Обери хоча б один день і одну страву.", errBudget: c => `Вкажи бюджет (${c}).`, errNoMeals: "Під твої вподобання немає страв на ці прийоми їжі. Обери інші або зміни вподобання.",
     planCost: "Покупки на тиждень", planCostDay: "Покупки на сьогодні", ofBudget: b => `із ${b} бюджету`, youKeep: x => `залишиться ≈ ${x} 🎉`, planMeta: o => `${o.meals} ${ukCount(o.meals, "страва", "страви", "страв")} · порцій на страву: ${o.p}`,
     overText: o => `За ${o.budget} вийде ${o.fit} з ${o.all} страв. На всі ${o.all} треба ≈ ${o.need}.`,
-    overNone: x => `Цього бюджету не вистачить навіть на одну страву. Найдешевша — ≈ ${x}.`, planFits: "План у межах бюджету", changeBudget: "Змінити бюджет", span_week: "Тиждень", span_today: "Сьогодні", spanAria: "План на", todayTitle: d => `Сьогодні · ${d}`, dayPrev: "Попередній день", dayNext: "Наступний день", optPrev: x => `${x}: дешевший варіант`, optNext: x => `${x}: інший варіант (дорожчий)`, allOf: x => `Усі страви: ${x}`, upTitle: "Трохи більше — і смачніше", upRow: o => `${o.to} замість «${o.from}»${o.day ? ` (${o.day})` : ""}`, upOver: "понад бюджет", upTake: "Взяти", upDone: "Замінено",
+    overNone: x => `Цього бюджету не вистачить навіть на одну страву. Найдешевша — ≈ ${x}.`, planFits: "План у межах бюджету", changeBudget: "Змінити бюджет", span_week: "Тиждень", span_today: "Сьогодні", spanAria: "План на", todayTitle: d => `Сьогодні · ${d}`, dayPrev: "Попередній день", dayNext: "Наступний день", optPrev: x => `${x}: дешевший варіант`, optNext: x => `${x}: інший варіант (дорожчий)`, allOf: x => `Усі страви: ${x}`, upTitle: "Трохи більше — і смачніше", upSub: "Заміни страву на трохи дорожчу й смачнішу", saveSub: "Заміни страву на дешевшу — побачиш, скільки заощадиш", cheapestWeekSub: "Або зроби весь тиждень якомога дешевшим (страви можуть повторюватись):", showMore: "Показати ›", showLess: "Сховати", insteadOf: x => `замість «${x}»`, upRow: o => `${o.to} замість «${o.from}»${o.day ? ` (${o.day})` : ""}`, upOver: "понад бюджет", upTake: "Взяти", upDone: "Замінено",
     cutSlot: "Пропущено, щоб вкластися в бюджет", noMealSlot: "Немає відповідної страви", addMeal: "+ Додати", swapAria: "Замінити на іншу страву", noSwap: "Іншої відповідної страви немає.",
     ready: "✓ Можна готувати",
     listTitle: "🛒 Список покупок", toBuyTotal: x => `Купити ≈ ${x}`, inCartTotal: x => `у кошику ≈ ${x}`, allInCart: "Усе в кошику ✓",
@@ -7097,7 +7120,7 @@ function renderTiles(m) {
   $("result").innerHTML = tilesHTML(m);
   $("result").dataset.tab = "ingredients";
   renderDock();
-  $("open-list").addEventListener("click", () => { openSheet(current); });
+  $("open-list").addEventListener("click", () => { openMealList(current); });
   bindCooked();
 }
 
@@ -7113,7 +7136,7 @@ function renderDock() {
     if (me) $(id).textContent = isCooked(m.id) ? t("rateBtn") : t("cookedBtn");
   }
 }
-$("dock-list").addEventListener("click", () => { openSheet(current); });
+$("dock-list").addEventListener("click", () => { openMealList(current); });
 ["dock-cooked", "bar-save"].forEach(id => $(id).addEventListener("click", ev => { if (isCooked(current.id)) openRate(); else markCooked(ev); }));
 $("result").addEventListener("click", e => {
   const k = e.target.closest("[data-kbzv]");
@@ -7212,7 +7235,9 @@ function closePanels() {
   disarmDelete();
   if (back) back.focus({ preventScroll: true });
 }
-function openSheet(m) {
+// The recipe's own shopping list (a panel). It was also called openSheet, so the planner's sheets hid it and the
+// recipe's «🛒 Список» did nothing (found 2026-12-21).
+function openMealList(m) {
   listMeal = m;
   renderList(true);
   $("pad").scrollTop = 0;
@@ -7735,6 +7760,7 @@ $("auth-form").addEventListener("submit", async e => {
       ? await api("POST", "/api/signup", { email, name: $("f-name").value, city: $("f-city").value, diet: signup.diet, avoid: signup.avoid, kitchen: signup.kitchen, other: $("f-other").value.slice(0, 200), lang })
       : await api("POST", "/api/signin", { email }));
     $("auth-form").reset();
+    window.scrollTo(0, 0);   // the sign-up form is long: start the planner at its greeting, not half way down (2026-12-21)
     signup = { diet: [], avoid: [], kitchen: [...KITCHEN_OPTS] };
     renderSignupPrefs();
   } catch (err) {
@@ -8655,11 +8681,8 @@ function savingsHTML() {
   if (plan.mood === "save") return "";
   const downs = savingsFor();
   if (!downs.length) return "";
-  return `<div class="upgrades"><p class="label">${esc(t("saveTitle"))}</p>` + downs.map(u => {
-    const from = loc(mealById(plan.slots[u.i].id)).name, to = loc(mealById(u.id)).name;
-    return `<div class="up-row"><span><b>−${esc(fmtMoney(u.less))}</b> · ${esc(t("upRow", { to, from, day: plan.span === "today" ? "" : dayShort(plan.slots[u.i].d) }))}</span>
-      <button type="button" class="soft-btn" data-up="${u.i}" data-upid="${esc(u.id)}">${esc(t("upTake"))}</button></div>`;
-  }).join("") + `<button type="button" class="soft-btn" data-act="cheapest">${esc(t("cheapestWeek"))}</button></div>`;
+  return swapBox("save", "💸", t("saveTitle"), t("saveSub"), downs.map(u => swapRow(u, "−" + fmtMoney(u.less))).join("") +
+    `<p class="swap-cheap-note">${esc(t("cheapestWeekSub"))}</p><button type="button" class="soft-btn" data-act="cheapest">${esc(t("cheapestWeek"))}</button>`);
 }
 // A little more for a nicer meal: the 3 smallest price steps up (each a different place and a different meal)
 function upgradesFor() {
@@ -8673,12 +8696,28 @@ function upgradesFor() {
 function upgradesHTML() {
   const ups = upgradesFor(), now = costOfMeals(planMeals());
   if (!ups.length) return "";
-  return `<div class="upgrades"><p class="label">${esc(t("upTitle"))}</p>` + ups.map(u => {
-    const from = loc(mealById(plan.slots[u.i].id)).name, to = loc(mealById(u.id)).name, over = now + u.more > plan.budget;
-    return `<div class="up-row"><span><b>+${esc(fmtMoney(u.more))}</b> · ${esc(t("upRow", { to, from, day: plan.span === "today" ? "" : dayShort(plan.slots[u.i].d) }))}${over ? ` <small>${esc(t("upOver"))}</small>` : ""}</span>
-      <button type="button" class="soft-btn" data-up="${u.i}" data-upid="${esc(u.id)}">${esc(t("upTake"))}</button></div>`;
-  }).join("") + `</div>`;
+  return swapBox("up", "✨", t("upTitle"), t("upSub"), ups.map(u => swapRow(u, "+" + fmtMoney(u.more), now + u.more > plan.budget)).join(""));
 }
+// Both offers fold away (Olena, 2026-12-21: the long boxes were confusing): a title, one line saying what it does, «Показати».
+// They swap a whole dish for a dearer / cheaper one; they don't add groceries. Open or closed is remembered while the app is open.
+const swapOpen = { up: false, save: false };
+function swapBox(kind, icon, title, sub, rows) {
+  return `<details class="swapbox" data-swapbox="${kind}"${swapOpen[kind] ? " open" : ""}><summary><span class="swap-ic" aria-hidden="true">${icon}</span>
+    <span class="swap-t"><b>${esc(title)}</b><small>${esc(sub)}</small></span><span class="swap-more" aria-hidden="true">⌄</span></summary>
+    <div class="swap-rows">${rows}</div></details>`;
+}
+function swapRow(u, money, over) {
+  const s = plan.slots[u.i], from = loc(mealById(s.id)).name, to = loc(mealById(u.id)).name;
+  const where = plan.span === "today" ? typeWord(s.type) : dayShort(s.d) + " · " + typeWord(s.type).toLowerCase();
+  return `<div class="up-row"><span class="up-what"><small>${esc(where)} · ${esc(t("insteadOf", from))}</small><b>${esc(mealById(u.id).e)} ${esc(to)}</b></span>
+    <span class="up-cost${money[0] === "−" ? " less" : ""}">${esc(money)}${over ? `<small>${esc(t("upOver"))}</small>` : ""}</span>
+    <button type="button" class="soft-btn" data-up="${u.i}" data-upid="${esc(u.id)}">${esc(t("upTake"))}</button></div>`;
+}
+document.addEventListener("toggle", e => {
+  const box = e.target.closest && e.target.closest("[data-swapbox]");
+  if (!box) return;
+  swapOpen[box.dataset.swapbox] = box.open;
+}, true);
 // Over budget: drop the meal that saves the most, again and again, until the rest fits. Returns the slots kept.
 function fitToBudget() {
   let keep = plan.slots.map((s, i) => i).filter(i => plan.slots[i].id && mealById(plan.slots[i].id));
@@ -8709,7 +8748,7 @@ function removeMeal(i) {
   moveFrom = null; addFor = null; optCache = {};
   savePlan();
   renderPlanResult(); renderPlanDock();
-  toast(t("removedToast", name), undo);
+  dayNote(s.d, t("removedToast", name), undo);
   const li = document.querySelector(`#plan-days [data-slot="${i}"]`);
   if (li) { li.querySelector("button").focus({ preventScroll: true }); if (!reduceMotion) li.animate([{ opacity: .3, transform: "scale(.94)" }, { opacity: 1, transform: "none" }], { duration: 420, easing: SPRING }); }
 }
@@ -8947,12 +8986,32 @@ async function dismissCards() {
   Object.assign(plan, { slots: [], agreed: {}, chosen: {}, replace: {}, home: [], cart: [], buy: [], listStep: "home" });
   deckAt = 0; optCache = {}; savePlan(); renderPlan();
 }
+// Tap the shown day in the calendar again (or «✕ Прибрати день») and it leaves the plan (Olena, 2026-12-21:
+// a day tapped by accident couldn't be taken back). An agreed day asks first, as it's in 📅 My plan too.
+async function dropDay(d) {
+  const days = deckDays();
+  if (!days.includes(d)) return;
+  if (days.length < 2) { toast(t("lastDayStays")); return; }
+  let undo = null;
+  if (plan.agreed[d]) { if (!await unsaveDay(dateKey(dateOfDay(d)))) return; }
+  else { const snap = JSON.stringify({ days: plan.days, slots: plan.slots, chosen: plan.chosen, replace: plan.replace });
+    undo = () => { Object.assign(plan, JSON.parse(snap)); deckAt = Math.max(0, deckDays().indexOf(d)); optCache = {}; savePlan(); renderPlanForm(); renderPlanResult(); renderPlanDock(); }; }
+  const at = deckDays().indexOf(d);
+  plan.days = days.filter(x => x !== d);
+  plan.slots = plan.slots.filter(x => x.d !== d);
+  Object.keys(plan.chosen).forEach(k => { if (k.split("|")[0] === String(d)) delete plan.chosen[k]; });
+  delete plan.replace[d]; delete plan.agreed[d];
+  optCache = {}; deckAt = Math.min(at, deckDays().length - 1);
+  savePlan(); renderPlanForm(); renderPlanResult(); renderPlanDock();
+  dayNote(deckDays()[deckAt], t("dayDropped", dayName(d)), undo);
+}
 // A grey day in the Recipes calendar joins the plan
 async function addDay(d) {
   if (needsAsking(d)) { if (!await askChange(d)) return; plan.replace[d] = 1; }
   plan.days = [...deckDays(), d];
   savePlan(); renderPlanForm(); replanKeep(true);
   deckAt = Math.max(0, deckDays().indexOf(d)); renderDeck(1);
+  dayNote(d, t("dayAdded", dayName(d)));
 }
 const dayLabel = d => plan.span === "today" ? t("span_today") : dayName(d);
 // Meals that could take place i, cheapest portion first (no repeats, except 💸 Економно up to 3×)
@@ -8982,25 +9041,41 @@ function calHTML(mode) {
   const days = deckDays(), pick = mode === "pick", base = pick ? baseDate() : today0();
   return `<div class="pcal" role="group" aria-label="${esc(t("planDays"))}">${weekFrom(base).map(i => {
     const dt = dateOfDay(i, base), saved = !!plan.saved[dateKey(dt)], inPlan = pick ? days.includes(i) : saved, on = pick && days[deckAt] === i;
-    return `<button type="button" class="${inPlan ? "picked" : ""}${on ? " on" : ""}${saved ? " agreed" : ""} c-${i % 5}" ${!pick ? "disabled" : inPlan ? `data-deck="${days.indexOf(i)}"` : `data-add-day="${i}"`} aria-pressed="${on}" aria-label="${esc(longDate(dt))}${saved ? ", " + esc(t("agreedBadge")) : ""}">${esc(dayShort(i))}<b>${dt.getDate()}</b><i></i></button>`; }).join("")}</div>`;
+    return `<button type="button" class="${inPlan ? "picked" : ""}${on ? " on" : ""}${saved ? " agreed" : ""} d-${i}" ${!pick ? "disabled" : inPlan ? `data-deck="${days.indexOf(i)}"` : `data-add-day="${i}"`} aria-pressed="${on}" aria-label="${esc(longDate(dt))}${saved ? ", " + esc(t("agreedBadge")) : ""}${on ? ". " + esc(t("tapAgainDrop")) : ""}">${esc(dayShort(i))}<b>${dt.getDate()}</b><i></i></button>`; }).join("")}</div>`;
 }
 function renderDeck(dir = 0) {
   const days = deckDays(), n = days.length;
   if (!n) { $("plan-days").innerHTML = ""; return; }
   deckAt = (deckAt % n + n) % n;
   const d = days[deckAt], agreed = !!plan.agreed[d];
-  const backs = [2, 1].filter(k => k < n).map(k => `<div class="pback b${k} c-${days[(deckAt + k) % n] % 5}" aria-hidden="true"></div>`).join("");
+  const backs = [2, 1].filter(k => k < n).map(k => `<div class="pback b${k} d-${days[(deckAt + k) % n]}" aria-hidden="true"></div>`).join("");
   const cost = plan.slots.reduce((sum, s) => sum + (s.d === d && s.id && mealById(s.id) ? usesOf(mealById(s.id)) : 0), 0);
   $("plan-days").innerHTML = `${plan.span === "week" ? calHTML("pick") : ""}
-    <div class="pdeck">${backs}<article class="pcard c-${d % 5}${n > 1 && !swipeShown() ? " nudge" : ""}" id="day-card" data-swipecard>
+    <div class="pdeck">${backs}<article class="pcard d-${d}${n > 1 && !swipeShown() ? " nudge" : ""}" id="day-card" data-swipecard>
       <div class="phead"><h3>${esc(dayLabel(d))}</h3>${agreed ? `<span class="pbadge">${esc(t("agreedBadge"))}</span>` : n > 1 ? `<span class="phint">${esc(t("daySwipe"))}</span>` : ""}</div>
       ${plan.slots.map((s, i) => s.d === d ? slotHTML(s, i) : "").join("")}
       <div class="pfoot"><p class="psum"><span>${esc(t("dayDishes"))}</span><span>≈&nbsp;${esc(fmtMoney(cost))}</span></p>${dayNutriHTML(d)}
         <button type="button" class="pick pagree${agreed ? " done" : ""}" data-agree="${d}">${esc(t(agreed ? "agreedDay" : "agreeDay"))}</button></div>
     </article></div>
-    <p class="note pcount">${esc(plan.span === "week" ? t("agreedCount", { a: days.filter(x => plan.agreed[x]).length, n }) : t("agreedCountToday"))}</p>`;
+    ${deckNote && deckNote.d === d ? `<p class="pchange" role="status"><span>${esc(deckNote.msg)}</span>${deckNote.undo ? ` <button type="button" class="pundo" data-act="deck-undo">↶ ${esc(t("undo"))}</button>` : ""}</p>` : ""}
+    <p class="note pcount">${esc(plan.span === "week" ? t("agreedCount", { a: days.filter(x => plan.agreed[x]).length, n }) : t("agreedCountToday"))}</p>
+    ${plan.span === "week" && n > 1 ? `<button type="button" class="pdrop" data-drop-day="${d}">✕ ${esc(t("dropDay"))}</button>` : ""}`;
   if (dir && !reduceMotion) $("day-card").animate([{ transform: `translateX(${dir * 60}px) rotate(${dir * 2}deg)`, opacity: .3 }, { transform: "none", opacity: 1 }], { duration: 480, easing: SPRING });
 }
+// A change on the day card: a plain note under the card with «Скасувати», not a bubble (Olena, 2026-12-21:
+// long dish names spilled out of the round bubble). Falls back to the bubble where the day card isn't shown.
+let deckNote = null;
+function dayNote(d, msg, undo) {
+  clearTimeout(dayNote.timer);
+  deckNote = { d, msg, undo };
+  if (!$("day-card")) { deckNote = null; if (undo) toast(msg, undo); return; }
+  renderDeck();
+  dayNote.timer = setTimeout(() => { deckNote = null; const n = document.querySelector(".pchange"); if (n) n.remove(); }, 12000);
+}
+document.addEventListener("click", e => {
+  if (!e.target.closest('[data-act="deck-undo"]') || !deckNote) return;
+  const u = deckNote.undo; deckNote = null; clearTimeout(dayNote.timer); u();
+});
 // The day's КБЖВ for one person
 function dayNutriHTML(d) {
   const ms = plan.slots.filter(s => s.d === d && s.id && mealById(s.id)).map(s => nutritionOf(mealById(s.id)));
@@ -9013,7 +9088,7 @@ function swipeShown() {
   try { v = !!localStorage.getItem("forkcast-swipe-hint"); if (!v) localStorage.setItem("forkcast-swipe-hint", "1"); } catch (e) {}
   return v || reduceMotion;
 }
-function stepDay(dir) { deckAt += dir; renderDeck(dir); }
+function stepDay(dir) { deckNote = null; deckAt += dir; renderDeck(dir); }
 
 // ---------- the two stacked cards and the sheets ----------
 let sheetOpen = null, sheetReturn = null, chooserFor = null, folderOpen = null;
@@ -9121,9 +9196,10 @@ function chooseMealFor(i, id) {
   s.id = id; s.cut = false; s.removed = false;
   plan.chosen[slotKey(s)] = 1;
   optCache = {};
-  if (plan.agreed[s.d]) { delete plan.agreed[s.d]; plan.replace[s.d] = 1; toast(t("changedUnagree"), undo); }
-  else if (was && was !== id) toast(t("swappedToast", loc(mealById(id)).name), undo);
+  const msg = plan.agreed[s.d] ? t("changedUnagree") : was && was !== id ? t("swappedToast", loc(mealById(id)).name) : "";
+  if (plan.agreed[s.d]) { delete plan.agreed[s.d]; plan.replace[s.d] = 1; }
   savePlan(); closeChooser();
+  if (msg) setTimeout(() => dayNote(s.d, msg, undo), 240);
   setTimeout(() => {
     renderPlanResult(); renderPlanDock();
     const row = document.querySelector(`#plan-days [data-slot="${i}"]`);
@@ -9163,6 +9239,11 @@ function replanKeep(keepAll = false) {
   dropped.forEach(d => { delete plan.agreed[d]; });
   plan.slots.forEach((s, i) => { if (!s.id && dropped.has(s.d)) { optCache = {}; s.id = (optionsFor(i)[0] || {}).id || null; } });
   Object.keys(plan.agreed).forEach(d => { if (!plan.slots.some(s => s.d === Number(d))) delete plan.agreed[d]; });
+  // A new place may have got a dish that a kept place already has (a day added in the calendar): pick another, no repeats
+  if (plan.mood !== "save") plan.slots.forEach((s, i) => {
+    if (!s.id || before[slotKey(s)] === s.id || !plan.slots.some((x, j) => j !== i && x.id === s.id)) return;
+    optCache = {}; const alt = optionsFor(i).find(m => m.id !== s.id); if (alt) s.id = alt.id;
+  });
   squeezeToBudget();
   if (costOfMeals(planMeals()) <= plan.budget) spendToBudget();
   optCache = {};
@@ -9180,7 +9261,7 @@ function myPlanHTML() {
   if (!list.length) return calHTML("view") + `<p class="pempty">${esc(t("myPlanEmpty"))}</p>`;
   const pay = withSaved(() => totalOf(savedBasket()));
   return `${calHTML("view")}<button type="button" class="pick" data-act="saved-shop">🛒 ${esc(t("savedShop", fmtMoney(pay)))}</button>` + list.map(k => { const dt = keyDate(k), d = weekdayOf(dt);
-    return `<article class="pday c-${d % 5}"><h3>${esc(dayName(d))} <small>${esc(dt.toLocaleDateString(lang === "uk" ? "uk-UA" : "en-GB", { day: "numeric", month: "long" }))}</small></h3>
+    return `<article class="pday d-${d}"><h3>${esc(dayName(d))} <small>${esc(dt.toLocaleDateString(lang === "uk" ? "uk-UA" : "en-GB", { day: "numeric", month: "long" }))}</small></h3>
       ${plan.saved[k].meals.map(([type, id], n) => { const m = mealById(id);
         return `<button type="button" class="prow" data-saved="${k}|${n}"><span class="em" aria-hidden="true">${esc(m.e)}</span><span><small>${esc(typeWord(type))}</small><b>${esc(loc(m).name)}</b>${fitsPrefs(m) ? "" : `<span class="warn">⚠️ ${esc(t("noLongerFits"))}</span>`}</span><span aria-hidden="true">›</span></button>`; }).join("")}
       <button type="button" class="unsave" data-unsave="${k}">${esc(t("removeDay"))}</button></article>`; }).join("");
@@ -9297,7 +9378,7 @@ function listHTML(b) {
     ${pantryHTML}
     <p class="note">${esc(t("priceHint"))}</p>
     ${!atHomeStep && buying.length ? `<button type="button" class="soft-btn save-list" data-act="save-list">${esc(t("saveList"))}</button>` : ""}
-    ${!atHomeStep && buying.length ? silpoHTML() : ""}
+    ${!atHomeStep && buying.length && currentStore() === "silpo" ? silpoHTML() : ""}
     <div class="pay-bar" aria-live="polite">
       <p class="pay-main"><span>${esc(t("toPay"))}</span><b>≈&nbsp;${esc(fmtMoney(total))}</b></p>
       <p class="pay-small">${esc(atHome ? t("payWhole", { all: fmtMoney(total + atHome), home: fmtMoney(atHome) }) : t("payNoHome"))}</p>
@@ -9694,7 +9775,8 @@ $("plan-view").addEventListener("click", async e => {
     if (dockOpen) newPlan();
     const again = document.querySelector(`[data-span="${d.span}"]`);
     if (again) again.focus({ preventScroll: true });
-  } else if (d.deck !== undefined) { const k = Number(d.deck); if (k !== deckAt) { const dir = k > deckAt ? 1 : -1; deckAt = k; renderDeck(dir); document.querySelector(`[data-deck="${k}"]`).focus({ preventScroll: true }); } }
+  } else if (d.dropDay !== undefined) { dropDay(Number(d.dropDay));
+  } else if (d.deck !== undefined) { const k = Number(d.deck); if (k === deckAt) dropDay(deckDays()[k]); else { const dir = k > deckAt ? 1 : -1; deckAt = k; renderDeck(dir); document.querySelector(`[data-deck="${k}"]`).focus({ preventScroll: true }); } }
   else if (d.deckStep) stepDay(Number(d.deckStep));
   else if (d.opt !== undefined) { stepOption(Number(d.opt), Number(d.dir)); const b = document.querySelector(`[data-opt="${d.opt}"][data-dir="${d.dir}"]`); if (b) b.focus({ preventScroll: true }); }
   else if (d.act === "cheapest") { plan.mood = "save"; plan.chosen = {}; savePlan(); renderPlanForm(); replanKeep(); toast(t("mood_save")); }
