@@ -1531,6 +1531,7 @@
   .plan-view .meat-chips { margin-top: 8px; padding: 10px; border-radius: 18px; background: var(--bg); }
   .plan-view .meat-chips[hidden] { display: none; }
   .plan-view .meat-chips .chip[aria-pressed="true"] { background: var(--peach); color: var(--on-color); }
+  .plan-view .cuisine-chips .chip[aria-pressed="true"] { background: var(--sky); color: var(--on-color); }
   .plan-view .mood-chips .chip[aria-pressed="true"] { background: var(--butter); }
   .day-chips { gap: 6px; }
   .plan-types { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
@@ -1811,7 +1812,13 @@
   #sheet-recipes .sheet-tabs button[aria-pressed="true"], #sheet-shop .sheet-tabs button[aria-pressed="true"] { color: var(--on-color); }
   #sheet-recipes .round, #sheet-shop .round { background: var(--paper); color: var(--on-color); border: 0; }
   .sheet-how { margin: 10px 4px 0; font-size: .86rem; font-weight: 600; line-height: 1.35; color: var(--on-color); }
-  .pnext { display: block; width: 100%; margin: 14px 0 6px; min-height: 48px; border: 0; border-radius: 999px; background: var(--butter); color: var(--on-color); font: inherit; font-weight: 800; font-size: 1rem; cursor: pointer; box-shadow: var(--soft); }
+  /* The switch keeps its own width and ✕ sits at the far right of the header, like in 📝 My list (Olena 2026-12-21) */
+  #sheet-recipes .sheet-tabs, #sheet-shop .sheet-tabs { flex: 0 1 270px; }
+  #sheet-recipes .psheet-head .round, #sheet-shop .psheet-head .round { margin-left: auto; }
+  /* Air under the day card, however long it is (1 meal or 5): the note, the "take out" link, then the next step */
+  #sheet-recipes .pcount { margin-top: 20px; }
+  #sheet-recipes .pchange { margin-top: 16px; }
+  .pnext { display: block; width: 100%; margin: 28px 0 10px; min-height: 48px; border: 0; border-radius: 999px; background: var(--butter); color: var(--on-color); font: inherit; font-weight: 800; font-size: 1rem; cursor: pointer; box-shadow: var(--soft); }
   .pnext:active { transform: scale(.97); }
   .swap-tiles { display: flex; gap: 8px; margin-top: 12px; } .swap-tiles > .swap-tile { flex: 1 1 0; }
   .swap-tile { display: grid; justify-items: start; gap: 2px; min-width: 0; padding: 10px 10px 9px; border: 0; border-radius: 18px; background: var(--paper); color: var(--on-color); font: inherit; text-align: left; cursor: pointer; transition: transform .2s var(--spring); }
@@ -2014,6 +2021,7 @@
             <p class="group-title" data-i18n="thisWeek"></p>
             <div class="chips week-chips" id="week-chips" role="group" data-i18n-aria="thisWeek"></div>
             <div class="chips meat-chips" id="meat-chips" role="group" data-i18n-aria="meatAria" hidden></div>
+            <div class="chips meat-chips cuisine-chips" id="cuisine-chips" role="group" data-i18n-aria="cuisineAria" hidden></div>
             <p class="note week-note" id="week-note" hidden></p>
           </div>
           <p id="plan-error" class="form-error" role="alert" hidden></p>
@@ -3739,25 +3747,6 @@ const STARTER_MEALS = [
       "Додай печінку й смаж на вогні трохи вище середнього 4–5 хв, помішуючи, доки вона не перестане бути червоною зверху.",
       "Вмішай сметану й 3 ст. л. води, зменш вогонь до малого й туши 5 хв, доки печінка не просмажиться. Посоли й поперчи рештою солі та перцем.",
       "Подавай печінку із соусом на гречці."] } },
-{ e: "🍝", name: "Makarony po-flotsky (Pasta with Fried Pork Mince & Onion)", d: "The classic weeknight pasta tossed with crispy mince and sweet onion.", t: 25,
-  type: "dinner", tools: ["hob"], cuisine: "ukrainian", country: "UA", src: "Ukrainian home cooking", kcal: 960, diet: [], contains: ["gluten"],
-  ing: [{ n: "Pasta", q: "250 g" }, { n: "Pork mince", q: "300 g" }, { n: "Onion", q: "1 (150 g)" }, { n: "Sunflower oil", q: "1 tbsp" },
-    { n: "Tomato paste", q: "1 tbsp" }, { n: "Salt", q: "1 tsp" }, { n: "Black pepper", q: "1 pinch" }, { n: "Parsley", q: "10 g" }],
-  steps: ["Bring a large pot of salted water to the boil and cook the pasta for 8–10 min (as on the pack). Keep 4 tbsp of the pasta water, then drain.",
-    "Meanwhile, chop the onion and fry it in the oil in a large frying pan on medium heat for 5 min until soft.",
-    "Add the mince, break it up with a spoon and fry on medium-high heat for 8–10 min until browned and a little crispy.",
-    "Stir in the tomato paste, the rest of the salt and the pepper and fry for 1 min more.",
-    "Tip the drained pasta into the pan with the kept water and toss on low heat for 2 min.",
-    "Chop the parsley and sprinkle it on top before serving."],
-  uk: { name: "Макарони по-флотськи", d: "Класичні буденні макарони з підсмаженим фаршем і солодкою цибулею.",
-    ing: [{ n: "Макарони ріжки", q: "250 г" }, { n: "Фарш свинячий", q: "300 г" }, { n: "Цибуля", q: "1 шт. (150 г)" }, { n: "Олія соняшникова", q: "1 ст. л." },
-      { n: "Томатна паста", q: "1 ст. л." }, { n: "Сіль", q: "1 ч. л." }, { n: "Чорний перець", q: "1 дрібка" }, { n: "Петрушка", q: "10 г" }],
-    steps: ["Доведи до кипіння велику каструлю підсоленої води й звари макарони за 8–10 хв (як на пачці). Залиш 4 ст. л. води з-під макаронів, решту злий.",
-      "Тим часом наріж цибулю й обсмаж на олії у великій сковорідці на середньому вогні 5 хв до м’якості.",
-      "Додай фарш, розбий його ложкою й смаж на вогні трохи вище середнього 8–10 хв, доки він не підрум’яниться й не стане трохи хрустким.",
-      "Вмішай томатну пасту, решту солі й перець і смаж ще 1 хв.",
-      "Переклади макарони в сковорідку разом із залишеною водою й перемішуй на малому вогні 2 хв.",
-      "Наріж петрушку й посип зверху перед подаванням."] } },
 { e: "🍄‍🟫", name: "Potatoes Stewed with Mushrooms & Onion", d: "Soft potatoes and champignons braised with onion and dill, one pot.", t: 40,
   type: "dinner", tools: ["hob"], cuisine: "ukrainian", country: "UA", src: "Ukrainian home cooking", kcal: 540, diet: VEGAN, contains: [],
   ing: [{ n: "Potatoes", q: "700 g" }, { n: "Mushrooms (champignons)", q: "300 g" }, { n: "Onion", q: "1 (150 g)" }, { n: "Garlic", q: "2 cloves" },
@@ -6581,7 +6570,7 @@ const I18N = {
     store_migros: "Migros", store_coop: "Coop", store_denner: "Denner", store_aldi: "Aldi", store_lidl_ch: "Lidl", store_volg: "Volg", store_manor: "Manor", store_globus: "Globus",
     store_metro: "Metro", metroNote: "needs a free METRO card; packs are bigger", storeToast: x => `Prices for ${x}`, storeCheapest: "cheapest", storeDearer: n => `≈ +${n}%`, storeMetroCard: "METRO card",
     country_UA: "🇺🇦 Ukraine", country_CZ: "🇨🇿 Czechia", country_CH: "🇨🇭 Switzerland",
-    thisWeek: "This week", wk_meat: "🥩 More meat", meatAria: "Which meat", meat_chicken: "🐔 Chicken", meat_pork: "🐖 Pork", meat_beef: "🐄 Beef", meat_turkey: "🦃 Turkey", wk_light: "🥗 Light (≤ 500 kcal)", wk_nomeat: "🥦 No meat", wk_nofish: "🚫🐟 No fish", wk_quick: "⏱ Quick (≤ 30 min)", moodTitle: "Budget mood",
+    thisWeek: "This week", wk_meat: "🥩 More meat", meatAria: "Which meat", meat_chicken: "🐔 Chicken", meat_pork: "🐖 Pork", meat_beef: "🐄 Beef", meat_turkey: "🦃 Turkey", wk_cuisine: "🌍 Cuisine", cuisineAria: "Which cuisine", cui_ukrainian: "🇺🇦 Ukrainian", cui_italian: "🍝 Italian", cui_european: "🥐 European", cui_mediterranean: "🫒 Mediterranean", cui_east: "🧆 Middle East & Caucasus", cui_asian: "🥢 Asian", cui_mexican: "🌮 Mexican", cui_american: "🍔 American", wk_light: "🥗 Light (≤ 500 kcal)", wk_nomeat: "🥦 No meat", wk_nofish: "🚫🐟 No fish", wk_quick: "⏱ Quick (≤ 30 min)", moodTitle: "Budget mood",
     mood_save: "💸 Thrifty", mood_normal: "🍽️ Everyday", mood_treat: "🥂 Festive",
     moodNote_save: "The cheapest meals; the same dish may come back up to 3 times.", moodNote_normal: "A varied mix that uses most of your budget, no repeats.", moodNote_treat: "Nicer, dearer dishes that use almost all of your budget.",
     saveTitle: "Want to keep some money?", cheapestWeek: "💸 Show the cheapest week", perPortion: x => `≈ ${x} a portion`,
@@ -6721,7 +6710,7 @@ const I18N = {
     store_migros: "Migros", store_coop: "Coop", store_denner: "Denner", store_aldi: "Aldi", store_lidl_ch: "Lidl", store_volg: "Volg", store_manor: "Manor", store_globus: "Globus",
     store_metro: "Metro", metroNote: "потрібна безкоштовна картка METRO; упаковки більші", storeToast: x => `Ціни для: ${x}`, storeCheapest: "найдешевше", storeDearer: n => `≈ +${n}%`, storeMetroCard: "картка METRO",
     country_UA: "🇺🇦 Україна", country_CZ: "🇨🇿 Чехія", country_CH: "🇨🇭 Швейцарія",
-    thisWeek: "Цього тижня", wk_meat: "🥩 Більше м’яса", meatAria: "Яке м’ясо", meat_chicken: "🐔 Курка", meat_pork: "🐖 Свинина", meat_beef: "🐄 Яловичина", meat_turkey: "🦃 Індичка", wk_light: "🥗 Легке (≤ 500 ккал)", wk_nomeat: "🥦 Без м’яса", wk_nofish: "🚫🐟 Без риби", wk_quick: "⏱ Швидко (≤ 30 хв)", moodTitle: "Бюджет",
+    thisWeek: "Цього тижня", wk_meat: "🥩 Більше м’яса", meatAria: "Яке м’ясо", meat_chicken: "🐔 Курка", meat_pork: "🐖 Свинина", meat_beef: "🐄 Яловичина", meat_turkey: "🦃 Індичка", wk_cuisine: "🌍 Кухня", cuisineAria: "Яка кухня", cui_ukrainian: "🇺🇦 Українська", cui_italian: "🍝 Італійська", cui_european: "🥐 Європейська", cui_mediterranean: "🫒 Середземноморська", cui_east: "🧆 Близький Схід і Кавказ", cui_asian: "🥢 Азійська", cui_mexican: "🌮 Мексиканська", cui_american: "🍔 Американська", wk_light: "🥗 Легке (≤ 500 ккал)", wk_nomeat: "🥦 Без м’яса", wk_nofish: "🚫🐟 Без риби", wk_quick: "⏱ Швидко (≤ 30 хв)", moodTitle: "Бюджет",
     mood_save: "💸 Економно", mood_normal: "🍽️ Звичайно", mood_treat: "🥂 Святково",
     moodNote_save: "Найдешевші страви; одна страва може повторитися до 3 разів.", moodNote_normal: "Різноманітні страви на більшу частину бюджету, без повторів.", moodNote_treat: "Смачніші й дорожчі страви майже на весь бюджет.",
     saveTitle: "Хочеш заощадити?", cheapestWeek: "💸 Показати найдешевший тиждень", perPortion: x => `≈ ${x} за порцію`,
@@ -8462,7 +8451,17 @@ const packOf = item => shelf(item).pack;
 const priceKey = item => currentStore() === book().stores[0]
   ? (countryCode() === "UA" ? item.k : countryCode() + ":" + item.k)
   : `${countryCode()}:${currentStore()}:${item.k}`;
-const WEEK_OPTS = ["meat", "light", "nomeat", "nofish", "quick", "nopower"];
+const WEEK_OPTS = ["meat", "light", "nomeat", "nofish", "quick", "nopower", "cuisine"];
+// 🌍 Cuisine (Olena, 2026-12-21): recipes' hidden cuisine labels grouped into 8 choices; like 🥩, chosen ones come first
+// and a place with none that fits gets other dishes ("international" dishes belong to no group)
+const CUISINE_GROUPS = { ukrainian: ["ukrainian"], italian: ["italian"], european: ["french", "british", "swiss", "hungarian", "czech"],
+  mediterranean: ["greek", "mediterranean", "spanish"], east: ["middle-eastern", "georgian"], asian: ["asian", "indian"], mexican: ["mexican"], american: ["american"] };
+const CUISINE_KINDS = Object.keys(CUISINE_GROUPS);
+const myCuisine = m => plan.week.includes("cuisine") && (plan.cuisines || []).some(g => (CUISINE_GROUPS[g] || []).includes(m.cuisine));
+function cuisineFirst(list) {
+  const mine = list.filter(myCuisine);
+  return mine.length ? mine : list;
+}
 const MEAT_KINDS = ["chicken", "pork", "beef", "turkey"];   // 🥩 More meat: which ones (none chosen = any meat)
 // Which meats a dish has, from its ingredients (ham, bacon and sausages count as pork; liver as chicken)
 const MEAT_WORDS = { chicken: /chicken/i, turkey: /turkey/i, pork: /pork|\bham\b|bacon|chorizo|sausage|frankfurter/i, beef: /beef/i };
@@ -8497,6 +8496,7 @@ function loadPlan() {
     people: whole(p.people ?? (p.adults > 0 ? p.adults + (p.kids || 0) / 2 : null), 1, 10, PLAN_DEFAULT.people),
     week: Array.isArray(p.week) ? p.week.filter(w => WEEK_OPTS.includes(w)) : [],
     meats: Array.isArray(p.meats) ? p.meats.filter(w => MEAT_KINDS.includes(w)) : [],
+    cuisines: Array.isArray(p.cuisines) ? p.cuisines.filter(w => CUISINE_KINDS.includes(w)) : [],
     span: p.span === "today" ? "today" : "week",
     agreed: p.agreed && typeof p.agreed === "object" ? Object.fromEntries(Object.keys(p.agreed).filter(d => /^[0-6]$/.test(d)).map(d => [d, 1])) : {},
     chosen: p.chosen && typeof p.chosen === "object" ? Object.fromEntries(Object.keys(p.chosen).filter(k => /^[0-6]\|[a-z]+$/.test(k)).map(k => [k, 1])) : {},
@@ -8607,21 +8607,35 @@ function fitsWeek(m) {
   if (w.includes("quick") && !(m.t <= 30)) return false;
   return true;
 }
-// Pick one of the 3 cheapest fitting meals for a slot, so 🎲 still gives variety ("as cheap as possible": the cheapest)
+// Plain "make do" dishes that feel like hard times (Olena, 2026-12-21): only planned in 💸 Економно.
+// They stay in «Інший рецепт» for anyone who wants them, and a very tight budget may still reach for them.
+const ECON_ONLY = new Set(["manna-kasha-semolina-porridge", "oat-porridge-on-water-with-banana", "smazhena-kartoplia-pan-fried-potatoes-with-onion",
+  "hrinky-rye-bread-fried-with-garlic", "vitaminnyi-salat-cabbage-carrot-slaw", "kartoplia-v-mundyrakh-jacket-potatoes-with-sunflower-oil-sauerkraut",
+  "pea-soup-with-croutons", "buckwheat-with-fried-onion-carrot", "pasta-with-fried-onion-butter", "braised-cabbage-with-potatoes",
+  "halushky-poltava-dough-dumplings-with-fried-onion-sour-cream", "braised-cabbage-with-sausages"]);
+const moodOk = m => plan.mood === "save" || !ECON_ONLY.has(m.id);
+// 💸 Економно: the cheapest fitting meal. 🍽️ Звичайно: any from the middle of the price range (Olena, 2026-12-21:
+// "normal" kept showing the cheapest dishes). 🥂 Святково: the dearest third.
 function chooseMeal(type, used, b, k, not) {
-  const fit = MEALS.filter(m => m.type === type && m.id !== not && fitsPrefs(m) && fitsWeek(m));
+  const all = MEALS.filter(m => m.type === type && m.id !== not && fitsPrefs(m) && fitsWeek(m));
+  const fit = all.filter(moodOk).length ? all.filter(moodOk) : all;
   const cheap = plan.mood === "save";
   // 💸 Економно may repeat a meal (up to 3 times a week), like cooking a big pot of pasta twice;
   // a new meal still wins unless the repeat saves more than ~15 ₴
   const times = id => plan.slots.filter(s => s.id === id).length;
   const fresh = fit.filter(m => !used.has(m.id));
-  const list = meatFirst(cheap ? fit.filter(m => times(m.id) < 3) : fresh.length ? fresh : fit);
+  const list = cuisineFirst(meatFirst(cheap ? fit.filter(m => times(m.id) < 3) : fresh.length ? fresh : fit));
   if (!list.length) return null;
-  // 🥂 Святково: any of the dearer half (by what one portion costs at this store), for a nicer week
+  const byPrice = list.map(m => ({ m, c: portionCost(m) })).sort((x, y) => x.c - y.c), n = byPrice.length;
+  // 🥂 Святково: any of the dearest third (by what one portion costs at this store), for a nicer week
   if (plan.mood === "treat") {
-    const dear = list.map(m => ({ m, c: portionCost(m) })).sort((x, y) => y.c - x.c);
-    const top = dear.slice(0, Math.max(1, Math.ceil(dear.length / 2)));
+    const top = byPrice.slice(Math.floor(n * 2 / 3));
     return top[Math.floor(Math.random() * top.length)].m;
+  }
+  // 🍽️ Звичайно: the middle half of the price range (not the cheapest quarter, not the dearest quarter)
+  if (!cheap) {
+    const mid = n >= 4 ? byPrice.slice(Math.floor(n / 4), Math.ceil(n * 3 / 4)) : byPrice;
+    return mid[Math.floor(Math.random() * mid.length)].m;
   }
   const ranked = shuffled(list).map(m => ({ m, c: extraCost(b, m, k) + (cheap && used.has(m.id) ? 15 : 0) })).sort((x, y) => x.c - y.c);
   return ranked[cheap ? 0 : Math.floor(Math.random() * Math.min(3, ranked.length))].m;
@@ -8668,10 +8682,13 @@ function makePlan() {
 function altsFor(i, repeats = plan.mood === "save", anyMeat = false) {
   const s = plan.slots[i], had = repeats ? new Set() : savedDishes(), times = id => plan.slots.filter(x => x.id === id).length;
   const all = MEALS.filter(m => m.type === s.type && m.id !== s.id && fitsPrefs(m) && fitsWeek(m) &&
-    (repeats ? times(m.id) < 3 : !times(m.id) && !had.has(m.id)));
+    (repeats ? times(m.id) < 3 : !times(m.id) && !had.has(m.id) && moodOk(m)));
   // 🥩 More meat: a meat place only swaps for another meat dish (a place without meat options is free to change)
   const cur = s.id && mealById(s.id);
-  return !anyMeat && plan.week.includes("meat") && cur && meatFirst([cur]).length && meatFirst(all) !== all ? meatFirst(all) : all;
+  const meatOk = !anyMeat && plan.week.includes("meat") && cur && meatFirst([cur]).length && meatFirst(all) !== all ? meatFirst(all) : all;
+  // 🌍 A place with a dish of a chosen cuisine swaps for another of the chosen cuisines when there is one
+  const mine = meatOk.filter(myCuisine);
+  return !anyMeat && cur && myCuisine(cur) && mine.length ? mine : meatOk;
 }
 const costWith = (i, id) => costOfMeals(plan.slots.map((x, j) => j === i ? id : x.id).map(id => id && mealById(id)).filter(Boolean));
 // The budget is strict: while the plan costs more than the budget, swap in the cheaper meal that saves the most.
@@ -8910,6 +8927,8 @@ function renderPlanForm() {
   renderWeekNote();
   $("meat-chips").hidden = !plan.week.includes("meat");
   $("meat-chips").innerHTML = MEAT_KINDS.map(k => `<button type="button" class="chip" data-meat="${k}" aria-pressed="${(plan.meats || []).includes(k)}">${esc(t("meat_" + k))}</button>`).join("");
+  $("cuisine-chips").hidden = !plan.week.includes("cuisine");
+  $("cuisine-chips").innerHTML = CUISINE_KINDS.map(k => `<button type="button" class="chip" data-cuisine="${k}" aria-pressed="${(plan.cuisines || []).includes(k)}">${esc(t("cui_" + k))}</button>`).join("");
   $("mood-chips").innerHTML = MOODS.map(md =>
     `<button type="button" role="radio" data-mood="${md}" aria-checked="${plan.mood === md}" aria-pressed="${plan.mood === md}">${esc(t("mood_" + md))}</button>`).join("");
   // All three notes sit in one spot and only the chosen one shows, so the screen never jumps (Olena, 2026-12-10)
@@ -9018,7 +9037,7 @@ const unsavedDays = () => deckDays().filter(d => !plan.agreed[d]);
 function freshStart(usual) {
   dockOpen = false;
   if (usual && plan.span === "today") { const r = book().step / 10; plan.budget = Math.round(plan.budget * 4 / (5 * r)) * (5 * r); }   // back to a week's money
-  Object.assign(plan, { slots: [], agreed: {}, chosen: {}, replace: {}, home: [], cart: [], buy: [], listStep: "home", week: [], meats: [], span: "week" });
+  Object.assign(plan, { slots: [], agreed: {}, chosen: {}, replace: {}, home: [], cart: [], buy: [], listStep: "home", week: [], meats: [], cuisines: [], span: "week" });
   if (!usual || !plan.types.length) Object.assign(plan, { mood: "normal", people: PLAN_DEFAULT.people, budget: book().budget, types: [...PLAN_DEFAULT.types] });
   plan.days = (usual && plan.days.length ? plan.days : PLAN_DEFAULT.days).filter(d => !savedOn(d));
 }
@@ -9824,6 +9843,9 @@ $("plan-view").addEventListener("click", async e => {
   } else if (d.meat) {
     plan.meats = toggleKey(plan.meats || [], d.meat, !(plan.meats || []).includes(d.meat));
     savePlan(); el.setAttribute("aria-pressed", plan.meats.includes(d.meat)); replanKeep();
+  } else if (d.cuisine) {
+    plan.cuisines = toggleKey(plan.cuisines || [], d.cuisine, !(plan.cuisines || []).includes(d.cuisine));
+    savePlan(); el.setAttribute("aria-pressed", plan.cuisines.includes(d.cuisine)); replanKeep();
   } else if (d.ptype) {
     plan.types = toggleKey(plan.types, d.ptype, !plan.types.includes(d.ptype));
     savePlan(); el.setAttribute("aria-pressed", plan.types.includes(d.ptype)); if (plan.types.length) replanKeep(true);
