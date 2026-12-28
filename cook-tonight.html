@@ -1188,11 +1188,17 @@
     border-color: var(--glass-edge); box-shadow: inset 0 1px 0 var(--glass-edge); }
   .plan-view .chip[aria-pressed="true"] { border-color: color-mix(in srgb, var(--ink) 35%, transparent); box-shadow: 0 4px 12px rgba(60,40,30,.12); }
   .plan-view .span-switch button[aria-checked="true"] { box-shadow: 0 4px 12px rgba(0,0,0,.18); }
-  .plan-view.has-dock { padding-bottom: 190px; }
+  .plan-view.has-dock { padding-bottom: 244px; }
   .plan-live { margin: 0; }
 
   /* The two stacked cards: 🛒 behind (its top shows), 🍽️ in front */
   .pdock { position: fixed; z-index: 13; left: 50%; transform: translateX(-50%); width: min(520px, calc(100% - 20px)); bottom: calc(10px + env(safe-area-inset-bottom, 0px)); height: 158px; pointer-events: none; }
+  /* ✕ above the cards closes them all, and the cards sit higher: a swipe down at the very edge belongs to the iPhone (Olena, 2026-12-28) */
+  .pdock { bottom: calc(20px + env(safe-area-inset-bottom, 0px)); }
+  .pdock.hint { border: 0; padding: 0; margin: 0; background: none; }   /* it shares its class name with the dashed hint boxes */
+  .dock-x { position: absolute; right: 0; top: -50px; z-index: 3; min-height: 44px; display: flex; align-items: center; gap: 6px; padding: 0 16px 0 12px; border: 0; border-radius: 999px; background: var(--paper); color: var(--on-color); font: inherit; font-size: .88rem; font-weight: 800; box-shadow: 0 4px 16px -4px rgba(40, 22, 8, .45); cursor: pointer; pointer-events: auto; }
+  .dock-x:active { transform: scale(.95); } .dock-x:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  html:has(.plan-view.has-dock:not([hidden])) { overscroll-behavior-y: none; }
   .pdock:not([hidden]) { animation: dockIn .6s var(--spring); }
   @keyframes dockIn { from { transform: translate(-50%, 120%); } }
   .dcard { position: absolute; left: 0; right: 0; bottom: 0; height: 108px; display: grid; align-content: start; gap: 2px; text-align: left; cursor: grab; touch-action: none; pointer-events: auto;
@@ -1207,7 +1213,7 @@
   .dcard.mylist .t { white-space: nowrap; flex: none; }
   .dcard.mylist .s { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
   .pdock.with-list { height: 200px; }
-  .plan-view.has-dock:has(.pdock.with-list) { padding-bottom: 232px; }
+  .plan-view.has-dock:has(.pdock.with-list) { padding-bottom: 286px; }
   .pdock.only-list { height: 108px; }
   /* A soft blurred shadow all round each bottom card, so it stands apart from what scrolls behind it (Olena, 2026-12-21) */
   .pdock .dcard { box-shadow: 0 -4px 22px -6px rgba(40, 22, 8, .32), 0 18px 34px -18px rgba(60, 30, 10, .55); }
@@ -6903,7 +6909,7 @@ const I18N = {
     askBusy: "Some days already have a plan", askBusyText: x => `${x}. Pick new dishes for them too? The saved ones stay until you agree to the new ones.`, askOthers: "Only plan the other days",
     askRemove: d => `Remove ${d} from your plan?`, askRemoveText: "Its dishes and groceries leave 📅 My plan.", askRemoveYes: "Remove",
     askOver: "Start over?", askOverText: "Dishes you haven't agreed to will disappear.", savedStay: "Your saved days stay in 📅 My plan.", askOverYes: "Start over",
-    askClose: "Close Recipes and Shopping?", askCloseSaved: "You can open your agreed days any time in 📅 My plan, with the recipes and the shopping list.", askCloseUnsaved: "Dishes you haven't agreed to will disappear.", askCloseYes: "Close", askCloseNo: "Keep them",
+    askCloseList: "📝 My list isn’t lost: it will wait in 👤 Profile.", listHidden: "📝 My list is waiting in 👤 Profile", askClose: "Close all the cards?", askCloseSaved: "You can open your agreed days any time in 📅 My plan, with the recipes and the shopping list.", askCloseUnsaved: "Dishes you haven't agreed to will disappear.", askCloseYes: "Close", askCloseNo: "Keep them",
     pickStores: "Pick your 3 shops", allStores: n => `All ${n} shops`, storesTitle: "My 3 shops", storesHint: "Star up to 3 shops near you, the ones you go to most. They stay on the main screen.", storesDone: n => n ? `Done · ${n} of 3` : "Done", storesFull: "That's 3 already. Tap a starred shop to free a place.",
     step_home: "1. At home", step_buy: "2. To buy", stepHint_home: "Tick what you already have. It's crossed out and you don't pay for it.", stepHint_buy: "Only what you need to buy. Tick things as they go into your cart.",
     haveAria: x => `I already have ${x}`, toPay: "To pay", payWhole: o => `All the food ≈ ${o.all}, you already have ≈ ${o.home}`, payNoHome: "All the food for these meals", goBuy: "Show only what to buy", nothingToBuy: "You have everything already 🎉",
@@ -7050,7 +7056,7 @@ const I18N = {
     askBusy: "На деякі дні вже є план", askBusyText: x => `${x}. Підібрати нові страви й для них? Збережені лишаться, доки не погодиш нові.`, askOthers: "Лише інші дні",
     askRemove: d => `Прибрати ${d.replace(/^(серед|п[ʼ’']ятниц|субот|неділ)(а|я)/, (_, a, b) => a + (b === "а" ? "у" : "ю"))} з плану?`, askRemoveText: "Страви й продукти цього дня зникнуть із «📅 Мій план».", askRemoveYes: "Прибрати",
     askOver: "Почати спочатку?", askOverText: "Непогоджені страви зникнуть.", savedStay: "Збережені дні лишаться в «📅 Мій план».", askOverYes: "Почати спочатку",
-    askClose: "Закрити рецепти й покупки?", askCloseSaved: "Погоджені дні завжди можна відкрити в «📅 Мій план»: там рецепти й список покупок.", askCloseUnsaved: "Непогоджені страви зникнуть.", askCloseYes: "Закрити", askCloseNo: "Залишити",
+    askCloseList: "«📝 Мій список» не зникне: він чекатиме в 👤 Профілі.", listHidden: "📝 Мій список чекає в 👤 Профілі", askClose: "Закрити всі картки?", askCloseSaved: "Погоджені дні завжди можна відкрити в «📅 Мій план»: там рецепти й список покупок.", askCloseUnsaved: "Непогоджені страви зникнуть.", askCloseYes: "Закрити", askCloseNo: "Залишити",
     pickStores: "Обери свої 3 магазини", allStores: n => `Усі магазини (${n})`, storesTitle: "Мої 3 магазини", storesHint: "Познач зірочкою до 3 магазинів поруч, куди ходиш найчастіше. Вони завжди будуть на головному екрані.", storesDone: n => n ? `Готово · ${n} з 3` : "Готово", storesFull: "Уже 3 магазини. Торкнись позначеного, щоб звільнити місце.",
     step_home: "1. Що є вдома", step_buy: "2. Що купити", stepHint_home: "Познач те, що вже маєш. Воно закреслиться, і платити за нього не треба.", stepHint_buy: "Тут лише те, що треба купити. Познач продукт, коли кладеш його в кошик.",
     haveAria: x => `${x} — вже маю`, toPay: "До сплати", payWhole: o => `Усі продукти ≈ ${o.all}, з них уже маєш ≈ ${o.home}`, payNoHome: "Усі продукти для цих страв", goBuy: "Показати лише те, що купити", nothingToBuy: "Усе вже є вдома 🎉",
@@ -8859,7 +8865,7 @@ function loadPlan() {
     types: Array.isArray(p.types) ? p.types.filter(x => TYPES.includes(x)) : [...PLAN_DEFAULT.types],
     slots: Array.isArray(p.slots) ? p.slots.filter(s => s && Number.isInteger(s.d) && TYPES.includes(s.type)).map(s => ({ d: s.d, type: s.type, id: typeof s.id === "string" ? s.id : null, cut: !!s.cut, removed: !!s.removed })) : [],
     cart: keys(p.cart), home: keys(p.home), buy: keys(p.buy), paid: p.paid > 0 ? whole(p.paid, 1, 1000000, null) : null,
-    list: cleanMyList(p.list),
+    list: cleanMyList(p.list), listOff: p.listOff === true,
     tastes: { yes: keys(p.tastes && p.tastes.yes).filter(mealById), no: keys(p.tastes && p.tastes.no).filter(mealById) }
   };
   const now = dateKey(today0());
@@ -9523,19 +9529,30 @@ function freshStart(usual) {
   plan.days = (usual && plan.days.length ? plan.days : PLAN_DEFAULT.days).filter(d => !savedOn(d));
 }
 async function startOver() {
-  if (unsavedDays().length && (await askUser({ title: t("askOver"), text: t("askOverText") + (savedKeys().length ? "\n" + t("savedStay") : ""), yes: t("askOverYes"), no: t("cancel") })) !== "yes") return;
+  if (unsavedDays().length && (await askUser({ title: t("askOver"), text: t("askOverText") + (savedKeys().length ? "\n" + t("savedStay") : "") + (plan.list && !plan.listOff ? "\n" + t("askCloseList") : ""), yes: t("askOverYes"), no: t("cancel") })) !== "yes") return;
   freshStart();
+  if (hideMyList()) toast(t("listHidden"));
   deckAt = 0; optCache = {}; $("plan-budget").value = plan.budget;
   planError(null); savePlan(); renderPlan();
   window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
   $("plan-title").focus({ preventScroll: true });
 }
-// Cards swiped off the bottom of the screen
+// 📝 My list leaves the screen but is never lost: it waits in 👤 until it's cleared or a new one is saved (Olena, 2026-12-28)
+function hideMyList() {
+  if (!plan.list || plan.listOff) return false;
+  plan.listOff = true;
+  return true;
+}
+// All the cards at the bottom close together: swiped down, or ✕
 async function dismissCards() {
-  const text = [savedKeys().length ? t("askCloseSaved") : "", unsavedDays().length ? t("askCloseUnsaved") : ""].filter(Boolean).join("\n");
+  if (!plan.slots.length) {   // only 📝 My list is there: nothing gets lost, so no question
+    if (hideMyList()) { savePlan(); renderPlanDock(); toast(t("listHidden"), () => { plan.listOff = false; savePlan(); renderPlanDock(); }); }
+    return;
+  }
+  const text = [savedKeys().length ? t("askCloseSaved") : "", unsavedDays().length ? t("askCloseUnsaved") : "", plan.list && !plan.listOff ? t("askCloseList") : ""].filter(Boolean).join("\n");
   if ((await askUser({ title: t("askClose"), text, yes: t("askCloseYes"), no: t("askCloseNo") })) !== "yes") return;
   // What wasn't agreed goes away with the cards; the choices in the form stay
-  dockOpen = false;
+  dockOpen = false; hideMyList();
   Object.assign(plan, { slots: [], agreed: {}, chosen: {}, replace: {}, home: [], cart: [], buy: [], listStep: "home" });
   deckAt = 0; optCache = {}; savePlan(); renderPlan();
 }
@@ -9648,7 +9665,7 @@ function stepDay(dir) { deckNote = null; deckAt += dir; renderDeck(dir); }
 let sheetOpen = null, sheetReturn = null, chooserFor = null, folderOpen = null;
 function renderPlanDock(flash) {
   const dock = $("plan-dock"), planDock = !!plan && dockOpen && plan.slots.length > 0, n = plan ? savedKeys().length : 0;
-  const listCard = !!plan && !!plan.list && view === "plan";
+  const listCard = !!plan && !!plan.list && !plan.listOff && view === "plan";
   $("open-myplan").hidden = !n;
   $("myplan-n").textContent = n;
   const has = planDock || listCard;
@@ -9658,12 +9675,13 @@ function renderPlanDock(flash) {
   $("plan-view").classList.toggle("has-dock", has);
   if (!has) return;
   const listHTMLCard = listCard ? `<button type="button" class="dcard mylist" data-pull="mylist"><span class="row"><span class="t">📝 ${esc(t("myListTitle"))}</span><span class="s">${esc(myListLine())}</span></span>${planDock ? "" : `<span class="up">${ICON_UP}<span>${esc(t("pullUp"))}</span></span>`}</button>` : "";
-  if (!planDock) { dock.innerHTML = listHTMLCard; return; }
+  const x = `<button type="button" class="dock-x" data-act="close-cards">${ICON_CLOSE}<span>${esc(t("closeWord"))}</span></button>`;
+  if (!planDock) { dock.innerHTML = listHTMLCard + x; return; }
   const days = deckDays(), total = totalOf(basketOf(planMeals(), planK()));
   dock.innerHTML = listHTMLCard + `<button type="button" class="dcard shop" data-pull="shop"><span class="row"><span class="t">🛒 ${esc(t("shopWord"))}</span><span class="s">≈&nbsp;${esc(fmtMoney(total))} ${esc(t("ofWord"))} ${esc(fmtMoney(plan.budget))}</span></span></button>
     <button type="button" class="dcard rec" data-pull="recipes"><span class="t">🍽️ ${esc(t("recipesWord"))}</span>
       <span class="s">${esc(plan.span === "week" ? t("dockRec", { n: days.length, a: days.filter(x => plan.agreed[x]).length }) : t("dockToday"))}</span>
-      <span class="up">${ICON_UP}<span>${esc(t("pullUp"))}</span></span></button>`;
+      <span class="up">${ICON_UP}<span>${esc(t("pullUp"))}</span></span></button>` + x;
   if (flash && !reduceMotion) dock.querySelectorAll(".dcard").forEach(c => c.animate([{ transform: "scale(1)" }, { transform: "scale(1.04)" }, { transform: "none" }], { duration: 500, easing: "ease-out" }));
 }
 function renderSheet(name) {
@@ -9833,6 +9851,7 @@ function profileHTML() {
       <div><h3>${esc(me.name)}</h3><p>${esc((CITIES.find(x => x.id === me.city) || {})[lang === "uk" ? "uk" : "en"] || "")}${prefsSummary() ? " · " + esc(prefsSummary()) : ""}</p></div></div>
     <div class="menu">${n ? row("my-recipes", "📂", t("myRecipes"), t("myRecipesSub", n)) : `<p class="pbox">${esc(t("myRecipesHint"))}</p>`}
       ${row("my-plan", "📅", t("myPlan"), a ? t("myPlanSub", a) : t("myPlanNone"))}
+      ${plan && plan.list ? row("my-list", "📝", t("myListTitle"), myListLine()) : ""}
       ${row("what-i-eat", "🥗", t("whatIEat"), t("whatIEatSub"))}
       ${row("edit-profile", "✎", t("editProfile"), t("editProfileSub"))}
       ${BRAIN === "device" ? row("backup", "💾", t("backupTitle"), t("backupSub")) + row("restore", "📥", t("restoreTitle"), t("restoreSub")) : ""}</div>`;
@@ -10080,7 +10099,7 @@ async function saveMyList() {
     if (ticks().cart.includes(r.item.k) && !L.got.includes(r.item.k)) L.got.push(r.item.k);
   }
   L.at = dateKey(today0());
-  plan.list = L; savePlan(); renderPlanDock(true);
+  plan.list = L; plan.listOff = false; savePlan(); renderPlanDock(true);
   toast(t("listSaved"));
 }
 function renderMyList() {
@@ -10469,7 +10488,7 @@ function endGesture(go) {
   if (!g.on || !go) return;
   swipedAt = Date.now();
   if (g.kind === "pull" && g.d < -24) openSheet(g.which);
-  else if (g.kind === "pull" && g.d > 50) dismissCards();
+  else if (g.kind === "pull" && g.d > 36) dismissCards();
   else if (g.kind === "down" && g.d > 70) { if (g.el.id === "chooser") closeChooser(); else closeSheet(); }
   else if (g.kind === "taste" && Math.abs(g.d) > 60) answerTaste(g.d > 0 ? "yes" : "no");
   else if (g.kind === "swipe" && Math.abs(g.d) > 50) stepDay(g.d < 0 ? 1 : -1);
@@ -10510,6 +10529,8 @@ $("plan-view").addEventListener("click", e => {
   else if (d.act === "my-recipes") openSheet("folders");
   else if (d.act === "back-profile") backToProfile();
   else if (d.act === "my-plan") openSheet("myplan");
+  else if (d.act === "my-list") openSheet("mylist");
+  else if (d.act === "close-cards") dismissCards();
   else if (d.act === "what-i-eat") { renderPrefs(); openPanel("prefs", "close-prefs"); }
   else if (d.act === "edit-profile") openProfilePanel();
   else if (d.act === "backup") saveMyData();

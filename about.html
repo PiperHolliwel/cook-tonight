@@ -121,6 +121,13 @@
   .chip { display: inline-flex; align-items: center; gap: .4em; padding: .55em .9em; border-radius: 99px; background: #fff; font-weight: 700; font-size: .86em; box-shadow: 0 2px 8px -5px rgba(0,0,0,.35); }
   .scene.on .chip.pick { animation: pick .5s var(--sp) both; animation-delay: calc(var(--d, 0) * 260ms + 700ms); }
   @keyframes pick { 0% { background: #fff; transform: scale(1); } 45% { transform: scale(1.12); } 100% { background: var(--c, #bdea90); transform: scale(1); } }
+  .rate { display: grid; justify-items: center; gap: 3cqw; margin-top: 3cqw; padding: 7cqw 4cqw 5cqw; border-radius: 6cqw; background: #ffd166; text-align: center; font-size: 1.1em; }
+  .rate i { font-style: normal; font-size: 2.4em; width: 2em; height: 2em; border-radius: 50%; background: #fff; display: grid; place-items: center; }
+  .rate div { display: grid; grid-template-columns: 1fr 1fr; gap: 2cqw; width: 100%; margin-top: 1cqw; } .rate div span span { display: inline; } .rate div > span { padding: .6em .3em; border-radius: 99px; background: #fff; font-weight: 800; font-size: .84em; white-space: nowrap; } .rate div > .yes { background: #ef6a4a; }
+  .sc-h { font-size: .86em; font-weight: 800; margin-bottom: -1.4cqw; }
+  .rw { display: grid; grid-template-columns: 1fr 1fr; gap: 2cqw; } .rw > span { padding: .7em .8em; border-radius: 3.6cqw; background: var(--c); font-size: .8em; font-weight: 800; white-space: nowrap; }
+  .meal small.why { font-weight: 800; color: #1c1a17; }
+  .eco { display: flex; align-items: center; gap: 2.6cqw; padding: 2.4cqw 3cqw; border-radius: 4cqw; background: #bdea90; font-size: .8em; } .eco b, .eco small { display: block; } .eco small { font-size: .85em; font-weight: 600; }
   .toast { margin-top: auto; align-self: center; padding: .6em 1.1em; border-radius: 99px; background: #1c1a17; color: #fff5e8; font-weight: 800; font-size: .86em; }
   .scene.on .toast.pop { transition-delay: 2.6s; }
   .stalls { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2cqw; }
@@ -352,15 +359,13 @@
             <p class="sc-k pop"><span lang="en">Once, at the start</span><span lang="uk">Один раз, на початку</span></p>
             <p class="sc-t pop" style="--d:1"><span lang="en">What do <b>you</b> eat?</span><span lang="uk">Що <b>ти</b> їси?</span></p>
             <div class="chipz">
-              <span class="chip pop pick" style="--d:2;--c:#bdea90">🥦 <span lang="en">Vegetarian</span><span lang="uk">Вегетаріанське</span></span>
+              <span class="chip pop" style="--d:2">🥦 <span lang="en">Vegetarian</span><span lang="uk">Вегетаріанське</span></span>
               <span class="chip pop" style="--d:2">🐟 <span lang="en">Pescatarian</span><span lang="uk">Пескетаріанське</span></span>
               <span class="chip pop pick" style="--d:3;--c:#ffa3c8">🥜 <span lang="en">No nuts</span><span lang="uk">Без горіхів</span></span>
-              <span class="chip pop" style="--d:3">🥛 <span lang="en">No dairy</span><span lang="uk">Без молочного</span></span>
-              <span class="chip pop pick" style="--d:4;--c:#ffa3c8">🍄‍🟫 <span lang="en">Never mushrooms</span><span lang="uk">Ніколи гриби</span></span>
+              <span class="chip pop pick" style="--d:4;--c:#ffa3c8">🌿 <span lang="en">No coriander</span><span lang="uk">Без кінзи</span></span>
               <span class="chip pop pick" style="--d:5;--c:#a3d9ff">🔥 <span lang="en">Gas hob</span><span lang="uk">Газова плита</span></span>
-              <span class="chip pop" style="--d:5">♨️ <span lang="en">Oven</span><span lang="uk">Духовка</span></span>
-              <span class="chip pop" style="--d:6">🌀 <span lang="en">Blender</span><span lang="uk">Блендер</span></span>
             </div>
+            <div class="rate pop" style="--d:7"><i>🍝</i><b><span lang="en">Spaghetti in tomato sauce</span><span lang="uk">Спагеті з томатним соусом</span></b><div><span>👎 <span lang="en">Not for me</span><span lang="uk">Не моє</span></span><span class="yes">👍 <span lang="en">I’d eat it</span><span lang="uk">Смакує</span></span></div></div>
             <span class="toast pop">✓ <span lang="en">Remembered for every plan</span><span lang="uk">Запам’ятали для всіх планів</span></span>
           </div>
           <!-- 2 shop & budget -->
@@ -375,7 +380,10 @@
               <strong><span data-count="1500" data-from="0">0</span> ₴</strong>
               <div class="seg"><span>💸 <span lang="en">Save</span><span lang="uk">Економно</span></span><span>🍽️ <span lang="en">Normal</span><span lang="uk">Звичайно</span></span><span>🥂 <span lang="en">Treat</span><span lang="uk">Святково</span></span></div>
             </div>
-            <div class="chip pop" style="--d:5;align-self:flex-start">👥 <span lang="en">2 people</span><span lang="uk">2 людини</span></div>
+            <p class="sc-h pop" style="--d:5"><span lang="en">Ready-made weeks</span><span lang="uk">Готові тижні</span></p>
+            <div class="rw pop" style="--d:5"><span style="--c:#ffd166">💸 <span lang="en">Cheap</span><span lang="uk">Дешевий</span></span><span style="--c:#a3d9ff">⚡ <span lang="en">Quick</span><span lang="uk">Швидкий</span></span><span style="--c:#ffb4a2">💪 <span lang="en">High-protein</span><span lang="uk">Білковий</span></span><span style="--c:#bdea90">🥦 <span lang="en">Meat-free</span><span lang="uk">Без м’яса</span></span></div>
+            <p class="sc-h pop" style="--d:6"><span lang="en">What’s already at home?</span><span lang="uk">Що вже є вдома?</span></p>
+            <div class="chipz"><span class="chip pop pick" style="--d:6;--c:#bdea90">🧅 <span lang="en">Onions</span><span lang="uk">Цибуля</span></span><span class="chip pop pick" style="--d:7;--c:#bdea90">🧄 <span lang="en">Garlic</span><span lang="uk">Часник</span></span><span class="chip pop" style="--d:7">🥔 <span lang="en">Potatoes</span><span lang="uk">Картопля</span></span></div>
           </div>
           <!-- 4 the menu -->
           <div class="scene">
@@ -385,7 +393,7 @@
               <div class="card one" style="--c:#bdea90">
                 <h4><span lang="en">Monday</span><span lang="uk">Понеділок</span><small>≈ 89 ₴</small></h4>
                 <div class="meal"><i>🥬</i><span><span class="tag" lang="en">Lunch</span><span class="tag" lang="uk">Обід</span><span lang="en">Quick Kapusniak</span><span lang="uk">Капусняк на швидку руку</span><small>⏱ 30 · ≈ 28 ₴</small></span></div>
-                <div class="meal"><i>🍄‍🟫</i><span><span class="tag" lang="en">Dinner</span><span class="tag" lang="uk">Вечеря</span><span lang="en">Buckwheat with Mushrooms</span><span lang="uk">Гречка з печерицями</span><small>⏱ 25 · ≈ 61 ₴</small></span></div>
+                <div class="meal"><i>🍄‍🟫</i><span><span class="tag" lang="en">Dinner</span><span class="tag" lang="uk">Вечеря</span><span lang="en">Buckwheat with Mushrooms</span><span lang="uk">Гречка з печерицями</span><small>⏱ 25 · ≈ 61 ₴</small><small class="why">👍 <span lang="en">you like it</span><span lang="uk">тобі смакує</span></small></span></div>
                 <div class="agree">✓ <span lang="en">Agree this day</span><span lang="uk">Погодити день</span></div>
               </div>
               <div class="card two" style="--c:#ffd166">
@@ -406,6 +414,7 @@
               <div class="row pop" style="--d:4"><span class="box">✓</span><span class="nm"><b lang="en">Sour cream 15%</b><b lang="uk">Сметана 15%</b><small lang="en">buy 1 × 350 g</small><small lang="uk">купити 1 × 350 г</small></span><span class="pr">45 ₴</span></div>
               <div class="row pop" style="--d:5"><span class="box">✓</span><span class="nm"><b lang="en">Beetroot</b><b lang="uk">Буряк</b><small lang="en">buy 1 × 1 kg</small><small lang="uk">купити 1 × 1 кг</small></span><span class="pr">18 ₴</span></div>
             </div>
+            <div class="eco pop" style="--d:6">♻️ <span><b><span lang="en">Nothing goes to waste</span><span lang="uk">Нічого не пропаде</span></b><small><span lang="en">Sour cream → 2 dishes</span><span lang="uk">Сметана → 2 страви</span></small></span></div>
             <div class="pay pop" style="--d:6"><span><span lang="en">To pay</span><span lang="uk">До сплати</span></span><strong>≈ <span data-count="902" data-from="964" data-delay="1000">964</span> ₴</strong></div>
           </div>
         </div>
@@ -442,11 +451,11 @@
         <p class="lead"><span lang="en">Most recipe apps show you pretty food. Pick Meal starts from what you can spend — and keeps to it.</span><span lang="uk">Більшість застосунків показують гарну їжу. Pick Meal починає з того, скільки ти можеш витратити, — і тримається цього.</span></p>
       </div>
       <div class="bento">
-        <div class="tile c w4 reveal" style="--c:var(--butter)"><span class="em">💰</span><h3><span lang="en">The budget is a promise</span><span lang="uk">Бюджет — це обіцянка</span></h3><p><span lang="en">Whole packs, estimated prices for your shop. It uses up food you have, shares packs between dishes and shows what will be left.</span><span lang="uk">Цілі упаковки, приблизні ціни твого магазину. План використає те, що є вдома, поділить упаковки між стравами й покаже, що залишиться.</span></p></div>
-        <div class="tile w2 reveal"><span class="em">⏱</span><h3><span lang="en">Food from many countries</span><span lang="uk">Їжа з різних країн</span></h3><p><span lang="en">254 recipes: pick Italian, Asian, Mexican, Ukrainian and more; thrifty, everyday or festive; over 150 ready in 30 minutes.</span><span lang="uk">254 рецепти: обери італійську, азійську, мексиканську, українську й інші кухні; економно, звичайно чи святково; понад 150 — за 30 хвилин.</span></p></div>
+        <div class="tile c w4 reveal" style="--c:var(--butter)"><span class="em">💰</span><h3><span lang="en">The budget is a promise</span><span lang="uk">Бюджет — це обіцянка</span></h3><p><span lang="en">Whole packs, estimated prices for your shop. Too dear? It swaps in cheaper dishes. It also uses up food from home and shows what will be left.</span><span lang="uk">Цілі упаковки, приблизні ціни твого магазину. Задорого? Замінить страви дешевшими. Ще й використає те, що є вдома, і покаже, що залишиться.</span></p></div>
+        <div class="tile w2 reveal"><span class="em">⏱</span><h3><span lang="en">Food from many countries</span><span lang="uk">Їжа з різних країн</span></h3><p><span lang="en">254 recipes: pick Italian, Asian, Mexican, Ukrainian and more; over 150 ready in 30 minutes. Calories, protein, fat and carbs for every dish.</span><span lang="uk">254 рецепти: обери італійську, азійську, мексиканську, українську й інші кухні; понад 150 — за 30 хвилин. Калорії, білки, жири й вуглеводи для кожної страви.</span></p></div>
         <div class="tile c w2 reveal" style="--c:var(--lilac)"><span class="em">📝</span><h3><span lang="en">My list</span><span lang="uk">Мій список</span></h3><p><span lang="en">Save the list, switch shops to compare, fix a price, tick what’s in your basket.</span><span lang="uk">Збережи список, перемкни магазин, щоб порівняти, виправ ціну, познач, що в кошику.</span></p></div>
         <div class="tile w2 reveal"><span class="em">🔄</span><h3><span lang="en">Change anything</span><span lang="uk">Змінюй будь-що</span></h3><p><span lang="en">Swap or remove a dish or a whole day, for 1 to 10 people — and undo if you change your mind.</span><span lang="uk">Заміни чи прибери страву або цілий день, на 1–10 людей — і скасуй, якщо передумаєш.</span></p></div>
-        <div class="tile c w2 reveal" style="--c:var(--pink)"><span class="em">🛡️</span><h3><span lang="en">Safe for allergies</span><span lang="uk">Безпечно при алергіях</span></h3><p><span lang="en">8 allergens, vegetarian, vegan, pescatarian, and a “never give me this” box.</span><span lang="uk">8 алергенів, вегетаріанське, веганське, пескетаріанське й поле «ніколи мені цього».</span></p></div>
+        <div class="tile c w2 reveal" style="--c:var(--pink)"><span class="em">🛡️</span><h3><span lang="en">Safe for allergies</span><span lang="uk">Безпечно при алергіях</span></h3><p><span lang="en">8 allergens, vegetarian, vegan, pescatarian, and a “never give me this” box. Still read the label on every pack.</span><span lang="uk">8 алергенів, вегетаріанське, веганське, пескетаріанське й поле «ніколи мені цього». Але завжди читай склад на упаковці.</span></p></div>
         <div class="tile w6 reveal"><span class="em">💡</span><h3><span lang="en">A week without power</span><span lang="uk">Тиждень без світла</span></h3><p><span lang="en">One tap plans only gas-hob or no-cook meals. Made in Ukraine, where blackouts are part of life.</span><span lang="uk">Одне натискання — і в плані лише страви на газовій плиті або без готування. Зроблено в Україні, де відключення — частина життя.</span></p></div>
       </div>
     </div>
