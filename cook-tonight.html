@@ -1827,6 +1827,47 @@
   .swap-tile b { font-size: .9rem; } .swap-tile small { font-size: .74rem; font-weight: 700; opacity: .75; }
   .swap-tile.on { box-shadow: 0 0 0 2.5px var(--on-color); }
   .swap-what { margin: 10px 0 2px; font-size: .84rem; font-weight: 700; }
+  /* 😋 Tastes, ready-made weeks, food at home, nothing wasted (Olena 2026-12-28) */
+  .taste-card { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; width: 100%; padding: 14px 16px; border: 0; border-radius: 22px; background: var(--peach); color: var(--on-color); box-shadow: var(--soft); font: inherit; text-align: left; cursor: pointer; transition: transform .25s var(--sp); }
+  .taste-card:active { transform: scale(.98); }
+  .taste-card .tc-em { width: 44px; height: 44px; border-radius: 50%; background: var(--paper); display: grid; place-items: center; font-size: 1.4rem; }
+  .taste-card b { display: block; font-size: 1.02rem; font-weight: 800; } .taste-card small { display: block; margin-top: 2px; font-size: .86rem; font-weight: 600; line-height: 1.3; }
+  .taste-card .tc-go { width: 34px; height: 34px; border-radius: 50%; background: var(--paper); display: grid; place-items: center; } .taste-card .tc-go svg { transform: rotate(-90deg); }
+  .ready-weeks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .rweek { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 2px 10px; min-height: 64px; padding: 10px 12px; border: 0; border-radius: 20px; background: var(--c); color: var(--on-color); font: inherit; text-align: left; cursor: pointer; box-shadow: var(--soft); transition: transform .2s var(--sp); }
+  .rweek:active { transform: scale(.96); }
+  .rweek i { grid-row: span 2; font-style: normal; font-size: 1.5rem; } .rweek b { font-size: .95rem; font-weight: 800; align-self: end; } .rweek small { font-size: .78rem; font-weight: 600; line-height: 1.2; align-self: start; }
+  .rweek[aria-pressed="true"] { box-shadow: 0 0 0 2.5px var(--on-color); }
+  :root[data-theme="dark"] .rweek[aria-pressed="true"] { box-shadow: 0 0 0 2.5px var(--bg), 0 0 0 5px var(--paper); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .rweek[aria-pressed="true"] { box-shadow: 0 0 0 2.5px var(--bg), 0 0 0 5px var(--paper); } }
+  .home-sub { margin: -6px 0 10px; font-size: .88rem; font-weight: 600; line-height: 1.35; color: var(--muted); }
+  .plan-view .home-chips .chip[aria-pressed="true"] { background: var(--mint); color: var(--on-color); }
+  .home-find { margin-top: 10px; display: grid; gap: 10px; } .home-find[hidden] { display: none; }
+  .home-find input { width: 100%; min-height: 48px; padding: 0 16px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font: inherit; font-size: 1rem; }
+  #sheet-taste { --c: var(--peach); }
+  #sheet-taste .grab { background: var(--c); color: var(--on-color); border-radius: 28px 28px 0 0; padding-bottom: 12px; }
+  #sheet-taste .grab::before { background: var(--line-on-color); } #sheet-taste .grab h2 { color: var(--on-color); }
+  #sheet-taste .round { background: var(--paper); color: var(--on-color); border: 0; }
+  .taste-bar { display: flex; gap: 5px; margin: 8px 0 18px; } .taste-bar i { flex: 1; height: 6px; border-radius: 3px; background: var(--line); } .taste-bar i.done { background: var(--accent); }
+  .taste-dish { display: grid; justify-items: center; align-content: center; gap: 10px; min-height: min(330px, 46vh); padding: 24px 20px; border-radius: 30px; background: var(--c); color: var(--on-color); text-align: center; box-shadow: var(--soft); touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+  .taste-dish .em { width: 112px; height: 112px; border-radius: 50%; background: var(--paper); display: grid; place-items: center; font-size: 3.6rem; }
+  .taste-dish h3 { margin: 4px 0 0; font-size: 1.35rem; font-weight: 800; line-height: 1.2; text-wrap: balance; } .taste-dish p { margin: 0; font-size: .95rem; font-weight: 600; line-height: 1.4; max-width: 38ch; }
+  .taste-dish .tmeta { font-size: .85rem; font-weight: 800; }
+  .taste-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+  .taste-btns button { min-height: 60px; border: 0; border-radius: 999px; font: inherit; font-size: 1.05rem; font-weight: 800; cursor: pointer; box-shadow: var(--soft); transition: transform .2s var(--sp); } .taste-btns button:active { transform: scale(.95); }
+  .taste-btns .no { background: var(--surface); color: var(--ink); } .taste-btns .yes { background: var(--accent); color: var(--on-accent); }
+  .taste-skip { display: block; margin: 12px auto 0; min-height: 44px; }
+  .taste-end h3 { margin: 6px 0 4px; font-size: 1.3rem; font-weight: 800; } .taste-end .label { margin: 18px 0 8px; font-weight: 800; }
+  .taste-list { display: flex; flex-wrap: wrap; gap: 8px; } .taste-list button { min-height: 44px; padding: 8px 14px; border: 0; border-radius: 22px; background: var(--surface); color: var(--ink); font: inherit; font-size: .9rem; font-weight: 700; text-align: left; cursor: pointer; box-shadow: var(--soft); }
+  .taste-end .taste-btns { grid-template-columns: 1fr; margin-top: 24px; }
+  .pwhy { display: block; margin-top: 4px; font-size: .8rem; font-weight: 700; }
+  .waste-box { margin: 14px 0; border-radius: 22px; background: var(--mint); color: var(--on-color); padding: 12px 14px; }
+  .waste-box summary { list-style: none; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; cursor: pointer; } .waste-box summary::-webkit-details-marker { display: none; }
+  .waste-box .swap-more { width: 34px; height: 34px; border-radius: 50%; background: var(--paper); display: grid; place-items: center; } .waste-box[open] .swap-more { transform: rotate(180deg); }
+  .home-check { margin: 0 0 14px; padding: 12px 14px; border-radius: 18px; background: var(--peach); color: var(--on-color); font-size: .9rem; font-weight: 700; line-height: 1.4; }
+  .waste-box h4 { margin: 14px 0 6px; font-size: .92rem; font-weight: 800; } .waste-box ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+  .waste-box li { padding: 8px 12px; border-radius: 14px; background: var(--paper); font-size: .9rem; font-weight: 600; line-height: 1.35; } .waste-box li b { font-weight: 800; }
+  .waste-box .waste-tip { margin: 10px 2px 2px; font-size: .84rem; font-weight: 600; line-height: 1.35; }
   .pantry-box { margin: 4px 0 10px; border-radius: 18px; background: var(--row); padding: 8px 12px; }
   .pantry-box summary { list-style: none; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; cursor: pointer; }
   .pantry-box summary::-webkit-details-marker { display: none; }
@@ -1986,6 +2027,11 @@
             <p class="sub" data-i18n="planSub"></p>
           </div>
           <button type="button" id="plan-edit-prefs" class="prefs-card" aria-haspopup="dialog"><span class="pc-top"><span class="pc-title" data-i18n="whatIEat"></span><span class="pc-edit" aria-hidden="true">✎ <span data-i18n="prefsChange"></span></span></span><span id="plan-prefs" class="pc-rows"></span></button>
+          <button type="button" id="taste-card" class="taste-card" data-open-taste aria-haspopup="dialog"></button>
+          <div>
+            <p class="group-title" data-i18n="readyTitle"></p>
+            <div class="ready-weeks" id="ready-weeks" role="group" data-i18n-aria="readyTitle"></div>
+          </div>
           <div class="span-switch" id="span-switch" role="radiogroup" data-i18n-aria="spanAria"></div>
           <div>
             <div class="sec-head"><p class="group-title" data-i18n="storeTitle"></p><button type="button" class="all-stores" id="all-stores" data-pull="stores" aria-haspopup="dialog"></button></div>
@@ -2017,6 +2063,15 @@
             <p class="group-title" id="plan-meals-title"></p>
             <div class="chips plan-types" id="plan-type-chips" role="group" data-i18n-aria="planMeals"></div>
           </div>
+          <div id="home-group">
+            <p class="group-title" data-i18n="homeTitle"></p>
+            <p class="home-sub" data-i18n="homeSub"></p>
+            <div class="chips home-chips" id="home-chips" role="group" data-i18n-aria="homeTitle"></div>
+            <div class="home-find" id="home-find" hidden>
+              <input type="search" id="home-q" autocomplete="off" maxlength="40" data-i18n-aria="homeFind" data-i18n-ph="homeFind">
+              <div class="chips home-chips" id="home-hits" aria-live="polite"></div>
+            </div>
+          </div>
           <div>
             <p class="group-title" data-i18n="thisWeek"></p>
             <div class="chips week-chips" id="week-chips" role="group" data-i18n-aria="thisWeek"></div>
@@ -2047,7 +2102,7 @@
       </section>
       <section class="psheet" id="sheet-shop" role="dialog" aria-modal="true" aria-labelledby="st-shop" aria-hidden="true">
         <div class="grab" data-grab><div class="psheet-head"><h2 id="st-shop" class="sr-only" data-i18n="shopWord"></h2><div class="sheet-tabs" style="--i:1"><button type="button" data-switch="recipes" aria-pressed="false">🍽️ <span data-i18n="recipesWord"></span></button><button type="button" data-switch="shop" aria-pressed="true">🛒 <span data-i18n="shopWord"></span></button></div><button type="button" class="round" data-close-sheet data-i18n-aria="closeWord"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M7 7l10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div><p class="sheet-how" data-i18n="sheetHowShop"></p></div>
-        <div class="psheet-body"><div id="plan-budget-tile" class="tile budget-tile" role="status" hidden></div><section id="plan-list" class="tile plan-list" aria-labelledby="plan-list-title" hidden></section></div>
+        <div class="psheet-body"><div id="plan-budget-tile" class="tile budget-tile" role="status" hidden></div><div id="plan-waste"></div><section id="plan-list" class="tile plan-list" aria-labelledby="plan-list-title" hidden></section></div>
       </section>
       <section class="psheet" id="sheet-myplan" role="dialog" aria-modal="true" aria-labelledby="st-myplan" aria-hidden="true">
         <div class="grab" data-grab><div class="psheet-head"><h2 id="st-myplan" data-i18n="myPlan"></h2><button type="button" class="round" data-close-sheet data-i18n-aria="closeWord"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M7 7l10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div></div>
@@ -2060,6 +2115,10 @@
       <section class="psheet" id="sheet-mylist" role="dialog" aria-modal="true" aria-labelledby="st-mylist" aria-hidden="true">
         <div class="grab" data-grab><div class="psheet-head"><h2 id="st-mylist" data-i18n="myListTitle"></h2><button type="button" class="round" data-close-sheet data-i18n-aria="closeWord"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div><p class="sheet-how" data-i18n="sheetHowMyList"></p></div>
         <div class="psheet-body" id="mylist-body"></div>
+      </section>
+      <section class="psheet" id="sheet-taste" role="dialog" aria-modal="true" aria-labelledby="st-taste" aria-hidden="true">
+        <div class="grab" data-grab><div class="psheet-head"><h2 id="st-taste" data-i18n="tasteTitle"></h2><button type="button" class="round" data-close-sheet data-i18n-aria="closeWord"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M7 7l10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div></div>
+        <div class="psheet-body" id="taste-body"></div>
       </section>
       <section class="psheet" id="sheet-stores" role="dialog" aria-modal="true" aria-labelledby="st-stores" aria-hidden="true" data-grab data-grab-all>
         <div class="grab"><div class="psheet-head"><h2 id="st-stores" data-i18n="storesTitle"></h2><button type="button" class="round" data-close-sheet data-i18n-aria="closeWord"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M7 7l10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div></div>
@@ -6863,7 +6922,14 @@ const I18N = {
     anyDiet: "🍽️ Any diet", avoidPrefix: "no ", nothingAvoid: "nothing to avoid",
     prefsChange: "Change", backupTitle: "Save my data to a file", backupSub: "profile, my recipes, photos, saved days", restoreTitle: "Bring my data back", restoreSub: "from a Pick Meal file", restoreWelcome: "📥 I have a saved Pick Meal file",
     backupDone: "Saved 💾 Keep the file somewhere safe", backupFailed: "Couldn’t save the file", restoreBad: "That isn’t a Pick Meal file", restoreFailed: "Couldn’t bring the data back",
-    restoreAsk: "Bring this data back?", restoreAskText: d => `From the file saved on ${d}. It replaces what Pick Meal has on this phone now.`, restoreYes: "Bring it back", undo: "Undo", swappedToast: x => `Now: ${x}`, pcDiet: "Diet:", pcAvoid: "I don’t eat:", pcKitchen: "Kitchen:", pcAnyDiet: "anything", pcNothing: "nothing to avoid", pcAllTools: "everything’s there",
+    restoreAsk: "Bring this data back?", restoreAskText: d => `From the file saved on ${d}. It replaces what Pick Meal has on this phone now.`, restoreYes: "Bring it back", undo: "Undo", readyTitle: "Ready-made weeks",
+    rw_cheap: "Cheap", rwSub_cheap: "costs the least", rw_quick: "Quick", rwSub_quick: "up to 30 min", rw_protein: "High-protein", rwSub_protein: "filling dishes", rw_light: "Light", rwSub_light: "up to 500 kcal a dish", rw_nomeat: "Meat-free", rwSub_nomeat: "vegetables, eggs, fish",
+    wk_protein: "💪 More protein", homeTitle: "What’s already at home?", homeSub: "Tick what you have enough of. The plan will try to use it, and you won’t pay for it.", homeMore: "＋ Something else", homeFind: "Find a product", homeNone: "No such product here",
+    hm_eggs: "🥚 Eggs", hm_potatoes: "🥔 Potatoes", hm_chicken: "🍗 Chicken fillet", hm_rice: "🍚 Rice", hm_buckwheat: "🌾 Buckwheat", hm_pasta: "🍝 Pasta", hm_cheese: "🧀 Hard cheese", hm_sour_cream: "🥣 Sour cream", hm_milk: "🥛 Milk", hm_cabbage: "🥬 Cabbage", hm_onions: "🧅 Onions", hm_carrots: "🥕 Carrots",
+    tasteTitle: "What do you like?", tasteStart: "8 dishes, half a minute. The plan will feel more like you.", tasteHave: v => `👍 ${v.y} · 👎 ${v.n} — add more or change`, tasteYes: "👍 I’d eat it", tasteNo: "👎 Not for me", tasteSkip: "Not sure, skip", tasteOf: v => `Dish ${v.i} of ${v.n}`,
+    tasteDone: "Got it!", tasteDoneText: "👍 dishes will come up more often, and 👎 ones won’t be planned. Tap a dish to forget the answer.", tasteDoneNone: "No answers yet. You can come back any time.", tasteLiked: "You like", tasteNot: "Not for you", tasteMore: "8 more dishes", tasteClose: "Done", tasteForget: n => `Forget the answer: ${n}`, tasteAll: "You’ve rated every dish that fits you.",
+    whyLiked: "👍 you like it", whyHome: x => `🏠 from home: ${x}`,
+    wasteTitle: "Nothing goes to waste", wasteSub: v => [v.s ? `${v.s} shared by several dishes` : "", v.l ? `${v.l} with some left` : ""].filter(Boolean).join(" · "), wasteShared: "One pack, several dishes", wasteLeft: "Some will be left", wasteLeftRow: x => `about ${x} left`, wasteMore: n => `+ ${n} more`, homeCheck: x => `🏠 Check you have enough at home: ${x}`, wasteTip: "Bread, raw meat and herbs can be frozen.", wasteUnused: x => `From home, not used in this plan: ${x}`, swappedToast: x => `Now: ${x}`, pcDiet: "Diet:", pcAvoid: "I don’t eat:", pcKitchen: "Kitchen:", pcAnyDiet: "anything", pcNothing: "nothing to avoid", pcAllTools: "everything’s there",
     diet_vegetarian: "🥕 Vegetarian", diet_vegan: "🌱 Vegan", diet_pescatarian: "🐟 Pescatarian", diet_light: "🪶 Light (under ~500 kcal)",
     avoid_gluten: "🌾 Gluten", avoid_dairy: "🥛 Dairy (lactose)", avoid_nuts: "🥜 Nuts & peanuts", avoid_eggs: "🥚 Eggs", avoid_fish: "🐟 Fish", avoid_shellfish: "🦐 Shellfish", avoid_soy: "🫘 Soy", avoid_sesame: "🌰 Sesame",
     a_gluten: "gluten", a_dairy: "dairy", a_nuts: "nuts", a_eggs: "eggs", a_fish: "fish", a_shellfish: "shellfish", a_soy: "soy", a_sesame: "sesame",
@@ -7003,7 +7069,14 @@ const I18N = {
     anyDiet: "🍽️ Будь-який раціон", avoidPrefix: "уникаю: ", nothingAvoid: "нічого не уникаю",
     prefsChange: "Змінити", backupTitle: "Зберегти мої дані у файл", backupSub: "профіль, мої рецепти, фото, збережені дні", restoreTitle: "Повернути мої дані", restoreSub: "з файлу Pick Meal", restoreWelcome: "📥 У мене є збережений файл Pick Meal",
     backupDone: "Збережено 💾 Тримай файл у надійному місці", backupFailed: "Не вдалося зберегти файл", restoreBad: "Це не файл Pick Meal", restoreFailed: "Не вдалося повернути дані",
-    restoreAsk: "Повернути ці дані?", restoreAskText: d => `З файлу, збереженого ${d}. Він замінить те, що Pick Meal має на цьому телефоні зараз.`, restoreYes: "Повернути", undo: "Скасувати", swappedToast: x => `Тепер: ${x}`, pcDiet: "Раціон:", pcAvoid: "Не їм:", pcKitchen: "Кухня:", pcAnyDiet: "будь-який", pcNothing: "нічого не уникаю", pcAllTools: "усе є",
+    restoreAsk: "Повернути ці дані?", restoreAskText: d => `З файлу, збереженого ${d}. Він замінить те, що Pick Meal має на цьому телефоні зараз.`, restoreYes: "Повернути", undo: "Скасувати", readyTitle: "Готові тижні",
+    rw_cheap: "Дешевий", rwSub_cheap: "найменші витрати", rw_quick: "Швидкий", rwSub_quick: "до 30 хвилин", rw_protein: "Білковий", rwSub_protein: "ситні страви", rw_light: "Легкий", rwSub_light: "страви до 500 ккал", rw_nomeat: "Без м’яса", rwSub_nomeat: "овочі, яйця, риба",
+    wk_protein: "💪 Більше білка", homeTitle: "Що вже є вдома?", homeSub: "Познач те, чого маєш достатньо. План спробує це використати, і платити за це не доведеться.", homeMore: "＋ Інше", homeFind: "Знайди продукт", homeNone: "Такого продукту тут немає",
+    hm_eggs: "🥚 Яйця", hm_potatoes: "🥔 Картопля", hm_chicken: "🍗 Куряче філе", hm_rice: "🍚 Рис", hm_buckwheat: "🌾 Гречка", hm_pasta: "🍝 Паста", hm_cheese: "🧀 Твердий сир", hm_sour_cream: "🥣 Сметана", hm_milk: "🥛 Молоко", hm_cabbage: "🥬 Капуста", hm_onions: "🧅 Цибуля", hm_carrots: "🥕 Морква",
+    tasteTitle: "Що тобі смакує?", tasteStart: "8 страв, пів хвилини — і план буде більше схожий на тебе.", tasteHave: v => `👍 ${v.y} · 👎 ${v.n} — додай ще або зміни`, tasteYes: "👍 Смакує", tasteNo: "👎 Не моє", tasteSkip: "Не знаю, далі", tasteOf: v => `Страва ${v.i} з ${v.n}`,
+    tasteDone: "Запам’ятали!", tasteDoneText: "Страви з 👍 траплятимуться частіше, а з 👎 не потраплять у план. Натисни на страву, щоб забути відповідь.", tasteDoneNone: "Відповідей ще немає. Сюди можна повернутися будь-коли.", tasteLiked: "Тобі смакує", tasteNot: "Не твоє", tasteMore: "Ще 8 страв", tasteClose: "Готово", tasteForget: n => `Забути відповідь: ${n}`, tasteAll: "Усі страви, що тобі підходять, уже оцінено.",
+    whyLiked: "👍 тобі смакує", whyHome: x => `🏠 з дому: ${x}`,
+    wasteTitle: "Нічого не пропаде", wasteSub: v => [v.s ? `на кілька страв: ${v.s}` : "", v.l ? `трохи залишиться: ${v.l}` : ""].filter(Boolean).join(" · "), wasteShared: "Одна покупка — кілька страв", wasteLeft: "Трохи залишиться", wasteLeftRow: x => `залишиться близько ${x}`, wasteMore: n => `і ще ${n}`, homeCheck: x => `🏠 Перевір, чи вистачить удома: ${x}`, wasteTip: "Хліб, сире м’ясо і зелень можна заморозити.", wasteUnused: x => `Є вдома, але в цьому плані не знадобиться: ${x}`, swappedToast: x => `Тепер: ${x}`, pcDiet: "Раціон:", pcAvoid: "Не їм:", pcKitchen: "Кухня:", pcAnyDiet: "будь-який", pcNothing: "нічого не уникаю", pcAllTools: "усе є",
     diet_vegetarian: "🥕 Вегетаріанське", diet_vegan: "🌱 Веганське", diet_pescatarian: "🐟 Пескатаріанське", diet_light: "🪶 Легке (до ~500 ккал)",
     avoid_gluten: "🌾 Глютен", avoid_dairy: "🥛 Молочне (лактоза)", avoid_nuts: "🥜 Горіхи й арахіс", avoid_eggs: "🥚 Яйця", avoid_fish: "🐟 Риба", avoid_shellfish: "🦐 Морепродукти", avoid_soy: "🫘 Соя", avoid_sesame: "🌰 Кунжут",
     a_gluten: "глютен", a_dairy: "молочне", a_nuts: "горіхи", a_eggs: "яйця", a_fish: "риба", a_shellfish: "морепродукти", a_soy: "соя", a_sesame: "кунжут",
@@ -8692,7 +8765,7 @@ const packOf = item => shelf(item).pack;
 const priceKey = item => currentStore() === book().stores[0]
   ? (countryCode() === "UA" ? item.k : countryCode() + ":" + item.k)
   : `${countryCode()}:${currentStore()}:${item.k}`;
-const WEEK_OPTS = ["meat", "light", "nomeat", "nofish", "quick", "nopower", "cuisine"];
+const WEEK_OPTS = ["meat", "protein", "light", "nomeat", "nofish", "quick", "nopower", "cuisine"];
 // 🌍 Cuisine (Olena, 2026-12-21): recipes' hidden cuisine labels grouped into 8 choices; like 🥩, chosen ones come first
 // and a place with none that fits gets other dishes ("international" dishes belong to no group)
 const CUISINE_GROUPS = { ukrainian: ["ukrainian"], italian: ["italian"], european: ["french", "british", "swiss", "hungarian", "czech"],
@@ -8702,6 +8775,41 @@ const myCuisine = m => plan.week.includes("cuisine") && (plan.cuisines || []).so
 function cuisineFirst(list) {
   const mine = list.filter(myCuisine);
   return mine.length ? mine : list;
+}
+// 💪 More protein (Olena, 2026-12-28): a portion with plenty of protein for its meal time (КБЖВ, plain code); like 🥩, such dishes come first
+const PROTEIN_MIN = { breakfast: 22, brunch: 25, lunch: 32, snack: 12, dinner: 35, dessert: 10 }, proteinMemo = new Map();
+const isProtein = m => { if (!proteinMemo.has(m.id)) proteinMemo.set(m.id, nutritionOf(m).p >= PROTEIN_MIN[m.type]); return proteinMemo.get(m.id); };
+function proteinFirst(list) {
+  if (!plan.week.includes("protein")) return list;
+  const rich = list.filter(isProtein);
+  return rich.length ? rich : list;
+}
+// 😋 Tastes (Olena, 2026-12-28): 👍 dishes come up more often, 👎 are never planned (still in «Інший рецепт»).
+// Kept with the plan on this device; "start over" doesn't forget them.
+const likes = m => plan.tastes.yes.includes(m.id), hates = m => plan.tastes.no.includes(m.id);
+// 🏠 Food at home is plan.home, the same ticks as step 1 of the list: what a dish would use of it (basics like salt don't count)
+const fromHome = m => needsOf(m, 1).map(n => n.item).filter(it => !it.pantry && plan.home.includes(it.k));
+// Fresh food sold by the pack, which spoils when half of it is left (loose vegetables are bought by weight; butter, eggs and hard cheese keep)
+const KEEPS = new Set(["butter", "eggs", "parmesan", "swiss_cheese", "hard_cheese", "cheddar", "crackers", "garlic", "ginger"]);
+const spoils = it => !it.pantry && !KEEPS.has(it.k) && it.unit !== "pc" && (["dairy", "meat", "bread"].includes(it.sec) || (it.sec === "veg" && packOf(it) <= 400));
+const leftOf = r => Math.ceil(r.need / packOf(r.item) - 1e-9) * packOf(r.item) - r.need;
+// How likely a dish is picked: liked dishes, food at home not used yet, and packs already opened weigh more
+function dishWeight(m, b) {
+  let w = likes(m) ? 12 : 1;
+  const cui = plan.tastes.yes.concat(plan.tastes.no).map(mealById).filter(x => x && x.id !== m.id && x.cuisine === m.cuisine);
+  const net = cui.reduce((sum, x) => sum + (likes(x) ? 1 : -1), 0);
+  if (net) w *= net > 0 ? 1.5 : 0.7;
+  // (a tick means about one pack: a dish that would need more than that is less likely)
+  needsOf(m, planK()).forEach(({ item: it, amt }) => { if (it.pantry || !plan.home.includes(it.k)) return; const had = b.has(it.k) ? b.get(it.k).need : 0; w *= !had ? 5 : had + amt <= packOf(it) ? 1.5 : 0.25; });
+  let open = 0;
+  for (const { item, amt } of needsOf(m, planK())) if (open < 2 && spoils(item) && b.has(item.k) && leftOf(b.get(item.k)) >= amt) { w *= 1.6; open++; }
+  return w;
+}
+function weightedPick(list, b) {
+  const w = list.map(m => dishWeight(m, b)), sum = w.reduce((a, x) => a + x, 0);
+  let r = Math.random() * sum;
+  for (let i = 0; i < list.length; i++) { r -= w[i]; if (r <= 0) return list[i]; }
+  return list[list.length - 1];
 }
 const MEAT_KINDS = ["chicken", "pork", "beef", "turkey"];   // 🥩 More meat: which ones (none chosen = any meat)
 // Which meats a dish has, from its ingredients (ham, bacon and sausages count as pork; liver as chicken)
@@ -8751,7 +8859,8 @@ function loadPlan() {
     types: Array.isArray(p.types) ? p.types.filter(x => TYPES.includes(x)) : [...PLAN_DEFAULT.types],
     slots: Array.isArray(p.slots) ? p.slots.filter(s => s && Number.isInteger(s.d) && TYPES.includes(s.type)).map(s => ({ d: s.d, type: s.type, id: typeof s.id === "string" ? s.id : null, cut: !!s.cut, removed: !!s.removed })) : [],
     cart: keys(p.cart), home: keys(p.home), buy: keys(p.buy), paid: p.paid > 0 ? whole(p.paid, 1, 1000000, null) : null,
-    list: cleanMyList(p.list)
+    list: cleanMyList(p.list),
+    tastes: { yes: keys(p.tastes && p.tastes.yes).filter(mealById), no: keys(p.tastes && p.tastes.no).filter(mealById) }
   };
   const now = dateKey(today0());
   // Saved days: only from today on, only meals that still exist
@@ -8854,31 +8963,33 @@ const ECON_ONLY = new Set(["manna-kasha-semolina-porridge", "oat-porridge-on-wat
   "hrinky-rye-bread-fried-with-garlic", "vitaminnyi-salat-cabbage-carrot-slaw", "kartoplia-v-mundyrakh-jacket-potatoes-with-sunflower-oil-sauerkraut",
   "pea-soup-with-croutons", "buckwheat-with-fried-onion-carrot", "pasta-with-fried-onion-butter", "braised-cabbage-with-potatoes",
   "halushky-poltava-dough-dumplings-with-fried-onion-sour-cream", "braised-cabbage-with-sausages"]);
-const moodOk = m => plan.mood === "save" || !ECON_ONLY.has(m.id);
+const moodOk = m => plan.mood === "save" || !ECON_ONLY.has(m.id) || likes(m);
 // 💸 Економно: the cheapest fitting meal. 🍽️ Звичайно: any from the middle of the price range (Olena, 2026-12-21:
 // "normal" kept showing the cheapest dishes). 🥂 Святково: the dearest third.
 function chooseMeal(type, used, b, k, not) {
-  const all = MEALS.filter(m => m.type === type && m.id !== not && fitsPrefs(m) && fitsWeek(m));
+  const any = MEALS.filter(m => m.type === type && m.id !== not && fitsPrefs(m) && fitsWeek(m));
+  const all = any.some(m => !hates(m)) ? any.filter(m => !hates(m)) : any;
   const fit = all.filter(moodOk).length ? all.filter(moodOk) : all;
   const cheap = plan.mood === "save";
   // 💸 Економно may repeat a meal (up to 3 times a week), like cooking a big pot of pasta twice;
   // a new meal still wins unless the repeat saves more than ~15 ₴
   const times = id => plan.slots.filter(s => s.id === id).length;
   const fresh = fit.filter(m => !used.has(m.id));
-  const list = cuisineFirst(meatFirst(cheap ? fit.filter(m => times(m.id) < 3) : fresh.length ? fresh : fit));
+  const list = cuisineFirst(meatFirst(proteinFirst(cheap ? fit.filter(m => times(m.id) < 3) : fresh.length ? fresh : fit)));
   if (!list.length) return null;
   const byPrice = list.map(m => ({ m, c: portionCost(m) })).sort((x, y) => x.c - y.c), n = byPrice.length;
   // 🥂 Святково: any of the dearest third (by what one portion costs at this store), for a nicer week
   if (plan.mood === "treat") {
-    const top = byPrice.slice(Math.floor(n * 2 / 3));
-    return top[Math.floor(Math.random() * top.length)].m;
+    const at = Math.floor(n * 2 / 3);
+    return weightedPick(byPrice.filter((x, i) => i >= at || likes(x.m)).map(x => x.m), b);
   }
   // 🍽️ Звичайно: the middle half of the price range (not the cheapest quarter, not the dearest quarter)
   if (!cheap) {
-    const mid = n >= 4 ? byPrice.slice(Math.floor(n / 4), Math.ceil(n * 3 / 4)) : byPrice;
-    return mid[Math.floor(Math.random() * mid.length)].m;
+    // … plus dishes with 👍 and dishes that use up food from home, whatever they cost
+    const lo = n >= 4 ? Math.floor(n / 4) : 0, hi = n >= 4 ? Math.ceil(n * 3 / 4) : n;
+    return weightedPick(byPrice.filter((x, i) => (i >= lo && i < hi) || likes(x.m) || fromHome(x.m).some(it => !b.has(it.k))).map(x => x.m), b);
   }
-  const ranked = shuffled(list).map(m => ({ m, c: extraCost(b, m, k) + (cheap && used.has(m.id) ? 15 : 0) })).sort((x, y) => x.c - y.c);
+  const ranked = shuffled(list).map(m => ({ m, c: extraCost(b, m, k) * (likes(m) ? 0.85 : 1) + (cheap && used.has(m.id) ? 15 : 0) })).sort((x, y) => x.c - y.c);
   return ranked[cheap ? 0 : Math.floor(Math.random() * Math.min(3, ranked.length))].m;
 }
 // What the food in one portion costs at this store (only the amounts used, not whole packs)
@@ -8922,11 +9033,12 @@ function makePlan() {
 // Other meals that could take place i (same meal time, fits the person and this week; no repeats, except 💸 Економно up to 3×)
 function altsFor(i, repeats = plan.mood === "save", anyMeat = false) {
   const s = plan.slots[i], had = repeats ? new Set() : savedDishes(), times = id => plan.slots.filter(x => x.id === id).length;
-  const all = MEALS.filter(m => m.type === s.type && m.id !== s.id && fitsPrefs(m) && fitsWeek(m) &&
+  const all = MEALS.filter(m => m.type === s.type && m.id !== s.id && fitsPrefs(m) && fitsWeek(m) && !hates(m) &&
     (repeats ? times(m.id) < 3 : !times(m.id) && !had.has(m.id) && moodOk(m)));
   // 🥩 More meat: a meat place only swaps for another meat dish (a place without meat options is free to change)
   const cur = s.id && mealById(s.id);
-  const meatOk = !anyMeat && plan.week.includes("meat") && cur && meatFirst([cur]).length && meatFirst(all) !== all ? meatFirst(all) : all;
+  const strong = !anyMeat && cur && plan.week.includes("protein") && isProtein(cur) ? proteinFirst(all) : all;   // 💪 the same for protein
+  const meatOk = !anyMeat && plan.week.includes("meat") && cur && meatFirst([cur]).length && meatFirst(strong) !== strong ? meatFirst(strong) : strong;
   // 🌍 A place with a dish of a chosen cuisine swaps for another of the chosen cuisines when there is one
   const mine = meatOk.filter(myCuisine);
   return !anyMeat && cur && myCuisine(cur) && mine.length ? mine : meatOk;
@@ -8937,7 +9049,7 @@ const costWith = (i, id) => costOfMeals(plan.slots.map((x, j) => j === i ? id : 
 function squeezeToBudget() {
   squeezeOnce(plan.mood === "save");
   // 🥩 a tight budget: a meat place may take a cheaper dish without meat before any dish repeats
-  if (costOfMeals(planMeals()) > plan.budget && plan.week.includes("meat")) squeezeOnce(plan.mood === "save", true);
+  if (costOfMeals(planMeals()) > plan.budget && (plan.week.includes("meat") || plan.week.includes("protein"))) squeezeOnce(plan.mood === "save", true);
   if (costOfMeals(planMeals()) > plan.budget) squeezeOnce(true, true);
 }
 function squeezeOnce(repeats, anyMeat = false) {
@@ -8948,7 +9060,9 @@ function squeezeOnce(repeats, anyMeat = false) {
     const need = now - plan.budget;
     const better = (a, b) => plan.mood === "treat" && a >= need ? b < need || a < b : plan.mood === "treat" && b >= need ? false : a > b;
     let best = null;
-    plan.slots.forEach((s, i) => { if (s.id && !isLocked(s)) altsFor(i, repeats, anyMeat).forEach(m => { const save = now - costWith(i, m.id); if (save > 0.5 && (!best || better(save, best.save))) best = { i, id: m.id, save }; }); });
+    plan.slots.forEach((s, i) => { if (!s.id || isLocked(s)) return;
+      const keep = plan.mood !== "treat" && likes(mealById(s.id)) ? 0.35 : 1;   // a 👍 dish goes only when nothing else saves enough
+      altsFor(i, repeats, anyMeat).forEach(m => { const save = now - costWith(i, m.id), worth = save * keep; if (save > 0.5 && (!best || better(worth, best.save))) best = { i, id: m.id, save: worth }; }); });
     if (!best) return;   // even the cheapest meals don't fit: the budget tile says so honestly
     plan.slots[best.i].id = best.id;
   }
@@ -8963,7 +9077,7 @@ function spendToBudget() {
     const now = costOfMeals(planMeals());
     if (now >= aim) return;
     const all = [];
-    plan.slots.forEach((s, i) => { if (s.id && !isLocked(s)) altsFor(i).forEach(m => { const c = costWith(i, m.id); if (c > now + 0.5 && c <= aim) all.push({ i, id: m.id, more: c - now }); }); });
+    plan.slots.forEach((s, i) => { const cur = s.id && mealById(s.id); if (cur && !isLocked(s) && !likes(cur)) altsFor(i).forEach(m => { if (fromHome(m).length < fromHome(cur).length) return; const c = costWith(i, m.id); if (c > now + 0.5 && c <= aim) all.push({ i, id: m.id, more: c - now }); }); });
     if (!all.length) return;   // even the dearest dishes that fit can't use more: the budget tile says so
     all.sort((a, b) => b.more - a.more);
     const top = all.slice(0, plan.mood === "treat" ? 3 : Math.max(1, Math.ceil(all.length / 2)));
@@ -9170,6 +9284,7 @@ function renderPlanForm() {
   $("meat-chips").innerHTML = MEAT_KINDS.map(k => `<button type="button" class="chip" data-meat="${k}" aria-pressed="${(plan.meats || []).includes(k)}">${esc(t("meat_" + k))}</button>`).join("");
   $("cuisine-chips").hidden = !plan.week.includes("cuisine");
   $("cuisine-chips").innerHTML = CUISINE_KINDS.map(k => `<button type="button" class="chip" data-cuisine="${k}" aria-pressed="${(plan.cuisines || []).includes(k)}">${esc(t("cui_" + k))}</button>`).join("");
+  renderTasteCard(); renderReady(); renderHome();
   $("mood-chips").innerHTML = MOODS.map(md =>
     `<button type="button" role="radio" data-mood="${md}" aria-checked="${plan.mood === md}" aria-pressed="${plan.mood === md}">${esc(t("mood_" + md))}</button>`).join("");
   // All three notes sit in one spot and only the chosen one shows, so the screen never jumps (Olena, 2026-12-10)
@@ -9187,6 +9302,131 @@ function renderPlanForm() {
   const has = dockOpen && plan.slots.length > 0;
   $("make-plan").textContent = t(has ? "remake" : day ? "showRecipes" : "makePlan");
   $("plan-live").hidden = !has;
+}
+function renderTasteCard() {
+  const y = plan.tastes.yes.length, n = plan.tastes.no.length;
+  $("taste-card").innerHTML = `<span class="tc-em" aria-hidden="true">😋</span><span><b>${esc(t("tasteTitle"))}</b><small>${esc(y + n ? t("tasteHave", { y, n }) : t("tasteStart"))}</small></span><span class="tc-go" aria-hidden="true">${ICON_DOWN}</span>`;
+}
+// Ready-made weeks: one tap sets the mood and "this week", makes the plan and opens it. Shop, budget, people and days stay yours
+const READY = { cheap: ["💸", "butter", "save", []], quick: ["⚡", "lav", "normal", ["quick"]], protein: ["💪", "peach", "normal", ["protein"]], nomeat: ["🥦", "mint", "normal", ["nomeat"]], light: ["🥗", "mint", "normal", ["light"]] };
+// No «Без м’яса» for someone who never eats meat: a light week instead
+const readyKeys = () => ["cheap", "quick", "protein", FILTERS.diet.some(d => ["vegetarian", "vegan", "pescatarian"].includes(d)) ? "light" : "nomeat"];
+const readyOn = k => { const [, , mood, week] = READY[k]; return dockOpen && plan.mood === mood && plan.week.length === week.length && week.every(w => plan.week.includes(w)); };
+function renderReady() {
+  $("ready-weeks").innerHTML = readyKeys().map(k => `<button type="button" class="rweek" style="--c:var(--${READY[k][1]})" data-ready="${k}" aria-pressed="${readyOn(k)}"><i aria-hidden="true">${READY[k][0]}</i><b>${esc(t("rw_" + k))}</b><small>${esc(t("rwSub_" + k))}</small></button>`).join("");
+}
+async function makeReady(k) {
+  const was = { mood: plan.mood, week: plan.week };
+  plan.mood = READY[k][2]; plan.week = [...READY[k][3]];
+  const made = await newPlan();
+  if (!made) Object.assign(plan, was);
+  savePlan(); renderPlanForm();
+  if (made && plan.span === "week") setTimeout(() => { if (!sheetOpen) openSheet("recipes"); }, 450);
+}
+// 🏠 What's at home, before planning. A chip may stand for a few products (rice of any kind)
+const HOME_CHIPS = { eggs: ["eggs"], potatoes: ["potatoes"], chicken: ["chicken_breast"], rice: ["rice", "basmati", "round_rice"], buckwheat: ["buckwheat"], pasta: ["pasta", "spaghetti"], cheese: ["hard_cheese"], sour_cream: ["sour_cream"], milk: ["milk"], cabbage: ["cabbage"], onions: ["onions"], carrots: ["carrots"] };
+let homeMore = false, usableMemo = { key: "", set: null };
+// Only products that some dish fitting this person uses (no chicken chip for a vegan)
+function usableProducts() {
+  const key = JSON.stringify([FILTERS.diet, FILTERS.avoid, FILTERS.other]);
+  if (usableMemo.key !== key) usableMemo = { key, set: new Set(MEALS.filter(fitsPrefs).flatMap(m => needsOf(m, 1).map(n => n.item)).filter(it => !it.pantry).map(it => it.k)) };
+  return usableMemo.set;
+}
+function renderHome() {
+  const can = usableProducts(), common = new Set(Object.values(HOME_CHIPS).flat());
+  const chip = (attrs, on, text) => `<button type="button" class="chip" ${attrs} aria-pressed="${on}">${esc(text)}</button>`;
+  $("home-chips").innerHTML = Object.keys(HOME_CHIPS).filter(k => HOME_CHIPS[k].some(x => can.has(x))).map(k => chip(`data-home-chip="${k}"`, HOME_CHIPS[k].some(x => plan.home.includes(x)), t("hm_" + k))).join("") +
+    PRICES.filter(it => !it.pantry && !common.has(it.k) && plan.home.includes(it.k)).map(it => chip(`data-home-k="${it.k}"`, true, itemName(it))).join("") +
+    `<button type="button" class="chip" data-home-more aria-expanded="${homeMore}">${esc(t("homeMore"))}</button>`;
+  $("home-find").hidden = !homeMore;
+  renderHomeHits();
+}
+function renderHomeHits() {
+  const q = $("home-q").value.trim().toLowerCase(), can = usableProducts();
+  const hits = q.length < 2 ? [] : PRICES.filter(it => can.has(it.k) && !plan.home.includes(it.k) && (it.uk + " " + it.en).toLowerCase().includes(q)).slice(0, 8);
+  $("home-hits").innerHTML = q.length < 2 ? "" : hits.length ? hits.map(it => `<button type="button" class="chip" data-home-k="${it.k}" aria-pressed="false">＋ ${esc(itemName(it))}</button>`).join("") : `<p class="note">${esc(t("homeNone"))}</p>`;
+}
+function setHome(keys, on) {
+  keys.forEach(k => { plan.home = toggleKey(plan.home, k, on); if (on) plan.cart = toggleKey(plan.cart, k, false); });
+  savePlan(); renderHome(); replanKeep();
+}
+$("home-q").addEventListener("input", renderHomeHits);
+$("home-q").addEventListener("keydown", e => { if (e.key !== "Enter") return; e.preventDefault(); const b = $("home-hits").querySelector("[data-home-k]"); if (b) b.click(); });
+
+// 😋 The tasting: one dish at a time, 👍 / 👎 by button or swipe
+let taste = null, tasteChanged = false;
+function newTaste() {
+  const open = shuffled(MEALS.filter(m => fitsPrefs(m) && fitsKitchen(m) && !likes(m) && !hates(m) && !ECON_ONLY.has(m.id))), ids = [], seen = new Set();
+  // Mostly lunches and dinners, a breakfast or two and a dessert, from as many cuisines as there are
+  for (const type of ["dinner", "breakfast", "lunch", "dinner", "brunch", "lunch", "dinner", "dessert"]) {
+    const left = open.filter(m => !ids.includes(m.id)), same = left.filter(m => m.type === type), pool = same.length ? same : left;
+    const m = pool.find(x => !seen.has(x.cuisine)) || pool[0];
+    if (m) { ids.push(m.id); seen.add(m.cuisine); }
+  }
+  taste = { ids, at: 0 };
+}
+function renderTaste() {
+  const body = $("taste-body");
+  if (!taste) { if (plan.tastes.yes.length + plan.tastes.no.length) taste = { ids: [], at: 0 }; else newTaste(); }
+  const m = taste.ids[taste.at] && mealById(taste.ids[taste.at]);
+  if (m) {
+    const L = loc(m);
+    body.innerHTML = `<div class="taste-bar" aria-hidden="true">${taste.ids.map((x, i) => `<i${i < taste.at ? ' class="done"' : ""}></i>`).join("")}</div>
+      <article class="taste-dish" data-tastecard aria-live="polite" style="--c:var(--${["butter", "mint", "lav", "pink"][taste.at % 4]})"><span class="sr-only">${esc(t("tasteOf", { i: taste.at + 1, n: taste.ids.length }))}</span>
+        <span class="em" aria-hidden="true">${esc(m.e)}</span><h3>${esc(L.name)}</h3><p>${esc(L.d)}</p><p class="tmeta">${esc(typeWord(m.type))} · ⏱ ${esc(m.t)} ${esc(t("min"))}</p></article>
+      <div class="taste-btns"><button type="button" class="no" data-taste="no">${esc(t("tasteNo"))}</button><button type="button" class="yes" data-taste="yes">${esc(t("tasteYes"))}</button></div>
+      <button type="button" class="link-btn taste-skip" data-taste="skip">${esc(t("tasteSkip"))}</button>`;
+    return;
+  }
+  const { yes, no } = plan.tastes, any = yes.length + no.length;
+  const list = (title, ids) => ids.length ? `<p class="label">${esc(title)}</p><div class="taste-list">${ids.map(id => { const x = mealById(id), name = loc(x).name; return `<button type="button" data-untaste="${esc(id)}" aria-label="${esc(t("tasteForget", name))}">${esc(x.e)} ${esc(name)} ✕</button>`; }).join("")}</div>` : "";
+  const left = MEALS.some(x => fitsPrefs(x) && fitsKitchen(x) && !likes(x) && !hates(x) && !ECON_ONLY.has(x.id));
+  body.innerHTML = `<div class="taste-end"><h3 tabindex="-1">${esc(t(any ? "tasteDone" : "tasteTitle"))}</h3><p>${esc(t(any ? "tasteDoneText" : "tasteDoneNone"))}</p>
+    ${list("👍 " + t("tasteLiked"), yes)}${list("👎 " + t("tasteNot"), no)}
+    <div class="taste-btns"><button type="button" class="yes" data-close-sheet>${esc(t("tasteClose"))}</button>${left ? `<button type="button" class="no" data-taste="more">${esc(t("tasteMore"))}</button>` : `<p class="note">${esc(t("tasteAll"))}</p>`}</div></div>`;
+}
+function answerTaste(v) {
+  if (v === "more") { newTaste(); renderTaste(); $("taste-body").scrollTop = 0; return; }
+  const id = taste && taste.ids[taste.at];
+  if (!id) return;
+  if (v !== "skip") { plan.tastes[v].push(id); tasteChanged = true; savePlan(); }
+  taste.at++;
+  renderTaste(); renderTasteCard();
+  const card = document.querySelector("[data-tastecard]"), next = document.querySelector(`[data-taste="${v}"]`) || document.querySelector(".taste-end h3");
+  if (next) next.focus({ preventScroll: true });
+  if (card && !reduceMotion) card.animate([{ transform: "scale(.94)", opacity: .3 }, { transform: "none", opacity: 1 }], { duration: 380, easing: SPRING });
+}
+function forgetTaste(id) {
+  for (const l of ["yes", "no"]) plan.tastes[l] = plan.tastes[l].filter(x => x !== id);
+  tasteChanged = true; savePlan(); renderTaste(); renderTasteCard();
+}
+
+// ♻️ Nothing goes to waste: fresh packs shared by several dishes, what will be left, and food at home this plan doesn't use
+let wasteOpen = false;
+document.addEventListener("toggle", e => { if (e.target.classList && e.target.classList.contains("waste-box")) wasteOpen = e.target.open; }, true);
+function wasteHTML() {
+  const b = basketOf(planMeals(), planK()), rows = [...b.values()].filter(r => !r.item.pantry);
+  const shared = rows.filter(r => r.meals.size > 1 && spoils(r.item)).sort((x, y) => y.meals.size - x.meals.size).slice(0, 5);
+  const left = rows.filter(r => counts(r.item) && spoils(r.item) && leftOf(r) >= packOf(r.item) * 0.25).sort((x, y) => leftOf(y) / packOf(y.item) * priceOf(y.item) - leftOf(x) / packOf(x.item) * priceOf(x.item)).slice(0, 5);
+  // A chip like 🍚 counts as used when any of its products is
+  const unused = PRICES.filter(it => !it.pantry && plan.home.includes(it.k) && !b.has(it.k) && !Object.values(HOME_CHIPS).some(g => g.includes(it.k) && (g.some(x => b.has(x)) || g.find(x => plan.home.includes(x)) !== it.k)));
+  if (!shared.length && !left.length && !unused.length) return "";
+  const names = r => { const all = [...r.meals].map(id => loc(mealById(id)).name); return all.slice(0, 2).join(" · ") + (all.length > 2 ? " " + t("wasteMore", all.length - 2) : ""); };
+  return `<details class="waste-box"${wasteOpen ? " open" : ""}><summary><span class="swap-ic" aria-hidden="true">♻️</span><span class="swap-t"><b>${esc(t("wasteTitle"))}</b><small>${esc(t("wasteSub", { s: shared.length, l: left.length }))}</small></span><span class="swap-more" aria-hidden="true">${ICON_DOWN}</span></summary>
+    ${shared.length ? `<h4>${esc(t("wasteShared"))}</h4><ul>${shared.map(r => `<li><b>${esc(itemName(r.item))}</b> → ${esc(names(r))}</li>`).join("")}</ul>` : ""}
+    ${left.length ? `<h4>${esc(t("wasteLeft"))}</h4><ul>${left.map(r => `<li><b>${esc(itemName(r.item))}</b>: ${esc(t("wasteLeftRow", fmtAmount(leftOf(r), r.item.unit)))}</li>`).join("")}</ul><p class="waste-tip">${esc(t("wasteTip"))}</p>` : ""}
+    ${unused.length ? `<p class="waste-tip">${esc(t("wasteUnused", unused.map(it => itemName(it).toLowerCase()).join(", ")))}</p>` : ""}</details>`;
+}
+// A tick at home is free however much is needed, so say it when the plan needs more than one pack
+function homeCheckHTML() {
+  const rows = [...basketOf(planMeals(), planK()).values()].filter(r => !r.item.pantry && plan.home.includes(r.item.k) && r.packs > 1);
+  return rows.length ? `<p class="home-check" role="note">${esc(t("homeCheck", rows.map(r => `${itemName(r.item).toLowerCase()} — ${fmtAmount(r.need, r.item.unit)}`).join(", ")))}</p>` : "";
+}
+// Why this dish is here: you like it, or it uses food from home
+function whyHTML(m) {
+  const home = fromHome(m).map(it => itemName(it).toLowerCase());
+  const why = [likes(m) ? t("whyLiked") : "", home.length ? t("whyHome", home.join(", ")) : ""].filter(Boolean).join(" · ");
+  return why ? `<span class="pwhy">${esc(why)}</span>` : "";
 }
 function renderWeekNote() {
   const on = plan.week.includes("nopower");
@@ -9346,7 +9586,7 @@ function slotHTML(s, i) {
     ${optionsFor(i).length ? `<span class="pbtns"><button type="button" class="other" data-other="${i}">${esc(t(s.removed ? "addRecipe" : "otherRecipe"))}</button></span>` : ""}</div>`;
   const L = loc(m);
   return `<div class="pmeal" data-slot="${i}"><span class="kind">${esc(type)}</span><span class="em" aria-hidden="true">${esc(m.e)}</span>
-    <button type="button" class="open-rec" data-open="${i}"><b>${esc(L.name)}</b><small>⏱ ${esc(m.t)} ${esc(t("min"))} · ≈&nbsp;${esc(fmtMoney(usesOf(m)))} · ${esc(t("recipeLink"))}</small>${isReady(m) ? `<span class="ready">${esc(t("ready"))}</span>` : ""}</button>
+    <button type="button" class="open-rec" data-open="${i}"><b>${esc(L.name)}</b><small>⏱ ${esc(m.t)} ${esc(t("min"))} · ≈&nbsp;${esc(fmtMoney(usesOf(m)))} · ${esc(t("recipeLink"))}</small>${whyHTML(m)}${isReady(m) ? `<span class="ready">${esc(t("ready"))}</span>` : ""}</button>
     <span class="pbtns"><button type="button" class="other" data-other="${i}">${esc(t("otherRecipe"))}</button>
       <button type="button" class="other" data-remove="${i}" aria-label="${esc(t("removeAria", L.name))}">${esc(t("removeDish"))}</button></span></div>`;
 }
@@ -9430,6 +9670,7 @@ function renderSheet(name) {
   if (name === "recipes" || name === "shop" || name === "buy") renderPlanResult();
   else if (name === "myplan") $("myplan-body").innerHTML = myPlanHTML();
   else if (name === "mylist") renderMyList();
+  else if (name === "taste") renderTaste();
   else if (name === "stores") $("stores-body").innerHTML = storesHTML();
   else if (name === "profile") $("profile-body").innerHTML = profileHTML();
   else if (name === "folders") $("folders-body").innerHTML = foldersHTML();
@@ -9439,6 +9680,7 @@ function openSheet(name, { push = true } = {}) {
   if (sheetOpen && sheetOpen !== name) $("sheet-" + sheetOpen).classList.remove("open");
   sheetOpen = name;
   if (name === "folders") folderOpen = null;
+  if (name === "taste") taste = null;
   renderSheet(name);
   if (push) history.pushState({ view: "plan", sheet: name, d: ++navDepth }, "");
   $("plan-scrim").classList.add("on");
@@ -9466,9 +9708,11 @@ function closeSheetUI() {
   if (!sheetOpen) return;
   const sh = $("sheet-" + sheetOpen);
   sh.classList.remove("open"); sh.setAttribute("aria-hidden", "true");
+  const wasTaste = sheetOpen === "taste";
   sheetOpen = null;
   $("plan-scrim").classList.remove("on");
   renderPlanDock();
+  if (wasTaste && tasteChanged) { tasteChanged = false; replanKeep(); }   // the open plan follows the new tastes
 }
 function closeSheet() {
   if (sheetOpen === "folders") return backToProfile();   // leaving my recipes always lands on the profile (Olena, 2026-12-10)
@@ -9487,7 +9731,7 @@ function chooserHTML(i) {
     <p class="note">${esc(t("chooseSub", dayLabel(s.d)))}</p></div>
     <ul>${optionsFor(i).map(m => { const c = usesOf(m), diff = c - now;
       return `<li><button type="button" class="opt-row" data-choose="${esc(m.id)}" aria-current="${!!cur && m.id === cur.id}"><span class="em" aria-hidden="true">${esc(m.e)}</span>
-        <span><b>${esc(loc(m).name)}</b><small>⏱ ${esc(m.t)} ${esc(t("min"))} · ≈&nbsp;${esc(fmtMoney(c))}</small></span>
+        <span><b>${esc(loc(m).name)}</b><small>⏱ ${esc(m.t)} ${esc(t("min"))} · ≈&nbsp;${esc(fmtMoney(c))}${likes(m) ? " · 👍" : hates(m) ? " · 👎" : ""}</small></span>
         <span class="diff${diff > 0.5 ? " up" : ""}">${cur && m.id === cur.id ? esc(t("nowTag")) : Math.abs(diff) < 1 ? esc(t("sameTag")) : (diff > 0 ? "+" : "−") + esc(fmtMoney(Math.abs(diff)))}</span></button></li>`; }).join("")}</ul>`;
 }
 function openChooser(i) {
@@ -9721,6 +9965,7 @@ function renderPlanResult() {
   $("buy-body").innerHTML = "";
   $("plan-budget-tile").hidden = !has;
   $("plan-list").hidden = !has;
+  $("plan-waste").innerHTML = has ? wasteHTML() + homeCheckHTML() : "";
   $("more-recipes").hidden = !has || moreFor === null;
   if (!has) { $("plan-days").innerHTML = `<p class="hint">${esc(t("planHint"))}</p>`; return; }
   const { over, html } = budgetHTML();
@@ -9761,24 +10006,25 @@ function planError(key) {
 }
 async function newPlan() {
   const budget = whole($("plan-budget").value, 1, 100000, null);
-  if (!budget) { planError("errBudget"); $("plan-budget").focus(); return; }
+  if (!budget) { planError("errBudget"); $("plan-budget").focus(); return false; }
   plan.budget = budget;
-  if ((plan.span === "week" && !plan.days.length) || !plan.types.length) { planError("errDays"); return; }
+  if ((plan.span === "week" && !plan.days.length) || !plan.types.length) { planError("errDays"); return false; }
   // Days that already have a saved plan: change them, or plan only the others?
   const busy = planDays().filter(d => savedOn(d) && !plan.replace[d]);
   if (busy.length) {
     const others = planDays().filter(d => !busy.includes(d)), one = busy.length === 1;
     const a = await askUser({ title: one ? t("askChange", longDate(dateOfDay(busy[0]))) : t("askBusy"), text: one ? t("askChangeText", dishNames(savedOn(busy[0]))) : t("askBusyText", busy.map(d => longDate(dateOfDay(d))).join(", ")),
       yes: t("askChangeYes"), alt: others.length ? t("askOthers") : "", no: t("cancel") });
-    if (a === "no") return;
+    if (a === "no") return false;
     if (a === "yes") busy.forEach(d => { plan.replace[d] = 1; }); else plan.days = others;
   }
   makePlan();
-  if (!planMeals().length) { plan.slots = []; dockOpen = false; savePlan(); planError("errNoMeals"); renderPlanResult(); return; }
+  if (!planMeals().length) { plan.slots = []; dockOpen = false; savePlan(); planError("errNoMeals"); renderPlanResult(); return false; }
   planError(null);
   renderPlanForm(); renderPlanResult(); renderPlanDock();
   $("plan-dock").classList.add("hint"); setTimeout(() => $("plan-dock").classList.remove("hint"), 5000);
   if (plan.span === "today") setTimeout(() => openSheet("recipes"), 450);
+  return true;
 }
 function commitPrice(input, keep) {
   const k = input.dataset.priceEdit, item = PRICES.find(p => p.k === k);
@@ -10081,6 +10327,19 @@ $("plan-view").addEventListener("click", async e => {
     if (other && plan.week.includes(d.week)) plan.week = plan.week.filter(w => w !== other);
     savePlan(); renderPlanForm(); replanKeep();
     const again = document.querySelector(`[data-week="${d.week}"]`); if (again) again.focus({ preventScroll: true });
+  } else if (d.ready) {
+    await makeReady(d.ready);
+  } else if (d.homeChip) {
+    const g = HOME_CHIPS[d.homeChip]; setHome(g, !g.some(x => plan.home.includes(x)));
+    const again = document.querySelector(`[data-home-chip="${d.homeChip}"]`); if (again) again.focus({ preventScroll: true });
+  } else if (d.homeK) {
+    const on = !plan.home.includes(d.homeK);
+    if (on) $("home-q").value = "";
+    setHome([d.homeK], on); if (homeMore) $("home-q").focus({ preventScroll: true });
+  } else if (d.homeMore !== undefined) {
+    homeMore = !homeMore; renderHome(); if (homeMore) $("home-q").focus({ preventScroll: true });
+  } else if (d.taste) { answerTaste(d.taste);
+  } else if (d.untaste) { forgetTaste(d.untaste);
   } else if (d.meat) {
     plan.meats = toggleKey(plan.meats || [], d.meat, !(plan.meats || []).includes(d.meat));
     savePlan(); el.setAttribute("aria-pressed", plan.meats.includes(d.meat)); replanKeep();
@@ -10177,6 +10436,8 @@ $("plan-view").addEventListener("change", e => {
 let gesture = null;
 $("plan-view").addEventListener("pointerdown", e => {
   if (e.button !== 0) return;
+  const dish = e.target.closest("[data-tastecard]");
+  if (dish) { gesture = { kind: "taste", el: dish, x0: e.clientX, y0: e.clientY, d: 0 }; return; }
   const pull = e.target.closest("[data-pull]"), grab = e.target.closest("[data-grab]"), card = e.target.closest("[data-swipecard]");
   if (pull) gesture = { kind: "pull", el: pull, which: pull.dataset.pull, x0: e.clientX, y0: e.clientY, d: 0 };
   else if (grab && (grab.dataset.grabAll !== undefined || !e.target.closest("button"))) gesture = { kind: "down", el: grab.closest(".psheet, .chooser"), x0: e.clientX, y0: e.clientY, d: 0 };
@@ -10210,6 +10471,7 @@ function endGesture(go) {
   if (g.kind === "pull" && g.d < -24) openSheet(g.which);
   else if (g.kind === "pull" && g.d > 50) dismissCards();
   else if (g.kind === "down" && g.d > 70) { if (g.el.id === "chooser") closeChooser(); else closeSheet(); }
+  else if (g.kind === "taste" && Math.abs(g.d) > 60) answerTaste(g.d > 0 ? "yes" : "no");
   else if (g.kind === "swipe" && Math.abs(g.d) > 50) stepDay(g.d < 0 ? 1 : -1);
 }
 document.addEventListener("pointerup", () => endGesture(true));
@@ -10230,6 +10492,7 @@ $("plan-view").addEventListener("click", e => {
   }
   const d = b.dataset;
   if (d.pull) openSheet(d.pull);
+  else if (d.openTaste !== undefined) openSheet("taste");
   else if (d.fav) toggleFav(d.fav);
   else if (d.closeSheet !== undefined) closeSheet();
   else if (d.other !== undefined) {
